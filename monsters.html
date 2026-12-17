@@ -3,134 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全怪物一覽 — The Experience is Mine v1.90</title>
+<title>怪物圖鑑（507 種）｜The Experience is Mine v1.90</title>
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--coin:#c08a55}
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--atk:#e0a06a;--def:#8ab0d8;--spd:#a4d0a4;--int:#c9a4ff;--link:#8ab0d8}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.55;font-size:15px;
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
   header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
   h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
   h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1050px;margin:6px 0 0}
+  .sub{color:var(--muted);font-size:13px;max-width:1080px;margin:6px 0 0}
+  .sub b{color:var(--exp)}
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .ctl input{flex:1 1 240px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl select{padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px}
-  .count{color:var(--muted);font-size:12px}
-  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#0f141d;color:var(--muted);cursor:pointer}
-  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
-  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
-  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  tr:target td{background:#241f10;box-shadow:inset 3px 0 0 var(--exp)}
-  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
-  td.mn{min-width:150px}
-  td.mn b{font-size:13.5px}
-  .tag{font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px;margin-left:4px}
-  .boss{border-color:var(--b);color:var(--b)}
-  .hunter{border-color:var(--coin);color:var(--coin)}
-  .dim{color:var(--muted)}
-  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
-  a.l:hover{color:var(--exp);border-color:var(--exp)}
-  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  main{padding:0 20px 70px;max-width:1500px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 240px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);cursor:pointer;user-select:none}
+  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  #app{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;margin:14px 0}
+  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px}
+  .card.boss{border-color:#5a3030;background:#1a1417}
+  .top{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+  .top b{font-size:14.5px}
+  .bg{font-size:10.5px;padding:1px 6px;border-radius:4px;border:1px solid #3a4a5e;color:#9fb0c4}
+  .bg.d{color:var(--b);border-color:#5a3030}
+  .bg.b{color:#ffb4a2;border-color:#a04a3a;background:#2a1512}
+  .bg.h{color:#ffd47a;border-color:#5c4a1e}
+  .bg.t{color:var(--hp);border-color:#2f4a35}
+  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 6px;font-size:11.5px;text-align:center}
+  .stats div{background:#10151e;border:1px solid #1e2634;border-radius:5px;padding:3px 2px}
+  .stats span{display:block;color:var(--muted);font-size:10px;letter-spacing:.06em}
+  .stats b{font-variant-numeric:tabular-nums;font-size:12.5px}
+  .c1 b{color:var(--hp)} .c2 b{color:var(--atk)} .c3 b{color:var(--def)} .c4 b{color:var(--spd)} .c5 b{color:var(--int)}
+  .gain{color:var(--muted);font-size:11.5px}
+  .gain b{color:var(--exp);font-variant-numeric:tabular-nums}
+  .area1{margin-top:5px;color:#9aa4b4;font-size:11.5px}
+  details{margin-top:7px;border-top:1px dashed #1e2634;padding-top:5px}
+  summary{cursor:pointer;color:#8ab0d8;font-size:11.5px;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"▸ ";color:var(--muted)}
+  details[open] summary:before{content:"▾ "}
+  .blk{margin:7px 0 0}
+  .blk h4{margin:0 0 3px;font-size:11px;color:var(--exp);letter-spacing:.06em;font-weight:600}
+  .blk p{margin:0;font-size:11.5px;color:#a9b3c4}
+  .drops{display:flex;flex-wrap:wrap;gap:4px}
+  .drops a,.drops span{font-size:11px;padding:1px 6px;border-radius:4px;background:#10151e;border:1px solid #1e2634;color:#b9c1d0;text-decoration:none}
+  .drops a:hover{border-color:var(--exp);color:var(--exp)}
+  .drops i{font-style:normal;color:var(--muted);margin-left:3px}
+  .sl{list-style:none;margin:0;padding:0;font-size:11.5px}
+  .sl li{padding:1px 0;color:#a9b3c4}
+  .sl a{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  .sl a:hover{color:var(--exp)}
+  .sl b{color:var(--b);font-weight:400;font-size:10.5px}
+  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
   code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  .empty{color:var(--muted);text-align:center;padding:30px 0}
+  .hidden{display:none !important}
 </style>
-</head>
 <body>
 <header>
-  <h1>全怪物一覽<small>THE EXPERIENCE IS MINE · v1.90</small></h1>
-  <p class="sub">398 隻怪物：能力值、經驗／金幣、會用的技能、掉落素材、出沒地區。點技能跳到技能頁、點素材跳到素材頁。</p>
+  <h1>怪物圖鑑
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub" id="subline">507 種敵人，逐隻列出能力值、技能、掉落率與出沒地區。點卡片底部的「詳細」可展開技能說明、完整掉落清單與所有出沒地點。</p>
   <nav>
     <a href="index.html">← 首頁</a>
     <a href="map.html">地圖</a>
-    <a href="npcs.html">NPC 一覽</a>
-    <a href="equipment.html">裝備與食譜</a>
+    <a href="races.html">種族進化</a>
+    <a href="skills.html">技能</a>
     <a href="special.html">特殊系統</a>
-    <a href="races.html">全種族進化樹</a>
-    <a href="skills.html">全技能一覽</a>
-    <a href="materials.html">全素材取得表</a>
-    <a href="mechanics.html">遊戲機制</a>
+    <a href="npcs.html">NPC</a>
+    <a href="materials.html">素材</a>
+    <a href="equipment.html">裝備</a>
+    <a href="mechanics.html">機制</a>
   </nav>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋怪物／掉落／地區（例如 火蜥蜴、山銅、礦坑深處）" autocomplete="off">
-  <select id="sort"><option value="exp">依經驗</option><option value="hp">依 HP</option><option value="name">依名稱</option><option value="danger">依危險度</option></select>
-  <span class="count" id="cnt"></span>
+  <div class="row">
+    <input id="q" type="search" placeholder="搜尋名稱／技能／掉落素材／地區（例如 幽香、龍頸之玉、霧之湖）" autocomplete="off">
+    <select id="dsel"><option value="">危險度：全部</option></select>
+    <select id="rsel"><option value="">區域：全部</option></select>
+    <select id="ssel">
+      <option value="d">排序：危險度 ↓</option>
+      <option value="hp">HP ↓</option>
+      <option value="exp">經驗 ↓</option>
+      <option value="n">名稱</option>
+    </select>
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="row" style="margin-top:8px" id="chips"></div>
 </div>
-<div class="bar" id="bar"></div>
 <div id="app"></div>
 <div class="foot">
-  資料來源：<code>MONSTERS</code>／<code>DROPS</code>／<code>AREAS</code>（v1.90）。經驗值是危險度折扣後的實際值；掉落率為單隻機率。
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>MONSTERS</code>（507 筆）、<code>DROPS</code>、<code>AREAS</code>（地區→魔物對應）、
+  <code>MON_DANGER</code>、技能名稱與說明取自 <code>NODES</code>。全部是在瀏覽器裡直接讀遊戲本體變數，掉落率已換算為百分比。
+  「首領」＝ boss 標記；「獵人」＝ 依危險度派出的獵人／追捕隊。沒有出沒地區的，通常是護衛、決鬥對手、階層主或特定事件專用。
 </div>
-<script src="mondata.js"></script>
+<script src="mondata2.js"></script>
 <script>
 (function () {
-  var D = window.MONDATA || [];
+  var M = window.MONDATA2 || [];
   var app = document.getElementById('app');
-  var state = { q: '', sort: 'exp', only: 'all' };
-  var FILTERS = [['all', '全部'], ['boss', '首領'], ['hunter', '獵人'], ['drop', '有掉落']];
-  var bar = document.getElementById('bar');
-  FILTERS.forEach(function (f) {
-    var b = document.createElement('button');
-    b.className = 'chip' + (f[0] === 'all' ? ' on' : '');
-    b.textContent = f[1];
-    b.onclick = function () {
-      state.only = f[0];
-      Array.prototype.forEach.call(bar.children, function (x) { x.classList.remove('on'); });
-      b.classList.add('on'); draw();
-    };
-    bar.appendChild(b);
-  });
-  var q = document.getElementById('q');
-  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
-  document.getElementById('sort').addEventListener('change', function (e) { state.sort = e.target.value; draw(); });
-  var pre = new URLSearchParams(location.search).get('q');
-  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  var q = document.getElementById('q'), dsel = document.getElementById('dsel'),
+      rsel = document.getElementById('rsel'), ssel = document.getElementById('ssel'),
+      cnt = document.getElementById('cnt'), chips = document.getElementById('chips');
+  var state = { type: '', d: '', r: '', sort: 'd', q: '' };
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function draw() {
-    var rows = D.filter(function (m) {
-      if (state.only === 'boss' && !m.boss) return false;
-      if (state.only === 'hunter' && !m.hunter) return false;
-      if (state.only === 'drop' && !m.drop.length) return false;
-      if (!state.q) return true;
-      var hay = (m.n + ' ' + (m.sk || '') + ' ' + m.drop.map(function (d) { return d.n; }).join(' ') + ' ' +
-        m.areas.map(function (a) { return a.n; }).join(' ')).toLowerCase();
-      return hay.indexOf(state.q) >= 0;
-    });
-    if (state.sort === 'name') rows.sort(function (a, b) { return a.n.localeCompare(b.n, 'zh-Hant'); });
-    else if (state.sort === 'hp') rows.sort(function (a, b) { return (b.hp || 0) - (a.hp || 0); });
-    else if (state.sort === 'danger') rows.sort(function (a, b) { return (a.minD || 99) - (b.minD || 99); });
-    else rows.sort(function (a, b) { return (b.exp || 0) - (a.exp || 0); });
-    var h = '<table><thead><tr><th>怪物</th><th>危險度</th><th>HP / ATK / DEF / SPD</th><th>EXP / 金幣</th><th>技能</th><th>掉落素材</th><th>出沒地區</th></tr></thead><tbody>';
-    rows.forEach(function (m) {
-      h += '<tr id="m-' + m.id + '"><td class="mn"><b>' + esc(m.n) + '</b>' +
-        (m.boss ? '<span class="tag boss">首領</span>' : '') + (m.hunter ? '<span class="tag hunter">獵人</span>' : '') +
-        '<br><span class="dim" style="font-size:11px">' + esc(m.id) + '</span></td>' +
-        '<td class="n">' + (m.minD ? 'D' + m.minD : '<span class="dim">—</span>') + '</td>' +
-        '<td class="n">' + [m.hp, m.atk, m.def, m.spd].map(function (v) { return v == null ? '—' : v; }).join(' / ') + '</td>' +
-        '<td class="n">' + (m.exp == null ? '—' : m.exp) + ' / ' + (m.gold == null ? '—' : m.gold) + '</td>' +
-        '<td>' + (m.skillId ? '<a class="l" href="skills.html#sk-' + m.skillId + '">' + esc(m.sk) + '</a>' : '<span class="dim">—</span>') + '</td>' +
-        '<td>' + (m.drop.length ? m.drop.map(function (d) { return '<a class="l" href="materials.html#mat-' + d.id + '">' + esc(d.n) + '</a> <em style="font-style:normal;color:#7fbf7f">' + d.p + '%</em>'; }).join('<br>') : '<span class="dim">—</span>') + '</td>' +
-        '<td>' + (m.areas.length ? m.areas.slice(0, 3).map(function (a) { return (a.r ? '<span class="dim">' + esc(a.r) + '・</span>' : '') + esc(a.n) + ' <span class="dim">D' + a.d + '</span>'; }).join('<br>') : (m.loc ? esc(m.loc) : '<span class="dim">—</span>')) + '</td></tr>';
-    });
-    h += '</tbody></table>';
-    app.innerHTML = rows.length ? h : '<p class="empty">沒有符合的怪物。</p>';
-    document.getElementById('cnt').textContent = rows.length + ' / ' + D.length + ' 隻';
-    if (location.hash) {
-      var t = document.querySelector(location.hash);
-      if (t) t.scrollIntoView({ block: 'center' });
+  function num(v) { return (v == null) ? '—' : (Math.round(v * 100) / 100); }
+
+  /* 選單與 chips */
+  var ds = {}, rs = {};
+  M.forEach(function (m) { if (m.danger) ds[m.danger] = 1; m.sp.forEach(function (s) { if (s.rn) rs[s.rn] = 1; }); });
+  Object.keys(ds).sort(function (a, b) { return a - b; }).forEach(function (d) {
+    dsel.insertAdjacentHTML('beforeend', '<option value="' + d + '">危險度 D' + d + '</option>');
+  });
+  Object.keys(rs).sort().forEach(function (r) {
+    rsel.insertAdjacentHTML('beforeend', '<option value="' + esc(r) + '">' + esc(r) + '</option>');
+  });
+  var TYPES = [['', '全部'], ['boss', '首領'], ['hunter', '獵人'], ['tame', '可捕獲'], ['drop', '有掉落'], ['normal', '一般']];
+  TYPES.forEach(function (t, i) {
+    var b = document.createElement('span');
+    b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = t[1]; b.dataset.t = t[0];
+    b.onclick = function () {
+      state.type = t[0];
+      Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x.dataset.t === t[0]); });
+      render();
+    };
+    chips.appendChild(b);
+  });
+
+  function card(m) {
+    var openAll = /(?:^|[?&])open=1/.test(location.search);
+    var badges = '';
+    if (m.danger) badges += '<span class="bg d">D' + m.danger + '</span>';
+    if (m.boss) badges += '<span class="bg b">首領</span>';
+    if (m.hunter) badges += '<span class="bg h">獵人</span>';
+    if (m.tame > 0) badges += '<span class="bg t">捕獲 ' + Math.round(m.tame * 100) + '%</span>';
+
+    var stat = function (cls, label, v) { return '<div class="' + cls + '"><span>' + label + '</span><b>' + num(v) + '</b></div>'; };
+    var head = '<div class="top"><b>' + esc(m.n) + '</b>' + badges + '</div>' +
+      '<div class="stats">' + stat('c1', 'HP', m.hp) + stat('c2', 'ATK', m.atk) + stat('c3', 'DEF', m.def) +
+      stat('c4', 'SPD', m.spd) + stat('c5', 'INT', m.int) + '</div>' +
+      '<div class="gain">EXP <b>' + num(m.exp) + '</b> ・ 金 <b>' + num(m.gold) + '</b>' +
+      (m.eva != null ? ' ・ 迴避 ' + num(m.eva) : '') + (m.cri != null ? ' ・ 爆擊 ' + Math.round(m.cri * 100) + '%' : '') + '</div>';
+
+    var names = m.sp.map(function (s) { return esc(s.n); });
+    var areaLine = m.sp.length
+      ? '<div class="area1">出沒 <b style="color:var(--muted)">' + m.sp.length + '</b> 處：' + names.slice(0, 2).join('、') +
+        (names.length > 2 ? ' …' : '') + '</div>'
+      : (m.locArea
+        ? '<div class="area1">出沒：<a href="map.html#r-' + esc(m.locArea.r) + '" style="color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f">' +
+          esc(m.locArea.n) + '</a>（' + esc(m.locArea.rn) + ' <b style="color:var(--b)">D' + m.locArea.d + '</b>，特殊出現）</div>'
+        : (m.loc ? '<div class="area1">出沒：<em>' + esc(m.loc) + '</em>（特殊出現）</div>'
+          : '<div class="area1">出沒：<em>無固定地區（事件／階層主／護衛／決鬥對手）</em></div>'));
+
+    var blocks = '';
+    if (m.skn) {
+      blocks += '<div class="blk"><h4>使用技能</h4><p><a href="skills.html#sk-' + esc(m.sk) + '" style="color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f">' +
+        esc(m.skn) + '</a>' + (m.skd ? '：' + esc(m.skd) : '') + '</p></div>';
     }
+    if (m.drops.length) {
+      blocks += '<div class="blk"><h4>掉落（機率）</h4><div class="drops">' + m.drops.map(function (d) {
+        return '<a href="materials.html#mat-' + esc(d.id) + '">' + esc(d.n) + '<i>' + d.p + '%</i></a>';
+      }).join('') + '</div></div>';
+    } else {
+      blocks += '<div class="blk"><h4>掉落</h4><p>沒有登記掉落（通常是護衛、決鬥對手或劇情專用）</p></div>';
+    }
+    if (m.sp.length) {
+      blocks += '<div class="blk"><h4>出沒地區</h4><ul class="sl">' + m.sp.map(function (s) {
+        return '<li><a href="map.html#r-' + esc(s.r) + '">' + esc(s.n) + '</a>　<em style="color:var(--muted)">' + esc(s.rn || '') + '</em>　<b>D' + s.d + '</b>' + (s.boss ? ' <b>首領格</b>' : '') + '</li>';
+      }).join('') + '</ul></div>';
+    } else if (m.loc) {
+      blocks += '<div class="blk"><h4>出沒</h4><p>' + esc(m.loc) + '（特殊出現，不列在一般地區的魔物表裡）</p></div>';
+    }
+    if (m.at) {
+      var acts = String(m.at).replace(/\{c\}/g, '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+      blocks += '<div class="blk"><h4>行動台詞</h4><p>' + acts.map(esc).join('　／　') + '</p></div>';
+    }
+
+    return '<div class="card' + (m.boss ? ' boss' : '') + '">' + head + areaLine +
+      '<details' + (openAll ? ' open' : '') + '><summary>詳細（技能說明／掉落機率／出沒地區）</summary>' + blocks + '</details></div>';
   }
-  draw();
-  window.addEventListener('hashchange', draw);
+
+  /* 篩選與排序 */
+  var cache = {};
+  function passes(m) {
+    if (state.type === 'boss' && !m.boss) return false;
+    if (state.type === 'hunter' && !m.hunter) return false;
+    if (state.type === 'tame' && !(m.tame > 0)) return false;
+    if (state.type === 'drop' && !m.drops.length) return false;
+    if (state.type === 'normal' && (m.boss || m.hunter)) return false;
+    if (state.d && String(m.danger || '') !== state.d) return false;
+    if (state.r && !m.sp.some(function (s) { return s.rn === state.r; })) return false;
+    if (state.q) {
+      if (!cache[m.id]) cache[m.id] = (m.n + ' ' + m.skn + ' ' + m.skd + ' ' + m.id + ' ' +
+        m.drops.map(function (d) { return d.n; }).join(' ') + ' ' +
+        m.sp.map(function (s) { return s.n + s.rn; }).join(' ')).toLowerCase();
+      if (cache[m.id].indexOf(state.q) < 0) return false;
+    }
+    return true;
+  }
+  function sortList(list) {
+    var s = state.sort;
+    return list.sort(function (a, b) {
+      if (s === 'hp') return b.hp - a.hp;
+      if (s === 'exp') return b.exp - a.exp;
+      if (s === 'n') return String(a.n).localeCompare(String(b.n), 'zh-Hant');
+      return (b.danger || 0) - (a.danger || 0) || b.hp - a.hp;
+    });
+  }
+  function render() {
+    var list = sortList(M.filter(passes));
+    app.innerHTML = list.map(card).join('') || '<p style="color:var(--muted)">沒有符合條件的怪物。</p>';
+    cnt.textContent = list.length + ' / ' + M.length + ' 種';
+    var total = list.length, bosses = list.filter(function (m) { return m.boss; }).length;
+    document.getElementById('subline').innerHTML = '目前顯示 <b>' + total + '</b> 種（其中首領 <b>' + bosses + '</b> 種）。' +
+      '每張卡列出 HP／ATK／DEF／SPD／INT、經驗與金幣、捕獲率、出沒處數；點「詳細」展開技能說明、掉落機率與全部出沒地區。';
+  }
+  var timer = null;
+  q.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { state.q = q.value.trim().toLowerCase(); render(); }, 140);
+  });
+  dsel.addEventListener('change', function () { state.d = dsel.value; render(); });
+  rsel.addEventListener('change', function () { state.r = rsel.value; render(); });
+  ssel.addEventListener('change', function () { state.sort = ssel.value; render(); });
+
+  var pre = new URLSearchParams(location.search).get('q'); if (pre) q.value = pre;
+  state.q = (pre || '').trim().toLowerCase();
+  render();
 })();
 </script>
 
