@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全地圖・全區域解鎖方式｜The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--link:#8ab0d8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1280px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.96);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .row1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 280px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;
+    color:var(--muted);cursor:pointer;user-select:none}
+  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  h2.land{font-size:18px;margin:34px 0 6px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.land small{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;margin:12px 0}
+  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px}
+  .card b.h{display:block;color:var(--exp);font-size:14.5px;margin-bottom:2px}
+  .card b.h .town{color:var(--hp);font-size:12px;font-weight:400;margin-left:6px}
+  .entry{color:#b9c1d0;font-size:12.5px;margin:4px 0 8px;padding:6px 8px;background:#10151e;border-left:2px solid #3b4a5e;border-radius:4px}
+  .entry i{color:var(--muted);font-style:normal;font-size:11.5px;letter-spacing:.08em;margin-right:4px}
+  .alist{list-style:none;margin:0;padding:0}
+  .alist li{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-top:1px dashed #1e2634}
+  .alist li:first-child{border-top:none}
+  .an{color:var(--fg);min-width:7.4em;font-weight:600}
+  .ad{color:var(--b);font-size:11px;min-width:2.2em;font-variant-numeric:tabular-nums}
+  .am{color:#a9b3c4;font-size:12px;flex:1}
+  .tag{font-size:10.5px;padding:1px 5px;border-radius:4px;border:1px solid;white-space:nowrap}
+  .tag.初始{color:#7fbf7f;border-color:#2f4a35}
+  .tag.鏈式{color:#8ab0d8;border-color:#2d3d4f}
+  .tag.特殊,.tag.發現{color:#e0b060;border-color:#4a3a1e}
+  .nb{color:var(--muted);font-size:11.5px;margin-top:6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  .lead{color:var(--muted);font-size:13px;margin:6px 0 10px}
+  .lead b{color:var(--exp)}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .hide{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <h1>全地圖・全區域解鎖方式
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub" id="subline">83 個區域、194 個狩獵地區、109 個特殊地點、11 間巢穴洞室，逐一標出「怎麼走到這裡」。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="map.html">地圖</a>
+    <a href="races.html">種族進化</a>
+    <a href="skills.html">技能</a>
+    <a href="special.html">特殊系統</a>
+    <a href="monsters.html">怪物</a>
+    <a href="npcs.html">NPC</a>
+    <a href="materials.html">素材</a>
+    <a href="equipment.html">裝備</a>
+    <a href="mechanics.html">機制</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <div class="row1">
+    <input id="q" type="search" placeholder="搜尋區域／地區／條件（例如 幻想鄉、黃泉、25%）" autocomplete="off">
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="chips" id="chips"></div>
+</div>
+<h2 class="land">讀之前：四種「發現」的機率<span>都吃探索熟練度加成</span></h2>
+<div class="lead">
+  探索一個地區時，系統依序判定：<b>①該地區的特殊發現</b>（石碑、裂縫等，各自機率）→ ②洞室岔路 <b>30%</b> → ③同區域下一個地區 <b>25%</b> → ④相鄰區域 <b>10%</b>。
+  這些都會乘上 <code>findMul</code>＝（1＋探索熟練度×0.04）×直覺1.5×幸運1.2×路痴0.7×道具×洞察1.2。
+  另外，<b>城鎮買情報（80 金）</b>可直接知道一個相鄰區域；<b>馬車</b>只到同大陸、已去過、且走得到的區域。
+</div>
+<div class="warn">
+  <b>三個「不會被隨機發現」的例外</b><br>
+  1. <b>祕密區域</b>（冥界、彼岸、蓬萊、地底、天界、月之都、輝針城、夢之世界、長眠之底、天頂禁區）只能走各自的入口，探索不會跳出來，也不能買情報。<br>
+  2. <b>九淵第 2～9 層</b>只有打倒該層階層主才會開，轉移與隙間也繞不過去。<br>
+  3. <b>九淵</b>不能飛、不能搭馬車。
+</div>
+
+<div id="lands"></div>
+
+<h2 class="land">巢穴洞室（黑淵地底的 11 間房）<span>鏈式之外的另一條線</span></h2>
+<div class="lead">進到「巢穴周邊」往下走就開始在地底移動。每間洞室探索時有 <b>30%</b> 發現通往相鄰洞室的岔路（同樣吃探索熟練度）。</div>
+<table id="nestTable"><thead><tr><th style="width:9em">洞室</th><th style="width:4em">危險</th><th>解鎖方式</th><th style="width:16em">連通</th></tr></thead><tbody></tbody></table>
+
+<h2 class="land">特殊地點（109 處）<span>設施、宮殿、結界、隱藏入口</span></h2>
+<div class="lead">這些不是狩獵地區，而是地圖上會出現的「點」；條件達成後才會出現在該區域的地圖上。</div>
+<table id="siteTable"><thead><tr><th style="width:11em">地點</th><th style="width:9em">區域</th><th>出現條件</th></tr></thead><tbody></tbody></table>
+
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.90</b> 單檔原始碼 — <code>AREAS</code>／<code>REGIONS</code>／<code>SITES</code>／<code>NEST_ROOMS</code> 全表、
+  探索判定 <code>actExplore</code>（25%／30%／10%）、<code>findMul</code>、<code>WEST_LATE</code>、<code>SECRET_REGION</code>、
+  <code>VOYAGE</code>／<code>NORTH_VOYAGE</code>／<code>SKYSHIP</code>、九淵 <code>JY</code> 9 層。
+  清單與數值是在瀏覽器裡直接讀遊戲本體變數取得，不是人工抄寫。
+</div>
+<script src="mapdata.js"></script>
+<script>
+(function () {
+  var M = window.MAPDATA || { lands: [], nests: [], sites: [], stats: {} };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  var host = document.getElementById('lands');
+  M.lands.forEach(function (L) {
+    var h = document.createElement('h2');
+    h.className = 'land'; h.dataset.land = L.id;
+    h.innerHTML = esc(L.n) + '<small>' + L.regions.length + ' 個區域</small>';
+    host.appendChild(h);
+    var g = document.createElement('div');
+    g.className = 'grid'; g.dataset.land = L.id;
+    L.regions.forEach(function (r) {
+      var c = document.createElement('div');
+      c.className = 'card'; c.id = 'r-' + r.id; c.dataset.land = L.id;
+      var rows = r.areas.map(function (a) {
+        return '<li><span class="an">' + esc(a.n) + '</span><span class="ad">D' + a.d + '</span>' +
+          '<span class="am">' + a.method + '</span><span class="tag ' + a.tag + '">' + a.tag + '</span></li>';
+      }).join('');
+      c.innerHTML = '<b class="h">' + esc(r.n) + (r.town ? '<span class="town">' + esc(r.town) + '</span>' : '<span class="town">（無城鎮）</span>') + '</b>' +
+        '<div class="entry"><i>入口</i>' + r.entry + '</div>' +
+        '<ul class="alist">' + (rows || '<li><span class="am">此區域沒有狩獵地區</span></li>') + '</ul>' +
+        '<div class="nb">相鄰：' + (r.nb.length ? esc(r.nb.join('、')) : '無陸路') + '</div>';
+      g.appendChild(c);
+    });
+    host.appendChild(g);
+  });
+
+  document.querySelector('#nestTable tbody').innerHTML = M.nests.map(function (n) {
+    return '<tr><td><b>' + esc(n.n) + '</b></td><td>D' + n.d + '</td><td>' + n.entry + '</td><td>' + esc(n.links.join('、')) + '</td></tr>';
+  }).join('');
+
+  document.querySelector('#siteTable tbody').innerHTML = M.sites.map(function (s) {
+    return '<tr><td><b>' + esc(s.n) + '</b></td><td>' + esc(s.reg) + '</td><td>' + esc(s.cond) + '</td></tr>';
+  }).join('');
+
+  /* ---- 篩選 ---- */
+  var chips = document.getElementById('chips');
+  var active = '';
+  var mk = function (id, label) {
+    var b = document.createElement('span');
+    b.className = 'chip' + (id === '' ? ' on' : ''); b.textContent = label; b.dataset.land = id;
+    b.onclick = function () {
+      active = id;
+      Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x.dataset.land === id); });
+      apply();
+    };
+    chips.appendChild(b);
+  };
+  mk('', '全部（' + M.lands.reduce(function (n, L) { return n + L.regions.length; }, 0) + ' 區）');
+  M.lands.forEach(function (L) { mk(L.id, L.n + '（' + L.regions.length + '）'); });
+
+  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var landH = Array.prototype.slice.call(document.querySelectorAll('h2.land[data-land]'));
+  var siteRows = Array.prototype.slice.call(document.querySelectorAll('#siteTable tbody tr'));
+  var nestRows = Array.prototype.slice.call(document.querySelectorAll('#nestTable tbody tr'));
+  function apply() {
+    var v = q.value.trim().toLowerCase(); var shown = 0, sN = 0, nN = 0;
+    cards.forEach(function (c) {
+      if (!c.dataset.tx) c.dataset.tx = c.textContent.toLowerCase();
+      var okLand = !active || c.dataset.land === active;
+      var okQ = !v || c.dataset.tx.indexOf(v) >= 0;
+      var ok = okLand && okQ;
+      c.classList.toggle('hide', !ok); if (ok) shown++;
+    });
+    landH.forEach(function (h) {
+      var g = h.nextElementSibling;
+      var any = g && g.querySelector('.card:not(.hide)');
+      h.classList.toggle('hide', !any); if (g) g.classList.toggle('hide', !any);
+    });
+    siteRows.forEach(function (tr) {
+      if (!tr.dataset.tx) tr.dataset.tx = tr.textContent.toLowerCase();
+      var ok = (!v || tr.dataset.tx.indexOf(v) >= 0) && !active;
+      tr.classList.toggle('hide', !ok); if (ok) sN++;
+    });
+    nestRows.forEach(function (tr) {
+      if (!tr.dataset.tx) tr.dataset.tx = tr.textContent.toLowerCase();
+      var ok = (!v || tr.dataset.tx.indexOf(v) >= 0) && !active;
+      tr.classList.toggle('hide', !ok); if (ok) nN++;
+    });
+    cnt.textContent = shown + ' 個區域' + (v ? '・' + sN + ' 個地點・' + nN + ' 間洞室' : '');
+  }
+  q.addEventListener('input', apply);
+  var pre = new URLSearchParams(location.search).get('q'); if (pre) q.value = pre;
+  apply();
+  var anchor = location.hash.replace('#', '');
+  if (anchor) { var el = document.getElementById(anchor); if (el) { el.scrollIntoView(); el.style.borderColor = '#f0c75e'; } }
+})();
+</script>
+
+
+</main>
+</body>
+</html>

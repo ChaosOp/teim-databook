@@ -15,6 +15,7 @@
 | `npcs.html` | NPC 一覽（131 位，含傳授技能與委託） |
 | `equipment.html` | 裝備與食譜（商店裝備／打鐵配方／料理） |
 | `special.html` | 特殊系統（大罪・美德・眼睛・稱號・真名） |
+| `map.html` | 全地圖解鎖（7 大陸／83 區域／194 地區／109 地點／11 洞室） |
 | `matdata.js` | 素材資料（`window.MATDATA`） |
 | `mondata.js` | 怪物資料（`window.MONDATA`） |
 | `npcdata.js` | NPC 資料（`window.NPCDATA`） |
