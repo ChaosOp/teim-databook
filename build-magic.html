@@ -202,6 +202,26 @@
   </table>
   <p class="mu">商人出沒的六個地點：王都街道（王冠平原 D2）、林間小徑（翠影大森林 D1）、山腳礦道（鐵脊山脈 D1）、腐沼（黑淵荒野 D2）、灰燼荒原（黑淵荒野 D4）、礦坑深處（鐵脊山脈 D4）。要同時打靈魂碎片就選<b>王都街道</b>。</p>
 
+  <h3>抽到別的型態怎麼辦（例如 Morithal）</h3>
+  <p>開箱只解放<b>一階</b>，抽到什麼是依「經驗值花最多的類型」決定的池子（<code>aelLean</code>）：<b>魔法傾向的池子是 Sornael＋Morithal</b>，所以魔法流有一半機率抽到鐮刀。抽到不是死路——還有<b>裂縫</b>：</p>
+  <ol>
+    <li>開過箱、而且還有沒解放的型態時，<b>休息</b>有 <b>30%</b> 機率在你去過的某個區域冒出「裂縫」（會跳提示告訴你是哪一區）。</li>
+    <li>走到那一區進裂縫（<b>40 體力</b>）→ 打「<b>外神殘影</b>」：HP 21,000／ATK 520／DEF 380／INT 560，<b>半血以上減傷 35%</b>，過半血會崩解（ATK／INT ×1.2、施放率 0.6）。招式：全體 INT×0.7「白色的寂靜」（附侵蝕：DEF×0.7、ATK×0.85）、<b>無視防禦</b>的單體 1.5「抹消」、0.32×6 的「星的殘骸」、INT×1.1 且 50% 凝固的「注視」。</li>
+    <li>打贏之後，背包的匣子會發熱 → <b>自己選一階</b>（要達到該型態的能力門檻）。選了就<b>永久解放</b>，之後在匣子介面可以<b>免費自由切換</b>。</li>
+  </ol>
+  <table>
+    <thead><tr><th>型態</th><th>種類</th><th>解放門檻</th><th>劣質品加成</th></tr></thead>
+    <tbody>
+      <tr><td>Naeleth</td><td>大太刀</td><td>ATK ≥ 250</td><td>ATK +150、SPD +16、CRI +8%</td></tr>
+      <tr><td>Draevael</td><td>長弓</td><td>SPD ≥ 200</td><td>ATK +128、SPD +34、CRI +10%</td></tr>
+      <tr><td><b>Sornael</b></td><td>法杖</td><td><b>INT ≥ 250</b></td><td><b>INT +175、SP +80</b></td></tr>
+      <tr><td>Morithal</td><td>鐮刀</td><td>ATK ≥ 220、INT ≥ 150</td><td>ATK +135、INT +50、CRI +12%（技能：全身 0.8×3）</td></tr>
+      <tr><td>Venael</td><td>長槍</td><td>ATK ≥ 230、SPD ≥ 160</td><td>ATK +145、SPD +28、CRI +8%</td></tr>
+      <tr><td>Orunkhar</td><td>整套鎧甲／手甲</td><td>DEF ≥ 220、HP ≥ 3000</td><td>DEF +100、HP +1200、SPD +10</td></tr>
+    </tbody>
+  </table>
+  <p class="mu">所以抽到 Morithal 的處理方式：把 INT 拉到 250（含裝備）→ 休息刷裂縫 → 打贏外神殘影 → 選 Sornael。Morithal 本身對純魔法流只是過渡（雙手武器＝不能拿魔導書，INT 只 +50），但對 ATK／INT 雙修（魔導人、真祖）其實不差。</p>
+
   <div class="foot">
     核對出處（行號為 <code>site2.html</code>，BUILD <code>189f7779c6da</code>）：魔導書＝單手武器 10275／11743／11787–11798｜<code>SLOT_POS.weapon=['rhand','lhand']</code> 5018｜雙手武器佔兩手 5663｜七曜節點 10249–10272、面板 24206｜聖魔法四招 22428–22439｜<code>MIND</code> 與 <code>mindCheck</code> 8634–8699、支配本體 8721–8723｜流派鎖 <code>styleAllows</code> 24233｜魔法傷害倍率 9343–9344｜傷害公式 3065–3084｜精靈王 8433｜真祖 7484｜魔導人 9146｜櫻花簪 10814｜七曜的寶石 10557｜禁書的抄本 16204。
   </div>
