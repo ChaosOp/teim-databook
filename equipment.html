@@ -3,370 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>裝備圖鑑與鍛造攻略｜The Experience is Mine v1.90</title>
+<title>全裝備圖鑑（237 項・含遺物）｜The Experience is Mine v1.90</title>
 <style>
   :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  header{padding:24px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
   h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1080px;margin:6px 0 0}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:5px}
+  .sub{color:var(--muted);font-size:13px;max-width:1120px;margin:6px 0 0}
   .sub b{color:var(--exp)}
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   main{padding:0 20px 70px;max-width:1300px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .ctl input{flex:1 1 260px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input{flex:1 1 240px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
   .ctl input:focus{border-color:var(--exp)}
   select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px}
   .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);cursor:pointer;user-select:none}
   .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
   .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  h2.sec{font-size:18px;color:var(--exp);margin:30px 0 6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.sec{font-size:17px;color:var(--exp);margin:30px 0 4px;border-bottom:1px solid var(--line);padding-bottom:6px}
   h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  h3{font-size:15px;color:#c9a4ff;margin:22px 0 6px}
   table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
   th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  th{background:#10151e;color:var(--exp);white-space:nowrap;font-weight:600}
   tr:nth-child(even) td{background:#0f141d}
   td.nm b{font-size:13.5px}
-  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .dim{color:var(--muted);font-size:11.5px}
-  a.l{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f}
-  a.l:hover{color:var(--exp)}
   .r-common{color:#cfcfcf}.r-uncommon{color:#6fcf7c}.r-rare{color:#5aa4ef}.r-epic{color:#f0954a}
-  .r-legend{color:#f0c75e}.r-unique{color:#e0651c}.r-ancient{color:#d33a4c}.r-divine{color:#a970ff}
+  .r-legend{color:#f0c75e}.r-unique{color:#e0651c}.r-ancient{color:#d33a4c}.r-divine{color:#a970ff}.r-otherworld{color:#b4b8c4}
   .note{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
   .note b{color:var(--exp)}
   .box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
   code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
   .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  .hidden{display:none !important}
+  .hide{display:none !important}
 </style>
 </head>
 <body>
 <header>
-  <h1>裝備圖鑑與鍛造攻略
+  <h1>全裝備圖鑑
     <small>THE EXPERIENCE IS MINE · v1.90</small>
   </h1>
-  <p class="sub" id="subline">商店裝備、打鐵配方成品、事象兵器、遺物修復、料理，全部列出；後面附<b>鍛造攻略</b>（委託打造三階、品質六級、強化 +5、折扣）。</p>
+  <p class="sub" id="subline">全部 <b>237 項</b>：商店裝備、打鐵成品、<b>神代遺物（真品／劣質品／磨損）</b>、<b>事象兵器</b>、活體裝備、獨特飾品與武器、料理。</p>
   <nav>
     <a href="index.html">← 首頁</a>
     <a href="map.html">地圖</a>
-    <a href="races.html">種族進化</a>
-    <a href="skills.html">技能</a>
     <a href="schools.html">流派</a>
+    <a href="materials.html">素材</a>
     <a href="special.html">特殊系統</a>
     <a href="monsters.html">怪物</a>
     <a href="npcs.html">NPC</a>
-    <a href="materials.html">素材</a>
     <a href="mechanics.html">機制</a>
   </nav>
 </header>
 <main>
 <div class="ctl">
   <div class="row">
-    <input id="q" type="search" placeholder="搜尋裝備／素材／城鎮（例如 村雨、山銅、礦山鎮）" autocomplete="off">
+    <input id="q" type="search" placeholder="搜尋裝備／加成／取得方式（例如 Sornael、INT、村雨）" autocomplete="off">
     <select id="slot"><option value="">部位：全部</option></select>
+    <select id="rar"><option value="">稀有度：全部</option></select>
     <span class="count" id="cnt"></span>
   </div>
-  <div class="row" style="margin-top:8px" id="chips"></div>
+  <div class="row" style="margin-top:8px" id="jump"></div>
 </div>
 <div id="app"></div>
-<h2 class="sec">鍛造攻略<span>委託打造、配方打造、強化、事象兵器</span></h2>
-
-<h3>一、三種取得途徑</h3>
-<table>
-  <tr><th>途徑</th><th>在哪</th><th>要什麼</th><th>成品</th></tr>
-  <tr><td><b>商店購買</b></td><td>各城鎮市集</td><td>金幣</td><td>固定數值，可強化、可半價賣回</td></tr>
-  <tr><td><b>委託打造</b><br><span class="dim">（打鐵舖「打造委託」）</span></td><td>見下表（只有部分城鎮接單）</td><td>金幣＋時間</td><td>數值<b>隨品質浮動</b>＋隨機額外加成</td></tr>
-  <tr><td><b>配方打造</b></td><td>各城鎮鐵匠鋪，每家 2 種</td><td>指定素材</td><td><b>數值固定</b>，其中 1 種要打倒當地魔物才解鎖</td></tr>
-</table>
-
-<h3>二、委託打造：三個等級</h3>
-<table>
-  <tr><th>等級</th><th>價格</th><th>接單城鎮</th><th>基礎能力（武器／防具／飾品）</th><th>額外加成</th></tr>
-  <tr><td><b>普通</b></td><td class="n">300 金</td><td>拂曉邊境・王都・礦山鎮・黑淵荒野</td><td>ATK +10／DEF +10・HP +30／SPD +6・EVA +4</td><td class="n">1 條</td></tr>
-  <tr><td><b>精良</b></td><td class="n">900 金</td><td>王都・礦山鎮・黑淵荒野</td><td>ATK +24／DEF +24・HP +80／SPD +12・EVA +8</td><td class="n">2 條</td></tr>
-  <tr><td><b>傑作</b></td><td class="n">2,500 金</td><td><b>只有礦山鎮格倫德</b></td><td>ATK +45／DEF +45・HP +160／SPD +20・EVA +12・爆擊 +4%</td><td class="n">3 條</td></tr>
-</table>
-<p class="dim">額外加成從 ATK +4／DEF +4／HP +30／SPD +4／INT +5／EVA +3／爆擊 +2%／SP +8 裡抽，抽到幾條看等級。名字你自己取，某些字會再加對應數值。</p>
-
-<h3>三、品質：分數 0～100，六個等級</h3>
-<table>
-  <tr><th>品質名稱</th><th>分數</th><th>影響</th></tr>
-  <tr><td>糟糕的</td><td class="n">0–19</td><td rowspan="6">分數決定成品落在「基礎能力的數值區間」哪個位置——同樣的等級、同樣的錢，<b>分數高的會明顯強一截</b>。<br>分數由素材的品級、特性、打造方式決定；自己的據點有「鍛造台」時品質 +2×等級。</td></tr>
-  <tr><td>一般的</td><td class="n">20–44</td></tr>
-  <tr><td>優良的</td><td class="n">45–69</td></tr>
-  <tr><td>精良的</td><td class="n">70–89</td></tr>
-  <tr><td>傑作</td><td class="n">90–99</td></tr>
-  <tr><td><b>至高傑作</b></td><td class="n">100</td></tr>
-</table>
-
-<h3>四、強化（把現有裝備往上打）</h3>
+<h2 class="sec">鍛造與遺物攻略<span>怎麼做出來、怎麼拿到</span></h2>
 <div class="box">
-  ・每件裝備最多 <b>+5</b>，每一級讓<b>正面加成 +15%</b>（負面不變）。<br>
-  ・費用 ＝ <b>原價 ×（0.3 ＋ 0.2 × 目前等級）</b>：+1 花 0.5 倍、+2 花 0.7 倍、…、+5 花 1.3 倍。<br>
-  ・<b>礦山鎮格倫德</b>的打鐵舖全品項 <b>8 折</b>（<code>SMITH_DISCOUNT.mountain = 0.8</code>），要大量打造就是去這裡。
+  <b>委託打造（打鐵舖）</b>：普通 300 金（邊境・王都・礦山・黑淵）／精良 900（王都・礦山・黑淵）／傑作 2,500（<b>只有礦山鎮</b>）。品質分數 0–100 → 糟糕的／一般的／優良的／精良的／傑作／至高傑作；分數越高成品越強。<b>礦山鎮打鐵 8 折</b>。<br>
+  <b>強化</b>：最多 +5，每級正面加成 +15%，費用＝原價 ×（0.3＋0.2×目前等級）。<br>
+  <b>配方打造</b>：各城鎮鐵匠鋪 2 種，數值固定、常帶特殊效果（首回合閃避、無視防禦、對特定敵人增傷）。
 </div>
-
-<h3>五、打造要花時間</h3>
-<table>
-  <tr><th>方式</th><th>耗時</th></tr>
-  <tr><td>穩紮穩打</td><td class="n">20 分</td></tr>
-  <tr><td>全力鍛打</td><td class="n">30 分</td></tr>
-  <tr><td>淬火</td><td class="n">40 分</td></tr>
-  <tr><td>貼金</td><td class="n">20 分</td></tr>
-  <tr><td>照配方</td><td class="n">20 分</td></tr>
-</table>
-<p class="dim">單機版沒有冷卻，多人版（冷卻模式）才需要等。方式會影響品質分數的浮動。</p>
-
-<h3>六、事象兵器（境界）：完整取得流程</h3>
-
 <div class="box">
-  <b>Step 0　先能下去：座標術式</b><br>
-  ・書《座標術式》<b>只在「第 4 淵・無盡書庫」打贏戰鬥時掉</b>（每場 <b>2%</b>，首領戰不算，只會掉一次）。<br>
-  ・平均要打 <b>約 50 場</b>（沒有保底）；想快一點就挑書庫裡<b>最弱的地區、能一回合清場</b>的隊伍一直刷。<br>
-  ・撿到後直接讀懂，解鎖鍊金工房的配方：<b>靈質 ×4 ＋ 高等魔石 ×2 ＋ 星鐵 ×2 ＋ 3,000 金</b>。<br>
-  ・術式<b>放背包就好、進出不消耗</b>，做一張就永久夠用（材料多也可以多做幾張備份）。
-</div>
-
-<div class="box">
-  <b>Step 1　走到第 8 淵的「窯」</b><br>
-  九淵是一層一層打下去的：每一層的<b>階層主</b>沒倒，往下的階梯就不開（轉移、隙間也繞不過去）。<br>
-  ・第 8 淵＝<b>崩壞層</b>，地圖上有一個據點「<b>窯</b>」；身上有座標術式，點它就會跳進<b>境界</b>。
-</div>
-
-<div class="box">
-  <b>Step 2　在境界裡「撈」——只有順流才會撈到兵器碎片</b><br>
-  <span style="color:#f0c75e">成本看版本：</span><b>單機</b>是體力（順流 6／逆流 14／觀測 6）；<b>多人版（冷卻模式）沒有體力</b>，改成冷卻時間——<b>順流・逆流 30 秒</b>、<b>觀測 5 秒</b>。<br>
-  進去之後有三個動作，每一步花的體力與侵蝕都不一樣：
-  <table>
-    <tr><th>動作</th><th>侵蝕</th><th>體力</th><th>遭遇分佈</th></tr>
-    <tr><td><b>順流</b>（前進）</td><td class="n">+6</td><td class="n">6</td><td>戰鬥 50%／<b>漂流 35%</b>／平靜 15%</td></tr>
-    <tr><td><b>逆流</b>（對抗亂流）</td><td class="n">+3</td><td class="n">14</td><td>戰鬥 25%／漂流 25%／<b>平靜 50%</b></td></tr>
-    <tr><td><b>觀測</b></td><td class="n">+4</td><td class="n">6</td><td>看流向，不會撈到東西</td></tr>
-  </table>
-  漂流（撈）會拿到：
-  <ul>
-    <li><b>漂流晶</b>　1 ＋ 隨機（依深度 +0～2）</li>
-    <li><b>記憶碎片</b>　深度中層以上：順流 70%／逆流 25%</li>
-    <li><b>事象兵器碎片</b>　<b>只有「順流」、而且侵蝕 40 以上</b>才會出現：
-      <b>中層 30%</b>／<b>深層 60%</b>，而且<b>一次最多只撈到 1 片</b></li>
-  </ul>
-  <b>深度只看侵蝕</b>：0–39 淺層、<b>40–79 中層</b>、<b>80–200 深層</b>。想撈兵器碎片就必須先順流大約 7 步，把侵蝕推到 40。<br>
-  敵人的強度會隨侵蝕上升（每點 +1%），侵蝕到上限 200；撐不住時可以放手撤退，代價是 HP 減半＋接下來 10 場戰鬥全能力 ×0.9。
-</div>
-
-<div class="box" style="border-color:#2f4a35;background:#101a12">
-  <b>效率：冷卻模式下「觀測」才是最強的一步</b><br>
-  <table>
-    <tr><th>動作</th><th>侵蝕</th><th>單機體力</th><th><b>多人版冷卻</b></th><th>每秒侵蝕</th></tr>
-    <tr><td>觀測</td><td class="n">+4</td><td class="n">6</td><td class="n"><b>5 秒</b></td><td class="n"><b>0.80</b></td></tr>
-    <tr><td>順流</td><td class="n">+6</td><td class="n">6</td><td class="n">30 秒</td><td class="n">0.20</td></tr>
-    <tr><td>逆流</td><td class="n">+3</td><td class="n">14</td><td class="n">30 秒</td><td class="n">0.10</td></tr>
-  </table>
-  ・把侵蝕推到中層（40）：<b>觀測 10 次＝50 秒</b>（順流要 7 次＝210 秒）；推到深層（80）：<b>觀測 20 次＝100 秒</b>（順流 14 次＝420 秒）。<br>
-  ・觀測還會 <b>50% 給出口座標</b>（上限 3 片），順手就把「從出口離開」開好。<br>
-  ・<b>關鍵：觀測會預先骰出下一個事件</b>，畫面會寫「前面有東西在動／前面漂著一大片碎片／流的比較緩」。下一動作如果是順流，就會<b>直接吃這個結果</b>。<br>
-  &nbsp;&nbsp;→ 所以可以「<b>觀測 reroll</b>」：看到「漂著一大片碎片」再按順流＝<b>保證漂流</b>；看到「有東西在動」就再觀測 5 秒把戰鬥洗掉。<br>
-  ・深層用這招：觀測平均 2.9 次（約 14 秒）等到漂流 → 順流 30 秒 → 60% 出碎片 ≈ <b>74 秒／片</b>；盲按順流則約 <b>143 秒／片</b>。
-</div>
-
-<div class="box">
-  <b>Step 2.5　怎麼離開境界（撈完東西不要慌）</b><br>
-  ・畫面上方有三顆「<b>出口座標</b>」燈，用「<b>觀測</b>」累積：每次 <b>50%</b> 拿到 1 片（<b>不會觸發戰鬥</b>）→ 集滿 <b>3 片</b> 就會出現「<b>從出口離開</b>」，<b>零代價</b>。<br>
-  ・<b>單機</b>：觀測每次 6 體力、侵蝕 +4；要留 3 次以上體力（平均按 6 次 ≈ 36 體力）。<b>體力見底</b>時下一次動作會被自動吐出去（HP 減半＋10 場 −10%）。<br>
-  ・<b>多人版（冷卻模式）</b>：<b>沒有體力問題</b>（每個動作前自動補滿），觀測只是 <b>5 秒</b>冷卻；所以「體力被吐出去」這條<b>不會發生</b>，你只會用「湊座標走出口」或「放手」離開。<br>
-  ・懶得湊座標就按「<b>放手</b>」：立刻出去，但 <b>HP 減半</b>、接下來 <b>10 場戰鬥全能力 ×0.9</b>，還會累積「放手的人」稱號。<br>
-  ・<b>打輸</b>會直接被送回出生點，境界結束（跟一般戰敗一樣）。<br>
-  ・撈到的碎片<b>直接進背包</b>，離開不會掉；但侵蝕歸零，下次要重新推到中層（順流約 7 步）。
-</div>
-
-<div class="box">
-  <b>Step 3　回第 2 淵合成（諾瓦）</b><br>
-  ・地點：<b>第 2 淵・地底之空「晶燈鎮」→ 研究員的帳篷</b>（NPC：<b>諾瓦</b>）。<br>
-  ・人必須在第 2 淵、身上有足夠碎片，<b>每件收 10,000 金</b>。
-  <table>
-    <tr><th>事象兵器</th><th>碎片需求</th><th>部位／種類</th><th>加成</th></tr>
-    <tr><td><b>雪女</b>（琴恩）</td><td>雪女的碎片 ×<b>8</b></td><td>武器／刀</td><td>ATK +150、SPD +22、爆擊 +10%</td></tr>
-    <tr><td><b>荒正</b>（拉格納）</td><td>荒正的碎片 ×<b>8</b></td><td>雙手武器／大劍</td><td>ATK +215、SPD −4、爆擊 +8%</td></tr>
-    <tr><td><b>蒼之魔導書</b></td><td>蒼之魔導書的碎片 ×<b>12</b></td><td>手</td><td>ATK +40、DEF +25、INT +30</td></tr>
-    <tr><td><b>斬魔・鳴神</b></td><td>碎片 ×<b>8</b></td><td>雙手武器／刀</td><td>ATK +190、爆擊 +12%（白面專用）</td></tr>
-    <tr><td><b>蛇雙·永生蛇</b></td><td>碎片 ×<b>8</b></td><td>飾品</td><td>ATK +45、SPD +20、INT +15、爆擊 +6%</td></tr>
-  </table>
-</div>
-
-<div class="box">
-  <b>稀有度：事象兵器全部是「異界之物」（relic 級）</b><br>
-  遊戲的稀有度共 8 級：普通／優良／稀有／史詩／傳說／獨特／古代遺物／神代遺物，<b>異界之物</b>是跟神代遺物同級的獨立標籤（會發光、有專屬顏色）。目前掛這個標籤的裝備共 <b>7 件</b>：<br>
-  ・<b>雪女</b>（刀）、<b>荒正</b>（大劍）、<b>蒼之魔導書</b>（手）、<b>斬魔・鳴神</b>（大劍，白面專用）、<b>蛇雙·永生蛇</b>（飾品）、<b>素盞鳴尊單元</b>（身體）<br>
-  ・<b>黑色手套</b>（手）——武器大師的專屬裝備，內建九格武器庫，一格放一把
-</div>
-
-<div class="note">
-  <b>可以一次裝多把嗎？——可以，但只有一把的招式能用</b><br>
-  ・五件的部位都不同（武器／雙手武器／手／飾品），所以<b>同時裝備 2～4 件沒問題</b>，裝備加成全部算。<br>
-  ・但事象兵器是「<b>流派</b>」，而流派只能有<b>一個主流派</b>：裝了雪女就只能用琴恩的招式、裝了荒正就只能用拉格納的，<b>另一把的招式不會出現</b>。<br>
-  ・<b>例外加成</b>：拉格納的流派會看你有沒有帶蒼之魔導書——有帶的話吸血從 2 變成 3、EX 技倍率從 2.5 變 3.5、奧義開場台詞也會不一樣。<br>
-  ・<b>素盞鳴尊單元</b>（身體部位）例外：一穿上它，<b>其他部位全部自動脫下</b>，所以不能跟事象兵器並用。
-</div>
-
-<div class="box">
-  <b>六個「處決紀錄」稱號：怎麼拼</b><br>
-  每種紀錄要 <b>5 片資料碎片</b>；碎片只在境界<b>中層（侵蝕 ≥40）以下</b>打贏對應的「殘響」才會給，而且<b>每次戰鬥只有 25% 會換成殘響</b>（其餘是普通亂流敵人）。<br>
-  <table>
-    <tr><th>稱號</th><th>要打的殘響</th><th>條件</th><th>處決技</th></tr>
-    <tr><td><b>死神</b></td><td>拉格納的殘響</td><td>裝備<b>荒正</b>或<b>蒼之魔導書</b></td><td>黑之轟擊</td></tr>
-    <tr><td><b>斑鳩英雄</b></td><td>琴恩的殘響</td><td>裝備<b>雪女</b></td><td>煉獄冰夜</td></tr>
-    <tr><td><b>六英雄之首</b></td><td><b>白面的殘響</b></td><td>穿<b>素盞鳴尊單元</b>且形態是<b>白面</b>＝英雄側（勇者之格／真覺醒・勇者）＋<b>先拼齊琴恩的紀錄</b></td><td>惡滅</td></tr>
-    <tr><td><b>破壞神</b></td><td>素盞鳴尊的殘響</td><td>穿單元且形態是<b>素盞鳴尊</b>＝惡人側</td><td>狂王之咆哮大蛇滅殺</td></tr>
-    <tr><td><b>諜報部大尉</b></td><td>哈札馬的殘響</td><td>永生蛇形態</td><td>千魂冥烙</td></tr>
-    <tr><td><b>幕後黑手</b></td><td>六英雄大戰（背叛者）</td><td>結城・照美形態</td><td>神歸來‧大蛇斬頭烈封餓</td></tr>
-  </table>
-  <b>素盞鳴尊單元</b>怎麼拿：境界<b>深層（侵蝕 ≥80）＋順流</b>漂流時 <b>1%</b>，只給一次。拼完六英雄紀錄之後，深層順流漂流還有 30% 撈到<b>斬魔・鳴神</b>的碎片（白面專用武器，8 片）。
-</div>
-
-<div class="box">
-  <b>附帶：處決技與「持有者的殘響」</b><br>
-  ・每把事象兵器都有一個<b>處決</b>：敵人 HP 低於 15%（首領 7.5%）時自動發動，直接斬殺，一場一次。<br>
-  ・處決要先在境界裡<b>把那個人的資料碎片收集齊 5 片</b>，拼出他的紀錄。<br>
-  ・<b>殘響</b>：境界中層以下，<b>裝備著</b>雪女會遇到琴恩的殘響；裝備荒正或蒼之魔導書會遇到拉格納的殘響。打贏給一片資料碎片（放背包不算，要穿在身上）。
+  <b>神代遺物（三種取得方式）</b><br>
+  ・<b>磨損品</b>：在沉沒神殿 3%、魔王城遺跡 4%、水晶礦脈／白玉樓庭園／妖怪之山山頂各 2% 的戰鬥勝利掉落。<br>
+  ・<b>劣質品（銀色匣子）</b>：銀色匣子來自沉沒神殿 8%／魔王城遺跡 10%／水晶礦脈 5% 採集，或「可疑的商人」用 2 靈魂碎片／3 遺物碎片換。開箱需<b>真名</b>，且會依「你經驗花最多的類型」決定型態（魔法傾向 → <b>Sornael</b>，INT ≥ 250）。<br>
+  ・<b>真品</b>：資料裡存在（數值更高、附專屬技能），目前開箱只會給劣質品。
 </div>
 <div class="note">
-  <b>快速結論</b><br>
-  1. 前期：市集買 <b>銅劍／獸皮甲</b>，有錢先做<b>強化 +2</b>（便宜、立即見效）。<br>
-  2. 中期：礦山鎮做<b>精良</b>（900 金，還有 8 折）→ 品質落在「優良的」以上再留。<br>
-  3. 後期：<b>傑作</b>只在礦山鎮接單（2,500 金），洗到「精良的」以上（分數 70+）才值得強化到 +5。<br>
-  4. 素材類裝備（打鐵配方 38 種）數值固定但常有<b>特殊效果</b>（首回合閃避、無視防禦、對特定敵人增傷），比純數值裝更適合打王。
+  <b>三件「不能用一般裝備邏輯看」的遺物</b><br>
+  1. <b>素盞鳴尊單元</b>：INT +60 看似最強，但穿上會把其他部位全脫掉、並鎖進白面／素盞鳴尊形態 → 魔法流是負收益。<br>
+  2. <b>黑色手套</b>：本身 0 加成，價值在「武器大師」流派與九格武器庫。<br>
+  3. <b>六分儀</b>：武器格 INT +42，真正用途是彈倉（解析敵人招式成子彈）。修理 3,000 金＋遺物碎片 ×3；改造 3,000×(上限−9) exp＋碎片 ×2。
 </div>
 
 <div class="foot">
-  資料來源：The Experience is Mine <b>v1.90</b> — <code>SHOP</code>／<code>NEW_GEAR</code>／<code>SMITH_RECIPES</code>／<code>BB_ITEMS</code>／<code>RELIC_WORK</code>／<code>FOODS</code>／<code>RARE</code>，
-  以及鍛造常數 <code>FORGE_TIERS</code>／<code>QUALITY</code>／<code>UPGRADE</code>／<code>SMITH_Q</code>／<code>SMITH_DISCOUNT</code>。全部在瀏覽器裡直接讀遊戲本體變數。
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>SHOP</code>／<code>NEW_GEAR</code>／<code>SMITH_RECIPES</code>／<code>AEL_FORMS</code>／<code>AEL_COMMON</code>／<code>AEL_FAKE</code>／
+  <code>BB_ITEMS</code>／<code>LIVING</code>／<code>MASTERS</code>／<code>GENSO_TRADE</code>／<code>BLADES</code>／<code>LAEVATEIN</code>／<code>MARISA_BOOK</code>／<code>FOODS</code>／<code>RARITY</code>。
+  全部在瀏覽器裡直接讀遊戲本體變數。
 </div>
 <script src="geardata.js"></script>
 <script>
 (function () {
-  var G = window.GEARDATA || { gear: [], smith: [], food: [], bb: [], relic: [] };
-  var app = document.getElementById('app');
-  var SLOT = { weapon: '武器', weapon2: '雙手武器', shield: '盾', head: '頭', hands: '手', feet: '腳', body: '身體', accessory: '飾品' };
-  var RARC = { '普通': 'common', '優良': 'uncommon', '稀有': 'rare', '史詩': 'epic', '傳說': 'legend', '獨特': 'unique', '古代遺物': 'ancient', '神代遺物': 'divine' };
-  var state = { q: '', slot: '', sec: 'all' };
-  var SECS = [['all', '全部'], ['gear', '商店裝備'], ['smith', '打鐵配方'], ['bb', '事象兵器'], ['relic', '遺物修復'], ['food', '料理']];
-  var chips = document.getElementById('chips');
-  SECS.forEach(function (s, i) {
-    var b = document.createElement('span');
-    b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = s[1]; b.dataset.sec = s[0];
-    b.onclick = function () {
-      state.sec = s[0];
-      Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x.dataset.sec === s[0]); });
-      draw();
-    };
-    chips.appendChild(b);
-  });
-  var slots = {};
-  G.gear.concat(G.smith).concat(G.bb).forEach(function (x) { if (x.slot) slots[x.slot] = 1; });
-  Object.keys(slots).forEach(function (k) {
-    document.getElementById('slot').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + (SLOT[k] || k) + '</option>');
-  });
+  var G = window.GEARDATA || {};
+  var app = document.getElementById('app'), jump = document.getElementById('jump');
+  var state = { q: '', slot: '', rar: '' };
+  var SLOT = { weapon: '武器', weapon2: '雙手武器', shield: '盾', head: '頭', hands: '手', feet: '腳', body: '身體', accessory: '飾品', armorset: '全身' };
+  var RARC = { '普通': 'common', '優良': 'uncommon', '稀有': 'rare', '史詩': 'epic', '傳說': 'legend', '獨特': 'unique', '古代遺物': 'ancient', '神代遺物': 'divine', '異界之物': 'otherworld' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function hit(x, extra) {
-    if (state.slot && x.slot !== state.slot) return false;
-    if (!state.q) return true;
-    return (x.n + ' ' + (x.id || '') + ' ' + (x.b || '') + ' ' + (extra || '') + ' ' + (x.towns || []).join(' ')).toLowerCase().indexOf(state.q) >= 0;
-  }
-  function matLinks(mats) {
-    return (mats || []).map(function (m) {
-      return '<a class="l" href="materials.html#mat-' + esc(m.id || '') + '">' + esc(m.n) + '</a>×' + m.q;
-    }).join('、');
-  }
+
+  /* 統一成 rows：{ src, n, slot, kind, b, rar, right, note } */
+  var SEC = [];
+  function add(id, title, sub, rows) { if (rows && rows.length) SEC.push({ id: id, title: title, sub: sub, rows: rows }); }
+
+  add('shop', '商店裝備', (G.shop || []).length + ' 件・各城鎮市集', (G.shop || []).map(function (x) {
+    return { n: x.n, sub: x.id, slot: x.slot, kind: x.kind, b: x.b, rar: x.rar, right: x.p ? x.p.toLocaleString('en-US') + ' 金' : '—', note: (x.towns || []).join('、') };
+  }));
+  add('smith', '打鐵配方成品', (G.smith || []).length + ' 種・數值固定、各城鎮 2 種', (G.smith || []).map(function (x) {
+    return { n: x.n, sub: x.id, slot: x.slot, kind: x.kind, b: x.fx || '—', rar: '優良', right: x.mats, note: x.town };
+  }));
+  add('aelTrue', '神代遺物・真品', (G.aelTrue || []).length + ' 件・數值最高的一版（目前只能從資料看到）', (G.aelTrue || []).map(function (x) {
+    return { n: x.n + (x.kana ? '（' + x.kana + '）' : ''), sub: x.mean + '／' + x.k, slot: 'weapon2', kind: x.kind, b: x.b, rar: '神代遺物', right: '專屬技能：' + x.skill, note: x.concept };
+  }));
+  add('aelFake', '神代遺物・劣質品（銀色匣子）', (G.aelFake || []).length + ' 件・開箱取得', (G.aelFake || []).map(function (x) {
+    return { n: x.n + '（劣質品）', sub: x.k, slot: 'weapon2', kind: x.kind, b: x.b, rar: '神代遺物', right: '需求 ' + String(x.need || '').replace(/[{}"]/g, ''), note: '銀色匣子開箱' };
+  }));
+  add('aelCommon', '神代遺物・磨損品', (G.aelCommon || []).length + ' 件・戰鬥掉落', (G.aelCommon || []).map(function (x) {
+    return { n: x.n, sub: x.k, slot: x.slot, kind: '', b: x.b, rar: '古代遺物', right: '沉沒神殿3%／魔王城遺跡4%／其他2%', note: x.text };
+  }));
+  add('bb', '事象兵器（境界）', (G.bb || []).length + ' 件・碎片合成', (G.bb || []).map(function (x) {
+    return { n: x.n, sub: x.k, slot: x.slot, kind: x.kind, b: x.b, rar: '異界之物', right: x.tier, note: x.desc };
+  }));
+  add('special', '特別遺物', (G.special || []).length + ' 件', (G.special || []).map(function (x) {
+    return { n: x.n, sub: '', slot: x.slot, kind: x.kind, b: x.b, rar: x.rar, right: x.src, note: x.note };
+  }));
+  add('living', '活體裝備', (G.living || []).length + ' 種・裝備會自己參戰', (G.living || []).map(function (x) {
+    return { n: x.n + '（覺醒：' + x.holy + '）', sub: x.k, slot: x.slot, kind: '', b: x.b + '、EVA +' + x.eva, rar: '獨特', right: String(x.need || '').replace(/[{}"]/g, ''), note: '覺醒後數值提升' };
+  }));
+  add('uniq', '獨特飾品與武器', ((G.masters || []).length + (G.gensoAccs || []).length + (G.uniq || []).length) + ' 件', []
+    .concat((G.masters || []).map(function (x) { return { n: x.n, sub: x.who, slot: 'accessory', kind: '', b: x.b, rar: '獨特', right: '師父好感 65', note: (x.region || '') + '　' + (x.text || '') }; }))
+    .concat((G.gensoAccs || []).map(function (x) { return { n: x.n, sub: x.who, slot: 'accessory', kind: '', b: x.b, rar: '獨特', right: '交換：' + x.cost + ' ×' + x.pay, note: x.text }; }))
+    .concat((G.uniq || []).map(function (x) { return { n: x.n, sub: '', slot: x.slot, kind: x.kind, b: x.b, rar: '獨特', right: x.src, note: '' }; }))
+  );
+  add('food', '料理', (G.food || []).length + ' 道', (G.food || []).map(function (x) {
+    return { n: x.n, sub: x.id, slot: '', kind: '料理', b: x.buff || '—', rar: '普通', right: (x.p ? x.p + ' 金' : '—'), note: '回復 ' + x.heal + '%・維持 ' + x.fights + ' 場・' + x.mats };
+  }));
+
+  /* 篩選選單 */
+  var slots = {}, rars = {};
+  SEC.forEach(function (s) { s.rows.forEach(function (r) { if (r.slot) slots[r.slot] = 1; if (r.rar) rars[r.rar] = 1; }); });
+  Object.keys(slots).forEach(function (k) { document.getElementById('slot').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + (SLOT[k] || k) + '</option>'); });
+  Object.keys(rars).forEach(function (k) { document.getElementById('rar').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + k + '</option>'); });
+
+  /* 快速跳轉 */
+  jump.innerHTML = SEC.map(function (s) { return '<a class="chip" href="#sec-' + s.id + '">' + esc(s.title) + '（' + s.rows.length + '）</a>'; }).join('');
 
   function draw() {
-    var h = '', total = 0, shown = 0;
-    var g = G.gear.filter(function (x) { return hit(x, x.kind + ' ' + x.rar); });
-    var sm = G.smith.filter(function (x) { return hit(x, (x.mats || []).map(function (m) { return m.n; }).join(' ') + ' ' + x.town + ' ' + (x.fxt || '')); });
-    var bb = G.bb.filter(function (x) { return hit(x, x.desc + ' ' + x.tier); });
-    var rl = G.relic.filter(function (x) { return hit(x, (x.need || '') + ' ' + x.desc); });
-    var fd = G.food.filter(function (x) { return hit(x, (x.mats || []).map(function (m) { return m.n; }).join(' ') + ' ' + (x.buff || '')); });
-    total = G.gear.length + G.smith.length + G.bb.length + G.relic.length + G.food.length;
-
-    if (state.sec === 'all' || state.sec === 'gear') {
-      shown += g.length;
-      h += '<h2 class="sec">商店裝備<span>' + g.length + ' 件・買了放背包，換裝免費，可半價賣回</span></h2>';
-      h += '<table><thead><tr><th>名稱</th><th>部位／種類</th><th>加成</th><th>稀有度</th><th>價格</th><th>賣在哪</th></tr></thead><tbody>';
-      g.forEach(function (x) {
-        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
-          '<td>' + (SLOT[x.slot] || x.slot) + (x.kind ? '<br><span class="dim">' + esc(x.kind) + '</span>' : '') + '</td>' +
-          '<td>' + esc(x.b) + '</td>' +
-          '<td class="r-' + (RARC[x.rar] || 'common') + '">' + esc(x.rar || '—') + '</td>' +
-          '<td class="n">' + (x.p ? x.p.toLocaleString('en-US') + ' 金' : '—') + '</td>' +
-          '<td class="dim">' + (x.towns && x.towns.length ? esc(x.towns.join('、')) : '—') + '</td></tr>';
+    var q = state.q, shown = 0, html = '';
+    SEC.forEach(function (sec) {
+      var rows = sec.rows.filter(function (r) {
+        if (state.slot && r.slot !== state.slot) return false;
+        if (state.rar && r.rar !== state.rar) return false;
+        if (!q) return true;
+        return (r.n + ' ' + (r.sub || '') + ' ' + (r.b || '') + ' ' + (r.note || '') + ' ' + (r.right || '') + ' ' + (r.kind || '')).toLowerCase().indexOf(q) >= 0;
       });
-      h += '</tbody></table>';
-    }
-    if (state.sec === 'all' || state.sec === 'smith') {
-      shown += sm.length;
-      h += '<h2 class="sec">打鐵配方<span>' + sm.length + ' 種・數值固定，每家鐵匠鋪 2 種，其中 1 種要打倒當地魔物才解鎖</span></h2>';
-      h += '<table><thead><tr><th>成品</th><th>部位／種類</th><th>所需素材</th><th>特殊效果</th><th>城鎮</th></tr></thead><tbody>';
-      sm.forEach(function (x) {
-        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
-          '<td>' + (SLOT[x.slot] || x.slot) + (x.kind ? '／' + esc(x.kind) : '') + '</td>' +
-          '<td>' + matLinks(x.mats) + '</td>' +
-          '<td>' + (x.fxt ? esc(x.fxt) : '<span class="dim">—</span>') + '</td>' +
-          '<td class="dim">' + esc(x.town) + '</td></tr>';
+      if (!rows.length) return;
+      shown += rows.length;
+      html += '<h2 class="sec" id="sec-' + sec.id + '">' + esc(sec.title) + '<span>' + esc(sec.sub) + '</span></h2>';
+      html += '<table><thead><tr><th style="width:15em">名稱</th><th style="width:8em">部位／種類</th><th>加成</th><th style="width:8em">稀有度</th><th style="width:16em">價格／取得</th><th style="width:18em">備註</th></tr></thead><tbody>';
+      rows.forEach(function (r) {
+        html += '<tr><td class="nm"><b>' + esc(r.n) + '</b>' + (r.sub ? '<br><span class="dim">' + esc(r.sub) + '</span>' : '') + '</td>' +
+          '<td>' + esc(SLOT[r.slot] || r.slot || '—') + (r.kind ? '<br><span class="dim">' + esc(r.kind) + '</span>' : '') + '</td>' +
+          '<td>' + esc(r.b || '—') + '</td>' +
+          '<td class="r-' + (RARC[r.rar] || 'common') + '">' + esc(r.rar || '—') + '</td>' +
+          '<td class="dim">' + esc(r.right || '—') + '</td>' +
+          '<td class="dim">' + esc(r.note || '') + '</td></tr>';
       });
-      h += '</tbody></table>';
-    }
-    if (state.sec === 'all' || state.sec === 'bb') {
-      shown += bb.length;
-      h += '<h2 class="sec">事象兵器（境界）<span>' + bb.length + ' 件・碎片合成，武器本身就是流派</span></h2>';
-      h += '<table><thead><tr><th>名稱</th><th>部位／種類</th><th>加成</th><th>說明</th></tr></thead><tbody>';
-      bb.forEach(function (x) {
-        h += '<tr><td class="nm"><b class="r-legend">' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
-          '<td>' + (SLOT[x.slot] || x.slot) + (x.kind ? '／' + esc(x.kind) : '') + '</td>' +
-          '<td>' + esc(x.b) + '</td><td class="dim">' + esc(x.desc) + '</td></tr>';
-      });
-      h += '</tbody></table>';
-    }
-    if (state.sec === 'all' || state.sec === 'relic') {
-      shown += rl.length;
-      h += '<h2 class="sec">遺物修復<span>' + rl.length + ' 件・鍊金工房修復（素材＋金幣）</span></h2>';
-      h += '<table><thead><tr><th>名稱</th><th>素材</th><th>費用</th><th>說明</th></tr></thead><tbody>';
-      rl.forEach(function (x) {
-        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
-          '<td>' + esc(x.need) + '</td><td class="n">' + (x.gold ? x.gold + ' 金' : '—') + '</td>' +
-          '<td class="dim">' + esc(x.desc) + '</td></tr>';
-      });
-      h += '</tbody></table>';
-    }
-    if (state.sec === 'all' || state.sec === 'food') {
-      shown += fd.length;
-      h += '<h2 class="sec">料理<span>' + fd.length + ' 道・吃完回 HP，並獲得維持數場的增益</span></h2>';
-      h += '<table><thead><tr><th>名稱</th><th>回復</th><th>增益</th><th>維持</th><th>材料</th><th>賣的地方</th><th>價格</th></tr></thead><tbody>';
-      fd.forEach(function (x) {
-        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
-          '<td class="n">' + (x.heal ? Math.round(x.heal * 100) + '%' : '—') + '</td>' +
-          '<td>' + (x.buff || '<span class="dim">—</span>') + '</td>' +
-          '<td class="n">' + (x.fights ? x.fights + ' 場' : '—') + '</td>' +
-          '<td>' + matLinks(x.mats) + '</td>' +
-          '<td class="dim">' + ((x.menu || []).join('、') || '—') + '</td>' +
-          '<td class="n">' + (x.p ? x.p + ' 金' : '—') + '</td></tr>';
-      });
-      h += '</tbody></table>';
-    }
-    app.innerHTML = h || '<p class="dim">沒有符合的項目。</p>';
-    document.getElementById('cnt').textContent = shown + ' / ' + total + ' 筆';
-    document.getElementById('subline').innerHTML = '共 <b>' + total + '</b> 筆：商店裝備 <b>' + G.gear.length + '</b>、打鐵配方 <b>' + G.smith.length +
-      '</b>、事象兵器 <b>' + G.bb.length + '</b>、遺物修復 <b>' + G.relic.length + '</b>、料理 <b>' + G.food.length + '</b>。下面附鍛造攻略。';
+      html += '</tbody></table>';
+    });
+    app.innerHTML = html || '<p class="dim">沒有符合的項目。</p>';
+    var total = SEC.reduce(function (n, s) { return n + s.rows.length; }, 0);
+    document.getElementById('cnt').textContent = shown + ' / ' + total + ' 項';
   }
   var q = document.getElementById('q');
   q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
   document.getElementById('slot').addEventListener('change', function (e) { state.slot = e.target.value; draw(); });
+  document.getElementById('rar').addEventListener('change', function (e) { state.rar = e.target.value; draw(); });
   var pre = new URLSearchParams(location.search).get('q');
   if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
   draw();
