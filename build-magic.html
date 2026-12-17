@@ -58,11 +58,11 @@
 <main>
   <h2>先修正 v1 的四個錯誤</h2>
   <div class="warn">
-    <b>① 七曜的魔導書・抄本是「單手武器」，不是飾品。</b><br>
+    <b>1. 七曜的魔導書・抄本是「單手武器」，不是飾品。</b><br>
     <code>BLADES.grimoire.slot = 'weapon'</code>（原 10275，11743 改寫；舊存檔在 <code>normalize</code> 裡自動從飾品欄拔下來，11787–11798）。<br>
-    <b>② 所以它跟 Sornael（法杖・雙手武器）不能同時裝。</b>法杖佔 <code>weapon2</code> ＝ rhand，而且 lhand 必須空（<code>putGear</code>，5663）。<br>
-    <b>③ 魔導書可以「兩手各一本」。</b><code>weapon</code> 可用欄位是 <code>['rhand','lhand']</code>（5018）→ 兩本魔導書 = <b>INT +104／SP +80</b>。<br>
-    <b>④ 續航不是靠吸血。</b>吸血只有吸血鬼系、而且算的是 <b>ATK</b>（<code>lifesteal: 0.4</code>，5764）——INT build 吸不到多少；能救命的是「一邊打一邊補」的天之梯。
+    <b>2. 所以它跟 Sornael（法杖・雙手武器）不能同時裝。</b>法杖佔 <code>weapon2</code> ＝ rhand，而且 lhand 必須空（<code>putGear</code>，5663）。<br>
+    <b>3. 魔導書可以「兩手各一本」。</b><code>weapon</code> 可用欄位是 <code>['rhand','lhand']</code>（5018）→ 兩本魔導書 = <b>INT +104／SP +80</b>。<br>
+    <b>4. 續航不是靠吸血。</b>吸血只有吸血鬼系、而且算的是 <b>ATK</b>（<code>lifesteal: 0.4</code>，5764）——INT build 吸不到多少；能救命的是「一邊打一邊補」的天之梯。
   </div>
 
   <h2>一、這版的骨架（三個來源，互不衝突）</h2>
@@ -159,6 +159,35 @@
     <li><b>收頭</b>：目標半血、上了恐怖／魅惑 → <b>支配</b>（70～85%）。成功直接少一隻，戰後進眷屬欄。</li>
     <li><b>補血</b>：不靠吸血——SP 夠就一直天之梯；SP 乾了用普攻（七曜面板下是 INT×0.9 的屬性彈）。</li>
   </ol>
+
+  <h2>九、七曜 vs 道術 vs 陰陽術 vs 不裝流派（拿 Sornael 的比較）</h2>
+  <p>你問的「捨棄七曜改道術、拿 Sornael 會不會更高」——<b>INT 與全體傷害會更高，單體會大幅下降</b>。四種配置（精靈王、INT 強化 80 次、敵 DEF 300、都學了九字真言 +3%）：</p>
+  <table>
+    <thead><tr><th>配置</th><th>INT</th><th>SP</th><th>單體最高</th><th>全體最高</th><th>面板代價</th></tr></thead>
+    <tbody>
+      <tr><td><b>七曜</b>（抄本＋禁書）</td><td class="num">778</td><td class="num">420</td><td class="num ok">銀龍 <b>2,801</b>（無視防禦）</td><td class="num">天之梯 1,400</td><td>DEF ×0.9、HP ×0.95</td></tr>
+      <tr><td><b>道術</b>（Sornael）</td><td class="num ok">844</td><td class="num">402</td><td class="num no">淨化之光 912</td><td class="num ok">Sornorun <b>1,620</b>／天之梯 1,519</td><td>ATK ×0.9、DEF ×0.95</td></tr>
+      <tr><td>陰陽術（Sornael）</td><td class="num ok">844</td><td class="num">365</td><td class="num">破邪顯正 1,317</td><td class="num ok">Sornorun 1,620</td><td>ATK ×0.85</td></tr>
+      <tr><td>不裝流派（Sornael）</td><td class="num">767</td><td class="num">365</td><td class="num no">淨化之光 828</td><td class="num">Sornorun 1,473</td><td>無</td></tr>
+    </tbody>
+  </table>
+  <p><b>怎麼解讀</b></p>
+  <ul>
+    <li><b>INT 面：你說對了。</b>道術面板 INT ×1.1 ＋ 法杖 175，比七曜的「雙書 104 ＋ 面板 1.12」多 <b>8.5%</b>，而且沒有七曜的 DEF／HP 懲罰。</li>
+    <li><b>全體面：也是道術贏。</b>天之梯 1,519（七曜 1,400）、Sornorun 1,620（七曜拿不到，法杖是雙手）。</li>
+    <li><b>單體面：七曜壓倒性。</b>銀龍 INT×3.0 <b>無視防禦</b>＝2,801；道術線最好的單體只有淨化之光 912（不死系 ×2 才 1,824）——<b>差 3 倍</b>。想拿杖又要單體，折衷是陰陽術的<b>破邪顯正 INT×2.6</b>（1,317）。</li>
+    <li><b>道術真正值錢的不是傷害</b>，是輔助：<b>兩儀調和</b>（我方全體補 INT×1.1 ＋ 3 回合 ATK／INT <b>+15%</b>）、<b>導引術</b>（每回合回 3% HP）、<b>太清護身咒</b>（18% 護盾）、<b>定身符</b>（45%，對殭屍鬼怪必中）。兩儀 → 天之梯的連段：INT 844→971，天之梯變 <b>1,748</b>。</li>
+  </ul>
+  <p><b>結論：兩套並存、視場合切換</b>（流派可以隨時改，<code>setStyle</code> 沒有代價，只要武器對得上）</p>
+  <table>
+    <thead><tr><th>場合</th><th>主流派</th><th>武器</th><th>主招</th></tr></thead>
+    <tbody>
+      <tr><td>單體首領</td><td>七曜</td><td>七曜抄本＋禁書的抄本</td><td>銀龍（無視防禦）→ 支配收頭</td></tr>
+      <tr><td>群怪／長戰</td><td>道術</td><td>Sornael</td><td>兩儀調和 → 天之梯（打＋補）</td></tr>
+      <tr><td>想拿杖又要單體</td><td>陰陽術</td><td>Sornael</td><td>破邪顯正（2.6）＋天之梯</td></tr>
+    </tbody>
+  </table>
+  <p class="mu">前置：道術流派要「入武當或茅山門派 ＋ 學會九字真言」才有技能可學（流派解鎖靠學會至少一招道術）；陰陽術靠秋津國陰陽頭教（同樣要九字真言）。九字真言本身 INT +3%、對鬼怪／殭屍／亡靈傷害 +10%，四條路線都該先拿。</p>
 
   <div class="foot">
     核對出處（行號為 <code>site2.html</code>，BUILD <code>189f7779c6da</code>）：魔導書＝單手武器 10275／11743／11787–11798｜<code>SLOT_POS.weapon=['rhand','lhand']</code> 5018｜雙手武器佔兩手 5663｜七曜節點 10249–10272、面板 24206｜聖魔法四招 22428–22439｜<code>MIND</code> 與 <code>mindCheck</code> 8634–8699、支配本體 8721–8723｜流派鎖 <code>styleAllows</code> 24233｜魔法傷害倍率 9343–9344｜傷害公式 3065–3084｜精靈王 8433｜真祖 7484｜魔導人 9146｜櫻花簪 10814｜七曜的寶石 10557｜禁書的抄本 16204。
