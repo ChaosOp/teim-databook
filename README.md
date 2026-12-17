@@ -13,6 +13,8 @@
 | `mechanics.html` | 遊戲機制速查（探索開圖／成本／熟練度／聲望／戰鬥／時間） |
 | `monsters.html` | 全怪物一覽（398 隻，含掉落與出沒） |
 | `npcs.html` | NPC 一覽（131 位，含傳授技能與委託） |
+| `equipment.html` | 裝備與食譜（商店裝備／打鐵配方／料理） |
+| `special.html` | 特殊系統（大罪・美德・眼睛・稱號・真名） |
 | `matdata.js` | 素材資料（`window.MATDATA`） |
 | `mondata.js` | 怪物資料（`window.MONDATA`） |
 | `npcdata.js` | NPC 資料（`window.NPCDATA`） |

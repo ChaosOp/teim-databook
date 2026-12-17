@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特殊系統 — 大罪／美德／魔眼／稱號｜The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1200px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl input{flex:1 1 260px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px}
+  h2.sec{font-size:17px;margin:32px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  h3{font-size:14px;color:var(--evo);margin:18px 0 6px}
+  .lead{color:var(--muted);font-size:13px;margin:6px 0 10px}
+  .lead b{color:var(--exp)}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.k{white-space:nowrap;font-weight:700}
+  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
+  .good{color:var(--hp)} .bad{color:var(--b)} .dim{color:var(--muted)}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp)}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:10px 0}
+  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+  .card b.h{display:block;color:var(--exp);font-size:14.5px;margin-bottom:4px}
+  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+</style>
+</head>
+<body>
+<header>
+  <h1>特殊系統：大罪・美德・魔眼・稱號
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub">這些不是種族進化，而是「疊在角色上」的另一層：大罪／美德各選一個、眼睛佔左右各一格、稱號不換種族。下面每一項都附取得條件。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="races.html">種族進化</a>
+    <a href="skills.html">技能</a>
+    <a href="monsters.html">怪物</a>
+    <a href="npcs.html">NPC</a>
+    <a href="materials.html">素材</a>
+    <a href="equipment.html">裝備</a>
+    <a href="mechanics.html">機制</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋條件（例如 真名、暴食、時停、屠龍）" autocomplete="off">
+  <span class="count" id="cnt"></span>
+</div>
+<h2 class="sec">一、大罪與美德<span>七選一，大罪與美德互斥；只能「昇華」一次</span></h2>
+<div class="lead">
+  <b>流程</b>：用對應行為累積 <b>100 點</b> → 技能樹出現「XX因子」→ 花 <b>3,000 exp</b> 學會＝<b>覺醒</b>（同時獲得主動技）→
+  繼續同樣行為把「權能熟練」累積到 <b>250</b> → 出現 <b>魔人／聖人</b>（<b>6,000 exp</b>，基礎能力 ×1.2、權能 ×1.5、原種族特性全部保留）。
+  <br><b>大罪 7 選 1、美德 7 選 1</b>，而且兩邊互斥——一輩子只能選一邊一個。
+</div>
+<h3>七大罪（覺醒方式 → 權能 → 代價）</h3>
+<table id="sinTable"><thead><tr><th>大罪</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>代價</th><th>主動技</th></tr></thead><tbody></tbody></table>
+<h3>七美德（與對應大罪互為鏡像）</h3>
+<table id="vtTable"><thead><tr><th>美德</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>限制</th><th>主動技</th></tr></thead><tbody></tbody></table>
+<h2 class="sec">二、魔眼與眼睛<span>左眼／右眼各一格，只有裝上去才生效</span></h2>
+<div class="lead">
+  全遊戲共 <b>7 種</b>可裝的眼睛。其中 <b>魔眼（魔王）</b>只有魔王種族能學、<b>境界眼</b>要開局特徵「天才」＋戰鬥熟練度極高，一般人實際可用的是預知眼、時間魔眼、追獵魔眼、破壞之眼、直死之魔眼。
+</div>
+<table id="eyeTable"><thead><tr><th>眼睛</th><th>花費 exp</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
+<h2 class="sec">三、稱號<span>不換種族，效果疊加</span></h2>
+<table id="titleTable"><thead><tr><th>稱號</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
+<h2 class="sec">四、其他特殊系統<span>真名、昇華、大妖怪、蓬萊之藥、境界</span></h2>
+<div class="grid">
+  <div class="card"><b class="h">真名（全種族的第 3 階門檻）</b>
+    累計<b>花費</b>經驗 150,000 → 取得具名資格 → 花 <b>60,000（自己取名，可選意義）</b>或 <b>50,000（高位存在）</b>。
+    真名本身是全能力 +10%，自己取名再加意義（智＝INT+16%、魔法 −12%；命＝HP+18% SP+15%；均＝全 +6%…）。<br>
+    換名要喝<b>無銘之水</b>（資格保留、命名費重付）。<br>
+    <span class="dim">命名者：自己／無名的觀測者（INT+15%、魔法−10%／需具名資格）／黑名（全能力+4%、經驗+5%／王都公會、熟識 35）／真祖（HP+10% ATK+12%）／鐵之龍（DEF+20% HP+8%）／不死者之王（INT+12% HP+10%）／遠古精靈獸（HP+12% SPD+8%）</span>
+  </div>
+  <div class="card"><b class="h">昇華：魔人／聖人</b>
+    覺醒大罪或美德後，把權能熟練練到 250，花 <b>6,000 exp</b> 昇華。<br>
+    效果：<b>基礎能力 ×1.2、權能效果 ×1.5、原種族特性全部保留</b>，外表不變。<br>
+    <span class="dim">一生只能昇華一次（大罪或美德擇一），之後其他大罪／美德選項全部消失。</span>
+  </div>
+  <div class="card"><b class="h">大妖怪（妖怪系第 4 階）</b>
+    任一妖異（第 3 階）＋<b>有真名</b>＋<b>3 位幻想鄉居民好感「摯友 85」</b> → <b>12,000 exp</b>。<br>
+    效果：全能力 ×1.25、原特性保留、附贈「百鬼夜行」（全體 1.2 倍、30% 恐懼）。
+  </div>
+  <div class="card"><b class="h">真覺醒（稱號，4 種）</b>
+    智慧種 → 勇者／惡人；魔物 → 守護者／災厄。<b>60,000 exp</b>，進化時<b>用掉極大賢者之石 ×1</b>。<br>
+    <span class="dim">條件：稱號（勇者之格聲望 +300／惡人之名 −300／不祥之兆擊殺人類 300）＋真名＋擊殺 10,000＋強敵＋極大賢者之石。</span>
+  </div>
+  <div class="card"><b class="h">蓬萊之藥（不可逆）</b>
+    條件：五個難題全解＋妹紅好感 60＋人在幻想鄉。<br>
+    效果：<b>戰敗不扣經驗、每場第一次倒下以 50% HP 復活</b>；代價：<b>再也不能進化、轉生</b>，閻魔不審判、小町不載你渡河。<br>
+    <span class="dim">想繼續進化就不要喝。</span>
+  </div>
+  <div class="card"><b class="h">境界（武學頂點）</b>
+    ・<b>境界眼</b>：開局特徵「天才」＋戰鬥熟練度 Lv8 → 攻擊必中。<br>
+    ・<b>踏入境界</b>：戰鬥熟練度滿級＋靠打贏師父學會兩流派奧義＋訓練場「閉關突破」→ 每回合第一次行動不能被閃避／反擊，流派技能傷害 +25%、SP −20%，<b>不需要境界眼</b>。
+  </div>
+  <div class="card"><b class="h">魔王之翼與魔王技能樹</b>
+    只有<b>魔王</b>（精靈系第 4 階）能解鎖：頭上長角、背後長出魔王之翼，技能樹多一整頁（魔眼、暗黑內爆等）。<br>
+    <span class="dim">精靈王與魔王是同一條線的二選一，選了就不能回頭。</span>
+  </div>
+  <div class="card"><b class="h">特性覺醒（負面天賦）</b>
+    體弱／笨拙／不幸／路痴／晚熟／通緝犯／不善交際，各花<b>賢者之石 ×1 ＋ 20,000 exp</b>在鍊金工房覺醒。<br>
+    <span class="dim">缺點效果保留，另外多一個強力被動（例：病弱天才＝ATK/INT +25%）。</span>
+  </div>
+</div>
+<div class="warn">
+  <b>三個容易搞混的「不能重來」</b><br>
+  1. <b>大罪／美德</b>：選了就鎖死，其他 13 個選項消失（但稱號與其他系統照常）。<br>
+  2. <b>蓬萊之藥</b>：一喝就不能進化／轉生，等於放棄所有後續種族線。<br>
+  3. <b>精靈王 vs 魔王</b>：同一階的二選一，都吃極大賢者之石，選完另一邊永遠消失。
+</div>
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>SINS</code> 17540‑17555、<code>VIRTUES</code> 17952‑17967、
+  <code>SIN_NEED 100 / SIN_MASTER 250 / MAJIN_COST 3000</code> 17539、<code>EYE_IDS</code> 11297／12503／12840／21188、
+  <code>AWAKEN</code> 8912、<code>TRUENAME</code> 7239、蓬萊之藥 14393‑14427、境界 11288‑11293。
+</div>
+<script src="specialdata.js"></script>
+<script>
+(function () {
+  var S = window.SPECIALDATA || { sins: [], virtues: [], eyes: [], titles: [] };
+  var app = document;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rows(tb, list, fn) {
+    var b = document.querySelector(tb + ' tbody');
+    if (!b) return;
+    b.innerHTML = list.map(function (x) { return fn(x); }).join('');
+  }
+  var SIN_ORDER = ['gluttony', 'greed', 'wrath', 'sloth', 'lust', 'envy', 'pride'];
+  var VT_ORDER = ['humility', 'charity', 'patience', 'diligence', 'temperance', 'generosity', 'chastity'];
+  var sk = function (id, n) { return n ? '<a class="l" href="skills.html#sk-' + id + '">' + esc(n) + '</a>' : ''; };
+  var skillName = { ss_gluttony: '捕食', ss_greed: '奪取', ss_wrath: '狂怒', ss_sloth: '怠惰之域', ss_lust: '魅了', ss_envy: '羨望', ss_pride: '睥睨' };
+  var vtSkill = {};
+  var VSN = { humility: '傲慢', charity: '嫉妒', patience: '憤怒', diligence: '怠惰', temperance: '暴食', generosity: '強欲', chastity: '色慾' };
+
+  rows('#sinTable', SIN_ORDER.map(function (id) { return S.sins.find(function (x) { return x.id === id; }); }).filter(Boolean), function (x) {
+    return '<tr><td class="k">' + esc(x.n) + '</td><td>' + esc(x.how) + '</td><td class="good">' + esc(x.power) + '</td><td class="bad">' + esc(x.cost) + '</td><td>' + sk(x.skill, skillName[x.skill] || x.skill) + '</td></tr>';
+  });
+  rows('#vtTable', VT_ORDER.map(function (id) { return S.virtues.find(function (x) { return x.id === id; }); }).filter(Boolean), function (x) {
+    return '<tr><td class="k">' + esc(x.n) + '<br><span class="dim" style="font-size:11px">對應大罪：' + (VSN[x.id] || '') + '</span></td><td>' + esc(x.how) + '</td><td class="good">' + esc(x.power) + '</td><td class="bad">' + esc(x.cost) + '</td><td>' + sk(x.skill, x.skill) + '</td></tr>';
+  });
+  rows('#eyeTable', S.eyes, function (x) {
+    return '<tr><td class="k"><a class="l" href="skills.html#sk-' + x.id + '">' + esc(x.n) + '</a><br><span class="dim" style="font-size:11px">' + esc(x.id) + '</span></td>' +
+      '<td class="n">' + (x.cost == null ? '—' : x.cost) + '</td>' +
+      '<td>' + esc(x.h || '—') + '</td><td>' + esc(x.d || '') + '</td></tr>';
+  });
+  rows('#titleTable', S.titles, function (x) {
+    return '<tr><td class="k">' + esc(x.n) + '</td><td>' + esc(x.h || '—') + '</td><td class="good">' + esc(x.d || '') + '</td></tr>';
+  });
+
+  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('main tbody tr, main .card, main h3'));
+  function apply() {
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    nodes.forEach(function (n) {
+      if (!n.dataset.tx) n.dataset.tx = n.textContent.toLowerCase();
+      var hit = !v || n.dataset.tx.indexOf(v) >= 0;
+      n.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    document.querySelectorAll('main table').forEach(function (t) {
+      var any = t.querySelector('tbody tr:not([style*="none"])');
+      t.style.display = (any || !v) ? '' : 'none';
+    });
+    cnt.textContent = v ? shown + ' 筆符合' : (S.sins.length + S.virtues.length + S.eyes.length + S.titles.length) + ' 項特殊內容';
+  }
+  q.addEventListener('input', apply);
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) q.value = pre;
+  apply();
+})();
+</script>
+
+
+
+</main>
+</body>
+</html>
