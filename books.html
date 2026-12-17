@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>書籍與書庫 — The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8;--panel:#161b26}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.62;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:24px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:5px}
+  .sub{color:var(--muted);font-size:13px;max-width:1080px;margin:6px 0 0}
+  .sub b{color:var(--exp)}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{max-width:1080px;margin:0 auto;padding:14px 20px 70px}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl input{flex:1 1 260px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .chip{all:unset;cursor:pointer;font-size:12.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:#aab3c2;white-space:nowrap}
+  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}
+  .card > b.h{display:block;color:var(--exp);font-size:15.5px;margin-bottom:2px}
+  .where{color:var(--muted);font-size:12px;margin-bottom:8px}
+  .book{border-top:1px solid var(--line);padding:9px 0}
+  .book:first-of-type{border-top:none}
+  .bt{font-weight:600;color:#dfe4ec}
+  .bt i{font-style:normal;color:var(--muted);font-size:11.5px;margin-left:6px}
+  .eff{font-size:12.5px;color:#a9b3c4;margin:3px 0}
+  .eff b{color:var(--hp)}
+  .eff .no{color:var(--muted)}
+  details{margin-top:5px}
+  details summary{cursor:pointer;font-size:12px;color:var(--link);outline:none}
+  details p{margin:6px 0;font-size:12.5px;color:#c3cad6;background:#10151e;border:1px solid #1e2634;border-radius:6px;padding:8px 10px;white-space:pre-wrap}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.8px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  .box{background:#131823;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .box b.h{display:block;color:var(--exp);margin-bottom:5px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12.5px}
+  .foot{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .empty{color:var(--muted);font-size:13px;padding:16px 0}
+  .dim{color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <h1>書籍與書庫
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub">全部 <b>35 本</b>：<b>9 間書庫</b>（含 22 本）＋ <b>北大陸 13 本</b>。每一本都寫出<b>在哪</b>、<b>怎麼讀</b>、<b>讀完得到什麼</b>（永久加成／解鎖／稱號）。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="map.html">地圖</a>
+    <a href="materials.html">素材</a>
+    <a href="equipment.html">裝備</a>
+    <a href="skills.html">技能</a>
+    <a href="build-magic.html">魔法 build</a>
+    <a href="mechanics.html">機制</a>
+  </nav>
+</header>
+<main>
+  <div class="box">
+    <b class="h">怎麼看書</b>
+    <b>① 南／西／東之大陸的書庫（22 本）</b>：要在<b>該地區</b>、而且城鎮有「圖書館」設施。
+    先按「<b>尋找</b>」（單機 15 體力／<b>多人冷卻 30 秒</b>，一次放 4 本上書架）→ 再按「<b>翻閱</b>」（單機 5 體力／<b>多人 0 冷卻</b>），<b>一頁算一次</b>，讀透之後再翻只是溫習、不給效果。<br>
+    <b>② 北大陸的書（13 本）</b>：<b>不用圖書館</b>，走到書架所在的城鎮／地點／地區就能直接讀（每頁同樣 5 體力／0 冷卻）。讀完同一組三／五本會自動拿到稱號，全部讀完再找到《根源記》→ 稱號「無色的見證者」。<br>
+    <span class="dim">效果都是一次性、永久生效；<code>flag</code> 類是解鎖（技能／地點／區域），<code>bonus</code> 類是永久能力加成，魔物百科類是「對該類魔物傷害 +4%／次，最多 +12%」。</span>
+  </div>
+  <div class="ctl">
+    <input id="q" type="search" placeholder="搜尋書名／書庫／效果（例如 九字、INT、魔物百科）" autocomplete="off">
+    <span class="count" id="cnt"></span>
+  </div>
+  <div id="libs"></div>
+  <div class="box">
+    <b class="h">永久加成彙總（讀完就有的）</b>
+    <table>
+      <thead><tr><th>書</th><th>效果</th></tr></thead>
+      <tbody>
+        <tr><td>《精靈魔法概論》頁 2、3</td><td><b>INT +4 ×2（合計 +8，永久）</b></td></tr>
+        <tr><td>《劍術要訣》頁 2、3</td><td>ATK +2 ×2（+4）</td></tr>
+        <tr><td>《商人的帳簿》頁 2</td><td>市集購買 <b>−5%</b></td></tr>
+        <tr><td>《精神魔法入門》頁 1、2</td><td><b>支配成功率 +3 ×2（+6）</b></td></tr>
+        <tr><td>《藥草學》頁 2</td><td>藥水回復量 +10%</td></tr>
+        <tr><td>魔物百科 ×4 本（各 3 頁）</td><td>對該書記載的魔物傷害 <b>最高 +12%</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">
+    資料來源：<code>BOOKS</code>（22 本、含每頁效果）、<code>NORTH_BOOKS</code>（13 本）、<code>TOWN_FACILITIES</code>（哪些城鎮有圖書館）、<code>NB_GROUPS</code>（三組稱號）。
+    看書成本：<code>LIBRARY = { search: 15, read: 5, shelf: 4 }</code>；多人版冷卻：找書 30 秒、看書 0 秒。
+  </div>
+</main>
+<script src="bookdata.js"></script>
+<script>
+(function () {
+  var D = window.BOOKDATA || { libs: [], books: [], north: [] };
+  var app = document.getElementById('libs'), q = document.getElementById('q'), cnt = document.getElementById('cnt');
+  var state = { q: '', lib: '' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var FLAGN = {
+    heroHistory: '勇者之格的來歷', trueNameHint: '真名的線索', ancientLang: '可以讀古代文字',
+    kujiBook: '可以學「九字真言」', worldtreeLore: '世界樹材料的線索', gorin: '可自學二天一流基礎',
+    originFound: '找到《根源記》', recipeStone: '可做「賢者之石」', recipeSeed: '可做「轉生之種」',
+    worldtreeLore: '世界樹材料的線索', altar: '沉沒神殿的祭壇（聖光）'
+  };
+  var REVEALN = { martial: '武術（被動）', essence: '經驗的本質（經驗轉換）', chant: '高速詠唱' };
+  var STATN = { hp: 'HP', sp: 'SP', atk: 'ATK', def: 'DEF', spd: 'SPD', int: 'INT', cri: '爆擊', price: '價格', potion: '藥水', dom: '支配' };
+  function effText(e) {
+    if (!e) return '';
+    var out = [];
+    if (e.bonus) Object.keys(e.bonus).forEach(function (k) {
+      var v = e.bonus[k];
+      if (k === 'price') out.push('市集購買 <b>−' + Math.round(v * 100) + '%</b>');
+      else if (k === 'potion') out.push('藥水回復量 <b>+' + Math.round(v * 100) + '%</b>');
+      else if (k === 'dom') out.push('支配成功率 +' + v);
+      else out.push((STATN[k] || k.toUpperCase()) + ' +' + v + '（永久）');
+    });
+    if (e.flag) out.push('<b>解鎖</b> ' + esc(FLAGN[e.flag] || e.flag));
+    if (e.reveal) out.push('<b>察覺</b> ' + esc(REVEALN[e.reveal] || e.reveal));
+    if (e.area) out.push('知道地點「' + esc(e.area) + '」');
+    if (e.region) out.push('知道新的道路');
+    if (e.note && !e.flag && !e.reveal) out.push(esc(e.note));
+    return out.join('、');
+  }
+  function pagesHtml(title, pages) {
+    if (!pages.length) return '';
+    return '<details><summary>看 ' + pages.length + ' 頁全文</summary>' +
+      pages.map(function (p, i) { return '<p><b class="dim">p' + (i + 1) + '</b>\n' + esc(p) + '</p>'; }).join('') + '</details>';
+  }
+  function libCards() {
+    var html = '';
+    D.libs.forEach(function (L) {
+      var books = D.books.filter(function (b) { return b.lib === L.r; });
+      if (!books.length) return;
+      if (state.lib && state.lib !== L.r) return;
+      if (state.q) {
+        books = books.filter(function (b) {
+          var hay = (b.title + ' ' + L.region + ' ' + L.label + ' ' + (b.bestiary || []).join(' ')).toLowerCase();
+          return hay.indexOf(state.q) >= 0;
+        });
+        if (!books.length) return;
+      }
+      html += '<div class="card"><b class="h">' + esc(L.label) + '</b>' +
+        '<div class="where">' + esc(L.region) + (L.town ? '・' + esc(L.town) : '') + '　／　' + books.length + ' 本</div>';
+      books.forEach(function (b) {
+        html += '<div class="book"><div class="bt">《' + esc(b.title) + '》<i>' + b.pages.length + ' 頁</i></div>';
+        var effs = b.pages.map(function (p) { return effText(p.e); }).filter(Boolean);
+        if (b.bestiary && b.bestiary.length) effs.push('魔物百科：' + b.bestiary.join('、') + '（每次 +4%，最多 3 次）');
+        html += '<div class="eff">' + (effs.length ? effs.map(function (x, i) { return 'p' + (i + 1) + '：' + x; }).join('　') : '<span class="no">純故事，沒有數值效果</span>') + '</div>';
+        html += pagesHtml(b.title, b.pages.map(function (p) { return p.t; })) + '</div>';
+      });
+      html += '</div>';
+    });
+    return html;
+  }
+  function northCard() {
+    var groups = {};
+    D.north.forEach(function (b) {
+      if (state.q) {
+        var hay = (b.title + ' ' + b.where + ' ' + b.kind).toLowerCase();
+        if (hay.indexOf(state.q) < 0) return;
+      }
+      (groups[b.kind + '|' + b.where] = groups[b.kind + '|' + b.where] || []).push(b);
+    });
+    var keys = Object.keys(groups);
+    if (!keys.length) return '';
+    var html = '<div class="card"><b class="h">北大陸的書（13 本・不用圖書館）</b>' +
+      '<div class="where">走到書架所在的地方直接讀；同一組讀完會給稱號</div>';
+    keys.forEach(function (k) {
+      var parts = k.split('|'), kind = parts[0], where = parts[1];
+      html += '<div class="book"><div class="bt place">' + esc(where) + '<i>' + esc(kind) + '</i></div>';
+      groups[k].forEach(function (b) {
+        html += '<div class="bt">《' + esc(b.title) + '》<i>' + b.pages.length + ' 頁</i></div>';
+        html += pagesHtml(b.title, b.pages);
+      });
+      html += '</div>';
+    });
+    html += '<div class="eff" style="margin-top:8px">讀完三組 → 稱號「開拓史的讀者」（人類組：北境開拓誌・劍冠堡戰報抄・折旗原陣亡名冊）、「贖罪的旁聽者」（魔族組：灰關通行手冊・供魔祭儀錄・黑曜城史）、「拾遺者」（沼澤組：遺物鑑定筆記・沉沒廢都殘頁・盧恩失傳考・巨匠手冊・骨舟航海日誌）；<b>全部讀完＋找到《根源記》（封印外環）→「無色的見證者」</b></div>';
+    html += '</div>';
+    return html;
+  }
+  function draw() {
+    var h = libCards() + northCard();
+    app.innerHTML = h || '<p class="empty">沒有符合的書。</p>';
+    var n = (h.match(/class="bt">《/g) || []).length;
+    cnt.textContent = '顯示 ' + n + ' 本 / 共 ' + (D.books.length + D.north.length) + ' 本';
+  }
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  draw();
+})();
+</script>
+
+</body>
+</html>
