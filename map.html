@@ -269,10 +269,11 @@
         return;
       }
       var a = areaMap[pid], isArea = !!a, col = isArea ? dangerColor(a.d) : '#7a8899';
+      var nm = a ? a.n : (siteMap[pid] || '');
       out.push('<g class="ar" data-id="' + esc(pid) + '">');
       if (isArea) out.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + col + '" stroke="#070c12" stroke-width="1.6"/>');
       else out.push('<rect x="' + (p[0] - 4.5) + '" y="' + (p[1] - 4.5) + '" width="9" height="9" transform="rotate(45 ' + p[0] + ' ' + p[1] + ')" fill="' + col + '"/>');
-      out.push('<text x="' + p[0] + '" y="' + (p[1] + 18) + '" text-anchor="middle" font-size="10.5" fill="#bcc4d2" stroke="#070c12" stroke-width="2.6" paint-order="stroke">' + esc(a ? a.n : (siteMap[pid] || pid)) + '</text>');
+      if (nm) out.push('<text x="' + p[0] + '" y="' + (p[1] + 18) + '" text-anchor="middle" font-size="10.5" fill="#bcc4d2" stroke="#070c12" stroke-width="2.6" paint-order="stroke">' + esc(nm) + '</text>');
       out.push('</g>');
     });
     out.push('</svg>');
@@ -389,6 +390,10 @@
   var start = params.get('r') || (location.hash || '').replace('#', '').replace(/^r-/, '');
   var pland = params.get('land');
   if (start && BYID[start]) { state.land = BYID[start].land; state.region = start; }
+  else if (start && areaMap[start] && BYID[areaMap[start].r]) {
+    // 也接受狩獵地區的 id（怪物頁的「出沒」連結）
+    state.land = BYID[areaMap[start].r].land; state.region = areaMap[start].r;
+  }
   else if (pland && LANDS[pland]) { state.land = pland; }
   draw();
 })();
