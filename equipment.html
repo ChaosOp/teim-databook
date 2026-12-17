@@ -3,150 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>裝備與食譜 — The Experience is Mine v1.90</title>
+<title>裝備圖鑑與鍛造攻略｜The Experience is Mine v1.90</title>
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--coin:#c08a55;--evo:#c9a4ff}
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
   header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
   h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
   h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1050px;margin:6px 0 0}
+  .sub{color:var(--muted);font-size:13px;max-width:1080px;margin:6px 0 0}
+  .sub b{color:var(--exp)}
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1200px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .ctl input{flex:1 1 240px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .count{color:var(--muted);font-size:12px}
-  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#0f141d;color:var(--muted);cursor:pointer}
-  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
-  h2.sec{font-size:16px;margin:28px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
+  main{padding:0 20px 70px;max-width:1300px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 260px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);cursor:pointer;user-select:none}
+  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  h2.sec{font-size:18px;color:var(--exp);margin:30px 0 6px;border-bottom:1px solid var(--line);padding-bottom:6px}
   h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:12.5px}
-  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  h3{font-size:15px;color:#c9a4ff;margin:22px 0 6px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
   th{background:#10151e;color:var(--exp);white-space:nowrap}
   tr:nth-child(even) td{background:#0f141d}
-  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
-  td.nm{min-width:130px}
   td.nm b{font-size:13.5px}
-  .dim{color:var(--muted)}
-  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dim{color:var(--muted);font-size:11.5px}
+  a.l{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f}
   a.l:hover{color:var(--exp)}
-  .foot{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .r-common{color:#cfcfcf}.r-uncommon{color:#6fcf7c}.r-rare{color:#5aa4ef}.r-epic{color:#f0954a}
+  .r-legend{color:#f0c75e}.r-unique{color:#e0651c}.r-ancient{color:#d33a4c}.r-divine{color:#a970ff}
+  .note{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .note b{color:var(--exp)}
+  .box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
   code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  .empty{color:var(--muted);text-align:center;padding:28px 0}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .hidden{display:none !important}
 </style>
 </head>
 <body>
 <header>
-  <h1>裝備與食譜<small>THE EXPERIENCE IS MINE · v1.90</small></h1>
-  <p class="sub">商店裝備 130 件、打鐵配方 38 種、料理 24 道。素材名可點到素材頁；料理的增益只維持指定場數。</p>
+  <h1>裝備圖鑑與鍛造攻略
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub" id="subline">商店裝備、打鐵配方成品、事象兵器、遺物修復、料理，全部列出；後面附<b>鍛造攻略</b>（委託打造三階、品質六級、強化 +5、折扣）。</p>
   <nav>
     <a href="index.html">← 首頁</a>
     <a href="map.html">地圖</a>
-    <a href="monsters.html">全怪物</a>
-    <a href="npcs.html">NPC</a>
     <a href="races.html">種族進化</a>
     <a href="skills.html">技能</a>
-    <a href="materials.html">素材</a>
     <a href="special.html">特殊系統</a>
+    <a href="monsters.html">怪物</a>
+    <a href="npcs.html">NPC</a>
+    <a href="materials.html">素材</a>
     <a href="mechanics.html">機制</a>
   </nav>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋裝備／材料（例如 法杖、山銅、智力）" autocomplete="off">
-  <span class="count" id="cnt"></span>
+  <div class="row">
+    <input id="q" type="search" placeholder="搜尋裝備／素材／城鎮（例如 村雨、山銅、礦山鎮）" autocomplete="off">
+    <select id="slot"><option value="">部位：全部</option></select>
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="row" style="margin-top:8px" id="chips"></div>
 </div>
-<div class="bar" id="bar"></div>
 <div id="app"></div>
+<h2 class="sec">鍛造攻略<span>委託打造、配方打造、強化、事象兵器</span></h2>
+
+<h3>一、三種取得途徑</h3>
+<table>
+  <tr><th>途徑</th><th>在哪</th><th>要什麼</th><th>成品</th></tr>
+  <tr><td><b>商店購買</b></td><td>各城鎮市集</td><td>金幣</td><td>固定數值，可強化、可半價賣回</td></tr>
+  <tr><td><b>委託打造</b><br><span class="dim">（打鐵舖「打造委託」）</span></td><td>見下表（只有部分城鎮接單）</td><td>金幣＋時間</td><td>數值<b>隨品質浮動</b>＋隨機額外加成</td></tr>
+  <tr><td><b>配方打造</b></td><td>各城鎮鐵匠鋪，每家 2 種</td><td>指定素材</td><td><b>數值固定</b>，其中 1 種要打倒當地魔物才解鎖</td></tr>
+</table>
+
+<h3>二、委託打造：三個等級</h3>
+<table>
+  <tr><th>等級</th><th>價格</th><th>接單城鎮</th><th>基礎能力（武器／防具／飾品）</th><th>額外加成</th></tr>
+  <tr><td><b>普通</b></td><td class="n">300 金</td><td>拂曉邊境・王都・礦山鎮・黑淵荒野</td><td>ATK +10／DEF +10・HP +30／SPD +6・EVA +4</td><td class="n">1 條</td></tr>
+  <tr><td><b>精良</b></td><td class="n">900 金</td><td>王都・礦山鎮・黑淵荒野</td><td>ATK +24／DEF +24・HP +80／SPD +12・EVA +8</td><td class="n">2 條</td></tr>
+  <tr><td><b>傑作</b></td><td class="n">2,500 金</td><td><b>只有礦山鎮格倫德</b></td><td>ATK +45／DEF +45・HP +160／SPD +20・EVA +12・爆擊 +4%</td><td class="n">3 條</td></tr>
+</table>
+<p class="dim">額外加成從 ATK +4／DEF +4／HP +30／SPD +4／INT +5／EVA +3／爆擊 +2%／SP +8 裡抽，抽到幾條看等級。名字你自己取，某些字會再加對應數值。</p>
+
+<h3>三、品質：分數 0～100，六個等級</h3>
+<table>
+  <tr><th>品質名稱</th><th>分數</th><th>影響</th></tr>
+  <tr><td>糟糕的</td><td class="n">0–19</td><td rowspan="6">分數決定成品落在「基礎能力的數值區間」哪個位置——同樣的等級、同樣的錢，<b>分數高的會明顯強一截</b>。<br>分數由素材的品級、特性、打造方式決定；自己的據點有「鍛造台」時品質 +2×等級。</td></tr>
+  <tr><td>一般的</td><td class="n">20–44</td></tr>
+  <tr><td>優良的</td><td class="n">45–69</td></tr>
+  <tr><td>精良的</td><td class="n">70–89</td></tr>
+  <tr><td>傑作</td><td class="n">90–99</td></tr>
+  <tr><td><b>至高傑作</b></td><td class="n">100</td></tr>
+</table>
+
+<h3>四、強化（把現有裝備往上打）</h3>
+<div class="box">
+  ・每件裝備最多 <b>+5</b>，每一級讓<b>正面加成 +15%</b>（負面不變）。<br>
+  ・費用 ＝ <b>原價 ×（0.3 ＋ 0.2 × 目前等級）</b>：+1 花 0.5 倍、+2 花 0.7 倍、…、+5 花 1.3 倍。<br>
+  ・<b>礦山鎮格倫德</b>的打鐵舖全品項 <b>8 折</b>（<code>SMITH_DISCOUNT.mountain = 0.8</code>），要大量打造就是去這裡。
+</div>
+
+<h3>五、打造要花時間</h3>
+<table>
+  <tr><th>方式</th><th>耗時</th></tr>
+  <tr><td>穩紮穩打</td><td class="n">20 分</td></tr>
+  <tr><td>全力鍛打</td><td class="n">30 分</td></tr>
+  <tr><td>淬火</td><td class="n">40 分</td></tr>
+  <tr><td>貼金</td><td class="n">20 分</td></tr>
+  <tr><td>照配方</td><td class="n">20 分</td></tr>
+</table>
+<p class="dim">單機版沒有冷卻，多人版（冷卻模式）才需要等。方式會影響品質分數的浮動。</p>
+
+<h3>六、事象兵器（境界）：碎片合成</h3>
+<div class="box">
+  在境界裡撈到<b>碎片</b>，湊齊後找<b>第 2 淵晶燈鎮的「研究員」</b>合成。事象兵器本身就是一個<b>流派</b>——只能當主流派，換掉武器就不能用。<br>
+  ・雪女 8 片　・荒正 8 片　・蒼之魔導書 <b>12 片</b>　・斬魔・鳴神／蛇雙·永生蛇 8 片<br>
+  ・碎片一次最多撈到<b>一片</b>（v1.90 改的，以前可能一次撈到好幾種）
+</div>
+
+<div class="note">
+  <b>快速結論</b><br>
+  1. 前期：市集買 <b>銅劍／獸皮甲</b>，有錢先做<b>強化 +2</b>（便宜、立即見效）。<br>
+  2. 中期：礦山鎮做<b>精良</b>（900 金，還有 8 折）→ 品質落在「優良的」以上再留。<br>
+  3. 後期：<b>傑作</b>只在礦山鎮接單（2,500 金），洗到「精良的」以上（分數 70+）才值得強化到 +5。<br>
+  4. 素材類裝備（打鐵配方 38 種）數值固定但常有<b>特殊效果</b>（首回合閃避、無視防禦、對特定敵人增傷），比純數值裝更適合打王。
+</div>
+
 <div class="foot">
-  資料來源：<code>SHOP</code>／<code>NEW_GEAR</code>／<code>SMITH_RECIPES</code>／<code>FOODS</code>（v1.90）。
-  打鐵配方每家鐵匠鋪 2 種，其中 1 種要打倒當地魔物才解鎖。
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>SHOP</code>／<code>NEW_GEAR</code>／<code>SMITH_RECIPES</code>／<code>BB_ITEMS</code>／<code>RELIC_WORK</code>／<code>FOODS</code>／<code>RARE</code>，
+  以及鍛造常數 <code>FORGE_TIERS</code>／<code>QUALITY</code>／<code>UPGRADE</code>／<code>SMITH_Q</code>／<code>SMITH_DISCOUNT</code>。全部在瀏覽器裡直接讀遊戲本體變數。
 </div>
 <script src="geardata.js"></script>
 <script>
 (function () {
-  var G = window.GEARDATA || { gear: [], smith: [], food: [] };
+  var G = window.GEARDATA || { gear: [], smith: [], food: [], bb: [], relic: [] };
   var app = document.getElementById('app');
-  var SLOT = { weapon: '武器', weapon2: '雙手武器', armor: '防具', body: '身體', shield: '盾', head: '頭', hands: '手', feet: '腳', accessory: '飾品' };
-  var state = { q: '', sec: 'all' };
-  var SECTIONS = [['all', '全部'], ['gear', '商店裝備'], ['smith', '打鐵配方'], ['food', '料理']];
-  var bar = document.getElementById('bar');
-  SECTIONS.forEach(function (f) {
-    var b = document.createElement('button');
-    b.className = 'chip' + (f[0] === 'all' ? ' on' : '');
-    b.textContent = f[1] + '（' + (f[0] === 'all' ? (G.gear.length + G.smith.length + G.food.length) : G[f[0]].length) + '）';
+  var SLOT = { weapon: '武器', weapon2: '雙手武器', shield: '盾', head: '頭', hands: '手', feet: '腳', body: '身體', accessory: '飾品' };
+  var RARC = { '普通': 'common', '優良': 'uncommon', '稀有': 'rare', '史詩': 'epic', '傳說': 'legend', '獨特': 'unique', '古代遺物': 'ancient', '神代遺物': 'divine' };
+  var state = { q: '', slot: '', sec: 'all' };
+  var SECS = [['all', '全部'], ['gear', '商店裝備'], ['smith', '打鐵配方'], ['bb', '事象兵器'], ['relic', '遺物修復'], ['food', '料理']];
+  var chips = document.getElementById('chips');
+  SECS.forEach(function (s, i) {
+    var b = document.createElement('span');
+    b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = s[1]; b.dataset.sec = s[0];
     b.onclick = function () {
-      state.sec = f[0];
-      Array.prototype.forEach.call(bar.children, function (x) { x.classList.remove('on'); });
-      b.classList.add('on'); draw();
+      state.sec = s[0];
+      Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x.dataset.sec === s[0]); });
+      draw();
     };
-    bar.appendChild(b);
+    chips.appendChild(b);
   });
-  var q = document.getElementById('q');
-  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
-  var pre = new URLSearchParams(location.search).get('q');
-  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  var slots = {};
+  G.gear.concat(G.smith).concat(G.bb).forEach(function (x) { if (x.slot) slots[x.slot] = 1; });
+  Object.keys(slots).forEach(function (k) {
+    document.getElementById('slot').insertAdjacentHTML('beforeend', '<option value="' + k + '">' + (SLOT[k] || k) + '</option>');
+  });
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function matLinks(mats) {
-    if (!mats || !mats.length) return '<span class="dim">—</span>';
-    return mats.map(function (m) { return '<a class="l" href="materials.html#mat-' + m.id + '">' + esc(m.n) + '×' + m.q + '</a>'; }).join('、');
-  }
-  function hit(o, extra) {
+  function hit(x, extra) {
+    if (state.slot && x.slot !== state.slot) return false;
     if (!state.q) return true;
-    return (o.n + ' ' + (extra || '')).toLowerCase().indexOf(state.q) >= 0;
+    return (x.n + ' ' + (x.id || '') + ' ' + (x.b || '') + ' ' + (extra || '') + ' ' + (x.towns || []).join(' ')).toLowerCase().indexOf(state.q) >= 0;
   }
+  function matLinks(mats) {
+    return (mats || []).map(function (m) {
+      return '<a class="l" href="materials.html#mat-' + esc(m.id || '') + '">' + esc(m.n) + '</a>×' + m.q;
+    }).join('、');
+  }
+
   function draw() {
-    var h = '', shown = 0;
+    var h = '', total = 0, shown = 0;
+    var g = G.gear.filter(function (x) { return hit(x, x.kind + ' ' + x.rar); });
+    var sm = G.smith.filter(function (x) { return hit(x, (x.mats || []).map(function (m) { return m.n; }).join(' ') + ' ' + x.town + ' ' + (x.fxt || '')); });
+    var bb = G.bb.filter(function (x) { return hit(x, x.desc + ' ' + x.tier); });
+    var rl = G.relic.filter(function (x) { return hit(x, (x.need || '') + ' ' + x.desc); });
+    var fd = G.food.filter(function (x) { return hit(x, (x.mats || []).map(function (m) { return m.n; }).join(' ') + ' ' + (x.buff || '')); });
+    total = G.gear.length + G.smith.length + G.bb.length + G.relic.length + G.food.length;
+
     if (state.sec === 'all' || state.sec === 'gear') {
-      var g = G.gear.filter(function (x) { return hit(x, x.b + ' ' + x.slot + ' ' + (SLOT[x.slot] || '')); });
       shown += g.length;
       h += '<h2 class="sec">商店裝備<span>' + g.length + ' 件・買了放背包，換裝免費，可半價賣回</span></h2>';
-      h += '<table><thead><tr><th>名稱</th><th>部位</th><th>加成</th><th>價格</th></tr></thead><tbody>';
+      h += '<table><thead><tr><th>名稱</th><th>部位／種類</th><th>加成</th><th>稀有度</th><th>價格</th><th>賣在哪</th></tr></thead><tbody>';
       g.forEach(function (x) {
         h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
-          '<td>' + (SLOT[x.slot] || x.slot) + '</td><td>' + esc(x.b) + '</td><td class="n">' + x.p + ' 金</td></tr>';
+          '<td>' + (SLOT[x.slot] || x.slot) + (x.kind ? '<br><span class="dim">' + esc(x.kind) + '</span>' : '') + '</td>' +
+          '<td>' + esc(x.b) + '</td>' +
+          '<td class="r-' + (RARC[x.rar] || 'common') + '">' + esc(x.rar || '—') + '</td>' +
+          '<td class="n">' + (x.p ? x.p.toLocaleString('en-US') + ' 金' : '—') + '</td>' +
+          '<td class="dim">' + (x.towns && x.towns.length ? esc(x.towns.join('、')) : '—') + '</td></tr>';
       });
       h += '</tbody></table>';
-      if (!g.length) h += '<p class="empty">沒有符合的裝備。</p>';
     }
     if (state.sec === 'all' || state.sec === 'smith') {
-      var s = G.smith.filter(function (x) { return hit(x, (x.kind || '') + ' ' + x.mats.map(function (m) { return m.n; }).join(' ')); });
-      shown += s.length;
-      h += '<h2 class="sec">打鐵配方<span>' + s.length + ' 種・各城鎮鐵匠鋪，數值固定</span></h2>';
-      h += '<table><thead><tr><th>名稱</th><th>部位／種類</th><th>素材</th><th>城鎮</th></tr></thead><tbody>';
-      s.forEach(function (x) {
+      shown += sm.length;
+      h += '<h2 class="sec">打鐵配方<span>' + sm.length + ' 種・數值固定，每家鐵匠鋪 2 種，其中 1 種要打倒當地魔物才解鎖</span></h2>';
+      h += '<table><thead><tr><th>成品</th><th>部位／種類</th><th>所需素材</th><th>特殊效果</th><th>城鎮</th></tr></thead><tbody>';
+      sm.forEach(function (x) {
         h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
-          '<td>' + (SLOT[x.slot] || x.slot) + '／' + esc(x.kind) + '</td><td>' + matLinks(x.mats) + '</td><td class="dim">' + esc(x.town) + '</td></tr>';
+          '<td>' + (SLOT[x.slot] || x.slot) + (x.kind ? '／' + esc(x.kind) : '') + '</td>' +
+          '<td>' + matLinks(x.mats) + '</td>' +
+          '<td>' + (x.fxt ? esc(x.fxt) : '<span class="dim">—</span>') + '</td>' +
+          '<td class="dim">' + esc(x.town) + '</td></tr>';
       });
       h += '</tbody></table>';
-      if (!s.length) h += '<p class="empty">沒有符合的配方。</p>';
+    }
+    if (state.sec === 'all' || state.sec === 'bb') {
+      shown += bb.length;
+      h += '<h2 class="sec">事象兵器（境界）<span>' + bb.length + ' 件・碎片合成，武器本身就是流派</span></h2>';
+      h += '<table><thead><tr><th>名稱</th><th>部位／種類</th><th>加成</th><th>說明</th></tr></thead><tbody>';
+      bb.forEach(function (x) {
+        h += '<tr><td class="nm"><b class="r-legend">' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
+          '<td>' + (SLOT[x.slot] || x.slot) + (x.kind ? '／' + esc(x.kind) : '') + '</td>' +
+          '<td>' + esc(x.b) + '</td><td class="dim">' + esc(x.desc) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    if (state.sec === 'all' || state.sec === 'relic') {
+      shown += rl.length;
+      h += '<h2 class="sec">遺物修復<span>' + rl.length + ' 件・鍊金工房修復（素材＋金幣）</span></h2>';
+      h += '<table><thead><tr><th>名稱</th><th>素材</th><th>費用</th><th>說明</th></tr></thead><tbody>';
+      rl.forEach(function (x) {
+        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
+          '<td>' + esc(x.need) + '</td><td class="n">' + (x.gold ? x.gold + ' 金' : '—') + '</td>' +
+          '<td class="dim">' + esc(x.desc) + '</td></tr>';
+      });
+      h += '</tbody></table>';
     }
     if (state.sec === 'all' || state.sec === 'food') {
-      var f = G.food.filter(function (x) { return hit(x, x.buff + ' ' + x.mats.map(function (m) { return m.n; }).join(' ')); });
-      shown += f.length;
-      h += '<h2 class="sec">料理<span>' + f.length + ' 道・吃完回 HP 並獲得維持數場的增益</span></h2>';
+      shown += fd.length;
+      h += '<h2 class="sec">料理<span>' + fd.length + ' 道・吃完回 HP，並獲得維持數場的增益</span></h2>';
       h += '<table><thead><tr><th>名稱</th><th>回復</th><th>增益</th><th>維持</th><th>材料</th><th>賣的地方</th><th>價格</th></tr></thead><tbody>';
-      f.forEach(function (x) {
-        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b>' + (x.basic ? ' <span class="dim">基本</span>' : '') +
-          '<br><span class="dim" style="font-size:11px">' + esc(x.d || '') + '</span></td>' +
+      fd.forEach(function (x) {
+        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
           '<td class="n">' + (x.heal ? Math.round(x.heal * 100) + '%' : '—') + '</td>' +
           '<td>' + (x.buff || '<span class="dim">—</span>') + '</td>' +
           '<td class="n">' + (x.fights ? x.fights + ' 場' : '—') + '</td>' +
           '<td>' + matLinks(x.mats) + '</td>' +
-          '<td class="dim">' + (x.menu.join('、') || '—') + '</td>' +
-          '<td class="n">' + (x.price ? x.price + ' 金' : '—') + '</td></tr>';
+          '<td class="dim">' + ((x.menu || []).join('、') || '—') + '</td>' +
+          '<td class="n">' + (x.p ? x.p + ' 金' : '—') + '</td></tr>';
       });
       h += '</tbody></table>';
-      if (!f.length) h += '<p class="empty">沒有符合的料理。</p>';
     }
-    app.innerHTML = h;
-    document.getElementById('cnt').textContent = shown + ' / ' + (G.gear.length + G.smith.length + G.food.length) + ' 筆';
+    app.innerHTML = h || '<p class="dim">沒有符合的項目。</p>';
+    document.getElementById('cnt').textContent = shown + ' / ' + total + ' 筆';
+    document.getElementById('subline').innerHTML = '共 <b>' + total + '</b> 筆：商店裝備 <b>' + G.gear.length + '</b>、打鐵配方 <b>' + G.smith.length +
+      '</b>、事象兵器 <b>' + G.bb.length + '</b>、遺物修復 <b>' + G.relic.length + '</b>、料理 <b>' + G.food.length + '</b>。下面附鍛造攻略。';
   }
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  document.getElementById('slot').addEventListener('change', function (e) { state.slot = e.target.value; draw(); });
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
   draw();
 })();
 </script>

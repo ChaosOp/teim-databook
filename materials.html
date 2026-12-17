@@ -234,15 +234,22 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function gatherCell(m) {
     if (!m.ga.length) return '<span class="dim">—</span>';
-    return m.ga.slice(0, 2).map(function (g) {
+    var out = m.ga.slice(0, 3).map(function (g) {
       return '<span class="loc">' + esc(g.a) + '</span> ' + g.p + '%<em>≈' + g.per + '</em>';
     }).join('<br>');
+    if (m.ga.length > 3) out += '<br><span class="dim">…共 ' + m.ga.length + ' 個地區</span>';
+    return out;
   }
   function dropCell(m) {
-    if (!m.dr.length) return '<span class="dim">—</span>';
-    return m.dr.slice(0, 3).map(function (d) {
-      return (MID[d.n] ? '<a class="l" href="monsters.html#m-' + MID[d.n] + '">' + esc(d.n) + '</a>' : esc(d.n)) + ' <em>' + d.p + '%</em>';
-    }).join('<br>');
+    var out = [];
+    if (m.dr.length) {
+      out.push(m.dr.slice(0, 6).map(function (d) {
+        return (MID[d.n] ? '<a class="l" href="monsters.html#m-' + MID[d.n] + '">' + esc(d.n) + '</a>' : esc(d.n)) + ' <em>' + d.p + '%</em>';
+      }).join('<br>'));
+      if (m.dr.length > 6) out.push('<span class="dim">…共 ' + m.dr.length + ' 種怪物會掉</span>');
+    }
+    if (m.cm && m.cm.length) out.push('<span class="dim">通用掉落：' + m.cm.map(function (c) { return 'D' + c.d + ' ' + c.p + '%'; }).join('、') + '</span>');
+    return out.length ? out.join('<br>') : '<span class="dim">—</span>';
   }
   function otherCell(m) {
     var out = [];

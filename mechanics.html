@@ -335,6 +335,37 @@ const LADDER = [
 
 
 
+
+<h2 class="sec" id="transmute">魔導人的「吸收」與「質變化」<span>半人半偶／魔導人專屬</span></h2>
+<p>只有 <b>半人半偶（dollsoul）</b>與 <b>魔導人（magitech）</b>能「吸收」素材；能「質變化」的<b>只有魔導人</b>。</p>
+<table>
+  <tr><th>可吸收的東西</th><th>要幾個</th><th>吸收得到的經驗</th></tr>
+  <tr><td>賢者之石</td><td>1（吸第二顆沒用）</td><td class="n">300</td></tr>
+  <tr><td>銅礦</td><td rowspan="5">質變化要 10 個</td><td class="n">2</td></tr>
+  <tr><td>鐵礦</td><td class="n">3</td></tr>
+  <tr><td>銀礦</td><td class="n">5</td></tr>
+  <tr><td>秘銀礦</td><td class="n">10</td></tr>
+  <tr><td>山銅</td><td class="n">20</td></tr>
+  <tr><td>緋緋色金</td><td>3</td><td class="n">40</td></tr>
+</table>
+<p class="sub" style="font-size:13px">吸收＝素材消失、換經驗值、記錄「這一種吸了幾個」。<b>不算進化條件</b>的只有緋緋色金。</p>
+
+<h3>質變化：右手（攻擊）＋身體（防禦）各一格，<b>和裝備分開算</b></h3>
+<table>
+  <tr><th>素材</th><th>右手（攻擊）</th><th>身體（防禦）</th></tr>
+  <tr><td>銅礦</td><td>ATK +20</td><td>DEF +20</td></tr>
+  <tr><td>鐵礦</td><td>ATK +40</td><td>DEF +45</td></tr>
+  <tr><td>銀礦</td><td>ATK +30、SP +30</td><td>DEF +30、HP +150</td></tr>
+  <tr><td>秘銀礦</td><td>ATK +50、SPD +20</td><td>DEF +45、EVA +6</td></tr>
+  <tr><td>山銅</td><td>ATK +80、爆擊 +4%</td><td>DEF +90</td></tr>
+  <tr><td>賢者之石</td><td>INT +120、SP ×1.1</td><td>DEF +40、HP ×1.12</td></tr>
+</table>
+<div class="box">
+  <b>再現度</b>＝<code>1 ＋ 0.5 × min(吸收數, 50) / 50</code>　→ 吸 50 個封頂 <b>×1.5</b>；<b>賢者之石固定 ×1.5</b>。<br>
+  上面的數值會乘上再現度之後才加到能力上（EVA、爆擊也乘）。
+</div>
+<p class="sub" style="font-size:13px">進化到魔導人要：<b>賢者之石 ×1 ＋ 銅／鐵／銀／秘銀／山銅各 10 個 ＋ SP 400</b>，再花 6,000 exp。</p>
+
 </main>
 </body>
 </html>
