@@ -82,8 +82,12 @@
   全遊戲共 <b>7 種</b>可裝的眼睛。其中 <b>魔眼（魔王）</b>只有魔王種族能學、<b>境界眼</b>要開局特徵「天才」＋戰鬥熟練度極高，一般人實際可用的是預知眼、時間魔眼、追獵魔眼、破壞之眼、直死之魔眼。
 </div>
 <table id="eyeTable"><thead><tr><th>眼睛</th><th>花費 exp</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
-<h2 class="sec">三、稱號<span>不換種族，效果疊加</span></h2>
-<table id="titleTable"><thead><tr><th>稱號</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
+<h2 class="sec">三、稱號（78 個）<span>不換種族、效果疊加（少數例外會註明「不疊加」）</span></h2>
+<div class="lead">
+  稱號是全遊戲<b>最多的一類被動</b>：只要滿足條件就自動獲得，直接掛在技能樹的「被動」裡，不用花經驗。
+  下表依來源分成 <b>13 類</b>；「（隱藏條件）」表示遊戲內提示是 <code>？？？</code>，只能從效果描述反推。
+</div>
+<table id="titleTable"><thead><tr><th style="width:9em">分類</th><th style="width:11em">稱號</th><th style="width:16em">取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
 <h2 class="sec">四、其他特殊系統<span>真名、昇華、大妖怪、蓬萊之藥、境界</span></h2>
 <div class="grid">
   <div class="card"><b class="h">真名（全種族的第 3 階門檻）</b>
@@ -165,7 +169,7 @@
       '<td>' + esc(x.h || '—') + '</td><td>' + esc(x.d || '') + '</td></tr>';
   });
   rows('#titleTable', S.titles, function (x) {
-    return '<tr><td class="k">' + esc(x.n) + '</td><td>' + esc(x.h || '—') + '</td><td class="good">' + esc(x.d || '') + '</td></tr>';
+    return '<tr><td><span class="dim">' + esc(x.g || '') + '</span></td><td class="k">' + esc(x.n) + '</td><td>' + esc(x.h || '—') + '</td><td class="good">' + esc(x.d || '') + '</td></tr>';
   });
 
   var q = document.getElementById('q'), cnt = document.getElementById('cnt');
