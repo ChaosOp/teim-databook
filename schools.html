@@ -47,7 +47,7 @@
   <h1>流派圖鑑
     <small>THE EXPERIENCE IS MINE · v1.90</small>
   </h1>
-  <p class="sub" id="subline">22 個流派、129 個招式。每個流派列出師傅、好感門檻、武器需求、每一招的花費與效果，以及整套學完要多少經驗。</p>
+  <p class="sub" id="subline">61 個體系、315 個招式（流派 22、戰技體系 14、職業 8、法術體系 7、盧恩、精神、種族專屬、奧義）。每組列出師傅、好感門檻、武器需求、每一招的花費與效果，以及整套學完要多少經驗。</p>
   <nav>
     <a href="index.html">← 首頁</a>
     <a href="map.html">地圖</a>
@@ -87,30 +87,44 @@
 <script src="schooldata.js"></script>
 <script>
 (function () {
-  var D = window.SCHOOLDATA || { groups: [], blades: [], stats: {} };
+  var D = window.SCHOOLDATA || { groups: [], blades: [], stats: {}, types: {} };
   var app = document.getElementById('app'), chips = document.getElementById('chips');
-  var state = { q: '', g: '' };
+  var state = { q: '', g: '', t: '' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var AFF = ['陌生', '認識', '熟識', '信任', '摯友'];
   function affName(v) { return v == null ? '—' : (AFF[Math.min(4, Math.floor(v / 20))] || '') + ' ' + v; }
+  var TYPES = ['全部'].concat(Object.keys(D.types || {}));
 
-  /* 專屬武器 */
   document.querySelector('#bladeTable tbody').innerHTML = (D.blades || []).map(function (b) {
     var g = []; Object.keys(b.gear || {}).forEach(function (k) { var v = b.gear[k]; g.push(k.toUpperCase() + ' +' + (v < 1 && v > -1 ? Math.round(v * 100) + '%' : v)); });
-    var owner = (D.groups.find(function (x) { return x.school === b.school; }) || {});
     return '<tr><td><b>' + esc(b.n) + '</b><br><span class="dim">' + esc(b.id) + '</span></td>' +
-      '<td>' + esc(owner.name || b.school) + '</td>' +
-      '<td class="dim">' + esc(b.owner) + '</td>' +
-      '<td>' + esc(b.kind || '—') + '</td>' +
+      '<td>' + esc((D.groups.find(function (x) { return x.school === b.school; }) || {}).name || b.school) + '</td>' +
+      '<td class="dim">' + esc(b.owner) + '</td><td>' + esc(b.kind || '—') + '</td>' +
       '<td>' + esc(g.join('、') || '—') + '</td>' +
       '<td class="dim">' + (b.copy ? '圖書館可抄（偽品）' : '持有者身上／好感 ' + b.aff) + '</td></tr>';
   }).join('');
 
-  /* 流派 chips */
-  var ALL = document.createElement('span');
-  ALL.className = 'chip on'; ALL.textContent = '全部（' + D.stats.groups + ' 派）'; ALL.dataset.g = '';
-  ALL.onclick = function () { pick(''); };
-  chips.appendChild(ALL);
+  /* 類型 chips + 流派 chips */
+  var typeChips = document.createElement('div');
+  typeChips.className = 'row'; typeChips.id = 'types';
+  typeChips.style.marginBottom = '6px';
+  TYPES.forEach(function (t, i) {
+    var b = document.createElement('span');
+    b.className = 'chip' + (i === 0 ? ' on' : '');
+    b.textContent = t === '全部' ? '全部類型' : t + '（' + ((D.groups || []).filter(function (g) { return g.type === t; }).length) + '）';
+    b.dataset.t = t === '全部' ? '' : t;
+    b.onclick = function () {
+      state.t = b.dataset.t;
+      Array.prototype.forEach.call(typeChips.children, function (c) { c.classList.toggle('on', c.dataset.t === b.dataset.t); });
+      draw();
+    };
+    typeChips.appendChild(b);
+  });
+  chips.appendChild(typeChips);
+  var all = document.createElement('span');
+  all.className = 'chip on'; all.textContent = '全部（' + D.stats.groups + '）'; all.dataset.g = '';
+  all.onclick = function () { pick(''); };
+  chips.appendChild(all);
   D.groups.forEach(function (g) {
     var b = document.createElement('span');
     b.className = 'chip'; b.textContent = g.name + '（' + g.moves.length + '）'; b.dataset.g = g.name;
@@ -119,30 +133,37 @@
   });
   function pick(name) {
     state.g = name;
-    Array.prototype.forEach.call(chips.children, function (c) { c.classList.toggle('on', c.dataset.g === name); });
+    Array.prototype.forEach.call(chips.children, function (c) {
+      if (!c.dataset.g && c.dataset.g !== '') return;
+      c.classList.toggle('on', (c.dataset.g || '') === name);
+    });
     draw();
   }
 
   function draw() {
     var h = '', shown = 0;
     D.groups.forEach(function (g) {
+      if (state.t && g.type !== state.t) return;
       if (state.g && g.name !== state.g) return;
       var moves = g.moves.filter(function (m) {
         if (!state.q) return true;
-        return (m.n + ' ' + m.id + ' ' + m.d + ' ' + m.npc + ' ' + (m.hint || '')).toLowerCase().indexOf(state.q) >= 0;
+        return (m.n + ' ' + m.id + ' ' + m.d + ' ' + (m.npc || '') + ' ' + ((m.req || []).join(' '))).toLowerCase().indexOf(state.q) >= 0;
       });
       if (!moves.length && state.q) return;
       shown += moves.length;
-      h += '<h2 class="sec">' + esc(g.name) + ' 流<span>' + g.moves.length + ' 招・整套 ' + g.totalCost.toLocaleString('en-US') + ' exp' +
-        (g.npcs.length ? '・師傅：' + esc(g.npcs.join('、')) : '') +
+      h += '<h2 class="sec">' + esc(g.name) + ' <span class="dim" style="border:1px solid var(--line);border-radius:4px;padding:0 5px">' + esc(g.type) + '</span>' +
+        '<span>' + g.moves.length + ' 招・整套 ' + g.totalCost.toLocaleString('en-US') + ' exp' +
+        (g.npcs.length ? '・傳授：' + esc(g.npcs.join('、')) : '') +
         (g.affs.length ? '・好感 ' + g.affs.map(affName).join(' / ') : '') + '</span></h2>';
-      h += '<table><thead><tr><th>招式</th><th>花費</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>';
+      h += '<table><thead><tr><th>招式</th><th>花費</th><th>SP</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>';
       moves.forEach(function (m) {
-        h += '<tr id="sc-' + esc(m.id) + '"><td><b>' + esc(m.n) + '</b><br><span class="dim">' + esc(m.id) + '</span></td>' +
+        h += '<tr id="sc-' + esc(m.id) + '"><td><b>' + esc(m.n) + '</b>' + (m.pas ? ' <span class="dim">被動</span>' : '') +
+          '<br><span class="dim">' + esc(m.id) + '</span></td>' +
           '<td class="n">' + (m.cost ? m.cost.toLocaleString('en-US') : '—') + '</td>' +
+          '<td class="n">' + (m.sp != null ? m.sp : '—') + '</td>' +
           '<td>' + esc(m.d) + '</td>' +
           '<td class="dim">' + (m.req && m.req.length ? esc(m.req.join('、')) : '—') + '</td>' +
-          '<td class="dim">' + esc(m.hint || (m.npc ? '向「' + m.npc + '」學習' + (m.aff != null ? '（好感 ' + m.aff + '）' : '') : '—')) + '</td></tr>';
+          '<td class="dim">' + esc(m.hint || '—') + '</td></tr>';
       });
       h += '</tbody></table>';
     });
