@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>加成總表：特質・特性覺醒・真名・熟練度・盧恩｜The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:24px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:5px}
+  .sub{color:var(--muted);font-size:13px;max-width:1120px;margin:6px 0 0}
+  .sub b{color:var(--exp)}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1250px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 260px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  h2.sec{font-size:17px;color:var(--exp);margin:30px 0 6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap;font-weight:600}
+  tr:nth-child(even) td{background:#0f141d}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dim{color:var(--muted);font-size:11.5px}
+  .good{color:var(--hp)} .bad{color:var(--b)}
+  .tag{font-size:10.5px;padding:1px 6px;border-radius:4px;border:1px solid #3a4a5e;color:#9fb0c4;white-space:nowrap}
+  .tag.neg{color:#e0a06a;border-color:#5c4a1e}
+  .box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .box b{color:var(--exp)}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .hide{display:none !important}
+  a.l{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f}
+</style>
+</head>
+<body>
+<header>
+  <h1>加成總表
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub" id="subline">把散在各系統的「永久加成」集中成一頁：<b>開局特質 13</b>、<b>特性覺醒 7</b>、<b>真名（意義 7・命名者 6）</b>、<b>熟練度 7 種（Lv1–10 門檻）</b>、<b>盧恩刻印 8</b>。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="equipment.html">裝備</a>
+    <a href="schools.html">流派</a>
+    <a href="special.html">特殊系統</a>
+    <a href="races.html">種族</a>
+    <a href="mechanics.html">機制</a>
+    <a href="npcs.html">NPC</a>
+    <a href="map.html">地圖</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <div class="row">
+    <input id="q" type="search" placeholder="搜尋加成（例如 INT、爆擊、熟練度、智、覺醒）" autocomplete="off">
+    <span class="count" id="cnt"></span>
+  </div>
+</div>
+<div id="app"></div>
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>TRAIT</code>／<code>TRAIT_FLIP</code>／<code>TRAIT_AWAKEN</code>／<code>TRUENAME</code>／<code>TRUE_MEANINGS</code>／<code>HIGH_BEINGS</code>／
+  <code>PROFS</code>／<code>PROF_SCALE</code>／<code>RUNES</code>。全部在瀏覽器裡直接讀遊戲本體變數。
+</div>
+<script src="bonusdata.js"></script>
+<script>
+(function () {
+  var B = window.BONUSDATA || {};
+  var app = document.getElementById('app');
+  var q = document.getElementById('q');
+  var html = '';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function pct(v) { return (v > 1 ? '+' : '') + Math.round((v - 1) * 100) + '%'; }
+  var STAT = { hp: 'HP', sp: 'SP', atk: 'ATK', def: 'DEF', spd: 'SPD', int: 'INT', wil: 'WIL', hit: '命中', eva: '迴避', cri: '爆擊' };
+  function bonusText(b) {
+    if (!b) return '—';
+    var o = [];
+    Object.keys(b.mul || {}).forEach(function (k) { o.push((STAT[k] || k) + ' ' + pct(b.mul[k])); });
+    Object.keys(b.add || {}).forEach(function (k) { var v = b.add[k]; o.push((STAT[k] || k) + ' ' + (v > 0 ? '+' : '') + (k === 'cri' ? Math.round(v * 100) + '%' : v)); });
+    return o.join('、') || '—';
+  }
+
+  /* 1. 開局特質 */
+  var NEG = ['frail', 'clumsy', 'unlucky', 'lost', 'late', 'wanted', 'unsocial'];
+  html += '<h2 class="sec">一、開局特質（' + (B.traits || []).length + '）<span>創造角色時選，負面特質可以在鍊金工房覺醒</span></h2>';
+  html += '<table><thead><tr><th>特質</th><th>效果</th><th>類型</th></tr></thead><tbody>';
+  (B.traits || []).forEach(function (t) {
+    var neg = NEG.indexOf(t.id) >= 0;
+    html += '<tr><td><b>' + esc(t.n) + '</b><br><span class="dim">' + esc(t.id) + '</span></td><td class="' + (neg ? 'bad' : 'good') + '">' + esc(t.desc) + '</td>' +
+      '<td><span class="tag' + (neg ? ' neg' : '') + '">' + (neg ? '負面（可覺醒）' : '正面') + '</span></td></tr>';
+  });
+  html += '</tbody></table>';
+
+  /* 2. 特性覺醒 */
+  html += '<h2 class="sec">二、特性覺醒（' + (B.flip || []).length + '）<span>鍊金工房：賢者之石 ×1 ＋ 20,000 exp</span></h2>';
+  html += '<div class="box">把負面特質「覺醒」成另一種能力：<b>原本的缺點會保留</b>，另外多一個強力效果。每種只能覺醒一次（<code>tf_&lt;特質&gt;</code> 旗標）。</div>';
+  html += '<table><thead><tr><th>覺醒後</th><th>對應負面特質</th><th>覺醒效果</th></tr></thead><tbody>';
+  (B.flip || []).forEach(function (f) {
+    var src = (B.traits || []).filter(function (t) { return t.id === f.id; })[0];
+    html += '<tr><td><b class="good">' + esc(f.n) + '</b><br><span class="dim">tf_' + esc(f.id) + '</span></td>' +
+      '<td>' + esc(src ? src.n + '（' + src.desc + '）' : f.id) + '</td>' +
+      '<td>' + esc(f.desc) + '</td></tr>';
+  });
+  html += '</tbody></table>';
+
+  /* 3. 真名 */
+  var tn = B.truename || {};
+  html += '<h2 class="sec">三、真名<span>基礎全能力 +' + Math.round((tn.mul || 0) * 100) + '%，費用 ' + (tn.selfCost || 0).toLocaleString('en-US') + '（自己取名）／' + (tn.npcCost || 0).toLocaleString('en-US') + '（高位存在）</span></h2>';
+  html += '<div class="box">累計<b>花費</b>經驗 150,000 取得具名資格。真名本身<b>全能力 +' + Math.round((tn.mul || 0) * 100) + '%</b>；自己取名<b>還要選一個意義</b>，高位存在命名則直接給該存在的加成（好感需「熟識 35」）。喝無銘之水可以換名（資格保留、費用重付）。</div>';
+  html += '<table><thead><tr><th>名字的意義（自己取名）</th><th>加成</th><th>說明</th></tr></thead><tbody>';
+  (B.meanings || []).forEach(function (m) {
+    html += '<tr><td><b>「' + esc(m.n) + '」</b>' + (m.mean ? '　<span class="dim">' + esc(m.mean) + '</span>' : '') + '</td>' +
+      '<td class="good">' + bonusText({ mul: m.mul, add: m.add }) + (m.magicMul && m.magicMul < 1 ? '、魔法花費 ' + pct(m.magicMul) : '') + '</td>' +
+      '<td class="dim">' + esc(m.text || '') + '</td></tr>';
+  });
+  html += '</tbody></table>';
+  html += '<table><thead><tr><th>命名者（高位存在）</th><th>加成</th><th>好感門檻</th></tr></thead><tbody>';
+  (B.beings || []).forEach(function (b) {
+    html += '<tr><td><b>' + esc(b.n) + '</b></td><td class="good">' + bonusText({ mul: b.mul }) + (b.magicMul && b.magicMul < 1 ? '、魔法花費 ' + pct(b.magicMul) : '') + '</td>' +
+      '<td>' + (b.needAff != null ? '熟識 ' + b.needAff : '—') + '</td></tr>';
+  });
+  /* 4. 熟練度 */
+  html += '<h2 class="sec">四、熟練度（' + (B.profs || []).length + ' 種）<span>門檻含 PROF_SCALE；滿級效果看 Lv10 那列</span></h2>';
+  html += '<div class="box">公式：<code>門檻 = 5 × L × (L+1) ÷ 2 × 倍率</code>，<b>戰鬥／魔導／統率的倍率是 40</b>、探索 6.67、採集／修練／料理 1。<br>所以「魔導 Lv5 要 3,000 點」（每施放一次魔法 +1）、Lv10 要 11,000 點；採集 Lv10 只要 275 點。</div>';
+  html += '<table><thead><tr><th>熟練度</th><th>怎麼加</th><th class="num">Lv2</th><th class="num">Lv4</th><th class="num">Lv5</th><th class="num">Lv7</th><th class="num">Lv10</th><th>滿級效果（Lv10）</th></tr></thead><tbody>';
+  (B.profs || []).forEach(function (p) {
+    html += '<tr><td><b>' + esc(p.n) + '</b><br><span class="dim">' + esc(p.id) + '</span></td>' +
+      '<td class="dim">' + esc(p.how) + '</td>' +
+      '<td class="num">' + p.need[1].toLocaleString('en-US') + '</td>' +
+      '<td class="num">' + p.need[3].toLocaleString('en-US') + '</td>' +
+      '<td class="num">' + p.need[4].toLocaleString('en-US') + '</td>' +
+      '<td class="num">' + p.need[6].toLocaleString('en-US') + '</td>' +
+      '<td class="num"><b>' + p.need[9].toLocaleString('en-US') + '</b></td>' +
+      '<td class="good">' + esc(p.eff[9]) + '</td></tr>';
+  });
+  html += '</tbody></table>';
+  html += '<div class="box"><b>逐級效果（點開看）</b><br>';
+  (B.profs || []).forEach(function (p) {
+    html += '<details style="margin:4px 0"><summary style="cursor:pointer;color:#8ab0d8">' + esc(p.n) + '　Lv1→Lv10</summary><ul style="margin:6px 0 0;padding-left:20px;font-size:12.5px">';
+    p.eff.forEach(function (e, i) { html += '<li>Lv' + (i + 1) + '（' + p.need[i].toLocaleString('en-US') + ' 點）：' + esc(e) + '</li>'; });
+    html += '</ul></details>';
+  });
+  html += '</div>';
+
+  /* 5. 盧恩 */
+  html += '<h2 class="sec">五、盧恩刻印（' + (B.runes || []).length + '）<span>刻在裝備上；神代遺物刻不上去</span></h2>';
+  html += '<table><thead><tr><th>盧恩</th><th>效果</th></tr></thead><tbody>';
+  (B.runes || []).forEach(function (r) {
+    html += '<tr><td><b>' + esc(r.n) + '</b><br><span class="dim">' + esc(r.id) + '</span></td><td class="good">' + esc(r.desc) + '</td></tr>';
+  });
+  html += '</tbody></table>';
+
+  /* 6. 其他加成來源索引 */
+  html += '<h2 class="sec">六、其他加成在哪一頁<span>避免重複，這裡只做索引</span></h2>';
+  html += '<table><thead><tr><th>來源</th><th>內容</th><th>頁面</th></tr></thead><tbody>' +
+    '<tr><td>流派面板</td><td>37 個流派的能力加成＋普攻機制（武器需求）</td><td><a class="l" href="schools.html">流派圖鑑</a></td></tr>' +
+    '<tr><td>稱號（78）</td><td>全能力／INT／ATK 等永久加成、處決系不疊加</td><td><a class="l" href="special.html">特殊系統</a></td></tr>' +
+    '<tr><td>大罪／美德</td><td>權能效果、魔人／聖人昇華（×1.2 能力、權能 ×1.5）</td><td><a class="l" href="special.html">特殊系統</a></td></tr>' +
+    '<tr><td>眼睛（7）</td><td>魔眼、預知眼、時間魔眼、破壞之眼、追獵魔眼…</td><td><a class="l" href="special.html">特殊系統</a></td></tr>' +
+    '<tr><td>質變化</td><td>魔導人把吸收的礦石再現（攻擊／防禦各一格）</td><td><a class="l" href="mechanics.html#transmute">機制</a></td></tr>' +
+    '<tr><td>裝備加成</td><td>商店／打鐵／神代／事象兵器的數值與強化 +5</td><td><a class="l" href="equipment.html">全裝備圖鑑</a></td></tr>' +
+    '<tr><td>種族特性</td><td>142 個種族的 fx（魔法花費、成長倍率、吸血…）</td><td><a class="l" href="races.html">種族進化</a></td></tr>' +
+    '</tbody></table>';
+
+  function draw() {
+    var v = q.value.trim().toLowerCase();
+    app.innerHTML = html;
+    if (v) {
+      Array.prototype.forEach.call(app.querySelectorAll('tbody tr'), function (tr) {
+        tr.classList.toggle('hide', tr.textContent.toLowerCase().indexOf(v) < 0);
+      });
+      Array.prototype.forEach.call(app.querySelectorAll('details'), function (d) {
+        d.classList.toggle('hide', d.textContent.toLowerCase().indexOf(v) < 0);
+      });
+    }
+    var rows = Array.prototype.filter.call(app.querySelectorAll('tbody tr'), function (tr) { return !tr.classList.contains('hide'); }).length;
+    document.getElementById('cnt').textContent = (v ? rows + ' 列符合・' : '') + '共 ' + B.traits.length + ' 特質／' + B.flip.length + ' 覺醒／' + B.meanings.length + ' 意義／' + B.beings.length + ' 命名者／' + B.profs.length + ' 熟練度／' + B.runes.length + ' 盧恩';
+  }
+  q.addEventListener('input', draw);
+  draw();
+})();
+</script>
+
+</main>
+</body>
+</html>
