@@ -22,7 +22,7 @@
   .side input:focus{border-color:var(--exp)}
   .side h3{font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin:14px 0 6px;font-weight:600}
   .llist,.rlist{display:flex;flex-direction:column;gap:2px}
-  .llist button,.rlist button{all:unset;cursor:pointer;padding:4px 8px;border-radius:5px;font-size:12.5px;color:#aab3c2;display:flex;justify-content:space-between;gap:6px}
+  .llist button,.rlist button{all:unset;cursor:pointer;padding:4px 8px;border-radius:5px;font-size:12.5px;color:#aab3c2;display:flex;justify-content:space-between;gap:6px;align-items:baseline}
   .llist button:hover,.rlist button:hover{background:#151d28;color:var(--fg)}
   .llist button.on,.rlist button.on{background:#22303f;color:var(--exp)}
   .llist em,.rlist em{font-style:normal;color:var(--muted);font-size:11px}
@@ -48,6 +48,8 @@
   .tag.特殊,.tag.發現{color:#e0b060;border-color:#4a3a1e}
   .foot{margin-top:26px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
   code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:#c9c2b0}
+  #hits .rlist button{display:block;white-space:normal;line-height:1.35}
+  .hk{font-style:normal;color:var(--muted);font-size:10.5px;border:1px solid #3a4756;border-radius:4px;padding:0 4px;margin-right:5px;flex:0 0 auto;white-space:nowrap}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
   .chip{all:unset;cursor:pointer;font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid #3a4756;color:#b9c2d0}
   .chip:hover{border-color:var(--exp);color:var(--exp)}
@@ -77,6 +79,7 @@
     <input id="q" type="search" placeholder="搜尋區域" autocomplete="off">
     <h3>大陸</h3>
     <div class="llist" id="llist"></div>
+    <div id="hits"></div>
     <h3 id="rh">區域</h3>
     <div class="rlist" id="rlist"></div>
   </aside>
@@ -121,9 +124,14 @@
     if (!LANDS[rec.land]) LANDS[rec.land] = [];
     LANDS[rec.land].push(rec);
   });
-  var areaMap = {}, siteMap = {};
+  var areaMap = {}, siteMap = {}, SITE_LIST = [], REGNAME = {};
+  Object.keys(INFO).forEach(function (id) { REGNAME[INFO[id].n] = id; });
   (M.areas || []).forEach(function (a) { areaMap[a.id] = a; });
-  (M.sites || []).forEach(function (s) { siteMap[s.id] = s.n; });
+  (M.sites || []).forEach(function (s) {
+    siteMap[s.id] = s.n;
+    SITE_LIST.push({ id: s.id, n: s.n, r: REGNAME[s.reg] || '', cond: s.cond || '' });
+  });
+  var AREA_LIST = (M.areas || []).map(function (a) { return { id: a.id, n: a.n, r: a.r, d: a.d }; });
 
   var view = document.getElementById('view'), panel = document.getElementById('panel'),
       crumb = document.getElementById('crumb'), legend = document.getElementById('legend'),
@@ -317,6 +325,19 @@
     return out.join('');
   }
 
+  function regionPlaces(id) {
+    var areas = areaList(id).map(function (a) {
+      return '<tr><td class="an">' + esc(a.n) + '</td><td class="ad">D' + a.d + '</td><td class="am">狩獵地區</td><td class="am">—</td></tr>';
+    });
+    var sites = SITE_LIST.filter(function (s) { return s.r === id; }).map(function (s) {
+      return '<tr><td class="an">' + esc(s.n) + '</td><td class="ad">—</td><td class="am">特殊地點</td><td class="am">' + esc(s.cond || '—') + '</td></tr>';
+    });
+    var rows = areas.concat(sites);
+    if (!rows.length) return '';
+    return '<div class="card"><b class="h">這一區的地點（' + rows.length + '）</b>' +
+      '<table><thead><tr><th>名稱</th><th>危險</th><th>種類</th><th>出現條件</th></tr></thead><tbody>' + rows.join('') + '</tbody></table></div>';
+  }
+
   function regionPanel(id) {
     var r = BYID[id], areas = r.areas || [];
     var rows = areas.map(function (a) {
@@ -361,7 +382,7 @@
       var r = BYID[state.region];
       crumb.innerHTML = '<a data-land="1">' + esc(LAND_NAME[r.land]) + '</a> / <b>' + esc(r.n) + '</b>';
       view.innerHTML = regionSvg(state.region);
-      panel.innerHTML = regionPanel(state.region) + findsTable(state.region);
+      panel.innerHTML = regionPanel(state.region) + regionPlaces(state.region) + findsTable(state.region);
       legend.innerHTML = '<span><i style="background:#6fcf7c"></i>D1–2</span><span><i style="background:#d8c05a"></i>D3–4</span>' +
         '<span><i style="background:#e0954a"></i>D5–6</span><span><i style="background:#e0655a"></i>D7+</span>' +
         '<span><i style="background:#f0c75e"></i>城鎮</span><span><i style="background:#7a8899;transform:rotate(45deg)"></i>其他地點</span>';
@@ -414,17 +435,46 @@
   });
 
   var q = document.getElementById('q');
+  var hits = document.getElementById('hits');
+  function renderHits(v) {
+    if (!hits) return;
+    if (!v) { hits.innerHTML = ''; return; }
+    var res = [];
+    LAND_ORDER.forEach(function (L) {
+      (LANDS[L] || []).forEach(function (r) {
+        if (r.n.toLowerCase().indexOf(v) >= 0) res.push({ kind: '區域', id: r.id, n: r.n, extra: LAND_NAME[L] });
+      });
+    });
+    AREA_LIST.forEach(function (a) {
+      if (a.n.toLowerCase().indexOf(v) >= 0) res.push({ kind: '地區', id: a.r, n: a.n, extra: ((BYID[a.r] || {}).n || '') + '・D' + a.d });
+    });
+    SITE_LIST.forEach(function (s) {
+      if (s.n.toLowerCase().indexOf(v) >= 0) res.push({ kind: '地點', id: s.r, n: s.n, extra: ((BYID[s.r] || {}).n || '') + (s.cond ? '・' + s.cond : '') });
+    });
+    hits.innerHTML = '<h3>搜尋結果（' + res.length + '）</h3>' + (res.length
+      ? '<div class="rlist">' + res.slice(0, 30).map(function (x) {
+        return '<button data-go="' + esc(x.id) + '"><span><span class="hk">' + x.kind + '</span>' + esc(x.n) + '</span>' +
+          (x.extra ? '<em style="display:block;margin-left:2px">' + esc(x.extra) + '</em>' : '') + '</button>';
+      }).join('') + '</div>'
+      : '<div class="am" style="padding:2px 6px">沒有符合的區域／地區／地點。</div>');
+    Array.prototype.forEach.call(hits.querySelectorAll('button[data-go]'), function (b) {
+      b.onclick = function () { pickRegion(b.dataset.go); };
+    });
+  }
   q.addEventListener('input', function () {
     var v = q.value.trim().toLowerCase();
     Array.prototype.forEach.call(rlist.children, function (b) {
       if (!b.dataset.id) return;
       b.style.display = (!v || b.textContent.toLowerCase().indexOf(v) >= 0) ? '' : 'none';
     });
+    renderHits(v);
   });
 
   var params = new URLSearchParams(location.search);
   var start = params.get('r') || (location.hash || '').replace('#', '').replace(/^r-/, '');
   var pland = params.get('land');
+  var pq = params.get('q');
+  if (pq) { q.value = pq; renderHits(pq.trim().toLowerCase()); }
   if (start && BYID[start]) { state.land = BYID[start].land; state.region = start; }
   else if (start && areaMap[start] && BYID[areaMap[start].r]) {
     // 也接受狩獵地區的 id（怪物頁的「出沒」連結）
