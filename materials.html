@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Experience is Mine — 重要素材取得表（v1.90）</title>
+<style>
+  :root{
+    --bg:#0d1016; --card:#161b26; --line:#28303f; --fg:#e6e3da; --muted:#8b93a5;
+    --exp:#f0c75e; --hp:#7fbf7f; --b:#e06a5a; --evo:#c9a4ff; --coin:#c08a55;
+    --anc:#b8862f; --leg:#a55a6f; --epi:#7a5aa8; --rar:#4a6fa5; --unc:#3f7f7a; --com:#5f6b7d;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 6px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1000px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  nav a:hover{color:#fff}
+  main{padding:0 20px 70px;max-width:1180px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 280px;min-width:180px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
+    background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  h2.cat{font-size:16px;margin:32px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--exp)}
+  h2.cat span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+  .m{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .m.hide{display:none}
+  .mh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .mh b{font-size:16px}
+  .tag{font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .anc{border-color:var(--anc);color:var(--anc)} .leg{border-color:var(--leg);color:var(--leg)}
+  .epi{border-color:var(--epi);color:var(--epi)} .rar{border-color:var(--rar);color:var(--rar)}
+  .unc{border-color:var(--unc);color:var(--unc)} .com{border-color:var(--com);color:var(--com)}
+  .price{color:var(--coin);font-size:12px}
+  .use{color:var(--hp);font-size:13px;margin:4px 0 8px}
+  .src{font-size:12.5px;color:var(--muted);margin:2px 0}
+  .src b{color:var(--fg);font-weight:600}
+  .src .s{color:#c9c2b0}
+  .note{font-size:12px;color:var(--b);margin-top:6px}
+  .craft{font-size:12.5px;background:#101720;border:1px solid #24303f;border-radius:6px;padding:6px 9px;margin:6px 0}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .empty{color:var(--muted);text-align:center;padding:40px 0}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+
+  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+    background:#0f141d;color:var(--muted);cursor:pointer}
+  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
+  .ctl select{padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px}
+  table.full{font-size:12.5px}
+  table.full td{vertical-align:top;line-height:1.5}
+  table.full td:first-child{min-width:150px}
+  table.full b{font-size:13.5px}
+  table.full i.cat{font-style:normal;font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px;margin-left:6px}
+  table.full .pr{display:block;color:var(--coin);font-size:11px}
+  table.full em{font-style:normal;color:var(--hp);font-size:11.5px}
+  table.full .loc{color:#c9c2b0}
+  table.full .dim{color:var(--muted)}
+  table.full td.xtd{min-width:170px;color:#b8c0cc;font-size:12px}
+  table.full .rar{font-size:10.5px}
+  .r-common{color:#8b93a5}.r-uncommon{color:#5fbf9f}.r-rare{color:#5f9fd8}
+  .r-epic{color:#b58fe0}.r-legend{color:#e08a7a}.r-ancient{color:#e0b05a}.r-divine{color:#f0d97a}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Experience is Mine — 全素材取得表
+    <small>GAME VERSION 1.90</small>
+  </h1>
+  <p class="sub">160 項素材：採集權重、怪物掉落、鍊金／加工配方、用途。採集機率是「該素材在該區採集表中的權重占比」，
+  <b>每次期望</b>以「採集專精（6 體力／3 個 pick）」估算；掉落率是單隻機率。沒有列出的怪物代表不會掉。</p>
+  <nav>
+    <a href="races.html">← 全種族進化樹</a>
+    <a href="skills.html">全技能一覽</a>
+    <a href="mechanics.html">遊戲機制速查</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋素材／地點／掉落／用途（例如 火蜥蜴鱗、山銅、月光草、賢者之石）" autocomplete="off">
+  <select id="sort" title="排序">
+    <option value="grade">依品級</option>
+    <option value="name">依名稱</option>
+    <option value="price">依價格</option>
+  </select>
+  <span class="count" id="cnt"></span>
+</div>
+<div class="bar" id="bar"></div>
+<h2 class="cat" id="all">全素材一覽<span>160 項・採集機率為該區權重占比，≈為每次採集（3 pick）期望值</span></h2>
+<script src="matdata.js"></script>
+<div id="app"></div>
+<h2 class="cat">商店直接買得到<span>不用採集，金幣解決</span></h2>
+<table>
+  <thead><tr><th>道具</th><th>價格</th><th>效果</th><th>哪裡買</th></tr></thead>
+  <tbody>
+    <tr><td>回復藥</td><td>25 金</td><td>回復 50% HP（戰鬥外）</td><td>所有城鎮</td></tr>
+    <tr><td>體力藥</td><td>40 金</td><td>回復 40 體力</td><td>所有城鎮</td></tr>
+    <tr><td>活力藥水</td><td>120 金</td><td>回復 100 體力</td><td>大城鎮（王都、學院、港都…）</td></tr>
+    <tr><td>煙霧彈</td><td>200 金</td><td>戰敗自動逃跑，不扣經驗、不回出生點</td><td>所有賣藥水的城鎮</td></tr>
+    <tr><td>驅魔香／誘魔香</td><td>120 金</td><td>接下來 10 次探索：敵人變少／變多（誘魔香稀有怪 ×2）</td><td>同上</td></tr>
+    <tr><td>矮人烈酒</td><td>180 金</td><td>3 場戰鬥 ATK +20%、DEF −10%</td><td>礦山鎮</td></tr>
+    <tr><td>月光露</td><td>180 金</td><td>3 場戰鬥 INT +15%、SP +15%</td><td>銀湖畔一帶</td></tr>
+    <tr><td>兵糧丸</td><td>180 金</td><td>3 場戰鬥 SPD +15%、HP 上限 +5%</td><td>秋津國</td></tr>
+    <tr><td>精靈的藥草茶</td><td>180 金</td><td>3 場戰鬥每回合回 3% HP</td><td>翠影大森林</td></tr>
+    <tr><td>八意製藥的特效藥</td><td>320 金</td><td>回復一半 HP＋3 場受傷 −10%</td><td>幻想鄉</td></tr>
+  </tbody>
+</table>
+<h2 class="cat">委託・懸賞・基地的素材<span>不想採集時的三條路</span></h2>
+<h3>NPC 委託：交東西換素材</h3>
+<table>
+  <thead><tr><th>委託內容</th><th>素材獎勵</th></tr></thead>
+  <tbody>
+    <tr><td>討伐哥布林戰士 ×4</td><td>鐵礦 ×3</td></tr>
+    <tr><td>在山腳礦道採集 ×4</td><td>鐵礦 ×3</td></tr>
+    <tr><td>討伐山賊頭目 ×1</td><td>銀礦 ×2</td></tr>
+    <tr><td>帶岩石魔像核心 ×1</td><td>秘銀礦 ×1</td></tr>
+    <tr><td>帶魔狼皮 ×1</td><td>極大魔石 ×1 ＋ 秘銀礦 ×1</td></tr>
+    <tr><td>帶高等魔石 ×1　／　帶靈質 ×3</td><td>靈魂碎片 ×1</td></tr>
+    <tr><td>帶毒腺 ×3</td><td>月光草 ×1</td></tr>
+    <tr><td>精靈之泉採集 ×3</td><td>月光草 ×2</td></tr>
+    <tr><td>精靈之泉討伐哥布林戰士 ×5</td><td>精靈木 ×3</td></tr>
+    <tr><td>（後期委託）</td><td>極大魔石 ×3 ＋ 結界碎片 ×1</td></tr>
+  </tbody>
+</table>
+<p class="muted">城鎮委託板（討伐／採集／調查）只給經驗與金幣，<b>不給素材</b>；給素材的是「NPC 個人的 bring 委託」。</p>
+<h3>指名懸賞：打完直接掉素材（可重複接）</h3>
+<table>
+  <thead><tr><th>懸賞</th><th>等級</th><th>素材</th></tr></thead>
+  <tbody>
+    <tr><td>獨眼哥布林王</td><td class="n">1</td><td>鐵礦 ×3</td></tr>
+    <tr><td>腐沼之主</td><td class="n">2</td><td>毒腺 ×3</td></tr>
+    <tr><td>碎岩者</td><td class="n">3</td><td>魔像核心 ×2</td></tr>
+    <tr><td>霧之妖精女王</td><td class="n">3</td><td>月光草 ×4</td></tr>
+    <tr><td>深淵的咆哮者</td><td class="n">4</td><td>魚鱗 ×4</td></tr>
+    <tr><td>黑鋼騎士長</td><td class="n">4</td><td>魔角 ×1</td></tr>
+    <tr><td>雙頭飛龍</td><td class="n">5</td><td>隕星鐵 ×1</td></tr>
+    <tr><td>巨魔王</td><td class="n">5</td><td><b>山銅 ×2</b></td></tr>
+    <tr><td>天空之主</td><td class="n">6</td><td>獅鷲羽 ×3</td></tr>
+  </tbody>
+</table>
+<h3>基地：放著自己長（v1.59）</h3>
+<div class="grid">
+  <div class="card"><b class="h">眷屬舍</b>依眷屬種族每天帶回素材：植物／妖精 → <b>草</b>、不死 → <b>骨</b>、構物／魔族 → <b>小魔石</b>、半人 → <b>銅礦</b>、龍 → 蛋、鳥 → 羽毛、蟲 → 妖精絲。每隻每天 Lv 個，最多存 3 天。</div>
+  <div class="card"><b class="h">樹苗園</b>把小世界樹／世界樹<b>放進樹苗園</b>（只能 1 隻）→ 每次休息在原本判定之外<b>再多判定一次</b>（機率 ×0.5／×1／×1.5），存放上限 +1／+2／+3。<br>世界樹：1/2 世界樹葉、1/3 世界樹枝；小世界樹：1/3 世界樹葉。<br>也能埋<b>轉生之種</b>：3 天後發芽 → 轉生為「栽培人」。</div>
+  <div class="card"><b class="h">世界樹怎麼來</b>眷屬「樹精」→ 樹人(30 勝) → 古樹(60) → 小世界樹(100) → 世界樹(200)，同一隻合計 390 勝；小世界樹／世界樹合計只能 1 隻。<br>替代方案：精靈長老每週換一次（3,000 金 → 葉 ×1 ＋ 枝 ×2）。</div>
+  <div class="card"><b class="h">怎麼開</b>智慧種向開拓地領主申請（3,000 金＋2,000 exp）；魔物在自己的地盤直接蓋（花經驗值）。設施格 3 格起、最多 6 格。</div>
+</div>
+<h3>商店：素材能不能買？</h3>
+<div class="warn">
+  <b>單機版：不能。</b>市集只賣消耗品與裝備，素材<b>只能賣</b>（商人公會會員賣價 ×1.2、砍價技能再 +15%）。<br>
+  <b>多人版：可以。</b>玩家市場（<code>/api/market</code>）能買賣素材，這是唯一「用金幣換素材」的途徑。<br>
+  另外 <b>藥水可以直接買</b>（回復藥 25／體力藥 40／活力藥水 120／煙霧彈 200），所以補給線其實不用自己鍊。
+</div>
+<h2 class="cat">配方速查<span>鍊金工房（王都／學院／森林聚落）・河童工房在妖怪之山玄武之澤</span></h2>
+<table>
+  <thead><tr><th>成品</th><th>材料</th><th>手續費</th><th>前置</th></tr></thead>
+  <tbody>
+    <tr><td>回復藥</td><td>草 ×3</td><td>5 金</td><td>—</td></tr>
+    <tr><td>體力藥</td><td>草 ×2 ＋ 樹液 ×1</td><td>10 金</td><td>—</td></tr>
+    <tr><td>活力藥水</td><td>樹液 ×2 ＋ 月草 ×1</td><td>20 金</td><td>—</td></tr>
+    <tr><td><b>賢者之石</b></td><td>世界樹枝 ×1 ＋ 靈魂碎片 ×1 ＋ 極大魔石 ×1 ＋ 魔物之血 ×1</td><td>1,000 金</td><td>王都圖書館《賢者之石的研究（殘卷）》讀 3 次</td></tr>
+    <tr><td><b>極大賢者之石</b></td><td>賢者之石 ×1 ＋ 世界樹枝 ×2 ＋ 靈魂碎片 ×3 ＋ 魔物之血 ×2</td><td>5,000 金</td><td>技能「偉大創作」</td></tr>
+    <tr><td>轉生之種</td><td>世界樹葉 ×1 ＋ 靈魂碎片 ×1 ＋ 極大魔石 ×1</td><td>300 金</td><td>森林聚落《輪迴之書》讀 3 次</td></tr>
+    <tr><td>無銘之水</td><td>彼岸花 ×6 ＋ 業障碎片 ×1 ＋ 月草 ×3</td><td>5,000 金</td><td>技能「偉大創作」</td></tr>
+    <tr><td>妖鋼</td><td>妖鐵 ×3</td><td>100 金</td><td>河童工房</td></tr>
+    <tr><td>櫻花鐵</td><td>妖鐵 ×2 ＋ 櫻花瓣 ×5</td><td>150 金</td><td>河童工房</td></tr>
+    <tr><td>櫻花寶珠</td><td>櫻花鐵 ×2 ＋ 幽靈殘光 ×1</td><td>300 金</td><td>河童工房</td></tr>
+    <tr><td>神鋼</td><td>妖鋼 ×1 ＋ 秘銀 ×2 ＋ 山銅 ×1</td><td>200 金</td><td>河童工房</td></tr>
+  </tbody>
+</table>
+<div class="warn">
+  <b>四個常見誤會</b><br>
+  1. <b>賢者之石 ≠ 極大賢者之石</b>：前者是魔導人／機鎧種／特性覺醒用，後者是真覺醒與精靈王／魔王用。<br>
+  2. <b>吸收是消耗</b>：魔導人要「五礦各吸收 10 個」，吸完素材就沒了，不能用同一批素材同時滿足持有條件。<br>
+  3. <b>幻想鄉素材買不到</b>：妖鐵系列、結界碎片、幽靈石、天狗羽、幽靈殘光、緋緋色金都被標記為幻想鄉限定，商會訂單與商人不收、也不能買。<br>
+  4. <b>期望值的前提</b>：表上的「每次」是「採集專精（6 體力、抽 3 個）」；沒有專精只有抽 2 個、花 10 體力。<br>
+  冷卻模式（多人）下採集是「掛機制」：每 5 分鐘一份、最多囤 48 份（4 小時），一次收成時全部結算。
+</div>
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>MATERIALS</code> 6980‑7050、10753‑10764、<code>RECIPES</code> 7015‑7021、<code>GATHER</code> 各區權重表、<code>DROPS</code> 各怪物表、<code>GENSO_PROC</code> 10777‑10784、<code>ITEMS2</code> 27230‑27243、<code>SOUL_DROPPERS</code> 4873。<br>
+  採集機率＝該素材在該區採集表中的權重占比；「每次期望」為我依 <code>actGather</code>（5503‑5518）的抽選公式計算，非遊戲畫面顯示值。
+</div>
+<script>
+/* 全素材表 renderer（由 apply_page.js 注入 materials.html） */
+(function () {
+  var D = window.MATDATA || [];
+  var app = document.getElementById('app');
+  var cats = ['全部'].concat(Object.keys(D.reduce(function (o, x) { o[x.c] = 1; return o; }, {})));
+  var RAR = { common: '普通', uncommon: '罕見', rare: '稀有', epic: '史詩', legend: '傳說', ancient: '遠古', divine: '神話' };
+  var CATC = { '藥草': '#4f8a5a', '礦石': '#5f6b7d', '木材': '#8a6a3a', '骨牙': '#9a9a8a', '甲殼': '#7a5a3a', '布料': '#6a5a8a', '絲布': '#8a5a7a', '皮革': '#8a5a4a', '魔石': '#4a6fa5', '金屬': '#7a7a8a', '食材': '#8a7a3a', '特殊': '#7a5aa8' };
+  var state = { cat: '全部', q: '', sort: 'grade' };
+
+  var bar = document.getElementById('bar');
+  cats.forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (c === '全部' ? ' on' : '');
+    b.textContent = c + (c === '全部' ? '（' + D.length + '）' : '（' + D.filter(function (x) { return x.c === c; }).length + '）');
+    b.onclick = function () { state.cat = c; syncChips(); draw(); };
+    bar.appendChild(b);
+  });
+  function syncChips() {
+    Array.prototype.forEach.call(bar.children, function (b) {
+      b.classList.toggle('on', b.textContent.indexOf(state.cat) === 0);
+    });
+  }
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  var sortSel = document.getElementById('sort');
+  sortSel.addEventListener('change', function () { state.sort = sortSel.value; draw(); });
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function gatherCell(m) {
+    if (!m.ga.length) return '<span class="dim">—</span>';
+    return m.ga.slice(0, 2).map(function (g) {
+      return '<span class="loc">' + esc(g.a) + '</span> ' + g.p + '%<em>≈' + g.per + '</em>';
+    }).join('<br>');
+  }
+  function dropCell(m) {
+    if (!m.dr.length) return '<span class="dim">—</span>';
+    return m.dr.slice(0, 3).map(function (d) {
+      return esc(d.n) + ' <em>' + d.p + '%</em>';
+    }).join('<br>');
+  }
+  function otherCell(m) {
+    var out = [];
+    if (m.fr.length) out.push('合成：' + m.fr.map(esc).join('、'));
+    if (m.ui.length) out.push('用於：' + m.ui.map(esc).join('、'));
+    if (m.d) out.push('<span class="dim">' + esc(m.d) + '</span>');
+    return out.length ? out.join('<br>') : '<span class="dim">—</span>';
+  }
+  function draw() {
+    var rows = D.filter(function (m) {
+      if (state.cat !== '全部' && m.c !== state.cat) return false;
+      if (!state.q) return true;
+      var hay = (m.n + m.c + (m.d || '') + ' ' + (m.x || '') + ' ' + m.ga.map(function (g) { return g.a; }).join(' ') + ' ' +
+        m.dr.map(function (d) { return d.n; }).join(' ') + ' ' + m.ui.join(' ') + ' ' + m.fr.join(' ')).toLowerCase();
+      return hay.indexOf(state.q) >= 0;
+    });
+    if (state.sort === 'name') rows.sort(function (a, b) { return a.n.localeCompare(b.n, 'zh-Hant'); });
+    else if (state.sort === 'price') rows.sort(function (a, b) { return (b.p || 0) - (a.p || 0); });
+    else rows.sort(function (a, b) { return (b.g || 0) - (a.g || 0); });
+    var html = '<table class="full"><thead><tr><th>素材</th><th>品級</th><th>採集（機率／每次≈）</th><th>擊殺掉落</th><th>其他取得（兌換／委託／懸賞／基地）</th><th>配方／用途</th></tr></thead><tbody>';
+    rows.forEach(function (m) {
+      var cc = CATC[m.c] || '#666';
+      html += '<tr>' +
+        '<td><b>' + esc(m.n) + '</b><i class="cat" style="border-color:' + cc + ';color:' + cc + '">' + esc(m.c) + '</i>' +
+        (m.p ? '<span class="pr">' + m.p + ' 金</span>' : '') + '</td>' +
+        '<td class="n">' + (m.g || '-') + '<br><span class="rar r-' + (m.r || 'common') + '">' + (RAR[m.r] || '') + '</span></td>' +
+        '<td>' + gatherCell(m) + '</td>' +
+        '<td>' + dropCell(m) + '</td>' +
+        '<td class="xtd">' + (m.x ? esc(m.x) : '<span class="dim">—</span>') + '</td>' +
+        '<td>' + otherCell(m) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    if (!rows.length) html = '<p class="empty">沒有符合的素材。</p>';
+    app.innerHTML = html;
+    document.getElementById('cnt').textContent = rows.length + ' / ' + D.length + ' 項';
+  }
+  draw();
+})();
+</script>
+
+
+
+
+
+</main>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Experience is Mine — 全技能一覽（v1.90）</title>
+<style>
+  :root{--bg:#0d1016;--card:#161b26;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;
+    --exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55;--sp:#6fa8dc}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 6px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1020px;margin:6px 0 0}
+  nav{display:flex;gap:16px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 260px;min-width:170px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
+    background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .ctl select{padding:9px 10px;border-radius:8px;border:1px solid var(--line);
+    background:#0b0f16;color:var(--fg);font-size:13px}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
+    background:#0f141d;color:var(--muted);cursor:pointer}
+  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
+  td.sk{min-width:170px}
+  td.sk b{font-size:13.5px}
+  .tag{font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px;margin-left:5px;color:var(--muted)}
+  .sp{color:var(--sp);font-variant-numeric:tabular-nums}
+  .dim{color:var(--muted)}
+  .hid{color:var(--evo)}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Experience is Mine — 全技能一覽
+    <small>GAME VERSION 1.90</small>
+  </h1>
+  <p class="sub"><b id="total">316</b> 項技能節點：戰技、魔法、被動、眷屬、融合技、流派／NPC 傳授。
+  花費已含 v1.85 平衡倍率（節點 ×1.5）；SP／倍率取自戰鬥技能實作。🔒 = 隱藏（要先達成發現條件）。</p>
+  <nav>
+    <a href="races.html">← 全種族進化樹</a>
+    <a href="materials.html">全素材取得表 →</a>
+    <a href="mechanics.html">遊戲機制速查 →</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋技能／效果（例如 火球、吸魂、必中、爆擊、SP）" autocomplete="off">
+  <select id="type">
+    <option value="all">全部類型</option>
+    <option value="active">只看主動</option>
+    <option value="passive">只看被動</option>
+  </select>
+  <select id="sort">
+    <option value="cost">依花費</option>
+    <option value="name">依名稱</option>
+    <option value="pw">依倍率</option>
+    <option value="sp">依 SP</option>
+  </select>
+  <span class="count" id="cnt"></span>
+</div>
+<div class="bar" id="bar"></div>
+<div id="app"></div>
+<div class="warn">
+  <b>三個讀表重點</b><br>
+  1. <b>花費是「學習一次」的經驗值</b>，不是施放成本；施放成本看 SP 欄（SP 每場戰鬥都會回滿）。<br>
+  2. <b>只有裝進技能槽（5 格）的主動技會在戰鬥中使用</b>；被動不限數量，部分可在狀態頁開關。<br>
+  3. 花費顯示「自動」的是 0 經驗：來自覺醒、稱號、種族天賦，達成條件就自動獲得。
+</div>
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>NODES</code> 各段定義、<code>mk()</code> 技能實作（SK_CFG）、<code>BAL.nodeMul 1.5</code>（24998）。<br>
+  倍率只抓第一個 DAMAGE 動作；多段技能（<code>hits</code>）另外標示。由程式組裝的節點（大罪／美德因子、稱號、眼睛、種族天賦）也已收錄。
+</div>
+<script src="skilldata.js"></script>
+<script>
+(function () {
+  var D = window.SKILLDATA || [];
+  var app = document.getElementById('app');
+  var CATS = ['全部'].concat(Object.keys(D.reduce(function (o, x) { o[x.c] = 1; return o; }, {})));
+  var state = { cat: '全部', q: '', type: 'all', sort: 'cost' };
+  var bar = document.getElementById('bar');
+  CATS.forEach(function (c) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (c === '全部' ? ' on' : '');
+    b.textContent = c + '（' + (c === '全部' ? D.length : D.filter(function (x) { return x.c === c; }).length) + '）';
+    b.onclick = function () { state.cat = c; sync(); draw(); };
+    bar.appendChild(b);
+  });
+  function sync() { Array.prototype.forEach.call(bar.children, function (b) { b.classList.toggle('on', b.textContent.indexOf(state.cat) === 0); }); }
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  document.getElementById('type').addEventListener('change', function (e) { state.type = e.target.value; draw(); });
+  document.getElementById('sort').addEventListener('change', function (e) { state.sort = e.target.value; draw(); });
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function power(m) {
+    if (m.pw == null) return '<span class="dim">—</span>';
+    var st = m.st === 'int' ? 'INT' : m.st === 'atk' ? 'ATK' : (m.st || 'ATK');
+    var t = st + '×' + m.pw + (m.hit > 1 ? ' ×' + m.hit : '');
+    if (m.all) t += '（全體）';
+    if (m.heal) t = '回復 ' + t;
+    return t;
+  }
+  function how(m) {
+    var out = [];
+    if (m.from && m.from.length) out.push('前置：' + m.from.map(esc).join('＋'));
+    if (m.races && m.races.length) out.push('種族限定：' + m.races.map(esc).join('、'));
+    if (m.npc) out.push('NPC：' + esc(m.npc));
+    if (m.aff != null) out.push('好感 ' + m.aff);
+    if (m.auto) out.push('自動獲得');
+    if (m.inn) out.push('天賦');
+    if (m.hid) out.push('<span class="hid">🔒 隱藏</span>');
+    return out.length ? out.join('<br>') : '<span class="dim">—</span>';
+  }
+  function draw() {
+    var rows = D.filter(function (m) {
+      if (state.cat !== '全部' && m.c !== state.cat) return false;
+      if (state.type === 'active' && m.pas) return false;
+      if (state.type === 'passive' && !m.pas) return false;
+      if (!state.q) return true;
+      var hay = (m.n + m.c + (m.sub || '') + (m.d || '') + (m.id || '') + (m.npc || '')).toLowerCase();
+      return hay.indexOf(state.q) >= 0;
+    });
+    if (state.sort === 'name') rows.sort(function (a, b) { return a.n.localeCompare(b.n, 'zh-Hant'); });
+    else if (state.sort === 'pw') rows.sort(function (a, b) { return (b.pw || 0) - (a.pw || 0); });
+    else if (state.sort === 'sp') rows.sort(function (a, b) { return (b.sp || 0) - (a.sp || 0); });
+    else rows.sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); });
+    var html = '<table><thead><tr><th>技能</th><th>分類</th><th>花費 exp</th><th>SP</th><th>倍率</th><th>效果</th><th>取得條件</th></tr></thead><tbody>';
+    rows.forEach(function (m) {
+      html += '<tr><td class="sk"><b>' + esc(m.n) + '</b>' +
+        (m.mag ? '<span class="tag" style="border-color:#4a6fa5;color:#8ab0d8">魔法</span>' : '') +
+        (m.pas ? '' : '<span class="tag" style="border-color:#7a5aa8;color:#c9a4ff">主動</span>') +
+        '<br><span class="dim" style="font-size:11px">' + esc(m.id) + '</span></td>' +
+        '<td>' + esc(m.c) + (m.sub ? '<br><span class="dim">' + esc(m.sub) + '</span>' : '') + '</td>' +
+        '<td class="n">' + (m.cost == null ? '<span class="dim">自動</span>' : m.cost) + '</td>' +
+        '<td class="sp">' + (m.sp == null ? '<span class="dim">—</span>' : m.sp) + '</td>' +
+        '<td>' + power(m) + '</td>' +
+        '<td>' + esc(m.d || '') + '</td>' +
+        '<td>' + how(m) + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    app.innerHTML = rows.length ? html : '<p class="empty">沒有符合的技能。</p>';
+    document.getElementById('cnt').textContent = rows.length + ' / ' + D.length + ' 項';
+    document.getElementById('total').textContent = D.length;
+  }
+  draw();
+})();
+</script>
+
+</main>
+</body>
+</html>

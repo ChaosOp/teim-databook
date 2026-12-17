@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Experience is Mine — 全種族進化樹（v1.90）</title>
+<style>
+  :root{
+    --bg:#0d1016; --bg2:#12161f; --card:#161b26; --line:#28303f; --fg:#e6e3da;
+    --muted:#8b93a5; --exp:#f0c75e; --hp:#7fbf7f; --b:#e06a5a; --evo:#c9a4ff;
+    --t1:#5f6b7d; --t2:#3f7f7a; --t3:#4a6fa5; --t4:#7a5aa8; --t5:#a55a6f; --t6:#b8862f;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    line-height:1.65;font-size:15px}
+  header{padding:28px 20px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 6px;font-size:24px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.32em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1100px}
+  main{padding:0 20px 60px;max-width:1180px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 260px;min-width:180px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
+    background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .ctl .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  .lg{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:3px}
+  h2.fam{font-size:16px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--exp);letter-spacing:.04em}
+  h2.fam span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0}
+  .route{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
+  .route.hide{display:none}
+  .rtitle{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .flow{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+  .step{display:flex;align-items:flex-start;gap:8px;padding:6px 0}
+  .arrow{flex:0 0 auto;width:auto;color:var(--muted);font-size:12px;padding:2px 0 2px 6px;border-left:1px dotted var(--line);margin-left:7px}
+  .node{display:inline-flex;align-items:baseline;gap:6px;padding:3px 10px;border-radius:999px;
+    border:1px solid var(--line);background:#0f141d;font-weight:600;font-size:14px;white-space:nowrap}
+  .node b{font-size:10px;font-weight:700;opacity:.85;background:rgba(255,255,255,.08);border-radius:4px;padding:0 4px}
+  .node.hid{border-style:dashed;border-color:var(--evo)}
+  .node.hid::after{content:"🔒";font-size:11px;margin-left:2px}
+  .t1{border-color:var(--t1)} .t2{border-color:var(--t2)} .t3{border-color:var(--t3)}
+  .t4{border-color:var(--t4)} .t5{border-color:var(--t5)} .t6{border-color:var(--t6)}
+  .note{margin-top:8px;font-size:12.5px;color:var(--muted)}
+  .note b{color:var(--hp);font-weight:600}
+  .br{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px;margin:10px 0}
+  .brc{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--t4);border-radius:8px;padding:9px 11px;font-size:13px}
+  .brc b{display:block;font-size:14px;margin-bottom:2px}
+  .brc i{color:var(--muted);font-style:normal;font-size:12px}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);font-weight:600;white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:16px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  .src{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .src code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  mark{background:var(--exp);color:#12161f;border-radius:3px;padding:0 2px}
+  .empty{color:var(--muted);text-align:center;padding:40px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Experience is Mine — 全種族進化樹
+    <small>GAME VERSION 1.90</small>
+  </h1>
+  <p class="sub">從遊戲原始碼整理：所有種族、階級、進化條件與費用。<b>費用已含 v1.85 平衡倍率</b>（第2階×2、第3階×2.5、第4階×2、第5階×1.5、第6階×1.5）。
+  <b>第 3 階以上一律需要「真名」</b>，表中不重複標示。🔒 = 隱藏進化，達成發現條件後才會出現在成長頁。</p>
+  <p class="sub" style="margin-top:8px"><a href="skills.html" style="color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)">全技能一覽 →</a>　<a href="materials.html" style="color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)">全素材取得表 →</a>　<a href="mechanics.html" style="color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)">遊戲機制速查 →</a></p>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋種族、條件、材料…（例如 真名 / 眷屬 / INT / 賢者之石）" autocomplete="off">
+  <span class="count" id="cnt"></span>
+  <span class="lg">
+    <span><i style="background:var(--t1)"></i>1階</span>
+    <span><i style="background:var(--t2)"></i>2階</span>
+    <span><i style="background:var(--t3)"></i>3階</span>
+    <span><i style="background:var(--t4)"></i>4階</span>
+    <span><i style="background:var(--t5)"></i>5階</span>
+    <span><i style="background:var(--t6)"></i>6階</span>
+  </span>
+</div>
+<div id="app"></div>
+<script>
+/* 資料結構：
+   FAM = [{ name:家族, note:說明, routes:[{ t:標題, steps:[{n:名稱,t:階,c:條件,k:費用,hid:隱藏}], note:備註 }] }]
+   費用字串已含平衡倍率。 */
+const FAM = [];
+FAM.push({ name:'人類系', note:'智慧種・最泛用的起點', routes:[
+  { t:'人類 → 貴族 → 仙人', steps:[
+    {n:'人類',t:1},
+    {n:'上位人類',t:2,c:'累計強化能力值 12 次',k:'1,800'},
+    {n:'貴族人類',t:3,c:'持有 2000 金幣、完成 20 個委託',k:'5,500'},
+    {n:'仙人',t:4,c:'服過 5 顆蓬萊丹藥、熟練度合計 60 級',k:'12,000'} ],
+    note:'<b>貴族</b>：技能花費 −20%、委託 +30%、市集 −10%。<b>仙人</b>：能力值強化 ×1.4、每回合回 3% HP、免疫中毒。' },
+  { t:'人類 → 聖者 → 仙人', steps:[
+    {n:'人類',t:1},
+    {n:'上位人類',t:2,c:'累計強化能力值 12 次',k:'1,800'},
+    {n:'聖者',t:3,c:'學會群體治癒、魔導熟練度 Lv5',k:'5,500'},
+    {n:'仙人',t:4,c:'服過 5 顆蓬萊丹藥、熟練度合計 60 級',k:'12,000'} ],
+    note:'<b>聖者</b>：技能 −20%、魔法再 −20%、戰勝回 10% HP。' },
+]});
+FAM.push({ name:'精靈系', note:'智慧種・魔法特化，第 4 階要「極大賢者之石」', routes:[
+  { t:'精靈 → 元素精靈 → 精靈王', steps:[
+    {n:'精靈',t:1},
+    {n:'高等精靈',t:2,c:'INT 達到 70',k:'2,000'},
+    {n:'元素精靈',t:3,c:'探索熟練度 Lv6',k:'5,750'},
+    {n:'精靈王',t:4,c:'🔒學會「偉大創作」＋極大賢者之石 ×1（進化時用掉）',k:'20,000',hid:1} ],
+    note:'<b>精靈王</b>：魔法 −45%、魔法傷害 +20%、INT ×1.2、探索發現 +30%。極大賢者之石＝賢者之石×1＋世界樹枝×2＋靈魂碎片×3＋魔物之血×2。' },
+  { t:'精靈 → 魔精 → 魔王', steps:[
+    {n:'精靈',t:1},
+    {n:'暗黑精靈',t:2,c:'戰鬥熟練度 Lv4（精靈可從第 1 階直接跳這裡）',k:'2,000'},
+    {n:'魔精',t:3,c:'戰鬥熟練度 Lv6',k:'5,750'},
+    {n:'魔王',t:4,c:'🔒學會「偉大創作」＋極大賢者之石 ×1',k:'20,000',hid:1} ],
+    note:'<b>魔王</b>：解鎖「魔王」技能樹（<b>魔眼</b>＝唯一必中眼睛、暗黑內爆前置）、魔法 −25%、INT ×1.15、戰鬥經驗 +15%。' },
+]});
+FAM.push({ name:'矮人系', note:'智慧種・裝備與採集', routes:[
+  { t:'矮人 → 鍛造大師 → 符文矮人', steps:[
+    {n:'矮人',t:1},
+    {n:'山嶺矮人',t:2,c:'DEF 達到 70',k:'1,900'},
+    {n:'鍛造大師',t:3,c:'採集熟練度 Lv6、持有 3 件以上裝備',k:'5,500'},
+    {n:'符文矮人',t:4,c:'鍛造 20 件稀有以上裝備、DEF 150 以上',k:'12,000'} ],
+    note:'<b>符文矮人</b>：裝備加成 ×1.2、DEF ×1.3。' },
+  { t:'矮人 → 古代矮人（隱藏）→ 符文矮人', steps:[
+    {n:'矮人',t:1},
+    {n:'山嶺矮人',t:2,c:'DEF 達到 70',k:'1,900'},
+    {n:'古代矮人',t:3,c:'🔒擊敗 30 隻岩石魔像（需在礦坑深處感受祖先氣息）',k:'6,500',hid:1},
+    {n:'符文矮人',t:4,c:'鍛造 20 件稀有以上裝備、DEF 150 以上',k:'12,000'} ] },
+]});
+FAM.push({ name:'獸人系', note:'智慧種・近戰與眷屬', routes:[
+  { t:'獸人 → 獸王 → 神獸之裔', steps:[
+    {n:'獸人',t:1},
+    {n:'狂獸人',t:2,c:'戰鬥熟練度 Lv5',k:'1,800'},
+    {n:'獸王',t:3,c:'擁有 3 名眷屬',k:'5,750'},
+    {n:'神獸之裔',t:4,c:'打倒 地獄三頭犬 / 炎狼 / 遠古精靈獸（第二代）各 1 次',k:'12,000'} ],
+    note:'<b>神獸之裔</b>：ATK、SPD ×1.2；HP 低於一半時 ATK 再 +30%。' },
+  { t:'獸人 → 幻獸人（隱藏）→ 神獸之裔', steps:[
+    {n:'獸人',t:1},
+    {n:'狂獸人',t:2,c:'戰鬥熟練度 Lv5',k:'1,800'},
+    {n:'幻獸人',t:3,c:'🔒擊敗 50 隻灰狼、戰鬥熟練度 Lv8',k:'6,500',hid:1},
+    {n:'神獸之裔',t:4,c:'打倒 地獄三頭犬 / 炎狼 / 遠古精靈獸（二代）各 1 次',k:'12,000'} ] },
+]});
+FAM.push({ name:'哥布林 / 豬頭 / 鬼怪', note:'智慧魔物・前期最好懂的一條', routes:[
+  { t:'哥布林 → 哥布林王 → 哥布林皇帝', steps:[
+    {n:'哥布林',t:1},
+    {n:'大哥布林',t:2,c:'累計擊敗 60 隻魔物',k:'1,200'},
+    {n:'哥布林王',t:3,c:'🔒擁有 2 名眷屬（需先學會使役）',k:'4,500',hid:1},
+    {n:'哥布林皇帝',t:4,c:'同時有 8 隻眷屬、打倒 300 隻魔物',k:'12,000'} ] },
+  { t:'哥布林 → 鬼人', steps:[
+    {n:'哥布林',t:1},
+    {n:'大哥布林',t:2,c:'累計擊敗 60 隻魔物',k:'1,200'},
+    {n:'鬼人',t:3,c:'戰鬥熟練度 Lv6、不帶眷屬打贏 30 場',k:'4,500'} ] },
+  { t:'豬頭族 → 豬頭帝', steps:[
+    {n:'豬頭族',t:1},
+    {n:'豬頭騎士',t:2,c:'累計擊敗 80 隻魔物',k:'1,300'},
+    {n:'豬頭將軍',t:3,c:'擁有 3 名眷屬、累計擊敗 200 隻魔物',k:'5,500'},
+    {n:'豬頭帝',t:4,c:'吃過 50 次東西、打倒 200 隻魔物',k:'12,000'} ],
+    note:'<b>豬頭帝</b>：HP ×1.3、打倒敵人回 10% HP、食物效果 +50%。' },
+  { t:'小型鬼怪 → 鬼怪王 →（6 條第 4 階分支）', steps:[
+    {n:'小型鬼怪',t:1},
+    {n:'鬼怪',t:2,c:'持有 800 金幣',k:'1,300'},
+    {n:'鬼怪王',t:3,c:'持有 3000 金幣、累計擊敗 200 隻魔物',k:'5,500'} ],
+    branches:[
+      {n:'鐵之不可殺',c:'🔒真名、DEF 150、30 隻岩石魔像、吃掉 60 份鐵',k:'12,000',hid:1},
+      {n:'萇山虎',c:'🔒跟 20 個不同的人聊過、打倒 20 個獵人',k:'12,000',hid:1},
+      {n:'獬豸（해태）',c:'🔒打倒 50 個惡人/魔族/亡者、聲望 60 以上',k:'12,000',hid:1},
+      {n:'螭（이무기）',c:'🔒打倒 60 隻水棲、8 隻龍',k:'12,000',hid:1},
+      {n:'九尾狐（구미호）',c:'🔒打倒 99 個人形對手、INT 120 以上',k:'12,000',hid:1},
+      {n:'陰間使者（저승사자）',c:'🔒打倒 150 個亡者/幽靈、有真名',k:'12,000',hid:1},
+    ] },
+  { t:'螭 → 龍（용）', steps:[
+    {n:'螭（이무기）',t:4},
+    {n:'龍（용）',t:5,c:'手上有一顆如意珠（進化時用掉）',k:'13,500'} ],
+    note:'<b>龍</b>：全能力 ×1.2（HP ×1.56）、每回合回 4% HP、不被暈眩、金幣 +50%。' },
+]});
+FAM.push({ name:'不死系', note:'魔物・三條分支最後合流成冥王', routes:[
+  { t:'骷髏 → 死亡騎士 → 冥王', steps:[
+    {n:'骷髏',t:1},
+    {n:'骷髏騎士',t:2,c:'戰鬥熟練度 Lv4',k:'1,400'},
+    {n:'死亡騎士',t:3,c:'累計擊敗 300 隻魔物',k:'5,500'},
+    {n:'冥王',t:4,c:'有 3 隻亡者眷屬、打倒 300 個亡者',k:'12,000'} ],
+    note:'<b>冥王</b>：每場戰鬥倒下復活一次（30% HP）、亡者眷屬全能力 +25%。' },
+  { t:'骷髏 → 巫妖 → 冥王', steps:[
+    {n:'骷髏',t:1},
+    {n:'骷髏法師',t:2,c:'魔導熟練度 Lv4',k:'1,400'},
+    {n:'巫妖',t:3,c:'INT 達到 120',k:'6,000'},
+    {n:'冥王',t:4,c:'有 3 隻亡者眷屬、打倒 300 個亡者',k:'12,000'} ] },
+  { t:'骷髏 → 不死之王 → 冥王', steps:[
+    {n:'骷髏',t:1},
+    {n:'骷髏將軍',t:2,c:'擁有 2 名眷屬',k:'1,600'},
+    {n:'不死之王',t:3,c:'擁有 4 名眷屬',k:'6,500'},
+    {n:'冥王',t:4,c:'有 3 隻亡者眷屬、打倒 300 個亡者',k:'12,000'} ] },
+]});
+FAM.push({ name:'史萊姆', note:'魔物・三線合流，終點看圖鑑廣度', routes:[
+  { t:'史萊姆 → 腐蝕之王 → 萬象史萊姆', steps:[
+    {n:'史萊姆',t:1},
+    {n:'毒史萊姆',t:2,c:'擊敗 30 隻毒蜘蛛',k:'1,000'},
+    {n:'腐蝕之王',t:3,c:'擊敗 100 隻毒蜘蛛、累計擊敗 300 隻魔物',k:'5,500'},
+    {n:'萬象史萊姆',t:4,c:'打倒 40 種不同的魔物（20 種時才會出現提示）',k:'12,000'} ] },
+  { t:'史萊姆 → 秘銀史萊姆 → 萬象史萊姆', steps:[
+    {n:'史萊姆',t:1},
+    {n:'金屬史萊姆',t:2,c:'DEF 達到 50',k:'1,000'},
+    {n:'秘銀史萊姆',t:3,c:'DEF 達到 120',k:'5,500'},
+    {n:'萬象史萊姆',t:4,c:'打倒 40 種不同的魔物',k:'12,000'} ],
+    note:'<b>萬象史萊姆</b>：每 10 種魔物全能力 +3%（100 種滿 +30%），主動技「吞噬」。' },
+  { t:'史萊姆 → 擬人史萊姆 → 萬象史萊姆', steps:[
+    {n:'史萊姆',t:1},
+    {n:'魔力史萊姆',t:2,c:'INT 達到 50',k:'1,000'},
+    {n:'擬人史萊姆',t:3,c:'INT 達到 100',k:'5,000'},
+    {n:'萬象史萊姆',t:4,c:'打倒 40 種不同的魔物',k:'12,000'} ],
+    note:'<b>擬人史萊姆是唯一能進城的分支</b>（變成智慧魔物，學通用語＋人形化即可）。' },
+]});
+FAM.push({ name:'蜥蜴人 / 龍系', note:'龍系可吃礦石換經驗（銅2／鐵3／銀5／秘銀10／山銅20）', routes:[
+  { t:'蜥蜴人 → 真龍人 → 鐵龍', steps:[
+    {n:'蜥蜴人',t:1},
+    {n:'龍人',t:2,c:'DEF 達到 60',k:'1,400'},
+    {n:'真龍人',t:3,c:'擊敗 20 隻火蜥蜴、戰鬥熟練度 Lv6',k:'5,750'},
+    {n:'鐵龍',t:4,c:'🔒真名、DEF 180、30 隻魔像、鐵之龍好感信任、吃掉 60 份鐵',k:'12,000',hid:1} ] },
+  { t:'小蜥蜴 → 亞龍 → 鐵龍', steps:[
+    {n:'小蜥蜴',t:1},
+    {n:'大蜥蜴',t:2,c:'累計擊敗 80 隻魔物',k:'1,000'},
+    {n:'亞龍',t:3,c:'HP 達到 800、戰鬥熟練度 Lv6',k:'6,500'},
+    {n:'鐵龍',t:4,c:'🔒真名、DEF 180、吃鐵等條件（同上）',k:'12,000',hid:1} ],
+    note:'<b>鐵龍</b>：DEF ×1.35、能力值花費 −15%、戰技 −20%、戰勝回 15% HP。' },
+]});
+FAM.push({ name:'天翼種', note:'智慧種・聖屬性與飛行', routes:[
+  { t:'天翼種 → 熾天翼 → 機鎧種', steps:[
+    {n:'天翼種',t:1},
+    {n:'上位天翼',t:2,c:'學會治癒術、魔導熟練度 Lv3',k:'2,000'},
+    {n:'熾天翼',t:3,c:'學會聖光、聲望 30 以上',k:'6,250'},
+    {n:'機鎧種',t:4,c:'賢者之石 ×1＋INT 150 以上',k:'10,000'} ],
+    note:'<b>機鎧種</b>：DEF ×1.25、INT ×1.25、魔法與戰技 −20%；也能走真覺醒。' },
+  { t:'天翼種 → 墮天翼（隱藏）→ 機鎧種', steps:[
+    {n:'天翼種',t:1},
+    {n:'上位天翼',t:2,c:'學會治癒術、魔導熟練度 Lv3',k:'2,000'},
+    {n:'墮天翼',t:3,c:'🔒聲望 −50 以下、戰鬥熟練度 Lv6（−30 時翅膀沾上污穢）',k:'6,250',hid:1},
+    {n:'機鎧種',t:4,c:'賢者之石 ×1＋INT 150',k:'10,000'} ] },
+]});
+FAM.push({ name:'魔族', note:'智慧魔物・魔法型，怕聖光', routes:[
+  { t:'下級魔族 → 上級魔族 → 魔界大公', steps:[
+    {n:'下級魔族',t:1},
+    {n:'中級魔族',t:2,c:'INT 達到 70',k:'1,800'},
+    {n:'上級魔族',t:3,c:'INT 達到 130、魔導熟練度 Lv6',k:'6,000'},
+    {n:'魔界大公',t:4,c:'聲望 −60 以下、打倒 100 個人形對手',k:'12,000'} ],
+    note:'<b>魔界大公</b>：ATK、INT ×1.2；敵人每回合被魔氣侵蝕 3% 最大 HP。' },
+  { t:'下級魔族 → 魔將（隱藏）→ 魔界大公', steps:[
+    {n:'下級魔族',t:1},
+    {n:'中級魔族',t:2,c:'INT 達到 70',k:'1,800'},
+    {n:'魔將',t:3,c:'🔒擊敗 10 隻魔族騎士',k:'6,500',hid:1},
+    {n:'魔界大公',t:4,c:'聲望 −60 以下、100 個人形對手',k:'12,000'} ] },
+]});
+FAM.push({ name:'吸血鬼', note:'唯一能走到第 6 階的線', routes:[
+  { t:'下級吸血鬼 → 伯爵級 → 中位使徒 → 上位使徒 → 真祖', steps:[
+    {n:'下級吸血鬼',t:1},
+    {n:'子爵級吸血鬼',t:2,c:'擊敗 20 個人類的敵人',k:'1,600'},
+    {n:'伯爵級吸血鬼',t:3,c:'擊敗 60 個人類、魔導熟練度 Lv5',k:'6,000'},
+    {n:'中位使徒',t:4,c:'🔒真祖好感「熟識」＋擊敗 80 個人類',k:'7,000',hid:1},
+    {n:'上位使徒',t:5,c:'真祖好感「信任」＋120 個人類＋魔導 Lv7',k:'7,500'},
+    {n:'真祖',t:6,c:'真名＋擊敗 200 個人類＋真祖好感「摯友」',k:'12,000'} ],
+    note:'<b>真祖</b>：行動後回 ATK 40% HP、魔法 −35%、免疫中毒、<b>克服聖光</b>（可學聖屬性）。整條線都「怕聖光」直到真祖。' },
+]});
+FAM.push({ name:'狼 / 蟲 / 魚', note:'魔物・單線或任務轉生', routes:[
+  { t:'野狼 → 星狼 → 魔狼芬里爾', steps:[
+    {n:'野狼',t:1},
+    {n:'疾風狼',t:2,c:'SPD 達到 160',k:'1,200'},
+    {n:'星狼',t:3,c:'擁有 2 名狼類眷屬',k:'5,500'},
+    {n:'魔狼芬里爾',t:4,c:'打倒 3 隻龍、SPD 250 以上',k:'12,000'} ],
+    note:'<b>芬里爾</b>：SPD ×1.3、攻擊時 25% 機率再咬一口。' },
+  { t:'幼蟲 → 白蟻王', steps:[
+    {n:'幼蟲',t:1},
+    {n:'兵蟻',t:2,c:'擁有 1 名眷屬、累計擊敗 60 隻魔物',k:'1,100'},
+    {n:'白蟻王',t:3,c:'擁有 5 名眷屬',k:'5,500'} ] },
+  { t:'小魚 → 努西 → 湖之主（任務轉生限定）', steps:[
+    {n:'小魚',t:1},
+    {n:'努西',t:2,c:'累計擊敗 100 隻魔物、HP 450',k:'1,300'},
+    {n:'湖之主',t:3,c:'累計擊敗 300 隻、HP 1100',k:'5,750'} ],
+    note:'小魚已從開局名單移除，只能靠老漁夫的<b>任務轉生</b>取得。' },
+]});
+FAM.push({ name:'妖怪系', note:'智慧魔物・第 3 階由「聲望」決定神／妖', routes:[
+  { t:'小型妖怪 → 妖怪 →（12 種妖異）→ 大妖怪', steps:[
+    {n:'小型妖怪',t:1},
+    {n:'妖怪',t:2,c:'探索熟練度 Lv4',k:'1,500'} ],
+    branches:[
+      {n:'現人神（神）',c:'真名＋聲望 ≥ +10、INT 100',k:'5,750'},
+      {n:'厄神（神）',c:'真名＋聲望 ≥ +10、DEF 80',k:'5,750'},
+      {n:'豐穰神（神）',c:'真名＋聲望 ≥ +10、採集 Lv5',k:'5,750'},
+      {n:'祟神（神）',c:'真名＋聲望 ≥ +10、戰鬥 Lv6',k:'5,750'},
+      {n:'隙間妖怪（妖）',c:'真名＋聲望 ≤ −10、INT 110、探索 Lv6',k:'6,000'},
+      {n:'覺妖怪（妖）',c:'真名＋聲望 ≤ −10、INT 90',k:'5,750'},
+      {n:'正體不明（妖）',c:'真名＋聲望 ≤ −10、累計擊敗 300 隻',k:'5,750'},
+      {n:'九尾狐（妖）',c:'真名＋聲望 ≤ −10、INT 100',k:'5,750'},
+      {n:'鴉天狗（妖）',c:'真名＋聲望 ≤ −10、SPD 170',k:'5,750'},
+      {n:'半人半靈（不分）',c:'真名＋戰鬥熟練度 Lv6',k:'5,750'},
+      {n:'亡靈（不分）',c:'真名＋擊敗 50 隻怨靈',k:'5,750'},
+      {n:'付喪神（不分）',c:'真名＋持有 4 件以上裝備',k:'5,750'},
+    ] },
+  { t:'妖異 → 大妖怪（疊加，不換種族）', steps:[
+    {n:'任一妖異',t:3},
+    {n:'大妖怪',t:4,c:'真名＋3 位幻想鄉居民好感「摯友」(85)',k:'12,000'} ],
+    note:'<b>大妖怪</b>：全能力 ×1.25、原特性保留，附贈「百鬼夜行」（全體 1.2 倍、30% 恐懼）。' },
+]});
+FAM.push({ name:'荷姆克魯斯（人造生命）', note:'智慧魔物 → 第 2 階起變智慧種', routes:[
+  { t:'荷姆克魯斯 → 擬造體 → 完美造物', steps:[
+    {n:'荷姆克魯斯',t:1},
+    {n:'擬造體',t:2,c:'累計強化能力值 20 次',k:'1,600'},
+    {n:'完美造物',t:3,c:'累計強化能力值 50 次',k:'6,500'} ],
+    note:'<b>完美造物是終點</b>（只能再真覺醒）。HP 強化倍率從 ×0.5 變 ×1.7，之前買的 HP 會整批補回來。' },
+  { t:'荷姆克魯斯 → 擬造體 → 半人半偶 → 魔導人（法師線）', steps:[
+    {n:'荷姆克魯斯',t:1},
+    {n:'擬造體',t:2,c:'累計強化能力值 20 次',k:'1,600'},
+    {n:'半人半偶',t:3,c:'🔒有真名＋累計強化 35 次',k:'6,500',hid:1},
+    {n:'魔導人',t:4,c:'五礦各吸收 10 個＋賢者之石 ×1＋SP 400',k:'12,000'} ],
+    note:'<b>魔導人</b>：全部能力強化 ×1.8、SP +30%、魔法/戰技 −20%，解鎖「質變化」（右手攻擊／身體防禦各一格，吸收越多越強）。' },
+]});
+</script>
+<h2 class="fam">全域追加層<span>幾乎所有第 3 階以上種族都能接，不換種族</span></h2>
+<div class="warn">
+  <b>大罪 ×7 ／ 美德 ×7（只能選 1 個，互斥）</b>：覺醒後在技能樹學「因子」（3,000 exp）→ 用同樣行為把「權能熟練」累積到 250 → 出現魔人／聖人（<b>6,000 exp</b>）。效果＝基礎能力 ×1.2、權能 ×1.5、<b>原種族特性全部保留</b>。<br>
+  <b>真覺醒（稱號）</b>：不換種族，可與大罪／美德並存，<b>60,000 exp</b>。智慧種＝勇者／惡人；魔物＝守護者／災厄。
+</div>
+<table>
+  <thead><tr><th>項目</th><th>怎麼累積 / 條件</th><th>效果（權能）</th><th>代價</th></tr></thead>
+  <tbody>
+    <tr><td><b>暴食</b></td><td>吃東西、打倒敵人</td><td>打倒敵人回 8% HP、食物 +50%</td><td>吃飽維持場數 −2</td></tr>
+    <tr><td><b>強欲</b></td><td>身上帶大量金幣／經驗</td><td>戰鬥經驗、金幣 +20%、多掉素材 +20%</td><td>商店 +15%</td></tr>
+    <tr><td><b>憤怒</b></td><td>HP &lt; 30% 時打贏</td><td>開戰 HP 越低 ATK 越高（最高 +40%）</td><td>DEF −10%</td></tr>
+    <tr><td><b>怠惰</b></td><td>休息、派眷屬、隨手煮</td><td>派遣 ×1.5、休息後第一場全能力 +15%</td><td>體力上限 −15%</td></tr>
+    <tr><td><b>色慾</b></td><td>和眷屬並肩作戰、收服眷屬</td><td>眷屬全能力 +20%</td><td>自己 DEF −8%</td></tr>
+    <tr><td><b>嫉妒</b></td><td>輸給比自己強的對手</td><td>對更強的敵人傷害 +25%</td><td>打弱者經驗 −15%</td></tr>
+    <tr><td><b>傲慢</b></td><td>不帶眷屬打贏（尤其首領）</td><td>獨自戰鬥全能力 +15%</td><td>帶眷屬時眷屬 −20%</td></tr>
+    <tr><td><b>謙遜</b></td><td>帶兩隻以上眷屬打贏</td><td>眷屬全能力 +15%</td><td>自己 ATK、INT −8%</td></tr>
+    <tr><td><b>慈愛</b></td><td>完成 NPC 委託、聊天</td><td>受到回復 +30%、眷屬 HP +20%</td><td>爆擊傷害 −20%</td></tr>
+    <tr><td><b>忍耐</b></td><td>打贏時受傷 &gt; 最大 HP 60%</td><td>DEF +15%、受到傷害 −10%</td><td>ATK −10%</td></tr>
+    <tr><td><b>勤勉</b></td><td>公會委託、採集、訓練</td><td>熟練度成長 +30%、體力上限 +10%</td><td>派遣 −30%</td></tr>
+    <tr><td><b>節制</b></td><td>帶食物但沒吃飽就打贏</td><td>沒吃飽時全能力 +10%、技能 SP −15%</td><td>食物效果 −50%</td></tr>
+    <tr><td><b>慷慨</b></td><td>商店、酒館花錢</td><td>委託報酬 +25%、商店 −10%</td><td>戰鬥金幣 −20%</td></tr>
+    <tr><td><b>貞潔</b></td><td>不換眷屬、固定陣容打贏</td><td>出戰眷屬受傷 −20%</td><td>收服率 −50%</td></tr>
+    <tr><td><b>勇者</b>（稱號）</td><td>勇者之格（聲望 +300）、真名、擊殺魔物 10,000、極大賢者之石、九淵 20 層或星階 30 層</td><td>全能力 ×1.1、聖魔法 −30%、戰勝回 8% HP、HP+250 ATK+25 SPD+30 INT+25</td><td>60,000 exp</td></tr>
+    <tr><td><b>惡人</b>（稱號）</td><td>惡人之名（聲望 −300）、真名、擊殺人類 10,000、極大賢者之石、殺遠古精靈獸或重創雷歐納德</td><td>ATK ×1.18、SPD ×1.08、戰鬥經驗 +25%、ATK+35 爆擊+3%</td><td>60,000 exp</td></tr>
+    <tr><td><b>守護者</b>（魔物）</td><td>會通用語的人形魔物、勇者之格、真名、擊殺 10,000、極大賢者之石、強敵</td><td>同勇者</td><td>60,000 exp</td></tr>
+    <tr><td><b>災厄</b>（魔物）</td><td>不祥之兆（擊殺人類 300）或惡人之名、真名、擊殺人類 10,000、極大賢者之石、強敵</td><td>同惡人</td><td>60,000 exp</td></tr>
+  </tbody>
+</table>
+<h2 class="fam">轉生限定<span>創角不能選</span></h2>
+<div class="br">
+  <div class="brc" style="border-left-color:var(--t1)"><b>啵啵怪（1 階）</b><i>全能力 ×1.7、被動「滾來滾去」約 50% 閃避；<b>不能進化</b>。</i></div>
+  <div class="brc" style="border-left-color:var(--t4)"><b>蟲之女王（4 階）</b><i>眷屬上限 +7、眷屬全能力 +25%、戰勝回 10% HP。</i></div>
+  <div class="brc" style="border-left-color:var(--t1)"><b>小魚（1 階）</b><i>已從開局名單移除，靠老漁夫的任務轉生取得（→ 努西 → 湖之主）。</i></div>
+</div>
+<h2 class="fam">五個容易踩的雷<span>看樹之前先讀這個</span></h2>
+<div class="warn">
+  <b>1. 第 3 階以上一律需要「真名」</b>：門檻是「累計花費經驗 150,000」，之後自己取名 60,000 或找高位存在 50,000。<br>
+  <b>2. 聲望是妖怪系的分岔鍵</b>：+10 以上只看到神系、−10 以下只看到妖系，卡在中間只剩「不分」三種。<br>
+  <b>3. 隱藏進化要先被「發現」</b>：達成條件時日誌會跳「你察覺到了新的可能性」，否則成長頁根本不會出現那張卡。<br>
+  <b>4. 魔物／智慧魔物不能自由進城</b>：要學「通用語」（人形）或「通用語＋人形化」（非人形）。<br>
+  <b>5. 費用會隨階級放大</b>：第 2 階 ×2、第 3 階 ×2.5、第 4 階 ×2，所以 2,200 的第 3 階進化實際要 5,500。
+</div>
+<div class="src">
+  資料來源：The Experience is Mine <b>v1.90</b> 單檔原始碼 — <code>RACES</code>（4191‑4360、7473‑7509、8405‑8443）、<code>E4</code>（18671‑18719）、<code>E5</code>（18877‑18904）、KR 系（18536‑18572）、妖異（4306‑4351）、大妖怪（18907‑18914）、大罪／美德（17744‑17757、18167‑18181）、真覺醒（8929‑8945、12660‑12685）、平衡倍率（24984、24999）、第 3 階需真名（25004‑25009）。<br>
+  費用為原始碼值 × 平衡倍率後的計算結果，非遊戲畫面顯示值；實際條件文字以遊戲內「成長」頁為準。
+</div>
+<script>
+(function () {
+  var app = document.getElementById('app');
+  function el(tag, cls, html) { var d = document.createElement(tag); if (cls) d.className = cls; if (html != null) d.innerHTML = html; return d; }
+
+  FAM.forEach(function (f) {
+    var h = el('h2', 'fam', f.name + (f.note ? ' <span>' + f.note + '</span>' : ''));
+    app.appendChild(h);
+    var box = el('div');
+    app.appendChild(box);
+    f.routes.forEach(function (r) {
+      var card = el('div', 'route');
+      var text = f.name + ' ' + r.t + ' ' + r.steps.map(function (s) { return (s.n || '') + ' ' + (s.c || ''); }).join(' ') + ' ' +
+        (r.branches || []).map(function (b) { return b.n + ' ' + b.c; }).join(' ') + ' ' + (r.note || '');
+      card.dataset.text = text.toLowerCase().replace(/<[^>]*>/g, '');
+      card.appendChild(el('div', 'rtitle', r.t));
+      var flow = el('div', 'flow');
+      r.steps.forEach(function (s, i) {
+        if (i > 0) {
+          var a = el('div', 'arrow');
+          a.textContent = '↳ ' + (s.c || '') + (s.k ? '　·　' + s.k + ' exp' : '');
+          flow.appendChild(a);
+        }
+        var n = el('div', 'node t' + s.t + (s.hid ? ' hid' : ''));
+        n.innerHTML = s.n + '<b>' + s.t + '階</b>';
+        flow.appendChild(n);
+      });
+      card.appendChild(flow);
+      if (r.branches) {
+        var g = el('div', 'br');
+        r.branches.forEach(function (b) {
+          var c = el('div', 'brc');
+          c.style.borderLeftColor = 'var(--t' + (b.t || 4) + ')';
+          c.innerHTML = '<b>' + b.n + '</b><i>' + b.c + '　→ ' + b.k + ' exp</i>';
+          g.appendChild(c);
+        });
+        card.appendChild(g);
+      }
+      if (r.note) card.appendChild(el('div', 'note', r.note));
+      box.appendChild(card);
+    });
+  });
+
+  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
+  function apply() {
+    var v = q.value.trim().toLowerCase(), shown = 0, total = 0;
+    var cards = app.querySelectorAll('.route');
+    for (var i = 0; i < cards.length; i++) {
+      total++;
+      var hit = !v || cards[i].dataset.text.indexOf(v) >= 0 || cards[i].textContent.toLowerCase().indexOf(v) >= 0;
+      cards[i].classList.toggle('hide', !hit);
+      if (hit) shown++;
+    }
+    var hs = app.querySelectorAll('h2.fam');
+    for (var j = 0; j < hs.length; j++) {
+      var box = hs[j].nextElementSibling;
+      var any = box && box.querySelector ? box.querySelector('.route:not(.hide)') : null;
+      hs[j].style.display = (!v || any) ? '' : 'none';
+    }
+    cnt.textContent = v ? shown + ' / ' + total + ' 條路線' : total + ' 條路線';
+    var old = app.querySelector('.empty'); if (old) old.remove();
+    if (v && !shown) app.appendChild(el('div', 'empty', '找不到「' + q.value + '」，換個關鍵字（例如：真名、眷屬、INT、賢者之石）。'));
+  }
+  q.addEventListener('input', apply);
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) q.value = pre;
+  apply();
+})();
+</script>
+
+
+
+
+
+
+</main>
+</body>
+</html>

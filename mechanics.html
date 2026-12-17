@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Experience is Mine — 遊戲機制速查（v1.90）</title>
+<style>
+  :root{
+    --bg:#0d1016; --card:#161b26; --line:#28303f; --fg:#e6e3da; --muted:#8b93a5;
+    --exp:#f0c75e; --hp:#7fbf7f; --b:#e06a5a; --evo:#c9a4ff; --coin:#c08a55; --d:#4a6fa5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 6px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1020px;margin:6px 0 0}
+  nav{display:flex;gap:16px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  nav a:hover{color:#fff}
+  main{padding:0 20px 70px;max-width:1180px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 280px;min-width:180px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
+    background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  h2.sec{font-size:17px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--exp)}
+  h2.sec span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  h3{font-size:14px;color:var(--evo);margin:20px 0 6px;font-weight:600}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap;font-weight:600}
+  tr:nth-child(even) td{background:#0f141d}
+  tr.hide{display:none}
+  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
+  td.k{white-space:nowrap;font-weight:600}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  .formula{background:#101720;border:1px solid #24303f;border-radius:8px;padding:10px 12px;margin:10px 0;
+    font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;color:#c9c2b0;overflow-x:auto;white-space:pre}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:10px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
+  .card.hide{display:none}
+  .card b{color:var(--fg)}
+  .card .h{font-size:15px;color:var(--exp);margin-bottom:4px;display:block}
+  .muted{color:var(--muted)}
+  .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Experience is Mine — 遊戲機制速查
+    <small>GAME VERSION 1.90</small>
+  </h1>
+  <p class="sub">探索開圖機率、行動成本、經驗與熟練度、聲望、戰鬥規則、時間流速。數字全部從原始碼抽出；機率是最終乘算前的<b>基礎值</b>，實際會再乘上發現率加成。</p>
+  <nav>
+    <a href="races.html">← 全種族進化樹</a>
+    <a href="skills.html">全技能一覽</a>
+    <a href="materials.html">全素材取得表 →</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋機制（例如 探索 / 疲勞 / 熟練度 / 聲望 / 冷卻）" autocomplete="off">
+  <span class="count" id="cnt"></span>
+</div>
+<h2 class="sec">A. 探索與開圖<span>一次探索只會產生一個結果（第一個命中就 return）</span></h2>
+<h3>判定順序</h3>
+<table>
+  <thead><tr><th>#</th><th>判定</th><th>基礎機率</th><th>說明</th></tr></thead>
+  <tbody>
+    <tr><td class="n">1</td><td class="k">地區特殊發現（<code>finds</code>）</td><td class="n">2% ～ 30%</td><td>每個地區自帶的隱藏事件，解鎖新地點／新區域。清單見下方。已觸發過就不會再抽。</td></tr>
+    <tr><td class="n">2</td><td class="k">地底岔路（<code>links</code>）</td><td class="n">30%</td><td>只在有 <code>links</code> 的洞室（巢穴系列）生效，通往相鄰的未探索洞室。</td></tr>
+    <tr><td class="n">3</td><td class="k">同區域的下一個地區</td><td class="n">25%</td><td>照各地區的階梯往後推一格；<code>noChain</code> 的地區不適用。</td></tr>
+    <tr><td class="n">4</td><td class="k">相鄰的新區域</td><td class="n">10%</td><td>世界地圖上的鄰接區域（九淵的下一層不算，要打贏階層主）。</td></tr>
+    <tr><td class="n">5</td><td class="k">NPC／隨機事件</td><td class="n">14%</td><td>其中 <b>40%</b> 是流浪 NPC，其餘是地區事件（同一天同一事件不重複）。</td></tr>
+    <tr><td class="n">6</td><td class="k">遇敵</td><td class="n">50%（魔物 70%）</td><td>會被驅魔香（×0.4）／誘魔香（×1.6）改變。</td></tr>
+    <tr><td class="n">7</td><td class="k">什麼都沒有</td><td class="n">剩下的</td><td>獲得 <code>2～5 × 危險度</code> 經驗值。</td></tr>
+  </tbody>
+</table>
+<div class="formula">發現率加成 findMul =
+  (1 + 探索熟練度 × 4%)
+  × 探索直覺（技能，1.5）
+  × 強運（特徵，1.2）
+  × 路痴（特徵，0.7）
+  × 種族 findMul（隙間妖怪 / 精靈王 1.3）
+  × 洞察 n_insight（1.2）</div>
+<h3>加成疊起來有多扯</h3>
+<table>
+  <thead><tr><th>狀態</th><th>findMul</th><th>25% 的「下一個地區」實際</th><th>10% 的「新區域」實際</th></tr></thead>
+  <tbody>
+    <tr><td>剛開局</td><td class="n">×1.00</td><td class="n">25%</td><td class="n">10%</td></tr>
+    <tr><td>探索 Lv5（+20%）</td><td class="n">×1.20</td><td class="n">30%</td><td class="n">12%</td></tr>
+    <tr><td>Lv5 ＋ 探索直覺</td><td class="n">×1.80</td><td class="n">45%</td><td class="n">18%</td></tr>
+    <tr><td>Lv10 ＋ 直覺 ＋ 強運 ＋ 洞察</td><td class="n">×3.02</td><td class="n">76%</td><td class="n">30%</td></tr>
+    <tr><td>全滿（含種族 1.3）</td><td class="n">×3.93</td><td class="n"><b>98%</b></td><td class="n">39%</td></tr>
+  </tbody>
+</table>
+<div class="warn">
+  <b>結論：想開圖就先把探索熟練度練到 Lv5、學「探索直覺」</b>（探索 Lv5 只需 500 次探索的熟練點，比戰鬥 Lv5 的 3,000 勝便宜太多）。
+  路痴（−30%）會直接拖慢開圖，這也是為什麼它是最該「特性覺醒」或乾脆別選的負面天賦。
+</div>
+<h3>25 個特殊發現（地區限定）</h3>
+<table>
+  <thead><tr><th>地區</th><th>機率</th><th>會發生什麼</th></tr></thead>
+  <tbody id="findrows"></tbody>
+</table>
+<h2 class="sec">B. 26 個區域的地區階梯<span>「探索到新地圖」就是照這個順序往後推</span></h2>
+<p class="muted">同區域推進的規則只有一條：<b>只看「解鎖了但還沒去過的下一格」</b>，25% × findMul。危險度越後面越高，跳區通常要靠「相鄰新區域」那 10%。</p>
+<div class="grid" id="ladder"></div>
+<div class="warn">
+  <b>三個例外</b>：① 巢穴類地區（<code>under</code>）走的是「岔路 30%」而不是階梯；② 標了 <code>noChain</code> 的地區不會往後推；③ 九淵／星階要打贏每 5 層的階層主才會開下一層，探索找不到。
+</div>
+<h2 class="sec">C. 行動成本<span>同一件事在兩種模式下成本完全不同</span></h2>
+<table>
+  <thead><tr><th>行動</th><th>體力模式（單機）</th><th>冷卻模式（多人／登入後）</th><th>備註</th></tr></thead>
+  <tbody>
+    <tr><td class="k">狩獵</td><td class="n">10</td><td class="n">30 秒</td><td>經驗效率最高，直接打一場</td></tr>
+    <tr><td class="k">探索</td><td class="n">15（健行 10）</td><td class="n">30 秒</td><td>50% 遇敵；開圖唯一手段</td></tr>
+    <tr><td class="k">採集</td><td class="n">10（採集專精 6）</td><td class="n">5 分鐘／份（專精 4 分）</td><td>冷卻模式上限 48 份＝4 小時，停下來才一次結算</td></tr>
+    <tr><td class="k">修練</td><td class="n">10</td><td class="n">1／2／4／8 小時</td><td>冷卻模式中途停＝白練</td></tr>
+    <tr><td class="k">休息</td><td class="n">0（回滿 HP／體力）</td><td class="n">野外 1,800 秒／旅店 1,200 秒</td><td>體力模式＝換日；冷卻模式＝按了開始回血</td></tr>
+    <tr><td class="k">走路（相鄰區域）</td><td class="n">50（健行 25）</td><td class="n">180 秒（難走 300）</td><td>馬車 90 秒、傳送 10 秒</td></tr>
+    <tr><td class="k">航海（港都↔東之海岸）</td><td class="n">10 ＋ 600 金</td><td class="n">300 秒 ＋ 600 金</td><td>去幻想鄉的必經路線</td></tr>
+    <tr><td class="k">深淵／星階開一扇門</td><td class="n">8</td><td class="n">60 秒／層</td><td>戰鬥門 45%、寶箱 15%、陷阱 15%、事件 15%、休息 10%</td></tr>
+  </tbody>
+</table>
+<h2 class="sec">D. 經驗值來源<span>所有成長都花經驗值，金幣只用在市集</span></h2>
+<table>
+  <thead><tr><th>來源</th><th>公式</th><th>備註</th></tr></thead>
+  <tbody>
+    <tr><td class="k">戰鬥</td><td>打倒的每隻怪 exp 加總 ×（1＋戰鬥熟練×3%）× 狩獵補正 × 種族倍率 × 經驗倍率</td><td>狩獵補正：非智慧種 ×1.3；經驗倍率：讀書／守矢奇蹟／黑名真名</td></tr>
+    <tr><td class="k">委託（討伐）</td><td>擊殺數 3～6 × 該怪 exp × 1.6 ＋ 10</td><td>等於同一批怪再領 1.6 倍</td></tr>
+    <tr><td class="k">委託（採集／調查）</td><td>2～4 × 6 × 危險度 ＋ 8　／　2～3 × 15 × 危險度 ＋ 15</td><td>低危險度時效率很差</td></tr>
+    <tr><td class="k">探索（沒遇敵）</td><td>2～5 × 危險度</td><td>順便推進度</td></tr>
+    <tr><td class="k">採集</td><td>1～3 × 危險度</td><td>主要是為了素材</td></tr>
+    <tr><td class="k">修練</td><td>（3～6 ＋ 天數 ÷ 5）×（冥想 ×2）</td><td>越晚開始越肥，單機休息刷天數很有效</td></tr>
+    <tr><td class="k">眷屬派遣</td><td>地區平均 exp × 3 × 強度 ×（1＋統率×5%）</td><td>冷卻模式 1 小時一趟，最多囤 4 趟</td></tr>
+    <tr><td class="k">深淵／星階</td><td>石碑：樓層 × 8 ＋ 20；九淵 50 層通關 1,500</td><td>還有轉生之種、遺物碎片</td></tr>
+  </tbody>
+</table>
+<h2 class="sec">E. 熟練度<span>六種，各自有專屬加成</span></h2>
+<h3>升級需要的量（累計）</h3>
+<table>
+  <thead><tr><th>Lv</th><th>戰鬥／魔導／統率</th><th>探索</th><th>採集／修練</th></tr></thead>
+  <tbody>
+    <tr><td class="n">1</td><td class="n">200</td><td class="n">33</td><td class="n">5</td></tr>
+    <tr><td class="n">2</td><td class="n">600</td><td class="n">100</td><td class="n">15</td></tr>
+    <tr><td class="n">3</td><td class="n">1,200</td><td class="n">200</td><td class="n">30</td></tr>
+    <tr><td class="n">4</td><td class="n">2,000</td><td class="n">333</td><td class="n">50</td></tr>
+    <tr><td class="n">5</td><td class="n">3,000</td><td class="n">500</td><td class="n">75</td></tr>
+    <tr><td class="n">6</td><td class="n">4,200</td><td class="n">700</td><td class="n">105</td></tr>
+    <tr><td class="n">10</td><td class="n">11,000</td><td class="n">1,833</td><td class="n">275</td></tr>
+  </tbody>
+</table>
+<div class="warn">
+  <b>這張表說明了一件事：</b>戰鬥／魔導／統率的 Lv5 要 3,000 次，幾乎是長期目標；<b>探索 Lv5 只要 500 次、採集／修練 Lv5 只要 75 次</b>。
+  所以「採集專精（採集 Lv5）」「冥想（修練 Lv5）」「探索直覺（探索 Lv5）」都是前期就能拿到的強力被動。
+</div>
+<h3>各級效果</h3>
+<table>
+  <thead><tr><th>熟練度</th><th>每級效果</th><th>怎麼練</th></tr></thead>
+  <tbody>
+    <tr><td class="k">戰鬥</td><td>戰鬥經驗 +3%、戰技花費 −2%</td><td>每打贏一場 +1</td></tr>
+    <tr><td class="k">魔導</td><td>魔法花費 −2%</td><td>戰鬥中每施放一次魔法 +1</td></tr>
+    <tr><td class="k">統率</td><td>眷屬技能花費 −2%、派遣收穫 +5%</td><td>眷屬參戰獲勝、派遣歸來</td></tr>
+    <tr><td class="k">探索</td><td><b>發現機率 +4%</b>、探索經驗 +10%</td><td>每探索一次 +1</td></tr>
+    <tr><td class="k">採集</td><td><b>多拿素材 +8%</b>、採集經驗 +10%</td><td>每採集一次 +1</td></tr>
+    <tr><td class="k">修練</td><td><b>修練經驗 +12%</b>、能力值強化花費 −1%</td><td>每修練一次 +1</td></tr>
+  </tbody>
+</table>
+<h2 class="sec">F. 聲望<span>妖異分岔、真覺醒、部分進化的門檻</span></h2>
+<table>
+  <thead><tr><th>來源</th><th>數值</th></tr></thead>
+  <tbody>
+    <tr><td>完成城鎮委託</td><td class="n">+1 ～ +3（依危險度）</td></tr>
+    <tr><td>公會懸賞（通緝令）</td><td class="n">+3 ～ +12</td></tr>
+    <tr><td>事件：救受傷的旅人</td><td class="n">+4</td></tr>
+    <tr><td>事件：送迷路的孩子回家</td><td class="n">+2 ～ +3</td></tr>
+    <tr><td>事件：通報賣贓物的人</td><td class="n">+3</td></tr>
+    <tr><td>事件：搶劫旅人（失敗被看見）</td><td class="n">−4 ／ −10</td></tr>
+    <tr><td>事件：偷商隊的貨（被抓到）</td><td class="n">−2 ／ −8</td></tr>
+    <tr><td>事件：買來路不明的東西</td><td class="n">−2</td></tr>
+    <tr><td>事件：拿走神龕的供品</td><td class="n">−3</td></tr>
+  </tbody>
+</table>
+<h3>關鍵門檻</h3>
+<table>
+  <thead><tr><th>聲望</th><th>用途</th></tr></thead>
+  <tbody>
+    <tr><td class="n">+15</td><td>能進翠影大森林的精靈村落（希爾瓦）</td></tr>
+    <tr><td class="n">±10</td><td>妖怪第 3 階分岔：<b>+10 以上只能走神系、−10 以下只能走妖系</b></td></tr>
+    <tr><td class="n">+30</td><td>天翼種 → 熾天翼</td></tr>
+    <tr><td class="n">−50</td><td>天翼種 → 墮天翼（−30 時翅膀沾上污穢先顯現）</td></tr>
+    <tr><td class="n">+60 / −60</td><td>獬豸 ／ 魔界大公</td></tr>
+    <tr><td class="n">+300 / −300</td><td>勇者之格 ／ 惡人之名（真覺醒前置）</td></tr>
+  </tbody>
+</table>
+<h2 class="sec">G. 戰鬥規則<span>自動結算，但每一個判定都寫在戰報裡</span></h2>
+<table>
+  <thead><tr><th>項目</th><th>數值／規則</th></tr></thead>
+  <tbody>
+    <tr><td class="k">回合上限</td><td class="n">60 回合</td></tr>
+    <tr><td class="k">打到上限</td><td>雙方都還站著＝<b>DRAW（撤退）</b>：不扣經驗、不算死亡，HP 保留</td></tr>
+    <tr><td class="k">技能槽</td><td><b>5 格</b>；只有裝上去的主動技會在戰鬥中使用</td></tr>
+    <tr><td class="k">施放率</td><td><code>min(0.55, 0.3 + 0.05 × 裝備數)</code>；「高速詠唱」再 +0.15</td></tr>
+    <tr><td class="k">疲勞</td><td>疲勞(TIRED) 施放率 −10%、力竭(EXHAUSTED) −15%；普攻每擊都要付 SP，SP 見底會「喘息」跳過一回合並回復 40% 最大 SP</td></tr>
+    <tr><td class="k">傷害</td><td><code>能力值 × 技能倍率 × 300 / (敵DEF + 300)</code>，±10% 浮動；爆擊 ×1.5（爆擊率超過 100% 的部分每 5% 轉 1% 爆傷）</td></tr>
+    <tr><td class="k">命中</td><td><code>1 + hit/100 − eva/(eva+100)</code>，最低 10%、最高 100%</td></tr>
+    <tr><td class="k">連擊</td><td>SPD 差每 100 多 1 擊（每 40 一點），普攻才會連擊</td></tr>
+    <tr><td class="k">戰敗</td><td><b>扣現有經驗 20%</b>（特徵「不幸」35%）、HP 歸 1、回出生點</td></tr>
+    <tr><td class="k">煙霧彈</td><td>戰敗時自動使用：不扣經驗、不回出生點（200 金）</td></tr>
+    <tr><td class="k">切磋／試煉</td><td>輸了不算死亡，也不扣經驗</td></tr>
+  </tbody>
+</table>
+<h2 class="sec">H. 時間流速<span>所有「一天」都以這裡為準</span></h2>
+<table>
+  <thead><tr><th>項目</th><th>規則</th></tr></thead>
+  <tbody>
+    <tr><td class="k">一天</td><td><b>冷卻模式：現實 4 小時</b>（白天 3＋夜晚 1），全伺服器共用同一份日曆；<b>單機：每按一次休息</b></td></tr>
+    <tr><td class="k">委託板</td><td>換日補滿 9 格；身上最多帶 5 張（通緝令也算）</td></tr>
+    <tr><td class="k">幻想鄉異變</td><td>每 4 小時出一次、限時 2 小時</td></tr>
+    <tr><td class="k">百鬼夜行</td><td>每 6 天的夜晚，荒野探索時遇敵數量最大＋經驗 +40%</td></tr>
+    <tr><td class="k">眷屬派遣</td><td>1 小時一趟，最多囤 4 趟</td></tr>
+    <tr><td class="k">野外休息被偷襲</td><td>每 10 分鐘判定一次（危險度 1 約 5%、每級 +1.25%）</td></tr>
+    <tr><td class="k">滿月</td><td>影響狼系（滿月夜 ATK/SPD +25%）與月光草的採集</td></tr>
+  </tbody>
+</table>
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>actExplore</code> 5547‑5590、<code>ENCOUNTER</code> 6519、<code>CDM</code> 25022‑25036、<code>PROFS</code>／<code>PROF_SCALE</code> 4505‑4515＋24987、<code>FATIGUE_*</code> 1252‑1254、<code>calculateDamage</code> 3065、<code>isHit</code> 3106、<code>BATTLE_TURNS</code> 5817、事件聲望 6740‑6800。<br>
+  「實際機率」欄位是我用 <code>findMul</code> 公式換算的示例值；<code>finds</code> 的地點是依原始碼區塊位置推得，少數深層地點以「—」表示。
+</div>
+<script>
+const FINDS = [
+  ['亡者迴廊','30%','盡頭的石門後是被埋在地底的遺跡（巢穴遺跡）'],
+  ['結界邊緣的森林','30%','結界的縫隙 → 開放「幻想鄉」'],
+  ['賢者的墓室（湖畔岩壁）','30%','點著藍色燭火的小石室，裡面有人'],
+  ['霧之湖','30%','濃霧散開，湖對岸出現通紅的洋館（紅魔館）'],
+  ['無名之丘','25%','幽冥結界 → 開放「冥界」'],
+  ['幽暗森林','22%','石碑「以己之力換取他者之忠誠」'],
+  ['腐沼','22%','圖騰「讓弱者追隨強者」'],
+  ['稻荷神社後山頂','20%','雲海裂開 → 蓬萊之鄉'],
+  ['沉沒神殿','18%','最深處發光的祭壇（聖光）'],
+  ['無名之丘','15%','鈴蘭山丘的另一邊 → 太陽花田'],
+  ['魔王城的深處','12%','地板的裂縫 → 長眠之底'],
+  ['迷途竹林','12%','白兔帶路 → 永遠亭'],
+  ['九天瀑布','12%','瀑布後岩壁的洞 → 地底'],
+  ['無緣塚','12%','櫻花林盡頭 → 彼岸'],
+  ['蜀中深山','12%','竹林裡的空竹屋（獨特武器）'],
+  ['古棧道','12%','雲海裂開 → 蓬萊之鄉'],
+  ['妖怪之山山頂','10%','緋色的繩子 → 天界'],
+  ['霧之湖','10%','湖上空的顛倒之城 → 輝針城'],
+  ['妖怪之山古戰場','10%','往下的坡道 → 黃泉比良坂'],
+  ['骨之王座','8%','地板的裂縫 → 長眠之底'],
+  ['雲上聖殿','8%','被雲遮住的階梯 → 天頂禁區'],
+  ['海蝕洞','6%','燕子的舊巢 → 燕之子安貝'],
+  ['沉沒神殿','5%','水底的石缽 → 佛御石之缽'],
+  ['鬼門荒野','5%','空氣的裂縫 → 鬼門的裂縫'],
+  ['境界的縫隙','2%','綁著紅緞帶的縫 → 八雲紫'],
+];
+const LADDER = [
+  ['拂曉邊境','微風草原 D1','幽暗森林 D2'],
+  ['王冠平原','王都近郊 D1','王都街道 D2','古戰場 D4'],
+  ['翠影大森林','林間小徑 D1','苔石林 D2','精靈之泉 D3','世界樹外圍 D5'],
+  ['鐵脊山脈','山腳礦道 D1','廢棄礦坑 D3','礦坑深處 D4','沉沒神殿 D5'],
+  ['黑淵荒野','巢穴周邊 D1','腐沼 D2','灰燼荒原 D4','魔王城遺跡 D6','魔王城的深處 D9'],
+  ['星星之地','魔導實驗林 D3','星見之丘 D4','魔塔外圍 D5'],
+  ['潮汐海岸','白砂海灘 D2','珊瑚礁 D3','海蝕洞 D4'],
+  ['聖地高原','聖地入口 D6','靈獸之森 D6','霧之谷 D7','精靈湖 D7'],
+  ['灰石伯爵領','灰石丘陵 D4','廢棄要塞 D5','北荒原 D5'],
+  ['銀湖侯爵領','銀湖畔 D4','霧沼 D5','西岸斷崖 D5'],
+  ['黑松邊伯領','黑松林 D5','北境前線 D6','巨人谷 D6','凍原之冠 D9'],
+  ['鐵脊東麓','東麓山道 D4','水晶礦脈 D5','飛龍巢 D6','古龍的巢穴 D10'],
+  ['東之海岸','漂流之濱 D5','結界邊緣的森林 D5'],
+  ['幻想鄉','霧之湖 D5','魔法森林 D6','迷途竹林 D6','無名之丘 D6','太陽花田 D8'],
+  ['妖怪之山','玄武之澤 D6','九天瀑布 D7','妖怪之山山頂 D8'],
+  ['冥界','冥界的長階梯 D7','白玉樓的庭園 D8'],
+  ['彼岸','三途川的河岸 D8','無緣塚 D9'],
+  ['蓬萊之鄉','雲海棧道 D9','無盡竹海 D9','仙山之巅 D10'],
+  ['地底','地底的通道 D9','舊地獄街道 D9','灼熱地獄遺跡 D10'],
+  ['天界','雲海的原野 D9','仙桃的果園 D9'],
+  ['月之都','靜海 D10','月之都的街道 D10'],
+  ['輝針城','顛倒的大廳 D9','倒懸的天守 D9'],
+  ['夢之世界','夢之世界 D9'],
+  ['秋津國','宿場街道 D5','荒廢的稻荷神社 D6','白鷺古城 D7'],
+  ['鬼門北嶺','羅生門跡 D8','大江山 D9'],
+  ['鬼門荒野','鬼門荒野 D7','古戰場 D8','黃泉比良坂 D9'],
+];
+(function () {
+  var tb = document.getElementById('findrows');
+  FINDS.slice().sort(function (a, b) { return parseFloat(b[1]) - parseFloat(a[1]); }).forEach(function (f) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td>' + f[0] + '</td><td class="n">' + f[1] + '</td><td>' + f[2] + '</td>';
+    tb.appendChild(tr);
+  });
+  var box = document.getElementById('ladder');
+  LADDER.forEach(function (r) {
+    var d = document.createElement('div');
+    d.className = 'card';
+    d.innerHTML = '<b class="h">' + r[0] + '</b><span class="muted">' + r.slice(1).join(' → ') + '</span>';
+    box.appendChild(d);
+  });
+  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('main tbody tr, main .card, main h3, main p.muted'));
+  function apply() {
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    nodes.forEach(function (n) {
+      if (!n.dataset.tx) n.dataset.tx = n.textContent.toLowerCase();
+      var hit = !v || n.dataset.tx.indexOf(v) >= 0;
+      n.classList.toggle('hide', !hit);
+      if (hit) shown++;
+    });
+    document.querySelectorAll('main table').forEach(function (t) {
+      var any = t.querySelector('tbody tr:not(.hide)');
+      t.style.display = (any || !v) ? '' : 'none';
+    });
+    cnt.textContent = v ? shown + ' / ' + nodes.length + ' 筆符合' : documentedCount();
+  }
+  function documentedCount() { return '8 大類 · ' + FINDS.length + ' 個特殊發現 · ' + LADDER.length + ' 個區域'; }
+  q.addEventListener('input', apply);
+  apply();
+})();
+</script>
+
+
+
+
+
+</main>
+</body>
+</html>

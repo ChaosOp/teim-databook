@@ -1,0 +1,14 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<title>404 — 找不到頁面</title>
+<script>
+  // 專案頁（/repo/xxx）與使用者頁（/xxx）都能回到站台根目錄
+  (function () {
+    var p = location.pathname.replace(/[^/]*$/, '');
+    location.replace(p || '/');
+  })();
+</script>
+<style>body{background:#0d1016;color:#e6e3da;font-family:"Noto Sans TC",sans-serif;padding:60px;text-align:center}
+a{color:#f0c75e}</style></head><body>
+<p>找不到這個頁面，正在回首頁……</p>
+<p><a href="./">手動前往首頁</a></p>
+</body></html>
