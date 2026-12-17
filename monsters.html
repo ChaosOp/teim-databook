@@ -188,7 +188,7 @@
       blocks += '<div class="blk"><h4>行動台詞</h4><p>' + acts.map(esc).join('　／　') + '</p></div>';
     }
 
-    return '<div class="card' + (m.boss ? ' boss' : '') + '">' + head + areaLine +
+    return '<div class="card' + (m.boss ? ' boss' : '') + '" id="m-' + esc(m.id) + '">' + head + areaLine +
       '<details' + (openAll ? ' open' : '') + '><summary>詳細（技能說明／掉落機率／出沒地區）</summary>' + blocks + '</details></div>';
   }
 

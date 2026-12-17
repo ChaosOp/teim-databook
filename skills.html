@@ -55,7 +55,7 @@
   <h1>The Experience is Mine — 全技能一覽
     <small>GAME VERSION 1.90</small>
   </h1>
-  <p class="sub"><b id="total">316</b> 項技能節點：戰技、魔法、被動、眷屬、融合技、流派／NPC 傳授。
+  <p class="sub"><b id="total">559</b> 項技能節點：戰技、魔法、被動、眷屬、融合技、流派／NPC 傳授。
   花費已含 v1.85 平衡倍率（節點 ×1.5）；SP／倍率取自戰鬥技能實作。🔒 = 隱藏（要先達成發現條件）。</p>
   <nav>
     <a href="index.html">← 首頁</a>
@@ -128,7 +128,7 @@
     var st = m.st === 'int' ? 'INT' : m.st === 'atk' ? 'ATK' : (m.st || 'ATK');
     var t = st + '×' + m.pw + (m.hit > 1 ? ' ×' + m.hit : '');
     if (m.all) t += '（全體）';
-    if (m.heal) t = '回復 ' + t;
+    if (m.heal) t = (m.pw != null ? t + '＋回復' : '回復 ' + t);
     return t;
   }
   function how(m) {
