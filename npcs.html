@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NPC 一覽 — The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1050px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl input{flex:1 1 240px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .count{color:var(--muted);font-size:12px}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#0f141d;color:var(--muted);cursor:pointer}
+  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin:10px 0}
+  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+  .card:target{border-color:var(--exp);box-shadow:0 0 0 2px rgba(240,199,94,.25)}
+  .card.hide{display:none}
+  .ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
+  .ch b{font-size:15.5px}
+  .ch i{font-style:normal;color:var(--exp);font-size:12px}
+  .loc{color:var(--muted);font-size:12px;margin-bottom:6px}
+  .tag{font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px}
+  .hi{border-color:var(--evo);color:var(--evo)}
+  .rows{font-size:12.5px;color:#b8c0cc}
+  .rows b{color:var(--fg);font-weight:600}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp);border-color:var(--exp)}
+  .dim{color:var(--muted)}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>NPC 一覽<small>THE EXPERIENCE IS MINE · v1.90</small></h1>
+  <p class="sub">131 位 NPC：稱號、所在地、可傳授的技能（點擊跳到技能頁）、委託內容與素材獎勵（點擊跳到素材頁）。標「高位存在」的可替你取真名。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="monsters.html">全怪物一覽</a>
+    <a href="races.html">全種族進化樹</a>
+    <a href="skills.html">全技能一覽</a>
+    <a href="materials.html">全素材取得表</a>
+    <a href="mechanics.html">遊戲機制</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋 NPC／技能／委託素材（例如 幽香、真名、山銅）" autocomplete="off">
+  <span class="count" id="cnt"></span>
+</div>
+<div class="bar" id="bar"></div>
+<div id="app"></div>
+<div class="foot">
+  資料來源：<code>NPCS</code>（v1.90）。好感門檻以遊戲階級表示：認識 15／熟識 35／信任 60／摯友 85。
+</div>
+<script src="npcdata.js"></script>
+<script>
+(function () {
+  var D = window.NPCDATA || [];
+  var app = document.getElementById('app');
+  var state = { q: '', only: 'all' };
+  var F = [['all', '全部'], ['teach', '有傳授技能'], ['high', '高位存在（取名）'], ['req', '有委託']];
+  var bar = document.getElementById('bar');
+  F.forEach(function (f) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (f[0] === 'all' ? ' on' : '');
+    b.textContent = f[1] + '（' + (f[0] === 'all' ? D.length : D.filter(function (x) {
+      return f[0] === 'teach' ? x.teach.length : f[0] === 'high' ? x.high : x.reqs.length;
+    }).length) + '）';
+    b.onclick = function () {
+      state.only = f[0];
+      Array.prototype.forEach.call(bar.children, function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); draw();
+    };
+    bar.appendChild(b);
+  });
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function draw() {
+    var rows = D.filter(function (x) {
+      if (state.only === 'teach' && !x.teach.length) return false;
+      if (state.only === 'high' && !x.high) return false;
+      if (state.only === 'req' && !x.reqs.length) return false;
+      if (!state.q) return true;
+      var hay = (x.n + ' ' + x.t + ' ' + x.loc + ' ' + x.wander.join(' ') + ' ' +
+        x.teach.map(function (t) { return t.n; }).join(' ') + ' ' +
+        x.reqs.map(function (r) { return r.target + ' ' + r.mats.map(function (m) { return m.n; }).join(' '); }).join(' ')).toLowerCase();
+      return hay.indexOf(state.q) >= 0;
+    });
+    var h = '<div class="grid">';
+    rows.forEach(function (x) {
+      h += '<div class="card" id="npc-' + x.id + '">' +
+        '<div class="ch"><b>' + esc(x.n) + '</b><i>' + esc(x.t) + '</i>' +
+        (x.high ? '<span class="tag hi">高位存在・可取名</span>' : '') + '</div>' +
+        '<div class="loc">' + (x.loc ? esc(x.loc) : (x.wander.length ? '出沒：' + x.wander.map(esc).join('、') : '位置不明')) +
+        '<span class="dim">　' + esc(x.id) + '</span></div>' +
+        '<div class="rows">' +
+        (x.teach.length ? '<b>傳授技能</b><br>' + x.teach.map(function (t) {
+          return '・<a class="l" href="skills.html#sk-' + t.id + '">' + esc(t.n) + '</a> <span class="dim">好感 ' + t.aff + '（' + (t.aff >= 85 ? '摯友' : t.aff >= 60 ? '信任' : t.aff >= 35 ? '熟識' : t.aff >= 15 ? '認識' : '陌生') + '）</span>';
+        }).join('<br>') + '<br>' : '') +
+        (x.reqs.length ? '<b>委託</b><br>' + x.reqs.map(function (r) {
+          var label = { bring: '交', kill: '討伐', gather: '採集', explore: '調查', investigate: '調查' }[r.type] || r.type;
+          var mats = r.mats.length ? '　→ ' + r.mats.map(function (m) {
+            return '<a class="l" href="materials.html#mat-' + m.id + '">' + esc(m.n) + '×' + m.q + '</a>';
+          }).join('、') : '';
+          var pay = [r.exp ? r.exp + ' exp' : '', r.gold ? r.gold + ' 金' : ''].filter(Boolean).join('、');
+          return '・好感 ' + r.aff + '：' + label + esc(r.target) + (r.q ? ' ×' + esc(r.q) : '') +
+            (mats || (pay ? '　→ ' + pay : ''));
+        }).join('<br>') : '') +
+        '</div></div>';
+    });
+    h += '</div>';
+    app.innerHTML = rows.length ? h : '<p class="empty">沒有符合的 NPC。</p>';
+    document.getElementById('cnt').textContent = rows.length + ' / ' + D.length + ' 位';
+    if (location.hash) {
+      var t = document.querySelector(location.hash);
+      if (t) t.scrollIntoView({ block: 'center' });
+    }
+  }
+  draw();
+  window.addEventListener('hashchange', draw);
+})();
+</script>
+
+</main>
+</body>
+</html>

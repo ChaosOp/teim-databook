@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全怪物一覽 — The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--coin:#c08a55}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1050px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl input{flex:1 1 240px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl select{padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px}
+  .count{color:var(--muted);font-size:12px}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#0f141d;color:var(--muted);cursor:pointer}
+  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  tr:target td{background:#241f10;box-shadow:inset 3px 0 0 var(--exp)}
+  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
+  td.mn{min-width:150px}
+  td.mn b{font-size:13.5px}
+  .tag{font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px;margin-left:4px}
+  .boss{border-color:var(--b);color:var(--b)}
+  .hunter{border-color:var(--coin);color:var(--coin)}
+  .dim{color:var(--muted)}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp);border-color:var(--exp)}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  .empty{color:var(--muted);text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>全怪物一覽<small>THE EXPERIENCE IS MINE · v1.90</small></h1>
+  <p class="sub">398 隻怪物：能力值、經驗／金幣、會用的技能、掉落素材、出沒地區。點技能跳到技能頁、點素材跳到素材頁。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="npcs.html">NPC 一覽</a>
+    <a href="races.html">全種族進化樹</a>
+    <a href="skills.html">全技能一覽</a>
+    <a href="materials.html">全素材取得表</a>
+    <a href="mechanics.html">遊戲機制</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋怪物／掉落／地區（例如 火蜥蜴、山銅、礦坑深處）" autocomplete="off">
+  <select id="sort"><option value="exp">依經驗</option><option value="hp">依 HP</option><option value="name">依名稱</option><option value="danger">依危險度</option></select>
+  <span class="count" id="cnt"></span>
+</div>
+<div class="bar" id="bar"></div>
+<div id="app"></div>
+<div class="foot">
+  資料來源：<code>MONSTERS</code>／<code>DROPS</code>／<code>AREAS</code>（v1.90）。經驗值是危險度折扣後的實際值；掉落率為單隻機率。
+</div>
+<script src="mondata.js"></script>
+<script>
+(function () {
+  var D = window.MONDATA || [];
+  var app = document.getElementById('app');
+  var state = { q: '', sort: 'exp', only: 'all' };
+  var FILTERS = [['all', '全部'], ['boss', '首領'], ['hunter', '獵人'], ['drop', '有掉落']];
+  var bar = document.getElementById('bar');
+  FILTERS.forEach(function (f) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (f[0] === 'all' ? ' on' : '');
+    b.textContent = f[1];
+    b.onclick = function () {
+      state.only = f[0];
+      Array.prototype.forEach.call(bar.children, function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); draw();
+    };
+    bar.appendChild(b);
+  });
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  document.getElementById('sort').addEventListener('change', function (e) { state.sort = e.target.value; draw(); });
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function draw() {
+    var rows = D.filter(function (m) {
+      if (state.only === 'boss' && !m.boss) return false;
+      if (state.only === 'hunter' && !m.hunter) return false;
+      if (state.only === 'drop' && !m.drop.length) return false;
+      if (!state.q) return true;
+      var hay = (m.n + ' ' + (m.sk || '') + ' ' + m.drop.map(function (d) { return d.n; }).join(' ') + ' ' +
+        m.areas.map(function (a) { return a.n; }).join(' ')).toLowerCase();
+      return hay.indexOf(state.q) >= 0;
+    });
+    if (state.sort === 'name') rows.sort(function (a, b) { return a.n.localeCompare(b.n, 'zh-Hant'); });
+    else if (state.sort === 'hp') rows.sort(function (a, b) { return (b.hp || 0) - (a.hp || 0); });
+    else if (state.sort === 'danger') rows.sort(function (a, b) { return (a.minD || 99) - (b.minD || 99); });
+    else rows.sort(function (a, b) { return (b.exp || 0) - (a.exp || 0); });
+    var h = '<table><thead><tr><th>怪物</th><th>危險度</th><th>HP / ATK / DEF / SPD</th><th>EXP / 金幣</th><th>技能</th><th>掉落素材</th><th>出沒地區</th></tr></thead><tbody>';
+    rows.forEach(function (m) {
+      h += '<tr id="m-' + m.id + '"><td class="mn"><b>' + esc(m.n) + '</b>' +
+        (m.boss ? '<span class="tag boss">首領</span>' : '') + (m.hunter ? '<span class="tag hunter">獵人</span>' : '') +
+        '<br><span class="dim" style="font-size:11px">' + esc(m.id) + '</span></td>' +
+        '<td class="n">' + (m.minD ? 'D' + m.minD : '<span class="dim">—</span>') + '</td>' +
+        '<td class="n">' + [m.hp, m.atk, m.def, m.spd].map(function (v) { return v == null ? '—' : v; }).join(' / ') + '</td>' +
+        '<td class="n">' + (m.exp == null ? '—' : m.exp) + ' / ' + (m.gold == null ? '—' : m.gold) + '</td>' +
+        '<td>' + (m.skillId ? '<a class="l" href="skills.html#sk-' + m.skillId + '">' + esc(m.sk) + '</a>' : '<span class="dim">—</span>') + '</td>' +
+        '<td>' + (m.drop.length ? m.drop.map(function (d) { return '<a class="l" href="materials.html#mat-' + d.id + '">' + esc(d.n) + '</a> <em style="font-style:normal;color:#7fbf7f">' + d.p + '%</em>'; }).join('<br>') : '<span class="dim">—</span>') + '</td>' +
+        '<td>' + (m.areas.length ? m.areas.slice(0, 3).map(function (a) { return esc(a.n) + ' <span class="dim">D' + a.d + '</span>'; }).join('<br>') : '<span class="dim">—</span>') + '</td></tr>';
+    });
+    h += '</tbody></table>';
+    app.innerHTML = rows.length ? h : '<p class="empty">沒有符合的怪物。</p>';
+    document.getElementById('cnt').textContent = rows.length + ' / ' + D.length + ' 隻';
+    if (location.hash) {
+      var t = document.querySelector(location.hash);
+      if (t) t.scrollIntoView({ block: 'center' });
+    }
+  }
+  draw();
+  window.addEventListener('hashchange', draw);
+})();
+</script>
+
+</main>
+</body>
+</html>

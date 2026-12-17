@@ -69,11 +69,14 @@
   table.full em{font-style:normal;color:var(--hp);font-size:11.5px}
   table.full .loc{color:#c9c2b0}
   table.full .dim{color:var(--muted)}
+  table.full tr:target td{background:#241f10;box-shadow:inset 3px 0 0 var(--exp)}
   table.full td.xtd{min-width:170px;color:#b8c0cc;font-size:12px}
   table.full .rar{font-size:10.5px}
   .r-common{color:#8b93a5}.r-uncommon{color:#5fbf9f}.r-rare{color:#5f9fd8}
   .r-epic{color:#b58fe0}.r-legend{color:#e08a7a}.r-ancient{color:#e0b05a}.r-divine{color:#f0d97a}
-</style>
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp)}
+  </style>
 </head>
 <body>
 <header>
@@ -102,6 +105,7 @@
 <div class="bar" id="bar"></div>
 <h2 class="cat" id="all">全素材一覽<span>160 項・採集機率為該區權重占比，≈為每次採集（3 pick）期望值</span></h2>
 <script src="matdata.js"></script>
+<script src="mondata.js"></script>
 <div id="app"></div>
 <h2 class="cat">商店直接買得到<span>不用採集，金幣解決</span></h2>
 <table>
@@ -198,6 +202,7 @@
 /* 全素材表 renderer（由 apply_page.js 注入 materials.html） */
 (function () {
   var D = window.MATDATA || [];
+  var MID = {}; (window.MONDATA || []).forEach(function (x) { if (!MID[x.n]) MID[x.n] = x.id; });
   var app = document.getElementById('app');
   var cats = ['全部'].concat(Object.keys(D.reduce(function (o, x) { o[x.c] = 1; return o; }, {})));
   var RAR = { common: '普通', uncommon: '罕見', rare: '稀有', epic: '史詩', legend: '傳說', ancient: '遠古', divine: '神話' };
@@ -234,7 +239,7 @@
   function dropCell(m) {
     if (!m.dr.length) return '<span class="dim">—</span>';
     return m.dr.slice(0, 3).map(function (d) {
-      return esc(d.n) + ' <em>' + d.p + '%</em>';
+      return (MID[d.n] ? '<a class="l" href="monsters.html#m-' + MID[d.n] + '">' + esc(d.n) + '</a>' : esc(d.n)) + ' <em>' + d.p + '%</em>';
     }).join('<br>');
   }
   function otherCell(m) {

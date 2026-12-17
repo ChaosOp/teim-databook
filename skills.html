@@ -41,6 +41,8 @@
   .sp{color:var(--sp);font-variant-numeric:tabular-nums}
   .dim{color:var(--muted)}
   .hid{color:var(--evo)}
+  tr:target td{background:#241f10;box-shadow:inset 3px 0 0 var(--exp)}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f} a.l:hover{color:var(--exp)}
   .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
   .warn b{color:var(--exp)}
   .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
@@ -57,6 +59,8 @@
   花費已含 v1.85 平衡倍率（節點 ×1.5）；SP／倍率取自戰鬥技能實作。🔒 = 隱藏（要先達成發現條件）。</p>
   <nav>
     <a href="index.html">← 首頁</a>
+    <a href="monsters.html">全怪物</a>
+    <a href="npcs.html">NPC</a>
     <a href="races.html">全種族進化樹 ←</a>
     <a href="materials.html">全素材取得表 →</a>
     <a href="mechanics.html">遊戲機制速查 →</a>
@@ -91,9 +95,11 @@
   倍率只抓第一個 DAMAGE 動作；多段技能（<code>hits</code>）另外標示。由程式組裝的節點（大罪／美德因子、稱號、眼睛、種族天賦）也已收錄。
 </div>
 <script src="skilldata.js"></script>
+<script src="npcdata.js"></script>
 <script>
 (function () {
   var D = window.SKILLDATA || [];
+  var NID = {}; (window.NPCDATA || []).forEach(function (x) { if (!NID[x.n]) NID[x.n] = x.id; });
   var app = document.getElementById('app');
   var CATS = ['全部'].concat(Object.keys(D.reduce(function (o, x) { o[x.c] = 1; return o; }, {})));
   var state = { cat: '全部', q: '', type: 'all', sort: 'cost' };
@@ -112,6 +118,7 @@
   document.getElementById('sort').addEventListener('change', function (e) { state.sort = e.target.value; draw(); });
   var pre = new URLSearchParams(location.search).get('q');
   if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  function linkHow(t) { return String(t).replace(/向「([^」]+)」/g, function (all, nm) { return NID[nm] ? '向<a class="l" href="npcs.html#npc-' + NID[nm] + '">「' + nm + '」</a>' : all; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function power(m) {
     if (m.pw == null) return '<span class="dim">—</span>';
@@ -147,7 +154,7 @@
     else rows.sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); });
     var html = '<table><thead><tr><th>技能</th><th>分類</th><th>花費 exp</th><th>SP</th><th>倍率</th><th>效果</th><th>取得條件</th></tr></thead><tbody>';
     rows.forEach(function (m) {
-      html += '<tr><td class="sk"><b>' + esc(m.n) + '</b>' +
+      html += '<tr id="sk-' + m.id + '"><td class="sk"><b>' + esc(m.n) + '</b>' +
         (m.mag ? '<span class="tag" style="border-color:#4a6fa5;color:#8ab0d8">魔法</span>' : '') +
         (m.pas ? '' : '<span class="tag" style="border-color:#7a5aa8;color:#c9a4ff">主動</span>') +
         '<br><span class="dim" style="font-size:11px">' + esc(m.id) + '</span></td>' +
@@ -156,7 +163,7 @@
         '<td class="sp">' + (m.sp == null ? '<span class="dim">—</span>' : m.sp) + '</td>' +
         '<td>' + power(m) + '</td>' +
         '<td>' + esc(m.d || '') + '</td>' +
-        '<td class="how">' + (m.h || how(m)) + '</td></tr>';
+        '<td class="how">' + linkHow(m.h || how(m)) + '</td></tr>';
     });
     html += '</tbody></table>';
     app.innerHTML = rows.length ? html : '<p class="empty">沒有符合的技能。</p>';

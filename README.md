@@ -11,7 +11,11 @@
 | `skills.html` | 全技能一覽（316 項） |
 | `materials.html` | 全素材取得表（160 項） |
 | `mechanics.html` | 遊戲機制速查（探索開圖／成本／熟練度／聲望／戰鬥／時間） |
+| `monsters.html` | 全怪物一覽（398 隻，含掉落與出沒） |
+| `npcs.html` | NPC 一覽（131 位，含傳授技能與委託） |
 | `matdata.js` | 素材資料（`window.MATDATA`） |
+| `mondata.js` | 怪物資料（`window.MONDATA`） |
+| `npcdata.js` | NPC 資料（`window.NPCDATA`） |
 | `skilldata.js` | 技能資料（`window.SKILLDATA`） |
 
 ## 本機預覽
