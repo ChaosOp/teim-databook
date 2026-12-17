@@ -3,220 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全地圖・全區域解鎖方式｜The Experience is Mine v1.90</title>
+<title>地圖圖鑑（世界／區域／地區）｜The Experience is Mine v1.90</title>
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--link:#8ab0d8}
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.55;font-size:15px;
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
-  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  header{padding:22px 20px 10px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 3px;font-size:22px;letter-spacing:.04em}
+  h1 small{display:block;font-size:11.5px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:12.5px;margin:5px 0 0}
+  nav{display:flex;gap:13px;font-size:12.5px;margin-top:8px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1280px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.96);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .row1{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .ctl input{flex:1 1 280px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;
-    color:var(--muted);cursor:pointer;user-select:none}
-  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
-  .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  h2.land{font-size:18px;margin:34px 0 6px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
-  h2.land small{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:12px;margin:12px 0}
-  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:11px 13px;font-size:13px}
-  .card b.h{display:block;color:var(--exp);font-size:14.5px;margin-bottom:2px}
-  .card b.h .town{color:var(--hp);font-size:12px;font-weight:400;margin-left:6px}
-  .entry{color:#b9c1d0;font-size:12.5px;margin:4px 0 8px;padding:6px 8px;background:#10151e;border-left:2px solid #3b4a5e;border-radius:4px}
-  .entry i{color:var(--muted);font-style:normal;font-size:11.5px;letter-spacing:.08em;margin-right:4px}
-  .alist{list-style:none;margin:0;padding:0}
-  .alist li{display:flex;gap:6px;align-items:baseline;padding:3px 0;border-top:1px dashed #1e2634}
-  .alist li:first-child{border-top:none}
-  .an{color:var(--fg);min-width:7.4em;font-weight:600}
-  .ad{color:var(--b);font-size:11px;min-width:2.2em;font-variant-numeric:tabular-nums}
-  .am{color:#a9b3c4;font-size:12px;flex:1}
+  .wrap{display:grid;grid-template-columns:220px 1fr;gap:18px;max-width:1400px;margin:0 auto;padding:0 18px 60px}
+  @media (max-width:880px){ .wrap{grid-template-columns:1fr} .side{position:static !important;max-height:none !important} }
+  .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:12px 0 24px}
+  .side input{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
+  .side input:focus{border-color:var(--exp)}
+  .side h3{font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin:14px 0 6px;font-weight:600}
+  .rlist{display:flex;flex-direction:column;gap:2px}
+  .rlist button{all:unset;cursor:pointer;padding:4px 8px;border-radius:5px;font-size:12.5px;color:#aab3c2;display:flex;justify-content:space-between;gap:6px}
+  .rlist button:hover{background:#151d28;color:var(--fg)}
+  .rlist button.on{background:#22303f;color:var(--exp)}
+  .rlist em{font-style:normal;color:var(--muted);font-size:11px}
+  main{padding-top:12px;min-width:0}
+  .crumb{font-size:12.5px;color:var(--muted);margin-bottom:8px;min-height:18px}
+  .crumb b{color:var(--exp);font-weight:600}
+  .crumb a{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f;cursor:pointer}
+  svg.map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#0a0e14}
+  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:8px 0 0}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:12px 0;font-size:13px}
+  .card b.h{display:block;color:var(--exp);font-size:15px;margin-bottom:4px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  .an{font-weight:600}
+  .ad{color:var(--b);font-size:11px;font-variant-numeric:tabular-nums}
+  .am{color:#a9b3c4;font-size:12px}
   .tag{font-size:10.5px;padding:1px 5px;border-radius:4px;border:1px solid;white-space:nowrap}
   .tag.初始{color:#7fbf7f;border-color:#2f4a35}
   .tag.鏈式{color:#8ab0d8;border-color:#2d3d4f}
   .tag.特殊,.tag.發現{color:#e0b060;border-color:#4a3a1e}
-  .nb{color:var(--muted);font-size:11.5px;margin-top:6px}
-  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  .lead{color:var(--muted);font-size:13px;margin:6px 0 10px}
-  .lead b{color:var(--exp)}
-  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  .hide{display:none !important}
+  .foot{margin-top:26px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:#c9c2b0}
 </style>
 </head>
 <body>
 <header>
-  <h1>全地圖・全區域解鎖方式
+  <h1>地圖圖鑑
     <small>THE EXPERIENCE IS MINE · v1.90</small>
   </h1>
-  <p class="sub" id="subline">83 個區域、194 個狩獵地區、109 個特殊地點、11 間巢穴洞室，逐一標出「怎麼走到這裡」。</p>
+  <p class="sub" id="subline">世界地圖 → 點區域 → 區域地圖。座標直接取自遊戲的 <code>MAP</code>，和遊戲內的地圖位置一致。</p>
   <nav>
     <a href="index.html">← 首頁</a>
-    <a href="map.html">地圖</a>
-    <a href="races.html">種族進化</a>
-    <a href="skills.html">技能</a>
     <a href="schools.html">流派</a>
     <a href="special.html">特殊系統</a>
-    <a href="bonuses.html">加成</a>
     <a href="monsters.html">怪物</a>
     <a href="npcs.html">NPC</a>
     <a href="materials.html">素材</a>
     <a href="equipment.html">裝備</a>
+    <a href="bonuses.html">加成</a>
     <a href="mechanics.html">機制</a>
   </nav>
 </header>
-<main>
-<div class="ctl">
-  <div class="row1">
-    <input id="q" type="search" placeholder="搜尋區域／地區／條件（例如 幻想鄉、黃泉、25%）" autocomplete="off">
-    <span class="count" id="cnt"></span>
-  </div>
-  <div class="chips" id="chips"></div>
-</div>
-<h2 class="land">讀之前：四種「發現」的機率<span>都吃探索熟練度加成</span></h2>
-<div class="lead">
-  探索一個地區時，系統依序判定：<b>①該地區的特殊發現</b>（石碑、裂縫等，各自機率）→ ②洞室岔路 <b>30%</b> → ③同區域下一個地區 <b>25%</b> → ④相鄰區域 <b>10%</b>。
-  這些都會乘上 <code>findMul</code>＝（1＋探索熟練度×0.04）×直覺1.5×幸運1.2×路痴0.7×道具×洞察1.2。
-  另外，<b>有獵人公會</b>的城鎮可以「打聽情報」（<b>80 金</b>）直接知道一個相鄰區域；<b>馬車</b>只到同大陸、已去過、且走得到的區域。
-</div>
-<div class="warn">
-  <b>三個「不會被隨機發現」的例外</b><br>
-  1. <b>祕密區域</b>（冥界、彼岸、蓬萊、地底、天界、月之都、輝針城、夢之世界、長眠之底、天頂禁區）只能走各自的入口，探索不會跳出來，也不能買情報。<br>
-  2. <b>九淵第 2～9 層</b>只有打倒該層階層主才會開，轉移與隙間也繞不過去。<br>
-  3. <b>九淵</b>不能飛、不能搭馬車。<br>
-  4. <b>買情報要有獵人公會</b>：<b>東之港</b>只有旅店／市場／港口，所以在東之海岸<b>打聽不到秋津國</b>——秋津國只能靠探索 10% 撞到（千鳥京本身有公會，之後打聽鬼門兩區就沒問題）。
-</div>
-
-<div class="warn">
-  <b>探索一直找不到新區域？三個常見原因</b><br>
-  1. <b>體力不足</b>：每次探索要 <b>15 體力</b>（有「健腳」只要 10）。體力不夠時只會跳「體力不足，先休息吧」，那一次<b>根本沒有擲骰</b>。<br>
-  2. <b>站錯區域</b>：只會發現「<b>當前區域的相鄰區域</b>」。例：秋津國只有從<b>東之海岸</b>才發現得到，站在幻想鄉的魔法森林按幾百次也不會出。<br>
-  3. <b>其實已經發現了</b>：發現過就不會再跳一次訊息。去冒險頁的「移動」看清單，或看區域地圖上有沒有「？？？」。<br>
-  期望次數：<b>10% × findMul</b>，用遊戲本體模擬 50 次——中位數 <b>14 次</b>、9 成在 <b>34 次</b>內、最壞 47 次。
-</div>
-
-<div id="lands"></div>
-
-<h2 class="land">巢穴洞室（黑淵地底的 11 間房）<span>鏈式之外的另一條線</span></h2>
-<div class="lead">在黑淵荒野的地圖上點「<b>魔物巢穴</b>」就進到地底第一間房（巢穴入口）。之後每間洞室探索時有 <b>30%</b> 發現通往相鄰洞室的岔路（同樣吃探索熟練度）。</div>
-<table id="nestTable"><thead><tr><th style="width:9em">洞室</th><th style="width:4em">危險</th><th>解鎖方式</th><th style="width:16em">連通</th></tr></thead><tbody></tbody></table>
-
-<h2 class="land">特殊地點（109 處）<span>設施、宮殿、結界、隱藏入口</span></h2>
-<div class="lead">這些不是狩獵地區，而是地圖上會出現的「點」；條件達成後才會出現在該區域的地圖上。</div>
-<table id="siteTable"><thead><tr><th style="width:11em">地點</th><th style="width:9em">區域</th><th>出現條件</th></tr></thead><tbody></tbody></table>
-
-<div class="foot">
-  資料來源：The Experience is Mine <b>v1.90</b> 單檔原始碼 — <code>AREAS</code>／<code>REGIONS</code>／<code>SITES</code>／<code>NEST_ROOMS</code> 全表、
-  探索判定 <code>actExplore</code>（25%／30%／10%）、<code>findMul</code>、<code>WEST_LATE</code>、<code>SECRET_REGION</code>、
-  <code>VOYAGE</code>／<code>NORTH_VOYAGE</code>／<code>SKYSHIP</code>、九淵 <code>JY</code> 9 層。
-  清單與數值是在瀏覽器裡直接讀遊戲本體變數取得，不是人工抄寫。
+<div class="wrap">
+  <aside class="side">
+    <input id="q" type="search" placeholder="搜尋區域" autocomplete="off">
+    <h3>區域（83）</h3>
+    <div class="rlist" id="rlist"></div>
+  </aside>
+  <main>
+    <div class="crumb" id="crumb"></div>
+    <div id="svg"></div>
+    <div class="legend" id="legend"></div>
+    <div id="panel"></div>
+    <div class="foot">
+      資料來源：<code>MAP.world</code>（83 個世界座標）、<code>MAP.regions</code>（各地區的地點座標與出口）、<code>REGIONS</code>、<code>AREAS</code>。
+      點區域節點或左側清單切換；區域圖上的出口可跳到相鄰區域。
+    </div>
+  </main>
 </div>
 <script src="mapdata.js"></script>
 <script>
 (function () {
-  var M = window.MAPDATA || { lands: [], nests: [], sites: [], stats: {} };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-  var host = document.getElementById('lands');
-  M.lands.forEach(function (L) {
-    var h = document.createElement('h2');
-    h.className = 'land'; h.dataset.land = L.id;
-    h.innerHTML = esc(L.n) + '<small>' + L.regions.length + ' 個區域</small>';
-    host.appendChild(h);
-    var g = document.createElement('div');
-    g.className = 'grid'; g.dataset.land = L.id;
-    L.regions.forEach(function (r) {
-      var c = document.createElement('div');
-      c.className = 'card'; c.id = 'r-' + r.id; c.dataset.land = L.id;
-      var rows = r.areas.map(function (a) {
-        return '<li><span class="an">' + esc(a.n) + '</span><span class="ad">D' + a.d + '</span>' +
-          '<span class="am">' + a.method + '</span><span class="tag ' + a.tag + '">' + a.tag + '</span></li>';
-      }).join('');
-      c.innerHTML = '<b class="h">' + esc(r.n) + (r.town ? '<span class="town">' + esc(r.town) + '</span>' : '<span class="town">（無城鎮）</span>') + '</b>' +
-        '<div class="entry"><i>入口</i>' + r.entry + '</div>' +
-        '<ul class="alist">' + (rows || '<li><span class="am">此區域沒有狩獵地區</span></li>') + '</ul>' +
-        '<div class="nb">相鄰：' + (r.nb.length ? esc(r.nb.join('、')) : '無陸路') + '</div>';
-      g.appendChild(c);
+  var M = window.MAPDATA || {};
+  var W = M.world || {}, RM = M.rmap || {}, LANDS = M.lands || {};
+  var BYID = {}, REGIONS = [];
+  (M.lands || []).forEach(function (L) {
+    (L.regions || []).forEach(function (r) {
+      BYID[r.id] = { id: r.id, n: r.n, land: r.land, town: r.town, nb: r.nb || [], areas: r.areas || [], entry: r.entry || '' };
+      REGIONS.push(BYID[r.id]);
     });
-    host.appendChild(g);
   });
 
-  document.querySelector('#nestTable tbody').innerHTML = M.nests.map(function (n) {
-    return '<tr><td><b>' + esc(n.n) + '</b></td><td>D' + n.d + '</td><td>' + n.entry + '</td><td>' + esc(n.links.join('、')) + '</td></tr>';
-  }).join('');
+  var root = document.getElementById('svg'), panel = document.getElementById('panel'),
+      crumb = document.getElementById('crumb'), legend = document.getElementById('legend'),
+      list = document.getElementById('rlist');
+  var state = { region: null };
 
-  document.querySelector('#siteTable tbody').innerHTML = M.sites.map(function (s) {
-    return '<tr><td><b>' + esc(s.n) + '</b></td><td>' + esc(s.reg) + '</td><td>' + esc(s.cond) + '</td></tr>';
-  }).join('');
+  var LAND_COLOR = { west: '#5b8ac0', east: '#a07ad0', north: '#66b39a', nightvale: '#b08a5a', sky: '#c8c07a', wulin: '#c08a6a', jiuyuan: '#8a8ad0' };
+  var LAND_NAME = { west: '西之大陸', east: '東之大陸', north: '北大陸', nightvale: '永夜陵', sky: '天空列島', wulin: '武林', jiuyuan: '九淵' };
+  var THEME_BG = { meadow: '#16241a', plains: '#1b2417', woods: '#13211a', peaks: '#191f28', waste: '#231d18', cavern: '#15151c', arcane: '#1b1826', sea: '#101c24' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function dangerColor(d) { return d <= 2 ? '#6fcf7c' : d <= 4 ? '#d8c05a' : d <= 6 ? '#e0954a' : '#e0655a'; }
 
-  /* ---- 篩選 ---- */
-  var chips = document.getElementById('chips');
-  var active = '';
-  var mk = function (id, label) {
-    var b = document.createElement('span');
-    b.className = 'chip' + (id === '' ? ' on' : ''); b.textContent = label; b.dataset.land = id;
-    b.onclick = function () {
-      active = id;
-      Array.prototype.forEach.call(chips.children, function (x) { x.classList.toggle('on', x.dataset.land === id); });
-      apply();
-    };
-    chips.appendChild(b);
-  };
-  mk('', '全部（' + M.lands.reduce(function (n, L) { return n + L.regions.length; }, 0) + ' 區）');
-  M.lands.forEach(function (L) { mk(L.id, L.n + '（' + L.regions.length + '）'); });
-
-  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
-  var landH = Array.prototype.slice.call(document.querySelectorAll('h2.land[data-land]'));
-  var siteRows = Array.prototype.slice.call(document.querySelectorAll('#siteTable tbody tr'));
-  var nestRows = Array.prototype.slice.call(document.querySelectorAll('#nestTable tbody tr'));
-  function apply() {
-    var v = q.value.trim().toLowerCase(); var shown = 0, sN = 0, nN = 0;
-    cards.forEach(function (c) {
-      if (!c.dataset.tx) c.dataset.tx = c.textContent.toLowerCase();
-      var okLand = !active || c.dataset.land === active;
-      var okQ = !v || c.dataset.tx.indexOf(v) >= 0;
-      var ok = okLand && okQ;
-      c.classList.toggle('hide', !ok); if (ok) shown++;
+  var WX = 1200, WY = 960;
+  function worldSvg(hl) {
+    var out = ['<svg viewBox="0 0 ' + WX + ' ' + WY + '" class="map" role="img" aria-label="世界地圖">'];
+    out.push('<rect width="' + WX + '" height="' + WY + '" fill="#0a0e14"/>');
+    var groups = {};
+    REGIONS.forEach(function (r) { var p = W[r.id]; if (p) (groups[r.land] = groups[r.land] || []).push(p); });
+    Object.keys(groups).forEach(function (lad) {
+      var pts = groups[lad];
+      var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
+      var x0 = Math.min.apply(null, xs) - 55, x1 = Math.max.apply(null, xs) + 55;
+      var y0 = Math.min.apply(null, ys) - 45, y1 = Math.max.apply(null, ys) + 55;
+      out.push('<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" rx="60" fill="' + (LAND_COLOR[lad] || '#5b8ac0') + '" opacity="0.07"/>');
+      out.push('<text x="' + (x0 + 16) + '" y="' + (y0 + 26) + '" fill="' + (LAND_COLOR[lad] || '#5b8ac0') + '" opacity="0.5" font-size="15" font-weight="700">' + esc(LAND_NAME[lad] || lad) + '</text>');
     });
-    landH.forEach(function (h) {
-      var g = h.nextElementSibling;
-      var any = g && g.querySelector('.card:not(.hide)');
-      h.classList.toggle('hide', !any); if (g) g.classList.toggle('hide', !any);
+    var seen = {};
+    Object.keys(RM).forEach(function (id) {
+      var p = W[id]; if (!p) return;
+      Object.keys(RM[id].exits || {}).forEach(function (to) {
+        var q = W[to]; if (!q) return;
+        var k = id < to ? id + '|' + to : to + '|' + id;
+        if (seen[k]) return; seen[k] = 1;
+        out.push('<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#2b3646" stroke-width="1.4"/>');
+      });
     });
-    siteRows.forEach(function (tr) {
-      if (!tr.dataset.tx) tr.dataset.tx = tr.textContent.toLowerCase();
-      var ok = (!v || tr.dataset.tx.indexOf(v) >= 0) && !active;
-      tr.classList.toggle('hide', !ok); if (ok) sN++;
+    REGIONS.forEach(function (r) {
+      var p = W[r.id]; if (!p) return;
+      var col = LAND_COLOR[r.land] || '#5b8ac0', big = !!r.town, on = (hl === r.id);
+      out.push('<g class="rn" data-id="' + esc(r.id) + '" style="cursor:pointer">');
+      out.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big ? 9 : 6) + '" fill="' + (on ? '#f0c75e' : col) + '" stroke="#0a0e14" stroke-width="2"/>');
+      if (big) out.push('<text x="' + p[0] + '" y="' + (p[1] + 3.5) + '" text-anchor="middle" font-size="9" fill="#0a0e14">★</text>');
+      out.push('<text x="' + p[0] + '" y="' + (p[1] + (big ? 24 : 19)) + '" text-anchor="middle" font-size="11" fill="' + (on ? '#f0c75e' : '#c6cedb') + '">' + esc(r.n) + '</text>');
+      out.push('</g>');
     });
-    nestRows.forEach(function (tr) {
-      if (!tr.dataset.tx) tr.dataset.tx = tr.textContent.toLowerCase();
-      var ok = (!v || tr.dataset.tx.indexOf(v) >= 0) && !active;
-      tr.classList.toggle('hide', !ok); if (ok) nN++;
-    });
-    cnt.textContent = shown + ' 個區域' + (v ? '・' + sN + ' 個地點・' + nN + ' 間洞室' : '');
+    out.push('</svg>');
+    return out.join('');
   }
-  q.addEventListener('input', apply);
-  var pre = new URLSearchParams(location.search).get('q'); if (pre) q.value = pre;
-  apply();
-  var anchor = location.hash.replace('#', '');
-  if (anchor) { var el = document.getElementById(anchor); if (el) { el.scrollIntoView(); el.style.borderColor = '#f0c75e'; } }
+
+  var siteMap = {};
+  (M.sites || []).forEach(function (s) { siteMap[s.id] = s.n; });
+
+  function regionSvg(id) {
+    var r = BYID[id], rm = RM[id] || { places: {}, exits: {}, theme: '' };
+    var areaMap = {};
+    (M.areas || []).forEach(function (a) { areaMap[a.id] = a; });
+    var out = ['<svg viewBox="0 0 800 480" class="map" role="img" aria-label="' + esc(r.n) + '的地圖">'];
+    out.push('<rect width="800" height="480" fill="' + (THEME_BG[rm.theme] || '#161b26') + '"/>');
+    Object.keys(rm.exits || {}).forEach(function (to) {
+      var p = rm.exits[to]; if (!p) return;
+      var t = BYID[to];
+      out.push('<g class="ex" data-id="' + esc(to) + '" style="cursor:pointer">');
+      out.push('<rect x="' + (p[0] - 46) + '" y="' + (p[1] - 13) + '" width="92" height="26" rx="13" fill="#101820" stroke="#3a4a5e"/>');
+      out.push('<text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-size="11.5" fill="#8ab0d8">' + esc(t ? t.n : to) + '</text>');
+      out.push('</g>');
+    });
+    Object.keys(rm.places || {}).forEach(function (pid) {
+      var p = rm.places[pid]; if (!p) return;
+      if (pid === 'town') {
+        out.push('<rect x="' + (p[0] - 8) + '" y="' + (p[1] - 8) + '" width="16" height="16" rx="3" fill="#f0c75e"/>');
+        out.push('<text x="' + p[0] + '" y="' + (p[1] + 24) + '" text-anchor="middle" font-size="11.5" fill="#f0c75e">' + esc(r.town || '城鎮') + '</text>');
+        return;
+      }
+      var a = areaMap[pid], isArea = !!a, col = isArea ? dangerColor(a.d) : '#7a8899';
+      out.push('<g class="ar" data-id="' + esc(pid) + '">');
+      if (isArea) out.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6.5" fill="' + col + '" stroke="#0a0e14" stroke-width="1.6"/>');
+      else out.push('<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 5) + '" width="10" height="10" transform="rotate(45 ' + p[0] + ' ' + p[1] + ')" fill="' + col + '"/>');
+      out.push('<text x="' + p[0] + '" y="' + (p[1] + 19) + '" text-anchor="middle" font-size="10.5" fill="#b9c1d0">' + esc(a ? a.n : (siteMap[pid] || pid)) + '</text>');
+      out.push('</g>');
+    });
+    out.push('</svg>');
+    return out.join('');
+  }
+
+  function regionPanel(id) {
+    var r = BYID[id];
+    var areas = (r.areas && r.areas.length) ? r.areas : [];
+    var rows = areas.map(function (a) {
+      return '<tr><td class="an">' + esc(a.n) + '</td><td class="ad">D' + a.d + '</td><td class="am">' + (a.method || '—') + '</td>' +
+        '<td>' + (a.tag ? '<span class="tag ' + a.tag + '">' + a.tag + '</span>' : '') + '</td></tr>';
+    }).join('');
+    return '<div class="card"><b class="h">' + esc(r.n) + (r.town ? '<span style="color:var(--hp);font-size:12px;font-weight:400">　' + esc(r.town) + '</span>' : '') + '</b>' +
+      (r.entry ? '<div class="am">入口：' + r.entry + '</div>' : '') +
+      '<div class="am">' + esc(LAND_NAME[r.land] || r.land) + '　相鄰：' + esc((r.nb || []).join('、') || '無陸路') + '</div>' +
+      '<table><thead><tr><th>地區</th><th>危險</th><th>解鎖方式</th><th>類型</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="4" class="am">沒有狩獵地區</td></tr>') + '</tbody></table></div>';
+  }
+
+  function draw() {
+    if (state.region) {
+      var r = BYID[state.region];
+      crumb.innerHTML = '<a data-home="1" style="cursor:pointer">世界地圖</a> / <b>' + esc(r.n) + '</b>';
+      root.innerHTML = regionSvg(state.region);
+      panel.innerHTML = regionPanel(state.region);
+      legend.innerHTML = '<span><i style="background:#6fcf7c"></i>D1–2</span><span><i style="background:#d8c05a"></i>D3–4</span>' +
+        '<span><i style="background:#e0954a"></i>D5–6</span><span><i style="background:#e0655a"></i>D7+</span>' +
+        '<span><i style="background:#f0c75e;border-radius:2px"></i>城鎮</span><span><i style="background:#7a8899;transform:rotate(45deg)"></i>其他地點</span>';
+      Array.prototype.forEach.call(root.querySelectorAll('.ex'), function (g) {
+        g.style.cursor = 'pointer';
+        g.onclick = function () { pickRegion(g.dataset.id); };
+      });
+    } else {
+      crumb.innerHTML = '<b>世界地圖</b>　（' + REGIONS.length + ' 個區域，點節點進入）';
+      root.innerHTML = worldSvg(state.hl);
+      panel.innerHTML = '';
+      legend.innerHTML = Object.keys(LAND_NAME).map(function (k) {
+        return '<span><i style="background:' + LAND_COLOR[k] + '"></i>' + LAND_NAME[k] + '</span>';
+      }).join('') + '<span>大圓★＝有城鎮</span>';
+      Array.prototype.forEach.call(root.querySelectorAll('.rn'), function (g) {
+        g.onclick = function () { pickRegion(g.dataset.id); };
+      });
+    }
+    Array.prototype.forEach.call(crumb.querySelectorAll('a[data-home]'), function (a) {
+      a.onclick = function () { pickRegion(null); };
+    });
+    Array.prototype.forEach.call(list.children, function (b) { b.classList.toggle('on', b.dataset.id === state.region); });
+  }
+  function pickRegion(id) { state.region = id || null; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+  list.innerHTML = REGIONS.map(function (r) {
+    return '<button data-id="' + esc(r.id) + '">' + esc(r.n) + ' <em>' + esc(LAND_NAME[r.land] || '') + '</em></button>';
+  }).join('');
+  Array.prototype.forEach.call(list.children, function (b) { b.onclick = function () { pickRegion(b.dataset.id); }; });
+
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () {
+    var v = q.value.trim().toLowerCase();
+    Array.prototype.forEach.call(list.children, function (b) {
+      b.style.display = !v || b.textContent.toLowerCase().indexOf(v) >= 0 ? '' : 'none';
+    });
+  });
+  var pre = new URLSearchParams(location.search).get('r');
+  if (pre && BYID[pre]) state.region = pre;
+  var hash = (location.hash || '').replace('#', '');
+  if (hash && BYID[hash]) state.region = hash;
+  draw();
 })();
 </script>
 
-
-</main>
 </body>
 </html>
