@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>流派圖鑑（22 派・129 招）｜The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1100px;margin:6px 0 0}
+  .sub b{color:var(--exp)}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1300px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .ctl input{flex:1 1 260px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);cursor:pointer;user-select:none}
+  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px;white-space:nowrap}
+  h2.sec{font-size:17px;color:var(--exp);margin:28px 0 6px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dim{color:var(--muted);font-size:11.5px}
+  .note{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .note b{color:var(--exp)}
+  .box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  a.l{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  .hide{display:none !important}
+</style>
+</head>
+<body>
+<header>
+  <h1>流派圖鑑
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub" id="subline">22 個流派、129 個招式。每個流派列出師傅、好感門檻、武器需求、每一招的花費與效果，以及整套學完要多少經驗。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="map.html">地圖</a>
+    <a href="races.html">種族進化</a>
+    <a href="skills.html">技能</a>
+    <a href="equipment.html">裝備</a>
+    <a href="special.html">特殊系統</a>
+    <a href="npcs.html">NPC</a>
+    <a href="materials.html">素材</a>
+    <a href="mechanics.html">機制</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <div class="row">
+    <input id="q" type="search" placeholder="搜尋流派／招式／師傅（例如 少林、居合、妖夢）" autocomplete="off">
+    <span class="count" id="cnt"></span>
+  </div>
+  <div class="row" style="margin-top:8px" id="chips"></div>
+</div>
+<div id="app"></div>
+
+<h2 class="sec">流派是怎麼運作的<span>三個重點</span></h2>
+<div class="box">
+  1. <b>流派技能要對的武器才會生效</b>：每一派都綁武器種類（例：無名流要兩手各一把刀、椛要右手劍／刀＋左手盾）。<br>
+  2. <b>師傅不是每個都教全部</b>：同一個流派會拆在好幾個人身上（例：紅魔館的奧義分給妖夢／美鈴／咲夜／帕秋莉／蕾米莉亞）。<br>
+  3. <b>少數流派要靠「書」或「偽造武器」</b>：二天一流要在大圖書館讀完《五輪書》；境界/幻想鄉的部分流派可以先拿到「偽品」武器借用技能。
+</div>
+
+<h2 class="sec">專屬武器（流派的另一條入口）<span>拿到武器就能用該流派的技能</span></h2>
+<table id="bladeTable"><thead><tr><th>武器</th><th>流派</th><th>持有者</th><th>種類</th><th>加成</th><th>取得</th></tr></thead><tbody></tbody></table>
+
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.90</b> — <code>NODES</code>（<code>cat: '流派'</code> 共 129 條）、<code>SCHOOLS</code>、<code>BLADES</code>、<code>NPC_TEACHER</code>。
+  花費為遊戲實際值（已含平衡倍率 ×1.5）。全部在瀏覽器裡直接讀遊戲本體變數。
+</div>
+<script src="schooldata.js"></script>
+<script>
+(function () {
+  var D = window.SCHOOLDATA || { groups: [], blades: [], stats: {} };
+  var app = document.getElementById('app'), chips = document.getElementById('chips');
+  var state = { q: '', g: '' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var AFF = ['陌生', '認識', '熟識', '信任', '摯友'];
+  function affName(v) { return v == null ? '—' : (AFF[Math.min(4, Math.floor(v / 20))] || '') + ' ' + v; }
+
+  /* 專屬武器 */
+  document.querySelector('#bladeTable tbody').innerHTML = (D.blades || []).map(function (b) {
+    var g = []; Object.keys(b.gear || {}).forEach(function (k) { var v = b.gear[k]; g.push(k.toUpperCase() + ' +' + (v < 1 && v > -1 ? Math.round(v * 100) + '%' : v)); });
+    var owner = (D.groups.find(function (x) { return x.school === b.school; }) || {});
+    return '<tr><td><b>' + esc(b.n) + '</b><br><span class="dim">' + esc(b.id) + '</span></td>' +
+      '<td>' + esc(owner.name || b.school) + '</td>' +
+      '<td class="dim">' + esc(b.owner) + '</td>' +
+      '<td>' + esc(b.kind || '—') + '</td>' +
+      '<td>' + esc(g.join('、') || '—') + '</td>' +
+      '<td class="dim">' + (b.copy ? '圖書館可抄（偽品）' : '持有者身上／好感 ' + b.aff) + '</td></tr>';
+  }).join('');
+
+  /* 流派 chips */
+  var ALL = document.createElement('span');
+  ALL.className = 'chip on'; ALL.textContent = '全部（' + D.stats.groups + ' 派）'; ALL.dataset.g = '';
+  ALL.onclick = function () { pick(''); };
+  chips.appendChild(ALL);
+  D.groups.forEach(function (g) {
+    var b = document.createElement('span');
+    b.className = 'chip'; b.textContent = g.name + '（' + g.moves.length + '）'; b.dataset.g = g.name;
+    b.onclick = function () { pick(g.name); };
+    chips.appendChild(b);
+  });
+  function pick(name) {
+    state.g = name;
+    Array.prototype.forEach.call(chips.children, function (c) { c.classList.toggle('on', c.dataset.g === name); });
+    draw();
+  }
+
+  function draw() {
+    var h = '', shown = 0;
+    D.groups.forEach(function (g) {
+      if (state.g && g.name !== state.g) return;
+      var moves = g.moves.filter(function (m) {
+        if (!state.q) return true;
+        return (m.n + ' ' + m.id + ' ' + m.d + ' ' + m.npc + ' ' + (m.hint || '')).toLowerCase().indexOf(state.q) >= 0;
+      });
+      if (!moves.length && state.q) return;
+      shown += moves.length;
+      h += '<h2 class="sec">' + esc(g.name) + ' 流<span>' + g.moves.length + ' 招・整套 ' + g.totalCost.toLocaleString('en-US') + ' exp' +
+        (g.npcs.length ? '・師傅：' + esc(g.npcs.join('、')) : '') +
+        (g.affs.length ? '・好感 ' + g.affs.map(affName).join(' / ') : '') + '</span></h2>';
+      h += '<table><thead><tr><th>招式</th><th>花費</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>';
+      moves.forEach(function (m) {
+        h += '<tr id="sc-' + esc(m.id) + '"><td><b>' + esc(m.n) + '</b><br><span class="dim">' + esc(m.id) + '</span></td>' +
+          '<td class="n">' + (m.cost ? m.cost.toLocaleString('en-US') : '—') + '</td>' +
+          '<td>' + esc(m.d) + '</td>' +
+          '<td class="dim">' + (m.req && m.req.length ? esc(m.req.join('、')) : '—') + '</td>' +
+          '<td class="dim">' + esc(m.hint || (m.npc ? '向「' + m.npc + '」學習' + (m.aff != null ? '（好感 ' + m.aff + '）' : '') : '—')) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+    });
+    app.innerHTML = h || '<p class="dim">沒有符合的招式。</p>';
+    document.getElementById('cnt').textContent = shown + ' / ' + D.stats.moves + ' 招';
+  }
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  draw();
+})();
+</script>
+
+</main>
+</body>
+</html>
