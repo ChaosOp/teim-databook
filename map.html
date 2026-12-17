@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>地圖圖鑑（世界／區域／地區）｜The Experience is Mine v1.90</title>
+<title>地圖圖鑑（大陸／區域／地區）｜The Experience is Mine v1.90</title>
 <style>
   :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
   *{box-sizing:border-box}
@@ -15,24 +15,24 @@
   .sub{color:var(--muted);font-size:12.5px;margin:5px 0 0}
   nav{display:flex;gap:13px;font-size:12.5px;margin-top:8px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  .wrap{display:grid;grid-template-columns:220px 1fr;gap:18px;max-width:1400px;margin:0 auto;padding:0 18px 60px}
+  .wrap{display:grid;grid-template-columns:230px 1fr;gap:18px;max-width:1400px;margin:0 auto;padding:0 18px 60px}
   @media (max-width:880px){ .wrap{grid-template-columns:1fr} .side{position:static !important;max-height:none !important} }
-  .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:12px 0 24px}
+  .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:12px 0 24px;background:var(--bg);z-index:3}
   .side input{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
   .side input:focus{border-color:var(--exp)}
   .side h3{font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin:14px 0 6px;font-weight:600}
-  .rlist{display:flex;flex-direction:column;gap:2px}
-  .rlist button{all:unset;cursor:pointer;padding:4px 8px;border-radius:5px;font-size:12.5px;color:#aab3c2;display:flex;justify-content:space-between;gap:6px}
-  .rlist button:hover{background:#151d28;color:var(--fg)}
-  .rlist button.on{background:#22303f;color:var(--exp)}
-  .rlist em{font-style:normal;color:var(--muted);font-size:11px}
+  .llist,.rlist{display:flex;flex-direction:column;gap:2px}
+  .llist button,.rlist button{all:unset;cursor:pointer;padding:4px 8px;border-radius:5px;font-size:12.5px;color:#aab3c2;display:flex;justify-content:space-between;gap:6px}
+  .llist button:hover,.rlist button:hover{background:#151d28;color:var(--fg)}
+  .llist button.on,.rlist button.on{background:#22303f;color:var(--exp)}
+  .llist em,.rlist em{font-style:normal;color:var(--muted);font-size:11px}
   main{padding-top:12px;min-width:0}
   .crumb{font-size:12.5px;color:var(--muted);margin-bottom:8px;min-height:18px}
   .crumb b{color:var(--exp);font-weight:600}
   .crumb a{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f;cursor:pointer}
   svg.map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;background:#0a0e14}
   .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:8px 0 0}
-  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:middle}
+  .legend i{display:inline-block;width:9px;height:9px;margin-right:4px;vertical-align:middle}
   .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin:12px 0;font-size:13px}
   .card b.h{display:block;color:var(--exp);font-size:15px;margin-bottom:4px}
   table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.5px}
@@ -48,6 +48,10 @@
   .tag.特殊,.tag.發現{color:#e0b060;border-color:#4a3a1e}
   .foot{margin-top:26px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
   code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 4px;color:#c9c2b0}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .chip{all:unset;cursor:pointer;font-size:12px;padding:3px 9px;border-radius:12px;border:1px solid #3a4756;color:#b9c2d0}
+  .chip:hover{border-color:var(--exp);color:var(--exp)}
+  .nmap{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
@@ -55,7 +59,7 @@
   <h1>地圖圖鑑
     <small>THE EXPERIENCE IS MINE · v1.90</small>
   </h1>
-  <p class="sub" id="subline">世界地圖 → 點區域 → 區域地圖。座標直接取自遊戲的 <code>MAP</code>，和遊戲內的地圖位置一致。</p>
+  <p class="sub" id="subline">依遊戲的 <code>MAP</code> 座標分大陸顯示（西之大陸 12／東之大陸 12／北大陸 28／武林 9／永夜陵 8／天空列島 4／九淵 9）。點區域 → 區域地圖與地區解鎖表。</p>
   <nav>
     <a href="index.html">← 首頁</a>
     <a href="schools.html">流派</a>
@@ -71,17 +75,19 @@
 <div class="wrap">
   <aside class="side">
     <input id="q" type="search" placeholder="搜尋區域" autocomplete="off">
-    <h3>區域（83）</h3>
+    <h3>大陸</h3>
+    <div class="llist" id="llist"></div>
+    <h3 id="rh">區域</h3>
     <div class="rlist" id="rlist"></div>
   </aside>
   <main>
     <div class="crumb" id="crumb"></div>
-    <div id="svg"></div>
+    <div id="view"></div>
     <div class="legend" id="legend"></div>
     <div id="panel"></div>
     <div class="foot">
-      資料來源：<code>MAP.world</code>（83 個世界座標）、<code>MAP.regions</code>（各地區的地點座標與出口）、<code>REGIONS</code>、<code>AREAS</code>。
-      點區域節點或左側清單切換；區域圖上的出口可跳到相鄰區域。
+      資料來源：<code>MAP.world</code>（大陸地圖座標）、<code>MAP.regions</code>（區域地圖的地點座標與出口）、<code>REGIONS</code>、<code>AREAS</code>。
+      永夜陵／天空列島／九淵在世界地圖上是佔位座標（遊戲只用它們的區域地圖），所以只列區域、不畫大陸圖。
     </div>
   </main>
 </div>
@@ -89,92 +95,184 @@
 <script>
 (function () {
   var M = window.MAPDATA || {};
-  var W = M.world || {}, RM = M.rmap || {}, LANDS = M.lands || {};
-  var BYID = {}, REGIONS = [];
-  (M.lands || []).forEach(function (L) {
-    (L.regions || []).forEach(function (r) {
-      BYID[r.id] = { id: r.id, n: r.n, land: r.land, town: r.town, nb: r.nb || [], areas: r.areas || [], entry: r.entry || '' };
-      REGIONS.push(BYID[r.id]);
-    });
+  var WORLD = M.world || {}, RM = M.rmap || {}, INFO = M.regionInfo || {}, GEO = M.geo || {}, FIT = M.fit || {}, CANVAS = M.canvas || {}, COAST = M.coast || {};
+  var BYID = {}, LANDS = {};
+  var LAND_ORDER = ['west', 'east', 'north', 'wulin', 'nightvale', 'sky', 'jiuyuan'];
+  var LAND_NAME = { west: '阿斯特拉大陸', east: '東之大陸', north: '北大陸', wulin: '武林', nightvale: '永夜陵', sky: '天空列島', jiuyuan: '九淵' };
+  var LAND_TINT = { west: '#33472f', east: '#3a3652', north: '#31424a', wulin: '#42372c' };
+  var LAND_EDGE = { west: '#7d9c6f', east: '#8f88bb', north: '#7ea6b3', wulin: '#b39270' };
+  var LAND_BASE = { west: '#243522', east: '#2b2942', north: '#25353b', wulin: '#33291f' };
+  var THEME_BG = { meadow: '#243a26', plains: '#2b3622', woods: '#1e3327', peaks: '#28303c', waste: '#382e24', cavern: '#242433', arcane: '#2b2740', sea: '#1b2f3a', coast: '#2b3a45' };
+  var AREAS_BY = {};
+  (M.areas || []).forEach(function (a) {
+    if (!AREAS_BY[a.r]) AREAS_BY[a.r] = [];
+    AREAS_BY[a.r].push(a);
   });
+  function areaList(id) {
+    var list = (AREAS_BY[id] || []).slice();
+    list.sort(function (x, y) { return x.d - y.d; });
+    return list;
+  }
+  Object.keys(INFO).forEach(function (id) {
+    var inf = INFO[id];
+    var nb = (inf.nb && inf.nb.length) ? inf.nb : Object.keys(((RM[id] || {}).exits) || {});
+    var rec = { id: id, n: inf.n, land: inf.land || 'west', town: inf.town || '', nb: nb, areas: areaList(id), entry: inf.entry || '' };
+    BYID[id] = rec;
+    if (!LANDS[rec.land]) LANDS[rec.land] = [];
+    LANDS[rec.land].push(rec);
+  });
+  var areaMap = {}, siteMap = {};
+  (M.areas || []).forEach(function (a) { areaMap[a.id] = a; });
+  (M.sites || []).forEach(function (s) { siteMap[s.id] = s.n; });
 
-  var root = document.getElementById('svg'), panel = document.getElementById('panel'),
+  var view = document.getElementById('view'), panel = document.getElementById('panel'),
       crumb = document.getElementById('crumb'), legend = document.getElementById('legend'),
-      list = document.getElementById('rlist');
-  var state = { region: null };
+      llist = document.getElementById('llist'), rlist = document.getElementById('rlist'), rh = document.getElementById('rh');
+  var state = { land: 'west', region: null, landFocus: null };
 
-  var LAND_COLOR = { west: '#5b8ac0', east: '#a07ad0', north: '#66b39a', nightvale: '#b08a5a', sky: '#c8c07a', wulin: '#c08a6a', jiuyuan: '#8a8ad0' };
-  var LAND_NAME = { west: '西之大陸', east: '東之大陸', north: '北大陸', nightvale: '永夜陵', sky: '天空列島', wulin: '武林', jiuyuan: '九淵' };
-  var THEME_BG = { meadow: '#16241a', plains: '#1b2417', woods: '#13211a', peaks: '#191f28', waste: '#231d18', cavern: '#15151c', arcane: '#1b1826', sea: '#101c24' };
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
   function dangerColor(d) { return d <= 2 ? '#6fcf7c' : d <= 4 ? '#d8c05a' : d <= 6 ? '#e0954a' : '#e0655a'; }
+  function polyPath(pts) {
+    var out = [];
+    for (var i = 0; i < pts.length; i++) out.push((i ? 'L' : 'M') + pts[i][0] + ' ' + pts[i][1]);
+    return out.join('') + 'Z';
+  }
+  function centroid(pts) {
+    var a = 0, cx = 0, cy = 0, i, p, q, f;
+    for (i = 0; i < pts.length; i++) {
+      p = pts[i]; q = pts[(i + 1) % pts.length];
+      f = p[0] * q[1] - q[0] * p[1];
+      a += f; cx += (p[0] + q[0]) * f; cy += (p[1] + q[1]) * f;
+    }
+    if (!a) return pts[0];
+    return [Math.round(cx / (3 * a)), Math.round(cy / (3 * a))];
+  }
+  function inPoly(pt, pts) {
+    var x = pt[0], y = pt[1], inside = false, i, j, xi, yi, xj, yj;
+    for (i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+      xi = pts[i][0]; yi = pts[i][1]; xj = pts[j][0]; yj = pts[j][1];
+      if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) inside = !inside;
+    }
+    return inside;
+  }
+  function landRegions(land) {
+    var out = [];
+    (LANDS[land] || []).forEach(function (r) { if (GEO[r.id]) out.push(r); });
+    return out;
+  }
+  function canvasOf(land) {
+    var c = CANVAS[land] || {};
+    var pts = [];
+    if (COAST[land]) pts = pts.concat(COAST[land]);
+    landRegions(land).forEach(function (r) { pts = pts.concat(GEO[r.id]); });
+    if (!pts.length) return null;
+    var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    pts.forEach(function (p) {
+      if (p[0] < x0) x0 = p[0]; if (p[0] > x1) x1 = p[0];
+      if (p[1] < y0) y0 = p[1]; if (p[1] > y1) y1 = p[1];
+    });
+    var pad = 42;
+    var vb = [x0 - pad, y0 - pad, (x1 - x0) + pad * 2, (y1 - y0) + pad * 2];
+    if (c.vb && !COAST[land]) vb = c.vb;   // 沒有海岸線資料時用遊戲的畫布
+    return { vb: vb, offset: [0, 0] };
+  }
 
-  var WX = 1200, WY = 960;
-  function worldSvg(hl) {
-    var out = ['<svg viewBox="0 0 ' + WX + ' ' + WY + '" class="map" role="img" aria-label="世界地圖">'];
-    out.push('<rect width="' + WX + '" height="' + WY + '" fill="#0a0e14"/>');
-    var groups = {};
-    REGIONS.forEach(function (r) { var p = W[r.id]; if (p) (groups[r.land] = groups[r.land] || []).push(p); });
-    Object.keys(groups).forEach(function (lad) {
-      var pts = groups[lad];
-      var xs = pts.map(function (p) { return p[0]; }), ys = pts.map(function (p) { return p[1]; });
-      var x0 = Math.min.apply(null, xs) - 55, x1 = Math.max.apply(null, xs) + 55;
-      var y0 = Math.min.apply(null, ys) - 45, y1 = Math.max.apply(null, ys) + 55;
-      out.push('<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" rx="60" fill="' + (LAND_COLOR[lad] || '#5b8ac0') + '" opacity="0.07"/>');
-      out.push('<text x="' + (x0 + 16) + '" y="' + (y0 + 26) + '" fill="' + (LAND_COLOR[lad] || '#5b8ac0') + '" opacity="0.5" font-size="15" font-weight="700">' + esc(LAND_NAME[lad] || lad) + '</text>');
+
+  function landSvg(land) {
+    var cv = canvasOf(land);
+    if (!cv) return null;
+    var list = landRegions(land);
+    if (!list.length) return null;
+    var vb = cv.vb.slice(), off = cv.offset || [0, 0];
+    var tint = LAND_TINT[land] || '#2f4230', edge = LAND_EDGE[land] || '#6f8d64';
+    var out = ['<svg viewBox="' + vb.join(' ') + '" class="map" role="img" aria-label="' + esc(LAND_NAME[land]) + '">'];
+    out.push('<defs><clipPath id="coast-' + land + '"><path d="' + polyPath(COAST[land] || [[vb[0], vb[1]], [vb[0] + vb[2], vb[1]], [vb[0] + vb[2], vb[1] + vb[3]], [vb[0], vb[1] + vb[3]]]) + '"/></clipPath></defs>');
+    out.push('<rect x="' + vb[0] + '" y="' + vb[1] + '" width="' + vb[2] + '" height="' + vb[3] + '" fill="#08111a"/>');
+    out.push('<g transform="translate(' + off[0] + ' ' + off[1] + ')">');
+    // 陸塊底：遊戲的海岸線內填一層，區域多邊形之間的縫才不會看起來是破洞
+    if (COAST[land]) out.push('<path d="' + polyPath(COAST[land]) + '" fill="' + (LAND_BASE[land] || '#243522') + '"/>');
+    // 陸塊：直接用遊戲裡每個區域的多邊形（regionGeo），拼起來就是這塊大陸真正的形狀
+    out.push('<g clip-path="url(#coast-' + land + ')">');
+    list.forEach(function (r) {
+      var pts = GEO[r.id];
+      out.push('<path class="rg" data-id="' + esc(r.id) + '" d="' + polyPath(pts) + '" fill="' + tint +
+        '" stroke="#0a1210" stroke-width="1.1" stroke-opacity="0.75" style="cursor:pointer"/>');
     });
-    var seen = {};
-    Object.keys(RM).forEach(function (id) {
-      var p = W[id]; if (!p) return;
-      Object.keys(RM[id].exits || {}).forEach(function (to) {
-        var q = W[to]; if (!q) return;
-        var k = id < to ? id + '|' + to : to + '|' + id;
-        if (seen[k]) return; seen[k] = 1;
-        out.push('<line x1="' + p[0] + '" y1="' + p[1] + '" x2="' + q[0] + '" y2="' + q[1] + '" stroke="#2b3646" stroke-width="1.4"/>');
-      });
-    });
-    REGIONS.forEach(function (r) {
-      var p = W[r.id]; if (!p) return;
-      var col = LAND_COLOR[r.land] || '#5b8ac0', big = !!r.town, on = (hl === r.id);
+    out.push('</g>');
+    // 海岸線畫在最上層
+    if (COAST[land]) out.push('<path d="' + polyPath(COAST[land]) + '" fill="none" stroke="' + edge + '" stroke-width="2.2" stroke-opacity="0.9"/>');
+    // 城鎮標記與區域名（區域名一律放在標記下方、城鎮名放在上方，兩行不會黏在一起）
+    var placed = [];
+    list.forEach(function (r) {
+      var pts = GEO[r.id], c = centroid(pts), p = WORLD[r.id], at = c;
+      if (land !== 'wulin' && p && p.length === 2 && inPoly(p, pts)) at = p;
+      var big = !!r.town;
+      var lx = at[0], ly = at[1] + 22;
+      for (var tryN = 0; tryN < 6; tryN++) {
+        var clash = placed.some(function (q) { return Math.abs(q[0] - lx) < 92 && Math.abs(q[1] - ly) < 15; });
+        if (!clash) break;
+        ly += 16;
+      }
+      placed.push([lx, ly]);
       out.push('<g class="rn" data-id="' + esc(r.id) + '" style="cursor:pointer">');
-      out.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (big ? 9 : 6) + '" fill="' + (on ? '#f0c75e' : col) + '" stroke="#0a0e14" stroke-width="2"/>');
-      if (big) out.push('<text x="' + p[0] + '" y="' + (p[1] + 3.5) + '" text-anchor="middle" font-size="9" fill="#0a0e14">★</text>');
-      out.push('<text x="' + p[0] + '" y="' + (p[1] + (big ? 24 : 19)) + '" text-anchor="middle" font-size="11" fill="' + (on ? '#f0c75e' : '#c6cedb') + '">' + esc(r.n) + '</text>');
+      out.push('<circle cx="' + at[0] + '" cy="' + at[1] + '" r="' + (big ? 7 : 4.5) + '" fill="' +
+        (big ? '#f0c75e' : '#0a0e14') + '" stroke="' + (big ? '#0a0e14' : edge) + '" stroke-width="2"/>');
+      out.push('<text x="' + lx + '" y="' + ly + '" text-anchor="middle" font-size="13" fill="#dde3ec" stroke="#050a10" stroke-width="3.4" paint-order="stroke">' + esc(r.n) + '</text>');
+      if (big && r.town) out.push('<text x="' + at[0] + '" y="' + (at[1] - 11) + '" text-anchor="middle" font-size="10" fill="#d8bc7c" stroke="#050a10" stroke-width="2.6" paint-order="stroke">' + esc(r.town) + '</text>');
       out.push('</g>');
     });
-    out.push('</svg>');
+    out.push('</g></svg>');
     return out.join('');
   }
 
-  var siteMap = {};
-  (M.sites || []).forEach(function (s) { siteMap[s.id] = s.n; });
-
   function regionSvg(id) {
-    var r = BYID[id], rm = RM[id] || { places: {}, exits: {}, theme: '' };
-    var areaMap = {};
-    (M.areas || []).forEach(function (a) { areaMap[a.id] = a; });
+    var r = BYID[id], rm = RM[id] || { places: {}, exits: {}, theme: '' }, ft = FIT[id] || null;
     var out = ['<svg viewBox="0 0 800 480" class="map" role="img" aria-label="' + esc(r.n) + '的地圖">'];
-    out.push('<rect width="800" height="480" fill="' + (THEME_BG[rm.theme] || '#161b26') + '"/>');
-    Object.keys(rm.exits || {}).forEach(function (to) {
-      var p = rm.exits[to]; if (!p) return;
-      var t = BYID[to];
+    if (ft && ft.own) {
+      // 遊戲 v1.45 的畫法：把這個區域在大陸上的形狀放大到整張區域地圖，外面就是海
+      out.push('<rect width="800" height="480" fill="#0c1a21"/>');
+      out.push('<path d="' + polyPath(ft.own) + '" fill="' + (THEME_BG[rm.theme] || '#16241a') + '" stroke="#5d7a63" stroke-width="2"/>');
+      if (ft.lake) out.push('<ellipse cx="' + ft.lake.cx + '" cy="' + ft.lake.cy + '" rx="' + ft.lake.rx + '" ry="' + ft.lake.ry + '" fill="#16262f" stroke="#41596a"/>');
+    } else {
+      out.push('<rect width="800" height="480" fill="' + (THEME_BG[rm.theme] || '#161b26') + '"/>');
+    }
+    var exits = (ft && ft.exits && Object.keys(ft.exits).length) ? ft.exits : (rm.exits || {});
+    var ownPts = (ft && ft.own) ? ft.own : null;
+    Object.keys(exits).forEach(function (to) {
+      var p = exits[to]; if (!p) return;
+      var t = BYID[to], q = [p[0], p[1]];
+      // 出口鈕如果落在區域輪廓外，就往區域中心拉回來
+      if (ownPts && !inPoly(q, ownPts)) {
+        var c = centroid(ownPts);
+        for (var k = 1; k <= 10; k++) {
+          var m = [q[0] + (c[0] - q[0]) * k / 10, q[1] + (c[1] - q[1]) * k / 10];
+          if (inPoly(m, ownPts)) { q = m; break; }
+        }
+      }
+      q = [Math.max(60, Math.min(740, q[0])), Math.max(40, Math.min(440, q[1]))];
       out.push('<g class="ex" data-id="' + esc(to) + '" style="cursor:pointer">');
-      out.push('<rect x="' + (p[0] - 46) + '" y="' + (p[1] - 13) + '" width="92" height="26" rx="13" fill="#101820" stroke="#3a4a5e"/>');
-      out.push('<text x="' + p[0] + '" y="' + (p[1] + 4) + '" text-anchor="middle" font-size="11.5" fill="#8ab0d8">' + esc(t ? t.n : to) + '</text>');
+      out.push('<rect x="' + (q[0] - 46) + '" y="' + (q[1] - 13) + '" width="92" height="26" rx="13" fill="#0e1820" stroke="#4a5f74"/>');
+      out.push('<text x="' + q[0] + '" y="' + (q[1] + 4) + '" text-anchor="middle" font-size="11" fill="#8ab0d8">' + esc(t ? t.n : to) + '</text>');
       out.push('</g>');
     });
-    Object.keys(rm.places || {}).forEach(function (pid) {
-      var p = rm.places[pid]; if (!p) return;
-      if (pid === 'town') {
-        out.push('<rect x="' + (p[0] - 8) + '" y="' + (p[1] - 8) + '" width="16" height="16" rx="3" fill="#f0c75e"/>');
-        out.push('<text x="' + p[0] + '" y="' + (p[1] + 24) + '" text-anchor="middle" font-size="11.5" fill="#f0c75e">' + esc(r.town || '城鎮') + '</text>');
+    var places = (ft && ft.places && Object.keys(ft.places).length) ? ft.places : (rm.places || {});
+    Object.keys(places).forEach(function (pid) {
+      var p = places[pid]; if (!p) return;
+      if (pid === 'town' || pid === 'camp') {
+        var isTown = pid === 'town';
+        out.push('<rect x="' + (p[0] - 7) + '" y="' + (p[1] - 7) + '" width="14" height="14" rx="3" fill="' + (isTown ? '#f0c75e' : '#5f7a8a') + '"/>');
+        out.push('<text x="' + p[0] + '" y="' + (p[1] + 22) + '" text-anchor="middle" font-size="11" fill="' + (isTown ? '#f0c75e' : '#7f93a3') + '">' + esc(isTown ? (r.town || '城鎮') : '野營地') + '</text>');
         return;
       }
       var a = areaMap[pid], isArea = !!a, col = isArea ? dangerColor(a.d) : '#7a8899';
       out.push('<g class="ar" data-id="' + esc(pid) + '">');
-      if (isArea) out.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6.5" fill="' + col + '" stroke="#0a0e14" stroke-width="1.6"/>');
-      else out.push('<rect x="' + (p[0] - 5) + '" y="' + (p[1] - 5) + '" width="10" height="10" transform="rotate(45 ' + p[0] + ' ' + p[1] + ')" fill="' + col + '"/>');
-      out.push('<text x="' + p[0] + '" y="' + (p[1] + 19) + '" text-anchor="middle" font-size="10.5" fill="#b9c1d0">' + esc(a ? a.n : (siteMap[pid] || pid)) + '</text>');
+      if (isArea) out.push('<circle cx="' + p[0] + '" cy="' + p[1] + '" r="6" fill="' + col + '" stroke="#070c12" stroke-width="1.6"/>');
+      else out.push('<rect x="' + (p[0] - 4.5) + '" y="' + (p[1] - 4.5) + '" width="9" height="9" transform="rotate(45 ' + p[0] + ' ' + p[1] + ')" fill="' + col + '"/>');
+      out.push('<text x="' + p[0] + '" y="' + (p[1] + 18) + '" text-anchor="middle" font-size="10.5" fill="#bcc4d2" stroke="#070c12" stroke-width="2.6" paint-order="stroke">' + esc(a ? a.n : (siteMap[pid] || pid)) + '</text>');
       out.push('</g>');
     });
     out.push('</svg>');
@@ -182,66 +280,116 @@
   }
 
   function regionPanel(id) {
-    var r = BYID[id];
-    var areas = (r.areas && r.areas.length) ? r.areas : [];
+    var r = BYID[id], areas = r.areas || [];
     var rows = areas.map(function (a) {
-      return '<tr><td class="an">' + esc(a.n) + '</td><td class="ad">D' + a.d + '</td><td class="am">' + (a.method || '—') + '</td>' +
-        '<td>' + (a.tag ? '<span class="tag ' + a.tag + '">' + a.tag + '</span>' : '') + '</td></tr>';
+      var tier = a.d <= 2 ? '安穩' : a.d <= 4 ? '危險' : a.d <= 6 ? '凶險' : '死地';
+      return '<tr><td class="an">' + esc(a.n) + '</td><td class="ad" style="color:' + dangerColor(a.d) + '">D' + a.d + '</td>' +
+        '<td class="am">' + tier + '</td></tr>';
     }).join('');
-    return '<div class="card"><b class="h">' + esc(r.n) + (r.town ? '<span style="color:var(--hp);font-size:12px;font-weight:400">　' + esc(r.town) + '</span>' : '') + '</b>' +
+    return '<div class="card"><b class="h">' + esc(r.n) +
+      (r.town ? '<span style="color:var(--hp);font-size:12px;font-weight:400">　城鎮：' + esc(r.town) + '</span>' : '') + '</b>' +
       (r.entry ? '<div class="am">入口：' + r.entry + '</div>' : '') +
-      '<div class="am">' + esc(LAND_NAME[r.land] || r.land) + '　相鄰：' + esc((r.nb || []).join('、') || '無陸路') + '</div>' +
-      '<table><thead><tr><th>地區</th><th>危險</th><th>解鎖方式</th><th>類型</th></tr></thead><tbody>' +
-      (rows || '<tr><td colspan="4" class="am">沒有狩獵地區</td></tr>') + '</tbody></table></div>';
+      '<div class="am">' + esc(LAND_NAME[r.land] || r.land) + '　相鄰：' + esc((r.nb || []).map(function (x) { return (BYID[x] && BYID[x].n) || x; }).join('、') || '無陸路') + '</div>' +
+      '<table><thead><tr><th>狩獵地區</th><th>危險度</th><th>等級</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="3" class="am">這一區沒有狩獵地區（只有城鎮與地標）</td></tr>') + '</tbody></table>' +
+      '<div class="am">怪物與掉落請看 <a href="monsters.html" style="color:var(--link)">怪物圖鑑</a>、素材看 <a href="materials.html" style="color:var(--link)">素材圖鑑</a>。</div></div>';
+  }
+
+  function chipRow(ids, note) {
+    if (!ids.length) return '';
+    return '<div class="card"><b class="h" style="font-size:13px">' + note + '</b><div class="chips">' +
+      ids.map(function (id) {
+        var r = BYID[id];
+        return '<button class="chip" data-id="' + esc(id) + '">' + esc(r ? r.n : id) + '</button>';
+      }).join('') + '</div></div>';
+  }
+
+  function renderRlist() {
+    var list = (LANDS[state.land] || []).slice();
+    rlist.innerHTML = list.map(function (r) {
+      return '<button data-id="' + esc(r.id) + '">' + esc(r.n) + ' <em>' + ((r.areas || []).length) + ' 區</em></button>';
+    }).join('') || '<span class="am">（無）</span>';
+    Array.prototype.forEach.call(rlist.children, function (b) {
+      if (!b.dataset.id) return;
+      b.onclick = function () { pickRegion(b.dataset.id); };
+      b.classList.toggle('on', b.dataset.id === state.region);
+    });
+    rh.textContent = '區域（' + list.length + '）';
   }
 
   function draw() {
+    Array.prototype.forEach.call(llist.children, function (b) { b.classList.toggle('on', b.dataset.land === state.land); });
     if (state.region) {
       var r = BYID[state.region];
-      crumb.innerHTML = '<a data-home="1" style="cursor:pointer">世界地圖</a> / <b>' + esc(r.n) + '</b>';
-      root.innerHTML = regionSvg(state.region);
+      crumb.innerHTML = '<a data-land="1">' + esc(LAND_NAME[r.land]) + '</a> / <b>' + esc(r.n) + '</b>';
+      view.innerHTML = regionSvg(state.region);
       panel.innerHTML = regionPanel(state.region);
       legend.innerHTML = '<span><i style="background:#6fcf7c"></i>D1–2</span><span><i style="background:#d8c05a"></i>D3–4</span>' +
         '<span><i style="background:#e0954a"></i>D5–6</span><span><i style="background:#e0655a"></i>D7+</span>' +
-        '<span><i style="background:#f0c75e;border-radius:2px"></i>城鎮</span><span><i style="background:#7a8899;transform:rotate(45deg)"></i>其他地點</span>';
-      Array.prototype.forEach.call(root.querySelectorAll('.ex'), function (g) {
-        g.style.cursor = 'pointer';
+        '<span><i style="background:#f0c75e"></i>城鎮</span><span><i style="background:#7a8899;transform:rotate(45deg)"></i>其他地點</span>';
+      Array.prototype.forEach.call(view.querySelectorAll('.ex'), function (g) {
         g.onclick = function () { pickRegion(g.dataset.id); };
       });
     } else {
-      crumb.innerHTML = '<b>世界地圖</b>　（' + REGIONS.length + ' 個區域，點節點進入）';
-      root.innerHTML = worldSvg(state.hl);
-      panel.innerHTML = '';
-      legend.innerHTML = Object.keys(LAND_NAME).map(function (k) {
-        return '<span><i style="background:' + LAND_COLOR[k] + '"></i>' + LAND_NAME[k] + '</span>';
-      }).join('') + '<span>大圓★＝有城鎮</span>';
-      Array.prototype.forEach.call(root.querySelectorAll('.rn'), function (g) {
-        g.onclick = function () { pickRegion(g.dataset.id); };
-      });
+      var land = LANDS[state.land] || [];
+      var mapped = landRegions(state.land);
+      var unmapped = land.filter(function (r) { return !GEO[r.id]; });
+      var svg = landSvg(state.land);
+      crumb.innerHTML = '<b>' + esc(LAND_NAME[state.land]) + '</b>　（' + land.length + ' 個區域）';
+      if (svg) {
+        view.innerHTML = svg;
+        Array.prototype.forEach.call(view.querySelectorAll('.rg, .rn'), function (g) {
+          g.onclick = function () { pickRegion(g.dataset.id); };
+        });
+        legend.innerHTML = '<span>色塊＝區域（照遊戲大陸地圖的多邊形）</span><span><i style="background:#f0c75e"></i>有城鎮</span>' +
+          '<span><i style="background:#0a0e14;border:1px solid #6f8d64"></i>無城鎮（野營地）</span><span>點區域 → 區域地圖</span>';
+      } else {
+        view.innerHTML = '<div class="nmap"><b>' + esc(LAND_NAME[state.land]) + '</b> 在遊戲裡沒有大陸地圖（' +
+          (state.land === 'jiuyuan' ? '九淵是階層制，只能一層一層往下走' : state.land === 'nightvale' ? '永夜陵是地下的殿堂群' : '天空列島是一座座島') +
+          '），直接用下面的清單看區域地圖。</div>';
+        legend.innerHTML = '';
+      }
+      panel.innerHTML = chipRow(unmapped.map(function (r) { return r.id; }), '沒有大陸地圖的區域（天上／地下／死後）') +
+        (mapped.length && unmapped.length ? '' : '');
     }
-    Array.prototype.forEach.call(crumb.querySelectorAll('a[data-home]'), function (a) {
-      a.onclick = function () { pickRegion(null); };
+    Array.prototype.forEach.call(crumb.querySelectorAll('a[data-land]'), function (a) {
+      a.onclick = function () { state.region = null; draw(); };
     });
-    Array.prototype.forEach.call(list.children, function (b) { b.classList.toggle('on', b.dataset.id === state.region); });
+    Array.prototype.forEach.call(panel.querySelectorAll('.chip'), function (b) {
+      b.onclick = function () { pickRegion(b.dataset.id); };
+    });
+    renderRlist();
   }
-  function pickRegion(id) { state.region = id || null; draw(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
-  list.innerHTML = REGIONS.map(function (r) {
-    return '<button data-id="' + esc(r.id) + '">' + esc(r.n) + ' <em>' + esc(LAND_NAME[r.land] || '') + '</em></button>';
+  function pickRegion(id) {
+    state.region = (id && BYID[id]) ? id : null;
+    if (state.region) state.land = BYID[state.region].land;
+    draw();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+
+  llist.innerHTML = LAND_ORDER.filter(function (k) { return (LANDS[k] || []).length; }).map(function (k) {
+    return '<button data-land="' + k + '">' + esc(LAND_NAME[k]) + ' <em>' + LANDS[k].length + '</em></button>';
   }).join('');
-  Array.prototype.forEach.call(list.children, function (b) { b.onclick = function () { pickRegion(b.dataset.id); }; });
+  Array.prototype.forEach.call(llist.children, function (b) {
+    b.onclick = function () { state.land = b.dataset.land; state.region = null; draw(); };
+  });
 
   var q = document.getElementById('q');
   q.addEventListener('input', function () {
     var v = q.value.trim().toLowerCase();
-    Array.prototype.forEach.call(list.children, function (b) {
-      b.style.display = !v || b.textContent.toLowerCase().indexOf(v) >= 0 ? '' : 'none';
+    Array.prototype.forEach.call(rlist.children, function (b) {
+      if (!b.dataset.id) return;
+      b.style.display = (!v || b.textContent.toLowerCase().indexOf(v) >= 0) ? '' : 'none';
     });
   });
-  var pre = new URLSearchParams(location.search).get('r');
-  if (pre && BYID[pre]) state.region = pre;
-  var hash = (location.hash || '').replace('#', '');
-  if (hash && BYID[hash]) state.region = hash;
+
+  var params = new URLSearchParams(location.search);
+  var start = params.get('r') || (location.hash || '').replace('#', '').replace(/^r-/, '');
+  var pland = params.get('land');
+  if (start && BYID[start]) { state.land = BYID[start].land; state.region = start; }
+  else if (pland && LANDS[pland]) { state.land = pland; }
   draw();
 })();
 </script>
