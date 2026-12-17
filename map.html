@@ -39,7 +39,7 @@
   th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
   th{background:#10151e;color:var(--exp);white-space:nowrap}
   tr:nth-child(even) td{background:#0f141d}
-  .an{font-weight:600}
+  .an{font-weight:600;white-space:nowrap}
   .ad{color:var(--b);font-size:11px;font-variant-numeric:tabular-nums}
   .am{color:#a9b3c4;font-size:12px}
   .tag{font-size:10.5px;padding:1px 5px;border-radius:4px;border:1px solid;white-space:nowrap}
@@ -86,7 +86,7 @@
     <div class="legend" id="legend"></div>
     <div id="panel"></div>
     <div class="foot">
-      資料來源：<code>MAP.world</code>（大陸地圖座標）、<code>MAP.regions</code>（區域地圖的地點座標與出口）、<code>REGIONS</code>、<code>AREAS</code>。
+      資料來源：<code>AREAS[].finds</code>（隱藏發現：26 個地區、36 條）、<code>MAP.world</code>（大陸地圖座標）、<code>MAP.regions</code>（區域地圖的地點座標與出口）、<code>REGIONS</code>、<code>AREAS</code>。
       永夜陵／天空列島／九淵在世界地圖上是佔位座標（遊戲只用它們的區域地圖），所以只列區域、不畫大陸圖。
     </div>
   </main>
@@ -95,7 +95,7 @@
 <script>
 (function () {
   var M = window.MAPDATA || {};
-  var WORLD = M.world || {}, RM = M.rmap || {}, INFO = M.regionInfo || {}, GEO = M.geo || {}, FIT = M.fit || {}, CANVAS = M.canvas || {}, COAST = M.coast || {};
+  var WORLD = M.world || {}, RM = M.rmap || {}, INFO = M.regionInfo || {}, GEO = M.geo || {}, FIT = M.fit || {}, CANVAS = M.canvas || {}, COAST = M.coast || {}, FINDS = M.finds || [];
   var BYID = {}, LANDS = {};
   var LAND_ORDER = ['west', 'east', 'north', 'wulin', 'nightvale', 'sky', 'jiuyuan'];
   var LAND_NAME = { west: '阿斯特拉大陸', east: '東之大陸', north: '北大陸', wulin: '武林', nightvale: '永夜陵', sky: '天空列島', jiuyuan: '九淵' };
@@ -136,6 +136,43 @@
     });
   }
   function dangerColor(d) { return d <= 2 ? '#6fcf7c' : d <= 4 ? '#d8c05a' : d <= 6 ? '#e0954a' : '#e0655a'; }
+  var FINDS_BY = {};
+  FINDS.forEach(function (a) { (FINDS_BY[a.r] = FINDS_BY[a.r] || []).push(a); });
+  function pct(ch) { if (ch == null) return '—'; var v = ch * 100; return (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10) + '%'; }
+  function findsTable(regionId) {
+    var list = FINDS_BY[regionId] || [];
+    if (!list.length) return '';
+    var rows = list.map(function (a) {
+      return a.f.map(function (f) {
+        return '<tr><td class="an">' + esc(a.n) + '<br><span class="am">' + esc(a.a) + '</span></td>' +
+          '<td class="ad">' + pct(f.ch) + '</td>' +
+          '<td class="am">' + esc(f.t) + '</td>' +
+          '<td class="am">' + (f.fx || '—') + '</td></tr>';
+      }).join('');
+    }).join('');
+    return '<div class="card"><b class="h">隱藏發現（這一區）</b>' +
+      '<table><thead><tr><th>地區</th><th>機率</th><th>發現內容</th><th>之後</th></tr></thead><tbody>' + rows + '</tbody></table>' +
+      '<div class="am">在該地區「探索」時抽判定；機率是每次探索。</div></div>';
+  }
+
+  function landFinds(land) {
+    var regs = (LANDS[land] || []).map(function (r) { return r.id; });
+    var rows = [];
+    regs.forEach(function (rid) {
+      (FINDS_BY[rid] || []).forEach(function (a) {
+        a.f.forEach(function (f) { rows.push([BYID[rid] ? BYID[rid].n : rid, a.n, pct(f.ch), f.t, f.fx || '—']); });
+      });
+    });
+    if (!rows.length) return '';
+    rows.sort(function (x, y) { return (x[0] + x[1]).localeCompare(y[0] + y[1], 'zh-Hant'); });
+    var body = rows.map(function (r) {
+      return '<tr><td class="an">' + esc(r[0]) + '</td><td class="am">' + esc(r[1]) + '</td><td class="ad">' + r[2] + '</td>' +
+        '<td class="am">' + esc(r[3]) + '</td><td class="am">' + r[4] + '</td></tr>';
+    }).join('');
+    return '<div class="card"><b class="h">' + esc(LAND_NAME[land]) + ' 的隱藏發現（' + rows.length + ' 條）</b>' +
+      '<table><thead><tr><th>區域</th><th>地區</th><th>機率</th><th>發現內容</th><th>之後</th></tr></thead><tbody>' + body + '</tbody></table></div>';
+  }
+
   function polyPath(pts) {
     var out = [];
     for (var i = 0; i < pts.length; i++) out.push((i ? 'L' : 'M') + pts[i][0] + ' ' + pts[i][1]);
@@ -324,7 +361,7 @@
       var r = BYID[state.region];
       crumb.innerHTML = '<a data-land="1">' + esc(LAND_NAME[r.land]) + '</a> / <b>' + esc(r.n) + '</b>';
       view.innerHTML = regionSvg(state.region);
-      panel.innerHTML = regionPanel(state.region);
+      panel.innerHTML = regionPanel(state.region) + findsTable(state.region);
       legend.innerHTML = '<span><i style="background:#6fcf7c"></i>D1–2</span><span><i style="background:#d8c05a"></i>D3–4</span>' +
         '<span><i style="background:#e0954a"></i>D5–6</span><span><i style="background:#e0655a"></i>D7+</span>' +
         '<span><i style="background:#f0c75e"></i>城鎮</span><span><i style="background:#7a8899;transform:rotate(45deg)"></i>其他地點</span>';
@@ -350,8 +387,7 @@
           '），直接用下面的清單看區域地圖。</div>';
         legend.innerHTML = '';
       }
-      panel.innerHTML = chipRow(unmapped.map(function (r) { return r.id; }), '沒有大陸地圖的區域（天上／地下／死後）') +
-        (mapped.length && unmapped.length ? '' : '');
+      panel.innerHTML = chipRow(unmapped.map(function (r) { return r.id; }), '沒有大陸地圖的區域（天上／地下／死後）') + landFinds(state.land);
     }
     Array.prototype.forEach.call(crumb.querySelectorAll('a[data-land]'), function (a) {
       a.onclick = function () { state.region = null; draw(); };
