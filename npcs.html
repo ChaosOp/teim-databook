@@ -71,10 +71,29 @@
 <div class="foot">
   資料來源：<code>NPCS</code>（v1.90）。好感門檻以遊戲階級表示：認識 15／熟識 35／信任 60／摯友 85。
 </div>
+<script src="matdata.js"></script>
 <script src="npcdata.js"></script>
 <script>
 (function () {
   var D = window.NPCDATA || [];
+  var MATNAME = {};
+  (window.MATDATA || []).forEach(function (m) { if (m && m.n) MATNAME[m.n] = m.id; });
+  function matLink(text) {
+    var s = String(text);
+    var mm = /^(.*?)(?:×\s*(\d+))?$/.exec(s);
+    var name = mm ? mm[1] : s, q = mm && mm[2];
+    var id = MATNAME[name] || MATNAME[s];
+    var label = esc(name) + (q ? '×' + q : '');
+    return id ? '<a class="l" href="materials.html#mat-' + esc(id) + '">' + label + '</a>' : label;
+  }
+  function matsHtml(list) {
+    return (list || []).map(function (m) {
+      if (typeof m === 'string') return matLink(m);
+      if (m && m.id) return '<a class="l" href="materials.html#mat-' + esc(m.id) + '">' + esc(m.n || m.id) + (m.q ? '×' + m.q : '') + '</a>';
+      if (m && m.n) return matLink(m.n + (m.q ? '×' + m.q : ''));
+      return esc(String(m));
+    }).join('、');
+  }
   var app = document.getElementById('app');
   var state = { q: '', only: 'all' };
   var F = [['all', '全部'], ['teach', '有傳授技能'], ['high', '高位存在（取名）'], ['req', '有委託']];
@@ -105,7 +124,7 @@
       if (!state.q) return true;
       var hay = (x.n + ' ' + x.t + ' ' + x.loc + ' ' + x.wander.join(' ') + ' ' +
         x.teach.map(function (t) { return t.n; }).join(' ') + ' ' +
-        x.reqs.map(function (r) { return r.target + ' ' + r.mats.map(function (m) { return m.n; }).join(' '); }).join(' ')).toLowerCase();
+        x.reqs.map(function (r) { return r.target + ' ' + (r.mats || []).map(function (m) { return typeof m === 'string' ? m : (m && m.n) || ''; }).join(' '); }).join(' ')).toLowerCase();
       return hay.indexOf(state.q) >= 0;
     });
     var h = '<div class="grid">';
@@ -121,12 +140,13 @@
         }).join('<br>') + '<br>' : '') +
         (x.reqs.length ? '<b>委託</b><br>' + x.reqs.map(function (r) {
           var label = { bring: '交', kill: '討伐', gather: '採集', explore: '調查', investigate: '調查' }[r.type] || r.type;
-          var mats = r.mats.length ? '　→ ' + r.mats.map(function (m) {
-            return '<a class="l" href="materials.html#mat-' + m.id + '">' + esc(m.n) + '×' + m.q + '</a>';
-          }).join('、') : '';
-          var pay = [r.exp ? r.exp + ' exp' : '', r.gold ? r.gold + ' 金' : ''].filter(Boolean).join('、');
+          var gain = [];
+          if (r.mats && r.mats.length) gain.push(matsHtml(r.mats));
+          if (r.exp) gain.push(r.exp + ' exp');
+          if (r.gold) gain.push(r.gold + ' 金');
+          var mats = gain.length ? '　→ ' + gain.join('、') : '';
           return '・好感 ' + r.aff + '：' + label + esc(r.target) + (r.q ? ' ×' + esc(r.q) : '') +
-            (mats || (pay ? '　→ ' + pay : ''));
+            mats;
         }).join('<br>') : '') +
         '</div></div>';
     });

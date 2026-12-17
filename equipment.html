@@ -118,7 +118,7 @@
     return { n: x.n, sub: x.id, slot: x.slot, kind: x.kind, b: x.fx || '—', rar: '優良', right: x.mats, note: x.town };
   }));
   add('aelTrue', '神代遺物・真品', (G.aelTrue || []).length + ' 件・數值最高的一版（目前只能從資料看到）', (G.aelTrue || []).map(function (x) {
-    return { n: x.n + (x.kana ? '（' + x.kana + '）' : ''), sub: x.mean + '／' + x.k, slot: 'weapon2', kind: x.kind, b: x.b, rar: '神代遺物', right: '專屬技能：' + x.skill, note: x.concept };
+    return { n: x.n + (x.kana ? '（' + x.kana + '）' : ''), sub: x.mean + '／' + x.k, slot: 'weapon2', kind: x.kind, b: x.b || '—', rar: '神代遺物', right: x.skill ? '專屬技能：' + x.skill : (x.kind || '-'), note: x.concept };
   }));
   add('aelFake', '神代遺物・劣質品（銀色匣子）', (G.aelFake || []).length + ' 件・開箱取得', (G.aelFake || []).map(function (x) {
     return { n: x.n + '（劣質品）', sub: x.k, slot: 'weapon2', kind: x.kind, b: x.b, rar: '神代遺物', right: '需求 ' + String(x.need || '').replace(/[{}"]/g, ''), note: '銀色匣子開箱' };
@@ -133,7 +133,11 @@
     return { n: x.n, sub: '', slot: x.slot, kind: x.kind, b: x.b, rar: x.rar, right: x.src, note: x.note };
   }));
   add('living', '活體裝備', (G.living || []).length + ' 種・裝備會自己參戰', (G.living || []).map(function (x) {
-    return { n: x.n + '（覺醒：' + x.holy + '）', sub: x.k, slot: x.slot, kind: '', b: x.b + '、EVA +' + x.eva, rar: '獨特', right: String(x.need || '').replace(/[{}"]/g, ''), note: '覺醒後數值提升' };
+    var name = x.n || '';
+    if (x.holy) name += '（覺醒：' + x.holy + '）';
+    var bits = [x.b, x.body].filter(Boolean).join('；');
+    return { n: name, sub: x.k || '', slot: x.slot || '', kind: x.kind || '', b: bits || '—',
+      rar: x.k === 'holy' ? '—' : '獨特', right: x.need || '-', note: x.note || '' };
   }));
   add('uniq', '獨特飾品與武器', ((G.masters || []).length + (G.gensoAccs || []).length + (G.uniq || []).length) + ' 件', []
     .concat((G.masters || []).map(function (x) { return { n: x.n, sub: x.who, slot: 'accessory', kind: '', b: x.b, rar: '獨特', right: '師父好感 65', note: (x.region || '') + '　' + (x.text || '') }; }))

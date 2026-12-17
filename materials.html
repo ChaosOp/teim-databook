@@ -76,7 +76,8 @@
   .r-epic{color:#b58fe0}.r-legend{color:#e08a7a}.r-ancient{color:#e0b05a}.r-divine{color:#f0d97a}
   a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
   a.l:hover{color:var(--exp)}
-  </style>
+    tr.rowhl td{background:#26313f !important;box-shadow:inset 0 0 0 1px #4a5f74}
+</style>
 </head>
 <body>
 <header>
@@ -274,7 +275,7 @@
     var html = '<table class="full"><thead><tr><th>素材</th><th>品級</th><th>採集（機率／每次≈）</th><th>擊殺掉落</th><th>其他取得（兌換／委託／懸賞／基地）</th><th>配方／用途</th></tr></thead><tbody>';
     rows.forEach(function (m) {
       var cc = CATC[m.c] || '#666';
-      html += '<tr>' +
+      html += '<tr id="mat-' + esc(m.id) + '">' +
         '<td><b>' + esc(m.n) + '</b><i class="cat" style="border-color:' + cc + ';color:' + cc + '">' + esc(m.c) + '</i>' +
         (m.p ? '<span class="pr">' + m.p + ' 金</span>' : '') + '</td>' +
         '<td class="n">' + (m.g || '-') + '<br><span class="rar r-' + (m.r || 'common') + '">' + (RAR[m.r] || '') + '</span></td>' +
@@ -287,7 +288,22 @@
     if (!rows.length) html = '<p class="empty">沒有符合的素材。</p>';
     app.innerHTML = html;
     document.getElementById('cnt').textContent = rows.length + ' / ' + D.length + ' 項';
+    if (!hashDone) { hashDone = true; focusHash(); }
   }
+  var hashDone = false;
+  function focusHash() {
+    var id = (location.hash || '').replace('#', '');
+    if (!id || id.indexOf('mat-') !== 0) return;
+    if (!document.getElementById(id)) {   // 被搜尋篩掉時：清掉搜尋再畫一次
+      var qi = document.getElementById('q');
+      if (qi && qi.value) { qi.value = ''; state.q = ''; draw(); }
+    }
+    var tr = document.getElementById(id);
+    if (!tr) return;
+    tr.scrollIntoView({ block: 'center' });
+    tr.className = 'rowhl';
+  }
+  window.addEventListener('hashchange', focusHash);
   draw();
 })();
 </script>
