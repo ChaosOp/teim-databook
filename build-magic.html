@@ -287,7 +287,7 @@
   <table>
     <thead><tr><th>被動</th><th>點數</th><th>效果</th><th>解鎖條件</th></tr></thead>
     <tbody>
-      <tr><td><b>冥想</b></td><td class="num">330</td><td>SP 上限 <b>+20</b>、修練經驗 ×2</td><td>修練熟練度 <b>Lv5</b></td></tr>
+      <tr><td>冥想<br><span class="no">（多人版不建議）</span></td><td class="num">330</td><td>SP 上限 <b>+20</b>、修練經驗 ×2</td><td>修練熟練度 <b>Lv5＝累積 75 點</b>。單機：75 次修練（有「天才」約 50 次）；<b>多人版：修練每小時 +1 點 → 75 小時</b>，只換 SP +20，不值得</td></tr>
       <tr><td><b>古老的見聞</b></td><td class="num">750</td><td class="it">INT ×1.08、SP ×1.1</td><td>伯爵（王都）好感 <b>35 熟識</b></td></tr>
       <tr><td><b>亡者的智慧</b></td><td class="num">1,200</td><td class="it">INT ×1.1、HP ×1.06</td><td>不死者之王好感 <b>35 熟識</b></td></tr>
       <tr><td><b>普通的魔法使</b></td><td class="num">4,500</td><td class="it">INT ×1.12、SP ×1.15</td><td>霧雨魔理沙好感 <b>60 信任</b></td></tr>
@@ -355,6 +355,21 @@
     <p class="mu">所以：<b>技能點不要省</b>（先點滿 INT 被動）、<b>熔鑄直接做到 +10</b>、<b>質變優先給 Sornael 與七曜的寶石</b>。真正的稀缺資源是 <b>冷卻時間</b>（試煉／Boss 5 分、航行 5 分、找書 30 秒）與<b>素材</b>（世界樹枝、銀匣碎片、遺物碎片），不是經驗。</p>
   </div>
 
+  <h2>十四之三、熟練度不是加成來源（別為了它掛機）</h2>
+  <div class="card">
+    <b class="h">門檻公式：<code>5 × L × (L+1) ÷ 2 × 倍率</code></b>
+    <table>
+      <thead><tr><th>熟練度</th><th>倍率</th><th>Lv5</th><th>Lv10</th><th>怎麼累積</th></tr></thead>
+      <tbody>
+        <tr><td>修練（冥想的前置）</td><td class="num">×1</td><td class="num">75 點</td><td class="num">275 點</td><td>單機：每次修練 +1（10 體力）／<b>多人：每小時 +1</b>（1／1.5／4／8 小時課）</td></tr>
+        <tr><td>戰鬥、魔導、統率</td><td class="num">×40</td><td class="num">3,000 點</td><td class="num">11,000 點</td><td>戰鬥每場、魔導每次施法（有上限）</td></tr>
+        <tr><td>探索</td><td class="num">×6.67</td><td class="num">500 點</td><td class="num">1,833 點</td><td>每次探索 +1</td></tr>
+      </tbody>
+    </table>
+    <p class="mu">換算：<b>多人版的修練熟練度 Lv5 = 75 小時</b>（8 小時課要上 10 堂），而它唯一的用途是解鎖冥想（SP +20）。<b>戰鬥／魔導 Lv10 是 11,000 點</b>，那是「踏入境界」的前置（還要 2 個流派奧義＋閉關），屬於後期目標，不是魔法 build 的必經之路。</p>
+    <p class="mu">結論：<b>熟練度只當加成順便累積，不要為了它安排掛機</b>。要 SP 就靠裝備（Sornael 的 +80、飾品 +85）與料理（魔力花草茶 SP ×1.1）。</p>
+  </div>
+
   <h2>十五、照這個順序做（取得流程總表）</h2>
   <table>
     <thead><tr><th>階段</th><th>要做的事</th><th>拿到什麼</th></tr></thead>
@@ -363,7 +378,7 @@
       <tr><td>特性盡量選「天才」（熟練度 +50%，順便解境界眼）</td><td>熟練度成長</td></tr>
       <tr><td>真名<b>早點拿</b>：花費 21,000 經驗只是門檻（中期一兩趟委託就有），之後選「智」</td><td>—</td></tr>
       <tr><td rowspan="4"><b>② 前期</b></td><td>讀《九字真言抄》（中原書肆／秋津國）或雲篆好感 15</td><td class="it">九字真言（INT ×1.03）</td></tr>
-      <tr><td>修練到熟練度 Lv5（掛機修練即可，多人版是計時）</td><td>冥想（SP +20）</td></tr>
+      <tr><td><span class="no">跳過冥想</span>：多人版修練熟練度 Lv5 要 <b>75 小時</b>（每小時 +1 點），只給 SP +20。想補 SP 直接靠裝備與「魔力花草茶」</td><td class="mu">省下 75 小時</td></tr>
       <tr><td><span class="no">不要花時間在學院畢業</span>（多人版 60 學分要等 2.5～3.3 小時冷卻，只換 −10% 花費）——想學學院魔法就只修你要的那幾門</td><td class="mu">省下來的時間拿去刷委託，經驗與素材都更多</td></tr>
       <tr><td>翠影大森林・長老之家書庫讀《精靈魔法概論》兩頁</td><td class="it">INT +8（永久）</td></tr>
       <tr><td rowspan="3"><b>③ 中期</b></td><td>入<b>武當</b>（推手撐 6 回合）或<b>茅山</b>（守義莊）</td><td>道術招式＋能設主流派</td></tr>
