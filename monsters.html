@@ -116,7 +116,7 @@
         '<td class="n">' + (m.exp == null ? '—' : m.exp) + ' / ' + (m.gold == null ? '—' : m.gold) + '</td>' +
         '<td>' + (m.skillId ? '<a class="l" href="skills.html#sk-' + m.skillId + '">' + esc(m.sk) + '</a>' : '<span class="dim">—</span>') + '</td>' +
         '<td>' + (m.drop.length ? m.drop.map(function (d) { return '<a class="l" href="materials.html#mat-' + d.id + '">' + esc(d.n) + '</a> <em style="font-style:normal;color:#7fbf7f">' + d.p + '%</em>'; }).join('<br>') : '<span class="dim">—</span>') + '</td>' +
-        '<td>' + (m.areas.length ? m.areas.slice(0, 3).map(function (a) { return esc(a.n) + ' <span class="dim">D' + a.d + '</span>'; }).join('<br>') : '<span class="dim">—</span>') + '</td></tr>';
+        '<td>' + (m.areas.length ? m.areas.slice(0, 3).map(function (a) { return (a.r ? '<span class="dim">' + esc(a.r) + '・</span>' : '') + esc(a.n) + ' <span class="dim">D' + a.d + '</span>'; }).join('<br>') : (m.loc ? esc(m.loc) : '<span class="dim">—</span>')) + '</td></tr>';
     });
     h += '</tbody></table>';
     app.innerHTML = rows.length ? h : '<p class="empty">沒有符合的怪物。</p>';
