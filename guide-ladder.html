@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>奧義「天之梯」取得指南｜The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.75;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:24px;letter-spacing:.03em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:6px}
+  .sub{color:var(--muted);font-size:13px;max-width:900px;margin:8px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:960px;margin:0 auto}
+  h2{font-size:18px;color:var(--exp);margin:34px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2 span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  h3{font-size:14.5px;color:var(--evo);margin:20px 0 6px}
+  p{margin:8px 0}
+  .lead{color:var(--muted);font-size:13.5px}
+  .lead b{color:var(--exp)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.k{white-space:nowrap;font-weight:700}
+  .ok{color:var(--hp)} .no{color:var(--b)} .dim{color:var(--muted)}
+  .box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  ol,ul{margin:8px 0;padding-left:22px}
+  li{margin:4px 0}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp)}
+  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>奧義「天之梯」取得指南
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub">聖魔法的第四招、也是唯一的奧義。下面每一條都是從遊戲原始碼（<code>HOLY_TEACH</code>／<code>addAff</code>／<code>nodeCost</code>）實際查出來的數字。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="map.html">地圖</a>
+    <a href="skills.html">技能</a>
+    <a href="npcs.html">NPC</a>
+    <a href="special.html">特殊系統</a>
+    <a href="mechanics.html">機制</a>
+  </nav>
+</header>
+<main>
+
+<h2>一句話版本<span>三個條件，缺一不可</span></h2>
+<table>
+  <tr><th>條件</th><th>內容</th><th>查證</th></tr>
+  <tr><td class="k">誰教</td><td><b>聖女</b>（索拉利斯的聖女）</td><td><code>NPC_TEACHER.hl_ladder = { npc:'saint', aff:85 }</code></td></tr>
+  <tr><td class="k">在哪</td><td>北大陸・<b>聖都索拉利斯</b>的據點「<b>大聖堂前的石階</b>」（城外，不是大聖堂裡面）</td><td><code>SITES.ns_steps</code></td></tr>
+  <tr><td class="k">好感</td><td><b>摯友 85</b>（最高階）</td><td><code>HOLY_TEACH</code> 第 4 項 <code>aff: 85</code></td></tr>
+  <tr><td class="k">種族</td><td>必須是<b>智慧種</b>（<code>kind: 'sapient'</code>），且<b>不是</b>「特定災害生物」</td><td><code>holyOk</code></td></tr>
+  <tr><td class="k">花費</td><td><b>13,500 exp</b>（原始碼 9,000 × 平衡倍率 1.5，取整到 10）</td><td><code>BAL.nodeMul = 1.5</code></td></tr>
+</table>
+
+<h2>技能本身<span>魔法 › 聖魔法 › 奧義</span></h2>
+<table>
+  <tr><th>項目</th><th>數值</th></tr>
+  <tr><td class="k">ID / 名稱</td><td><code>hl_ladder</code>／奧義「天之梯」</td></tr>
+  <tr><td class="k">分類</td><td>魔法 › 聖魔法（<code>tier: 'ultimate'</code>）</td></tr>
+  <tr><td class="k">效果</td><td><b>敵方全體 INT × 3.0</b>　＋　<b>我方全體回復 INT × 0.8</b></td></tr>
+  <tr><td class="k">SP</td><td><b>50</b></td></tr>
+  <tr><td class="k">演出</td><td>「……的頭頂，雲層裂開，一道光的階梯垂了下來——」</td></tr>
+</table>
+<p class="lead">這是全遊戲<b>唯一同時打全體又補全體</b>的技能：傷害倍率 3.0 與單體最高倍率同級，還附帶治療。INT 型角色（魔法使、聖者、天翼系）幾乎沒有不學的理由。</p>
+
+<h2>怎麼走到她面前<span>北大陸是一條單線</span></h2>
+<ol>
+  <li>先到<b>潮汐海岸・港都中樞</b>（西之大陸）。</li>
+  <li>港口搭往北方的船 → <b>潮門灣岸</b>。船資 <b>1,500 金＋體力 15</b>，而且<b>獵人公會 A 級</b>或<b>累計 10 萬經驗值</b>才給上船（<code>northOk</code>）。</li>
+  <li>陸路：潮門灣岸 → 麥穗農野 → 河冠谷地 → <b>聖都索拉利斯</b>（<code>nn_solaris</code> 只有一個鄰居：河冠谷地）。</li>
+  <li>進入聖都後，地圖上的據點「<b>大聖堂前的石階</b>」（城外、通往大聖堂後門）就是她。</li>
+</ol>
+<div class="box">
+  <b>不要在市集／大聖堂裡找她。</b>大聖堂頁面自己會寫：「聖女不在這裡——她通常在城外的石階上掃地。」
+</div>
+<h2>好感度怎麼衝到 85<span>聊天 +4／天，委託 +15／件</span></h2>
+<p>原始碼：<code>const AFF = { talk: 4, request: 15, max: 100 }</code>。兩個來源都會乘上<b>聲望倍率</b>（<code>affMul</code>）：</p>
+<table>
+  <tr><th>你的聲望</th><th>倍率</th><th>聊天一次</th><th>完成一件委託</th></tr>
+  <tr><td class="ok">≥ +15（好人）</td><td>×1.2</td><td><b>+5</b></td><td><b>+18</b></td></tr>
+  <tr><td>−14 ～ +14</td><td>×1.0</td><td>+4</td><td>+15</td></tr>
+  <tr><td class="no">≤ −15（壞人）</td><td>×0.6</td><td><b>+2</b></td><td><b>+9</b></td></tr>
+</table>
+<p class="lead">聊天<b>一天只能一次</b>（<code>talkDay === s.day</code> 就擋掉），所以衝好感＝委託 ×3 ＋ 每天聊天。</p>
+
+<h3>她的三個委託（合計 +45，好人 +54）</h3>
+<table>
+  <tr><th>好感門檻</th><th>內容</th><th>報酬</th></tr>
+  <tr><td class="k">認識 0</td><td>交出 藥草 ×4（她說「傷兵的藥草不夠了」）</td><td>1,800 exp・500 金</td></tr>
+  <tr><td class="k">熟識 15</td><td>交出 水精碎片 ×3</td><td>2,600 exp・800 金</td></tr>
+  <tr><td class="k">信任 35</td><td>交出 月光草 ×2</td><td>3,000 exp・900 金</td></tr>
+</table>
+<p class="lead">藥草在微風草原／幽暗森林採、水精碎片打水精靈、月光草在精靈之泉與幻想鄉各處採。</p>
+
+<h3>實際要幾天</h3>
+<table>
+  <tr><th>聲望</th><th>三件委託後</th><th>還差</th><th>每天聊天</th><th>大約天數</th></tr>
+  <tr><td class="ok">≥ +15</td><td>54</td><td>31</td><td>+5</td><td><b>7 天</b></td></tr>
+  <tr><td>中立</td><td>45</td><td>40</td><td>+4</td><td><b>10 天</b></td></tr>
+  <tr><td class="no">≤ −15</td><td>27</td><td>58</td><td>+2</td><td><b>29 天</b></td></tr>
+</table>
+<div class="warn">
+  <b>兩個常見卡點</b><br>
+  1. <b>委託只有三件</b>（<code>st.req</code> 用完就沒有），之後只剩聊天。所以千萬不要漏接。<br>
+  2. <b>聲望太低</b>時她會給委託（<code>repOk</code> 沒設下限），但倍率 ×0.6，而且你的委託獎勵也變少。想把時間減半，先把聲望拉到 +15 以上。
+</div>
+
+<h2>花費怎麼算<span>13,500 是起點，可以打折</span></h2>
+<p><code>nodeCost</code> 會依序乘上這些折扣（全部相乘）：</p>
+<table>
+  <tr><th>來源</th><th>折扣</th><th>說明</th></tr>
+  <tr><td>魔法熟練度</td><td><b>每級 −2%</b></td><td>Lv10 → −20%</td></tr>
+  <tr><td>種族天賦 <code>nodeMul</code></td><td>−10% ～ −20%</td><td>人類「適應力」−10%、人類2／名門／聖性 −20%</td></tr>
+  <tr><td>種族 <code>magicMul</code></td><td>−10% ～ −25%</td><td>魔法系種族、魔族、精靈等</td></tr>
+  <tr><td>真名「智」</td><td><b>−12%</b></td><td><code>trueNameBonus().magicMul</code></td></tr>
+</table>
+<p class="lead">例：人類2（−20%）＋魔法熟練 Lv5（−10%）→ 13,500 × 0.8 × 0.9 ≈ <b>9,720 exp</b>。學習時<b>不需要金幣</b>，只要經驗值。</p>
+
+<h2>學了之後<span>記得裝進技能槽</span></h2>
+<ul>
+  <li>她好感 85 之後，這顆節點會在<b>技能樹</b>上出現（原本是隱藏的），也可以在對話面板的「傳授技能」直接按。</li>
+  <li>它是<b>主動技能</b>（<code>SLOT_SKILLS</code>），學完要自己去<b>技能槽</b>把它裝上去，不然戰鬥中用不到。</li>
+  <li><b>沒有前置技能</b>：不需要先學淨化之光／聖牆／審判之光就能直接學奧義（<code>NPC_TEACHER</code> 沒有設 <code>req</code>）。想省經驗可以只學這一招。</li>
+</ul>
+
+<h2>常見誤解<span>順便修正站上舊資料</span></h2>
+<table>
+  <tr><th>說法</th><th>實際</th></tr>
+  <tr><td class="no">白鶴真人教天之梯</td><td class="ok">❌ 他只教<b>飛劍「御劍術」</b>（好感 35）。天之梯是<b>聖女</b>的；白鶴真人在蓬萊，聖女在北大陸聖都。</td></tr>
+  <tr><td class="no">魔物也能學（她會跟你說話）</td><td class="ok">她 <code>monsterOk: true</code>，魔物能聊天、能加好感，但 <code>holyOk</code> 要求智慧種，<b>魔物／妖怪／不死系一律學不了</b>。</td></tr>
+  <tr><td class="no">需要先解主線或拿稱號</td><td class="ok">不用。唯一會擋人的是「特定災害生物」這個稱號（<code>n_disaster</code>）。</td></tr>
+</table>
+
+<div class="foot">
+  資料來源：The Experience Is Mine <b>v1.90</b> — <code>HOLY_TEACH</code>（22432‑22446）、<code>talkNpc</code>／<code>addAff</code>／<code>AFF</code>（6270、6604、6632）、
+  <code>nodeCost</code>／<code>BAL.nodeMul</code>（5229、24980）、<code>holyOk</code>（22438）、<code>SITES.ns_steps</code>（22397）、
+  <code>NORTH_VOYAGE</code>／<code>northOk</code>（19089‑19092）。
+  本站 NPC 頁的傳授清單已改用遊戲執行期的 <code>NPC_TEACHER</code> 重新產生（148 位／152 條）。
+</div>
+</main>
+</body>
+</html>

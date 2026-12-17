@@ -11,6 +11,7 @@
 | `skills.html` | 全技能一覽（316 項） |
 | `materials.html` | 全素材取得表（160 項） |
 | `mechanics.html` | 遊戲機制速查（探索開圖／成本／熟練度／聲望／戰鬥／時間） |
+| `guide-ladder.html` | 攻略：奧義「天之梯」取得方式（聖女好感／花費折扣） |
 | `monsters.html` | 怪物圖鑑（507 種，能力值／技能／掉落率／出沒地區） |
 | `npcs.html` | NPC 一覽（131 位，含傳授技能與委託） |
 | `equipment.html` | 裝備與食譜（商店裝備／打鐵配方／料理） |
