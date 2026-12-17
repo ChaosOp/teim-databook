@@ -36,6 +36,7 @@
   td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
   td.sk{min-width:170px}
   td.sk b{font-size:13.5px}
+  td.how{min-width:230px;font-size:12px;color:#b8c0cc;line-height:1.55}
   .tag{font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px;margin-left:5px;color:var(--muted)}
   .sp{color:var(--sp);font-variant-numeric:tabular-nums}
   .dim{color:var(--muted)}
@@ -155,7 +156,7 @@
         '<td class="sp">' + (m.sp == null ? '<span class="dim">—</span>' : m.sp) + '</td>' +
         '<td>' + power(m) + '</td>' +
         '<td>' + esc(m.d || '') + '</td>' +
-        '<td>' + how(m) + '</td></tr>';
+        '<td class="how">' + (m.h || how(m)) + '</td></tr>';
     });
     html += '</tbody></table>';
     app.innerHTML = rows.length ? html : '<p class="empty">沒有符合的技能。</p>';
