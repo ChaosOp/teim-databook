@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>最強魔法 build（INT 特化）｜The Experience is Mine v1.90</title>
+<title>最強魔法 build（v2 修正版）｜The Experience is Mine v1.90</title>
 <style>
   :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8;--int:#a48ae0}
   *{box-sizing:border-box}
@@ -15,8 +15,8 @@
   .sub{color:var(--muted);font-size:12.5px;margin:5px 0 0}
   nav{display:flex;gap:13px;font-size:12.5px;margin-top:8px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{max-width:980px;margin:0 auto;padding:6px 18px 70px}
-  h2{font-size:17px;margin:26px 0 8px;padding-left:9px;border-left:3px solid var(--int);letter-spacing:.02em}
+  main{max-width:1000px;margin:0 auto;padding:6px 18px 70px}
+  h2{font-size:17px;margin:26px 0 8px;padding-left:9px;border-left:3px solid var(--int)}
   h3{font-size:14px;color:var(--exp);margin:16px 0 6px}
   p{margin:7px 0}
   ul,ol{margin:6px 0 6px 20px;padding:0}
@@ -29,8 +29,9 @@
   .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 15px;margin:12px 0}
   .card b.h{display:block;color:var(--exp);margin-bottom:4px}
   .ok{color:var(--hp)}.no{color:var(--b)}.mu{color:var(--muted)}.it{color:var(--int)}
+  .warn{border-left:3px solid var(--b);background:#1d1418;border-radius:0 8px 8px 0;padding:9px 13px;margin:10px 0;font-size:13px}
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}main{padding:6px 12px 60px}}
   .box{background:#131823;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
   .box b{display:block;color:var(--exp);margin-bottom:3px}
   .box small{color:var(--muted);font-size:11.5px}
@@ -41,127 +42,126 @@
 </head>
 <body>
 <header>
-  <h1>最強魔法 build
+  <h1>最強魔法 build（v2 修正版）
     <small>THE EXPERIENCE IS MINE · v1.90 · INT 特化</small>
   </h1>
-  <p class="sub">所有數字都是從遊戲本體（<code>BUILD_ID 189f7779c6da</code>）的執行期資料與傷害公式算出來的，不是憑印象。公式：<code>INT × 技能倍率 × 300/(敵 DEF+300)</code>（±10% 浮動，<code>ignoreDefense</code> 的技能不吃減傷）。</p>
+  <p class="sub">v1 有多處錯誤（把「七曜的魔導書・抄本」寫成飾品、還讓它跟法杖同時裝）。這一版全部重新核對原始碼，每個數字都標了出處。</p>
   <nav>
     <a href="index.html">← 首頁</a>
-    <a href="races.html">種族</a>
-    <a href="equipment.html">裝備</a>
     <a href="schools.html">流派</a>
-    <a href="bonuses.html">加成</a>
-    <a href="map.html">地圖</a>
+    <a href="skills.html">技能</a>
+    <a href="equipment.html">裝備</a>
+    <a href="races.html">種族</a>
     <a href="mechanics.html">機制</a>
   </nav>
 </header>
 <main>
-  <h2>一句話結論</h2>
-  <div class="card">
-    <b class="h">精靈王（elfking）＋ 七曜魔法 ＋ Sornael 法杖 ＋ 七曜抄本／七曜的寶石</b>
-    <p>單體靠 <b>金符「銀龍」</b>（INT×3.0、<b>無視防禦</b>、24 SP），全體靠 <b>日符「皇家烈焰」</b>（INT×2.4）／<b>Sornorun・燃盡的世界</b>（INT×3.2）。</p>
-    <p class="mu">為什麼不是「魔導人」：魔導人的 INT 天花板比較高，但沒有魔法傷害 +20%、魔法花費也只有 −20%（精靈王 −45%）。以 <b>傷害 ÷ SP</b> 算，精靈王是魔導人的 <b>1.7～1.8 倍</b>（下表）。</p>
+  <h2>先修正 v1 的四個錯誤</h2>
+  <div class="warn">
+    <b>① 七曜的魔導書・抄本是「單手武器」，不是飾品。</b><br>
+    <code>BLADES.grimoire.slot = 'weapon'</code>（原 10275，11743 改寫；舊存檔在 <code>normalize</code> 裡自動從飾品欄拔下來，11787–11798）。<br>
+    <b>② 所以它跟 Sornael（法杖・雙手武器）不能同時裝。</b>法杖佔 <code>weapon2</code> ＝ rhand，而且 lhand 必須空（<code>putGear</code>，5663）。<br>
+    <b>③ 魔導書可以「兩手各一本」。</b><code>weapon</code> 可用欄位是 <code>['rhand','lhand']</code>（5018）→ 兩本魔導書 = <b>INT +104／SP +80</b>。<br>
+    <b>④ 續航不是靠吸血。</b>吸血只有吸血鬼系、而且算的是 <b>ATK</b>（<code>lifesteal: 0.4</code>，5764）——INT build 吸不到多少；能救命的是「一邊打一邊補」的天之梯。
   </div>
 
-  <h2>一、三個候選種族（數字直接取自 <code>RACES</code>）</h2>
+  <h2>一、這版的骨架（三個來源，互不衝突）</h2>
+  <table>
+    <thead><tr><th>角色</th><th>來源</th><th>為什麼</th><th>限制</th></tr></thead>
+    <tbody>
+      <tr><td><b>主輸出＋續航</b></td><td>聖魔法（聖女傳授）</td><td>奧義「天之梯」＝<b>敵全體 INT×3.0 ＋ 我方全體回復 INT×0.8</b>，50 SP。打人順便補血，這就是「不會死」的原因</td><td>要智慧種（<code>sapient</code>）且不是災害生物；好感 85、9,000 點</td></tr>
+      <tr><td><b>單體帶走</b></td><td>精神魔法「支配」</td><td>精神判定過 → 目標 <b>HP 直接歸零、退出戰鬥</b>（不是傷害），戰後還變成眷屬</td><td>20 SP；前置 自失 250 → 恐怖／魅惑 400 → 支配 900 點</td></tr>
+      <tr><td>單體高傷（選配）</td><td>七曜「金符・銀龍」</td><td>INT×3.0、<b>無視防禦</b>，24 SP；七曜面板再給 INT×1.12</td><td>主流派要設成七曜、手上要拿魔導書</td></tr>
+    </tbody>
+  </table>
+  <p class="mu">關鍵規則（<code>styleAllows</code>，24233）：一招只在你把它所屬流派設成<b>主流派</b>時才能用，<b>副流派不能用奧義</b>。<b>聖魔法與精神魔法沒有流派條目</b> → 不受流派鎖影響，所以「七曜主流派 ＋ 天之梯 ＋ 支配」可以同時成立。</p>
+
+  <h2>二、裝備（八格，實際只用四格）</h2>
+  <table>
+    <thead><tr><th>格子</th><th>裝備</th><th>加成</th><th>取得</th></tr></thead>
+    <tbody>
+      <tr><td>右手</td><td><b>七曜的魔導書・抄本</b>（單手・魔導書）</td><td class="it">INT +60、SP +40</td><td>借帕秋莉的魔導書 → 大圖書館抄寫 100 進度（一次約 +6～23）</td></tr>
+      <tr><td>左手</td><td><b>禁書的抄本</b>（單手・魔導書）</td><td class="it">INT +44、SP +40</td><td>魔法學院商店 2,600 金</td></tr>
+      <tr><td>飾品 1</td><td><b>七曜的寶石</b></td><td class="it">INT +45、SP +45</td><td>打贏帕秋莉（認真）</td></tr>
+      <tr><td>飾品 2</td><td>白玉樓的櫻花簪</td><td class="it">INT +40、SP +40、HP +300、SPD +10</td><td>櫻花寶珠 ×3 兌換</td></tr>
+      <tr><td colspan="2"><b>合計（四格）</b></td><td class="it"><b>INT +189／SP +165</b></td><td class="mu">省錢版：入門魔導書 10/10 ＋ 學院的魔導書 24/24 ＋ 手機 30/40 ＋ 魔力增幅戒 26/30</td></tr>
+    </tbody>
+  </table>
+  <p class="mu">不玩七曜的話，改拿 <b>Sornael 法杖</b>（雙手・INT +175／SP +80，附技能 Sornorun 全體 INT×3.2）會多 66 INT，但那一手就不能拿書 → 少了銀龍與七曜面板。兩者是不同路線，不能混。</p>
+
+  <h2>三、流派面板</h2>
+  <table>
+    <thead><tr><th>主流派</th><th>面板</th><th>普攻</th><th>武器需求</th></tr></thead>
+    <tbody>
+      <tr><td><b>七曜魔法</b></td><td class="it">INT ×1.12、SP ×1.15、DEF ×0.9、HP ×0.95</td><td>改用 INT 計算（INT×0.9），每次隨機屬性</td><td>七曜的魔導書・抄本（要真的裝在欄位上）</td></tr>
+      <tr><td>不裝流派（只靠聖魔法＋精神）</td><td>無</td><td>一般 ATK</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <h2>四、核心技能（含 SP 與倍率）</h2>
+  <table>
+    <thead><tr><th>技能</th><th>效果</th><th>SP</th><th>學習</th></tr></thead>
+    <tbody>
+      <tr><td><b>奧義「天之梯」</b>（聖魔法）</td><td><b>敵全體 INT×3.0 ＋ 我方全體回復 INT×0.8</b></td><td class="num">50</td><td>聖女 好感 85／9,000 點</td></tr>
+      <tr><td>聖牆（聖魔法）</td><td>我方全體 2 回合受到傷害 <b>−30%</b></td><td class="num">24</td><td>好感 35／3,500 點</td></tr>
+      <tr><td>審判之光（聖魔法）</td><td>敵全體 INT×2.0</td><td class="num">34</td><td>好感 60／5,000 點</td></tr>
+      <tr><td>淨化之光（聖魔法）</td><td>單體 INT×1.8，對不死系 <b>×2</b></td><td class="num">18</td><td>好感 15／2,500 點</td></tr>
+      <tr><td><b>支配</b>（精神魔法）</td><td>精神判定成功 → 目標退出戰鬥（HP 歸零）；戰後變眷屬</td><td class="num">20</td><td>自失 250 → 恐怖／魅惑 400 → 支配 900 點</td></tr>
+      <tr><td>金符「銀龍」（七曜）</td><td>單體 INT×3.0、<b>無視防禦</b></td><td class="num">24</td><td>帕秋莉 好感 35／1,400 點</td></tr>
+      <tr><td>日符「皇家烈焰」（七曜）</td><td>敵全體 INT×2.4</td><td class="num">40</td><td>好感 65／2,400 點</td></tr>
+    </tbody>
+  </table>
+  <p class="mu">技能槽只有 5 格：<b>天之梯／支配／銀龍／聖牆／淨化之光</b>（群怪多就把聖牆換審判之光）。</p>
+
+  <h2>五、支配到底多強（實際算式）</h2>
+  <p>精神判定（<code>mindCheck</code>，8693）：</p>
+  <p><code>成功率 = 20 + (你WIL − 對手WIL)×1.2 + 已損失HP% ×40 + 每種狀態(自失／恐怖／魅惑) +15</code>，夾在 <b>5%～95%</b>，然後骰 D100。</p>
+  <table>
+    <thead><tr><th>情況</th><th>成功率</th></tr></thead>
+    <tbody>
+      <tr><td>滿血、沒狀態、WIL 打平</td><td class="num">20%</td></tr>
+      <tr><td>對手掉一半血</td><td class="num">40%</td></tr>
+      <tr><td>掉一半血＋恐怖＋魅惑</td><td class="num">70%</td></tr>
+      <tr><td>掉一半血＋自失＋恐怖＋魅惑</td><td class="num ok">85%</td></tr>
+      <tr><td>殘血＋三種狀態（上限）</td><td class="num ok">95%</td></tr>
+    </tbody>
+  </table>
+  <p class="mu">實戰是「削血 → 上恐怖／魅惑 → 支配收」。成功就是<b>直接少一隻</b>（不是打傷害）。首領級多數不給帶走（<code>dominateKeepable</code> 排除劇情敵人與特殊 NPC），一般怪、智慧種、人類都可以；眷屬格滿了只會退出戰鬥、不會加入。</p>
+
+  <h2>六、傷害與續航實算</h2>
+  <p class="mu">條件：INT 800（精靈王、強化約 80 次、四格裝備）、敵 DEF 300、精靈王魔法傷害 ×1.2。</p>
+  <table>
+    <thead><tr><th>技能</th><th>傷害／效果</th><th>SP</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>天之梯</td><td class="num">每隻 1,440，全體補 <b>640</b></td><td class="num">50</td><td>同時是輸出與補血</td></tr>
+      <tr><td>銀龍</td><td class="num">2,880（無視防禦）</td><td class="num">24</td><td>DEF 400 的對手，其他招只剩 43%</td></tr>
+      <tr><td>皇家烈焰</td><td class="num">1,152／隻</td><td class="num">40</td><td>天之梯的下位版（沒補血）</td></tr>
+      <tr><td>審判之光</td><td class="num">960／隻</td><td class="num">34</td><td>過渡用</td></tr>
+      <tr><td>支配</td><td class="num">直接移除 1 隻</td><td class="num">20</td><td>看成功率，不看傷害</td></tr>
+    </tbody>
+  </table>
+  <p>SP 池：精靈王 200 ＋ 裝備 165 = 365，七曜面板 ×1.15 ≈ <b>420</b>；魔法花費 −45% → 天之梯實付約 <b>28 SP</b>，一場能放很多次。</p>
+
+  <h2>七、種族：三個選項</h2>
   <table class="race">
-    <thead><tr><th>種族</th><th>INT 基礎</th><th>INT 相關特性</th><th>魔法花費</th><th>取得條件</th></tr></thead>
+    <thead><tr><th>種族</th><th>INT 基礎</th><th>特性</th><th>魔法花費</th><th>適合誰</th></tr></thead>
     <tbody>
-      <tr><td><b>精靈王</b></td><td class="num">165</td><td class="it">INT ×1.2、<b>魔法傷害 +20%</b>、探索發現 +30%、森林馴服 +20%</td><td class="ok">−45%</td><td>高等精靈 + 學會「偉大創作」＋極大賢者之石 ×1（進化時吃掉）</td></tr>
-      <tr><td>魔導人</td><td class="num">132</td><td>能力值強化效果 <b>×1.8</b>（INT 每點 +7.2）、SP ×1.3、不會中毒</td><td>−20%</td><td>荷姆克魯斯系：真名 → 半人半偶 → 吸賢者之石＋五種礦石各 10、SP ≥ 400</td></tr>
-      <tr><td>機鎧種</td><td class="num">140</td><td class="it">INT ×1.25</td><td>−20%</td><td>天翼種（聖／墮）＋賢者之石 ×1、INT ≥ 150</td></tr>
-      <tr><td>魔王</td><td class="num">140</td><td>INT ×1.15、戰鬥經驗 +15%、解鎖魔王技能樹</td><td>−25%</td><td>暗黑精靈系 ＋極大賢者之石 ×1</td></tr>
+      <tr><td><b>精靈王</b></td><td class="num">165</td><td class="it">INT ×1.2、<b>魔法傷害 +20%</b></td><td class="ok">−45%</td><td>純傷害＋省 SP，本 build 首選</td></tr>
+      <tr><td>真祖</td><td class="num">114</td><td>吸血 ATK×40%、<b>可以學聖魔法</b>（其他吸血鬼怕聖光）</td><td>−35%</td><td>想玩吸血鬼＋聖光的混合流</td></tr>
+      <tr><td>魔導人</td><td class="num">132</td><td>能力值強化 ×1.8（INT 每點 +7.2）、SP ×1.3、不會中毒</td><td>−20%</td><td>強化次數多、想堆最高 INT</td></tr>
     </tbody>
   </table>
-  <h3>實際 INT 比較（強化 N 次、含飾品 INT +280）</h3>
-  <table>
-    <thead><tr><th>強化次數</th><th>精靈王 <code>(165+4N+280)×1.2</code></th><th>魔導人 <code>132+7.2N+280</code></th><th>誰高</th></tr></thead>
-    <tbody>
-      <tr><td>0</td><td class="num">534</td><td class="num">412</td><td class="ok">精靈王 +29%</td></tr>
-      <tr><td>40</td><td class="num">726</td><td class="num">700</td><td class="ok">精靈王 +4%</td></tr>
-      <tr><td>80</td><td class="num">918</td><td class="num">988</td><td>魔導人 +8%</td></tr>
-      <tr><td>120</td><td class="num">1110</td><td class="num">1276</td><td>魔導人 +15%</td></tr>
-    </tbody>
-  </table>
-  <p class="mu">交叉點在 <b>約 28 次強化</b>。但魔導人沒有魔法傷害 +20%，所以就算 INT 高 15%，<b>實際傷害仍輸約 5%</b>，SP 效率更是輸一大截（下一節）。想「無腦堆 INT」可以選魔導人；要打得痛又打得久，選精靈王。</p>
+  <p class="mu">含四格裝備（INT +189）的實際 INT：精靈王 <code>(165+4N+189)×1.2</code>、魔導人 <code>132+7.2N+189</code>、真祖 <code>114+4N+189</code>。N=80 時分別是 <b>809／897／623</b>。INT 的交叉點在 <b>N≈43</b>；但精靈王多 20% 魔法傷害，換算成<b>實際傷害</b>要 N≈131 才會被魔導人追平，在那之前精靈王都比較痛（而且 SP 便宜得多）。</p>
 
-  <h2>二、傷害與 SP 效率實算</h2>
-  <p class="mu">假設 INT 900、敵 DEF 300（中後期首領級），±10% 浮動取中間值。</p>
-  <table>
-    <thead><tr><th>技能</th><th>倍率</th><th>精靈王 傷害</th><th>精靈王 SP</th><th>傷害／SP</th><th>魔導人 傷害</th><th>魔導人 SP</th><th>傷害／SP</th></tr></thead>
-    <tbody>
-      <tr><td><b>金符「銀龍」</b>（單體・無視防禦）</td><td class="num">3.0</td><td class="num ok">3240</td><td class="num">13</td><td class="num ok">249</td><td class="num">2700</td><td class="num">19</td><td class="num">142</td></tr>
-      <tr><td>火符「火神之光」（單體＋燃燒）</td><td class="num">2.6</td><td class="num">1404</td><td class="num">10</td><td class="num">140</td><td class="num">1170</td><td class="num">14</td><td class="num">84</td></tr>
-      <tr><td>日符「皇家烈焰」（全體）</td><td class="num">2.4</td><td class="num">1296</td><td class="num">22</td><td class="num">59</td><td class="num">1080</td><td class="num">32</td><td class="num">34</td></tr>
-      <tr><td>月符「沉靜的月神」（全體＋30% 冰凍）</td><td class="num">2.0</td><td class="num">1080</td><td class="num">21</td><td class="num">51</td><td class="num">900</td><td class="num">30</td><td class="num">30</td></tr>
-      <tr><td>土符「三石塔的震動」（全體＋DEF−25%）</td><td class="num">1.5</td><td class="num">810</td><td class="num">15</td><td class="num">54</td><td class="num">675</td><td class="num">22</td><td class="num">31</td></tr>
-      <tr><td>「賢者之石」（全體 5 段）</td><td class="num">0.7×5</td><td class="num">1890</td><td class="num">25</td><td class="num">76</td><td class="num">1575</td><td class="num">37</td><td class="num">43</td></tr>
-      <tr><td><b>Sornorun・燃盡的世界</b>（全體）</td><td class="num">3.2</td><td class="num ok">1728</td><td class="num">26</td><td class="num ok">66</td><td class="num">1440</td><td class="num">38</td><td class="num">38</td></tr>
-    </tbody>
-  </table>
-  <p><b>結論：</b>單體永遠按「銀龍」——無視防禦讓它對高 DEF 首領的傷害是其他招的 2～3 倍；全體用「皇家烈焰」，SP 乾了就退回銀龍。</p>
-  <p class="mu">註：SP 欄已含精靈王 −45%／魔導人 −20%。若再選真名「智」（魔法花費 −12%）或「無名的觀測者」命名（−10%），成本還會更低。</p>
-  <h2>三、裝備（八個格子裡，魔法 build 只用三個）</h2>
-  <table>
-    <thead><tr><th>格子</th><th>裝備</th><th>加成</th><th>怎麼拿</th></tr></thead>
-    <tbody>
-      <tr><td>右手（雙手武器）</td><td><b>Sornael</b>（索爾奈爾・法杖）</td><td class="it">INT +175、SP +80</td><td>買「銀色的匣子」（盜賊：靈魂碎片 ×2）→ 開箱時經驗值花在魔法系、且 <b>INT ≥ 250</b> 才會變法杖；附技能 <b>Sornorun・燃盡的世界</b>（全體 INT×3.2、48 SP）</td></tr>
-      <tr><td>飾品 1</td><td><b>七曜的魔導書・抄本</b></td><td class="it">INT +60、SP +40</td><td>向帕秋莉借魔導書 → 在大圖書館和小惡魔抄寫（進度 100，一次約 +6～23，看 INT 與小惡魔好感）→ 抄完直接拿到。<b>沒有它就放不出七曜魔法</b></td></tr>
-      <tr><td>飾品 2</td><td><b>七曜的寶石</b></td><td class="it">INT +45、SP +45</td><td>打贏帕秋莉（認真）拿到奧義「賢者之石」時一起給</td></tr>
-      <tr><td>替代</td><td>白玉樓的櫻花簪</td><td class="it">INT +40、SP +40、HP +300、SPD +10</td><td>妖怪之山／白玉樓兌換：櫻花寶珠 ×3</td></tr>
-      <tr><td>替代</td><td>手機</td><td class="it">INT +30、SP +40</td><td>幻想鄉商店 4,000 金</td></tr>
-      <tr><td>替代</td><td>魔力增幅戒</td><td class="it">INT +26、SP +30</td><td>魔法學院商店 2,200 金</td></tr>
-    </tbody>
-  </table>
-  <p class="mu">三個格子就拿到 <b>INT +280、SP +165</b>：兩個飾品格最多只能給 INT +105（抄本 60 ＋ 寶石 45），法杖再把 175 補上。其餘五格（左手／頭／身體／手部／腳）不影響魔法傷害，缺生存再補 HP／DEF 就好。</p>
-
-  <h2>四、技能清單（七曜魔法，帕秋莉）</h2>
-  <table>
-    <thead><tr><th>技能</th><th>效果</th><th>SP</th><th>學習條件</th></tr></thead>
-    <tbody>
-      <tr><td>火符「火神之光」</td><td>單體 INT×2.6 ＋ 燃燒（每回合 50，3 回合）</td><td class="num">18</td><td>好感 15／1,000 點</td></tr>
-      <tr><td>水符「公主溫蒂妮」</td><td>全體 INT×1.4</td><td class="num">22</td><td>好感 15／1,200 點</td></tr>
-      <tr><td>木符「風靈的角笛」</td><td>全體 INT×0.6 ×3 段</td><td class="num">26</td><td>好感 35／1,400 點</td></tr>
-      <tr><td><b>金符「銀龍」</b></td><td><b>單體 INT×3.0、無視防禦</b></td><td class="num">24</td><td>好感 35／1,400 點</td></tr>
-      <tr><td>土符「三石塔的震動」</td><td>全體 INT×1.5 ＋ 敵 DEF −25%（3 回合）</td><td class="num">28</td><td>好感 50／1,600 點</td></tr>
-      <tr><td>日符「皇家烈焰」</td><td>全體 INT×2.4</td><td class="num">40</td><td>好感 65／2,400 點，需火符</td></tr>
-      <tr><td>月符「沉靜的月神」</td><td>全體 INT×2.0 ＋ 30% 冰凍</td><td class="num">38</td><td>好感 65／2,400 點，需水符</td></tr>
-      <tr><td>「賢者之石」</td><td>全體 INT×0.7 ×5 段</td><td class="num">46</td><td>好感 85／3,600 點，需另外五符齊全 ＋<b>背包要有賢者之石</b></td></tr>
-    </tbody>
-  </table>
-  <p class="mu">技能槽只有 5 格：建議 <b>銀龍／火神之光（或月神）／皇家烈焰／賢者之石／Sornorun</b>。Sornael 附帶的 Sornorun 不佔技能槽，是白送的第五招全體。</p>
-
-  <h2>五、實戰循環</h2>
+  <h2>八、實戰流程</h2>
   <ol>
-    <li><b>一般狩獵（單體）</b>：銀龍連發。13 SP 打 3,000+，SP 見底就普通攻擊回 SP（魔法師系不靠普攻輸出）。</li>
-    <li><b>三隻以上</b>：Sornorun（26 SP、全體 1,700+）→ 皇家烈焰補刀。要控場就先月神凹 30% 冰凍。</li>
-    <li><b>高 DEF 首領</b>：銀龍是唯一解（不吃 300/(DEF+300) 減傷）。DEF 400 時其他招式只剩 <b>43%</b> 傷害，DEF 600 只剩 33%，銀龍照樣 100%。</li>
-    <li><b>長戰</b>：開場先土符（DEF −25%），再用銀龍以外的招；但銀龍本身無視防禦，所以這是給「想用皇家烈焰」的人用的。</li>
+    <li><b>開場</b>：聖牆（−30% 傷害）→ 敵人多就天之梯（打＋補）。</li>
+    <li><b>削血</b>：單體用銀龍（無視防禦）；不死系用淨化之光（×2）。</li>
+    <li><b>收頭</b>：目標半血、上了恐怖／魅惑 → <b>支配</b>（70～85%）。成功直接少一隻，戰後進眷屬欄。</li>
+    <li><b>補血</b>：不靠吸血——SP 夠就一直天之梯；SP 乾了用普攻（七曜面板下是 INT×0.9 的屬性彈）。</li>
   </ol>
 
-  <h2>六、還有哪些地方會再放大 INT</h2>
-  <table>
-    <thead><tr><th>來源</th><th>效果</th><th>備註</th></tr></thead>
-    <tbody>
-      <tr><td>真名（自己取）「智」</td><td class="it">INT ×1.16、魔法花費 −12%</td><td>花費 15,000 經驗；要在「已花費 21,000 經驗」之後才有資格</td></tr>
-      <tr><td>真名（無名的觀測者）</td><td class="it">INT ×1.15、魔法花費 −10%</td><td>12,000 經驗；好感要夠（他出沒在世界樹／神殿／遺跡／深處）</td></tr>
-      <tr><td>真名共通</td><td>全能力 ×1.1</td><td><code>TRUENAME.mul = 0.1</code>，與上面兩者相乘</td></tr>
-      <tr><td>讀書（永久）</td><td class="it">INT +N</td><td><code>s.bonus.int</code>，直接加在裝備之後</td></tr>
-      <tr><td>魔導熟練度</td><td>魔法技能節點花費 −2%／級</td><td>順便讓七曜的 3,600 點變便宜</td></tr>
-      <tr><td>訓練場熟練度</td><td>能力值強化花費 −1%／級</td><td>堆 INT 時省很多</td></tr>
-    </tbody>
-  </table>
-
-  <h2>七、常見誤解</h2>
-  <div class="grid">
-    <div class="box"><b>「七曜的寶石是最好飾品？」</b><small>它是「+INT 最多」的單件（45），但魔法 build 的飾品 1 一定要留給<b>七曜抄本</b>（60 INT，而且沒它就不能用七曜）。純比 INT 的話抄本比寶石高。</small></div>
-    <div class="box"><b>「魔導人 INT 比較高所以比較強？」</b><small>INT 高但少了 +20% 魔法傷害與 −25% 花費，單體 dmg/SP 只有精靈王的 57%。</small></div>
-    <div class="box"><b>「無視防禦只是小加成？」</b><small>DEF 300 的敵人一般招式只剩 <b>50%</b> 傷害；DEF 600 只剩 33%。銀龍把這段全部吃掉。</small></div>
-  </div>
-
   <div class="foot">
-    資料出處：<code>RACES</code>（elfking／magitech／exmachina／elfdemon）、<code>STAT_SHOP</code>（INT 每次 +4、花費 ×1.12^n）、<code>SHICHIYOU_NODES</code>／<code>SK</code>（七曜 8 招）、<code>AEL_FORMS</code>（Sornael INT+175／SP+80）、<code>BLADES.grimoire</code>（抄本 INT+60／SP+40）、<code>MASTERS.patchouli.acc</code>（七曜的寶石）、<code>TRUENAME</code>／<code>HIGH_BEINGS</code>／<code>TRUE_MEANINGS</code>、<code>Formulas.calculateDamage</code>（<code>INT × power × 300/(DEF+300)</code>）。
-    傷害表為固定條件（INT 900／DEF 300／無爆擊）之期望值，實戰有 ±10% 浮動與爆擊。
+    核對出處（行號為 <code>site2.html</code>，BUILD <code>189f7779c6da</code>）：魔導書＝單手武器 10275／11743／11787–11798｜<code>SLOT_POS.weapon=['rhand','lhand']</code> 5018｜雙手武器佔兩手 5663｜七曜節點 10249–10272、面板 24206｜聖魔法四招 22428–22439｜<code>MIND</code> 與 <code>mindCheck</code> 8634–8699、支配本體 8721–8723｜流派鎖 <code>styleAllows</code> 24233｜魔法傷害倍率 9343–9344｜傷害公式 3065–3084｜精靈王 8433｜真祖 7484｜魔導人 9146｜櫻花簪 10814｜七曜的寶石 10557｜禁書的抄本 16204。
   </div>
 </main>
 
