@@ -3,43 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>流派圖鑑（22 派・129 招）｜The Experience is Mine v1.90</title>
+<title>流派圖鑑（37 派・187 招）｜The Experience is Mine v1.90</title>
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8;--panel:#161b26}
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
     font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  header{padding:24px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
   h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:5px}
   .sub{color:var(--muted);font-size:13px;max-width:1100px;margin:6px 0 0}
   .sub b{color:var(--exp)}
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1300px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .ctl input{flex:1 1 260px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);cursor:pointer;user-select:none}
-  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
-  .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  h2.sec{font-size:17px;color:var(--exp);margin:28px 0 6px;border-bottom:1px solid var(--line);padding-bottom:6px}
-  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wrap{display:grid;grid-template-columns:250px 1fr;gap:22px;max-width:1440px;margin:0 auto;padding:0 20px 70px}
+  @media (max-width:900px){ .wrap{grid-template-columns:1fr} .side{position:static !important;max-height:none !important} }
+
+  /* 側欄 */
+  .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:14px 0 30px}
+  .side h3{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:16px 0 7px;font-weight:600}
+  .side input{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
+  .side input:focus{border-color:var(--exp)}
+  .tlist,.slist{display:flex;flex-direction:column;gap:3px}
+  .tlist button,.slist button{all:unset;cursor:pointer;padding:5px 9px;border-radius:6px;font-size:13px;color:#aab3c2;display:flex;justify-content:space-between;gap:6px}
+  .tlist button:hover,.slist button:hover{background:#151d28;color:var(--fg)}
+  .tlist button.on,.slist button.on{background:#22303f;color:var(--exp)}
+  .tlist button em,.slist button em{font-style:normal;color:var(--muted);font-size:11px}
+  .slist button.on em{color:#c9b788}
+  .reset{all:unset;cursor:pointer;font-size:12px;color:var(--muted);margin-top:10px;border-bottom:1px dotted var(--line)}
+
+  /* 內容 */
+  main{padding-top:14px}
+  .count{color:var(--muted);font-size:12px;margin-bottom:6px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:0 0 14px}
+  .chead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px}
+  .chead b{font-size:16.5px;color:var(--exp)}
+  .tag{font-size:10.5px;padding:1px 6px;border-radius:4px;border:1px solid #3a4a5e;color:#9fb0c4}
+  .chead .cost{margin-left:auto;font-size:12px;color:var(--muted)}
+  .meta{font-size:12.5px;color:#a9b3c4;margin:3px 0}
+  .meta i{font-style:normal;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-right:5px}
+  .panel{background:#10151e;border:1px solid #1e2634;border-radius:7px;padding:7px 9px;margin:7px 0;font-size:12.5px}
+  .panel .p{color:var(--hp)} .panel .n{color:var(--b)}
+  .mech{color:#c9a4ff;font-size:12.5px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap;font-weight:600}
+  td.cost{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .dim{color:var(--muted);font-size:11.5px}
-  .note{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
-  .note b{color:var(--exp)}
-  .box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .nomove{color:var(--muted);font-size:12.5px;padding:6px 0}
+  .foot{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
   code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  a.l{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f}
-  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  .hide{display:none !important}
 </style>
 </head>
 <body>
@@ -47,166 +60,132 @@
   <h1>流派圖鑑
     <small>THE EXPERIENCE IS MINE · v1.90</small>
   </h1>
-  <p class="sub" id="subline">43 個體系、211 個招式（流派 20、戰技體系 14、法術體系 7、盧恩 1、奧義 22 招）。每組列出師傅、好感門檻、武器需求、每一招的花費與效果，以及整套學完要多少經驗。</p>
+  <p class="sub" id="subline">只列遊戲裡真正的流派：<b>37 派・187 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
   <nav>
     <a href="index.html">← 首頁</a>
     <a href="map.html">地圖</a>
-    <a href="races.html">種族進化</a>
-    <a href="skills.html">技能</a>
     <a href="equipment.html">裝備</a>
+    <a href="skills.html">技能</a>
     <a href="special.html">特殊系統</a>
     <a href="npcs.html">NPC</a>
-    <a href="materials.html">素材</a>
+    <a href="races.html">種族</a>
     <a href="mechanics.html">機制</a>
   </nav>
 </header>
-<main>
-<div class="ctl">
-  <div class="row">
-    <input id="q" type="search" placeholder="搜尋流派／招式／師傅（例如 少林、居合、妖夢）" autocomplete="off">
-    <span class="count" id="cnt"></span>
-  </div>
-  <div class="row" style="margin-top:8px" id="chips"></div>
-</div>
-<div id="app"></div>
-
-<h2 class="sec">流派是怎麼運作的<span>三個重點</span></h2>
-<div class="box">
-  1. <b>流派技能要對的武器才會生效</b>：每一派都綁武器種類（例：無名流要兩手各一把刀、椛要右手劍／刀＋左手盾）。<br>
-  2. <b>師傅不是每個都教全部</b>：同一個流派會拆在好幾個人身上（例：紅魔館的奧義分給妖夢／美鈴／咲夜／帕秋莉／蕾米莉亞）。<br>
-  3. <b>少數流派要靠「書」或「偽造武器」</b>：二天一流要在大圖書館讀完《五輪書》；境界/幻想鄉的部分流派可以先拿到「偽品」武器借用技能。
-</div>
-
-<h2 class="sec">專屬武器（流派的另一條入口）<span>拿到武器就能用該流派的技能</span></h2>
-<table id="bladeTable"><thead><tr><th>武器</th><th>流派</th><th>持有者</th><th>種類</th><th>加成</th><th>取得</th></tr></thead><tbody></tbody></table>
-
-
-<h2 class="sec" id="stylebonus">流派本身的加成<span>37 個流派面板：裝成主流派就生效</span></h2>
-<p class="sub" style="font-size:13px">這些不是招式，而是「<b>把流派裝成主流派</b>」時直接套在角色身上的能力值變動（乘算 ×／加算 +），以及改變<b>普通攻擊</b>的機制。條件是<b>手上要拿對武器</b>。</p>
-<table id="styleTable"><thead><tr><th style="width:9em">流派</th><th style="width:6em">類型</th><th style="width:12em">武器需求</th><th style="width:15em">能力加成</th><th>普通攻擊機制</th></tr></thead><tbody></tbody></table>
-<div class="box" style="border-color:#4a3a1e;background:#1a1410">
-  <b>特例：武器大師與《漆黑靜默之書》</b><br>
-  ・書：<b>任何戰鬥勝利 1%</b> 掉落（只掉一次）；在<b>第 4 淵・無盡書庫</b> 3%／場，<b>打倒書庫的司書保底給</b>。共 3 頁，在背包「道具」翻開讀。<br>
-  ・條件：<b>九格武器精通</b>（劍／大劍／刀／匕首／斧／錘／長槍／拳套／遠程）全亮。每一格要「某個流派練到精通 10 級」才會亮（主流派每場 +3 點、30 點 1 級＝約 100 場），遠程那格也可以用「魔導熟練度滿級」點亮。<br>
-  ・然後地圖上會出現據點「<b>迎戰書中黑影</b>」（20 體力、單挑、不能帶眷屬）→ 打贏 <b>漆黑的殘影</b>（30,000 HP）拿到遺物「<b>黑色手套</b>」、流派「武器大師」、奧義「Furioso-replica」（8,000 exp）。<br>
-  ・再挑戰「<b>再次迎戰書中黑影</b>」（須主流派武器大師＋戴著手套）→ <b>漆黑靜默</b>（60,000 HP），打贏給稱號「漆黑靜默」。<br>
-  ・武器大師只能當主流派；戴著手套時手上不能拿武器，<b>每回合自動換兩把</b>（從手套的九格武器庫抽）。
-</div>
-
-<div class="box">
-  <b>流派精通</b>：出戰時主流派每場 <b>+3 點</b>、副流派 <b>+1 點</b>；每 <b>30 點</b> 升 1 級，<b>上限 10 級</b>（＝主流派約 100 場滿級）。精通等級會記錄「用哪一種武器格子打出來的」。
-</div>
-
-<div class="foot">
-  資料來源：The Experience is Mine <b>v1.90</b> — <code>NODES</code>（<code>cat: '流派'</code> 共 129 條）、<code>SCHOOLS</code>、<code>BLADES</code>、<code>NPC_TEACHER</code>。
-  花費為遊戲實際值（已含平衡倍率 ×1.5）。全部在瀏覽器裡直接讀遊戲本體變數。
+<div class="wrap">
+  <aside class="side">
+    <input id="q" type="search" placeholder="搜尋流派／招式／師傅" autocomplete="off">
+    <h3>類型</h3>
+    <div class="tlist" id="types"></div>
+    <h3>流派</h3>
+    <div class="slist" id="list"></div>
+    <button class="reset" id="reset">重設篩選</button>
+    <p class="dim" style="margin-top:14px;line-height:1.5">點流派可以只看那一派；再點一次取消。</p>
+  </aside>
+  <main>
+    <div class="count" id="cnt"></div>
+    <div id="app"></div>
+    <div class="foot">
+      資料來源：The Experience is Mine <b>v1.90</b> — <code>STYLES</code>（37 派，含 <code>panel</code> 加成與 <code>mode</code> 普攻機制）、
+      <code>STYLE_OF</code>（每一招屬於哪一派）、<code>NPC_TEACHER</code>、<code>SK_CFG</code>（SP 消耗）。花費為遊戲實際值（已含 ×1.5 平衡倍率）。
+    </div>
+  </main>
 </div>
 <script src="schooldata.js"></script>
 <script>
 (function () {
-  var D = window.SCHOOLDATA || { groups: [], blades: [], stats: {}, types: {} };
-  var app = document.getElementById('app'), chips = document.getElementById('chips');
-  var state = { q: '', g: '', t: '' };
+  var D = window.SCHOOLDATA || { styles: [], blades: [], stats: {} };
+  var S = D.styles || [];
+  var app = document.getElementById('app'), list = document.getElementById('list'), types = document.getElementById('types');
+  var state = { q: '', t: '', id: '' };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var STAT = { hp: 'HP', sp: 'SP', atk: 'ATK', def: 'DEF', spd: 'SPD', int: 'INT', wil: 'WIL', hit: '命中', eva: '迴避', cri: '爆擊' };
   var AFF = ['陌生', '認識', '熟識', '信任', '摯友'];
-  function affName(v) { return v == null ? '—' : (AFF[Math.min(4, Math.floor(v / 20))] || '') + ' ' + v; }
-  var TYPES = ['全部'].concat(Object.keys(D.types || {}));
+  function affName(v) { return v == null ? '' : (AFF[Math.min(4, Math.floor(v / 20))] || '') + ' ' + v; }
+  function panelHtml(p) {
+    var out = [];
+    Object.keys(p.mul || {}).forEach(function (k) { var v = p.mul[k];
+      out.push('<span class="' + (v >= 1 ? 'p' : 'n') + '">' + (STAT[k] || k) + ' ' + (v >= 1 ? '+' : '') + Math.round((v - 1) * 100) + '%</span>'); });
+    Object.keys(p.add || {}).forEach(function (k) { var v = p.add[k];
+      var t = (k === 'cri') ? Math.round(v * 100) + '%' : v;
+      out.push('<span class="' + (v >= 0 ? 'p' : 'n') + '">' + (STAT[k] || k) + ' ' + (v >= 0 ? '+' : '') + t + '</span>'); });
+    return out.length ? out.join('　') : '<span class="dim">沒有能力加成（純機制）</span>';
+  }
 
-  document.querySelector('#bladeTable tbody').innerHTML = (D.blades || []).map(function (b) {
-    var g = []; Object.keys(b.gear || {}).forEach(function (k) { var v = b.gear[k]; g.push(k.toUpperCase() + ' +' + (v < 1 && v > -1 ? Math.round(v * 100) + '%' : v)); });
-    return '<tr><td><b>' + esc(b.n) + '</b><br><span class="dim">' + esc(b.id) + '</span></td>' +
-      '<td>' + esc((D.groups.find(function (x) { return x.school === b.school; }) || {}).name || b.school) + '</td>' +
-      '<td class="dim">' + esc(b.owner) + '</td><td>' + esc(b.kind || '—') + '</td>' +
-      '<td>' + esc(g.join('、') || '—') + '</td>' +
-      '<td class="dim">' + (b.copy ? '圖書館可抄（偽品）' : '持有者身上／好感 ' + b.aff) + '</td></tr>';
+  /* 類型 */
+  var tcount = {};
+  S.forEach(function (x) { tcount[x.kind] = (tcount[x.kind] || 0) + 1; });
+  var TYPES = ['武術', '門派', '法術', '武器'];
+  types.innerHTML = '<button data-t="" class="on">全部 <em>' + S.length + '</em></button>' +
+    TYPES.filter(function (t) { return tcount[t]; }).map(function (t) {
+      return '<button data-t="' + esc(t) + '">' + esc(t) + ' <em>' + tcount[t] + '</em></button>';
+    }).join('');
+
+  /* 流派清單 */
+  list.innerHTML = S.map(function (x) {
+    return '<button data-id="' + esc(x.id) + '">' + esc(x.n) + ' <em>' + x.moves.length + '</em></button>';
   }).join('');
 
-  /* 類型 chips + 流派 chips */
-  var typeChips = document.createElement('div');
-  typeChips.className = 'row'; typeChips.id = 'types';
-  typeChips.style.marginBottom = '6px';
-  TYPES.forEach(function (t, i) {
-    var b = document.createElement('span');
-    b.className = 'chip' + (i === 0 ? ' on' : '');
-    b.textContent = t === '全部' ? '全部類型' : t + '（' + ((D.groups || []).filter(function (g) { return g.type === t; }).length) + '）';
-    b.dataset.t = t === '全部' ? '' : t;
-    b.onclick = function () {
-      state.t = b.dataset.t;
-      Array.prototype.forEach.call(typeChips.children, function (c) { c.classList.toggle('on', c.dataset.t === b.dataset.t); });
-      draw();
-    };
-    typeChips.appendChild(b);
-  });
-  chips.appendChild(typeChips);
-  var all = document.createElement('span');
-  all.className = 'chip on'; all.textContent = '全部（' + D.stats.groups + '）'; all.dataset.g = '';
-  all.onclick = function () { pick(''); };
-  chips.appendChild(all);
-  D.groups.forEach(function (g) {
-    var b = document.createElement('span');
-    b.className = 'chip'; b.textContent = g.name + '（' + g.moves.length + '）'; b.dataset.g = g.name;
-    b.onclick = function () { pick(g.name); };
-    chips.appendChild(b);
-  });
-  function pick(name) {
-    state.g = name;
-    Array.prototype.forEach.call(chips.children, function (c) {
-      if (!c.dataset.g && c.dataset.g !== '') return;
-      c.classList.toggle('on', (c.dataset.g || '') === name);
-    });
-    draw();
-  }
-
-  /* 流派面板加成 */
-  var STAT = { hp: 'HP', sp: 'SP', atk: 'ATK', def: 'DEF', spd: 'SPD', int: 'INT', wil: 'WIL', hit: '命中', eva: '迴避', cri: '爆擊' };
-  function pct(v) { return (v > 1 ? '+' : '') + Math.round((v - 1) * 100) + '%'; }
-  function panelText(p) {
-    var out = [];
-    Object.keys(p.mul || {}).forEach(function (k) { out.push('<span style="color:' + (p.mul[k] >= 1 ? 'var(--hp)' : 'var(--b)') + '">' + (STAT[k] || k) + ' ' + pct(p.mul[k]) + '</span>'); });
-    Object.keys(p.add || {}).forEach(function (k) {
-      var v = p.add[k]; var t = (k === 'cri') ? Math.round(v * 100) + '%' : v;
-      out.push('<span style="color:' + (v >= 0 ? 'var(--hp)' : 'var(--b)') + '">' + (STAT[k] || k) + ' ' + (v >= 0 ? '+' : '') + t + '</span>');
-    });
-    return out.length ? out.join('、') : '<span class="dim">無（機制型）</span>';
-  }
-  if (document.getElementById('styleTable')) {
-    document.querySelector('#styleTable tbody').innerHTML = (D.styles || []).map(function (st) {
-      return '<tr><td><b>' + esc(st.n) + '</b><br><span class="dim">' + esc(st.id) + (st.mainOnly ? '・限主流派' : '') + '</span></td>' +
-        '<td>' + esc(st.kind) + '</td><td class="dim">' + esc(st.weaponText) + '</td>' +
-        '<td>' + panelText(st.panel) + '</td><td class="dim">' + esc(st.mode || '—') + '</td></tr>';
-    }).join('');
-  }
-
   function draw() {
-    var h = '', shown = 0;
-    D.groups.forEach(function (g) {
-      if (state.t && g.type !== state.t) return;
-      if (state.g && g.name !== state.g) return;
-      var moves = g.moves.filter(function (m) {
-        if (!state.q) return true;
-        return (m.n + ' ' + m.id + ' ' + m.d + ' ' + (m.npc || '') + ' ' + ((m.req || []).join(' '))).toLowerCase().indexOf(state.q) >= 0;
+    var q = state.q, shown = 0, html = '';
+    S.forEach(function (x) {
+      if (state.t && x.kind !== state.t) return;
+      if (state.id && x.id !== state.id) return;
+      var moves = x.moves.filter(function (m) {
+        if (!q) return true;
+        return (m.n + m.id + m.d + (m.npc || '') + (m.req || []).join('')).toLowerCase().indexOf(q) >= 0;
       });
-      if (!moves.length && state.q) return;
+      if (!moves.length && q) return;
       shown += moves.length;
-      h += '<h2 class="sec">' + esc(g.name) + ' <span class="dim" style="border:1px solid var(--line);border-radius:4px;padding:0 5px">' + esc(g.type) + '</span>' +
-        '<span>' + g.moves.length + ' 招・整套 ' + g.totalCost.toLocaleString('en-US') + ' exp' +
-        (g.npcs.length ? '・傳授：' + esc(g.npcs.join('、')) : '') +
-        (g.affs.length ? '・好感 ' + g.affs.map(affName).join(' / ') : '') + '</span></h2>';
-      h += '<table><thead><tr><th>招式</th><th>花費</th><th>SP</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>';
-      moves.forEach(function (m) {
-        h += '<tr id="sc-' + esc(m.id) + '"><td><b>' + esc(m.n) + '</b>' + (m.pas ? ' <span class="dim">被動</span>' : '') +
-          '<br><span class="dim">' + esc(m.id) + '</span></td>' +
-          '<td class="n">' + (m.cost ? m.cost.toLocaleString('en-US') : '—') + '</td>' +
-          '<td class="n">' + (m.sp != null ? m.sp : '—') + '</td>' +
-          '<td>' + esc(m.d) + '</td>' +
-          '<td class="dim">' + (m.req && m.req.length ? esc(m.req.join('、')) : '—') + '</td>' +
-          '<td class="dim">' + esc(m.hint || '—') + '</td></tr>';
-      });
-      h += '</tbody></table>';
+      html += '<div class="card">' +
+        '<div class="chead"><b>' + esc(x.n) + '</b>' +
+        '<span class="tag">' + esc(x.kind) + '</span>' +
+        (x.mainOnly ? '<span class="tag" style="color:#ffd47a;border-color:#5c4a1e">只能主流派</span>' : '') +
+        '<span class="tag" style="color:#c9a4ff;border-color:#4a3a5e">' + x.moves.length + ' 招</span>' +
+        '<span class="cost">整套 ' + (x.totalCost || 0).toLocaleString('en-US') + ' exp</span></div>' +
+        '<div class="meta"><i>武器</i>' + esc(x.weaponText || '—') +
+        (x.npcs && x.npcs.length ? '　<i>傳授</i>' + esc(x.npcs.join('、')) + (x.affs && x.affs.length ? '（好感 ' + x.affs.map(affName).join('／') + '）' : '') : '') +
+        '</div>' +
+        '<div class="panel"><i class="dim">流派加成</i>　' + panelHtml(x.panel || {}) + '</div>' +
+        (x.mode ? '<div class="mech">普攻機制：' + esc(x.mode) + '</div>' : '') +
+        (x.note ? '<div class="dim">' + esc(x.note) + '</div>' : '');
+      if (moves.length) {
+        html += '<table><thead><tr><th>招式</th><th>花費</th><th>SP</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>' +
+          moves.map(function (m) {
+            return '<tr id="sc-' + esc(m.id) + '"><td><b>' + esc(m.n) + '</b><br><span class="dim">' + esc(m.id) + '</span></td>' +
+              '<td class="cost">' + (m.cost ? m.cost.toLocaleString('en-US') : '—') + '</td>' +
+              '<td class="cost">' + (m.sp != null ? m.sp : '—') + '</td>' +
+              '<td>' + esc(m.d) + '</td>' +
+              '<td class="dim">' + ((m.req && m.req.length) ? esc(m.req.join('、')) : '—') + '</td>' +
+              '<td class="dim">' + esc(m.hint || (m.npc ? '向「' + m.npc + '」學習' : '—')) + '</td></tr>';
+          }).join('') + '</tbody></table>';
+      } else {
+        html += '<div class="nomove">這一派在遊戲裡沒有掛在自己名下的招式' + (x.id === 'maoshan' ? '（茅山的招式歸在「道術」底下，是同一套符咒體系）' : '') + '。</div>';
+      }
+      html += '</div>';
     });
-    app.innerHTML = h || '<p class="dim">沒有符合的招式。</p>';
-    document.getElementById('cnt').textContent = shown + ' / ' + D.stats.moves + ' 招';
+    app.innerHTML = html || '<p class="dim">沒有符合的條件。</p>';
+    document.getElementById('cnt').textContent = '顯示 ' + shown + ' 招 / 共 ' + (D.stats.moves || 0) + ' 招、' + S.length + ' 派';
+    Array.prototype.forEach.call(list.children, function (b) { b.classList.toggle('on', b.dataset.id === state.id); });
   }
+
+  types.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.t = b.dataset.t;
+    Array.prototype.forEach.call(types.children, function (x) { x.classList.toggle('on', x === b); });
+    draw();
+  });
+  list.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.id = (state.id === b.dataset.id) ? '' : b.dataset.id;
+    draw();
+  });
+  document.getElementById('reset').onclick = function () {
+    state = { q: '', t: '', id: '' };
+    document.getElementById('q').value = '';
+    Array.prototype.forEach.call(types.children, function (x) { x.classList.toggle('on', x.dataset.t === ''); });
+    draw();
+  };
   var q = document.getElementById('q');
   q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
   var pre = new URLSearchParams(location.search).get('q');
@@ -215,6 +194,5 @@
 })();
 </script>
 
-</main>
 </body>
 </html>
