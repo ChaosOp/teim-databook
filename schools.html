@@ -80,6 +80,14 @@
 <h2 class="sec">專屬武器（流派的另一條入口）<span>拿到武器就能用該流派的技能</span></h2>
 <table id="bladeTable"><thead><tr><th>武器</th><th>流派</th><th>持有者</th><th>種類</th><th>加成</th><th>取得</th></tr></thead><tbody></tbody></table>
 
+
+<h2 class="sec" id="stylebonus">流派本身的加成<span>37 個流派面板：裝成主流派就生效</span></h2>
+<p class="sub" style="font-size:13px">這些不是招式，而是「<b>把流派裝成主流派</b>」時直接套在角色身上的能力值變動（乘算 ×／加算 +），以及改變<b>普通攻擊</b>的機制。條件是<b>手上要拿對武器</b>。</p>
+<table id="styleTable"><thead><tr><th style="width:9em">流派</th><th style="width:6em">類型</th><th style="width:12em">武器需求</th><th style="width:15em">能力加成</th><th>普通攻擊機制</th></tr></thead><tbody></tbody></table>
+<div class="box">
+  <b>流派精通</b>：出戰時主流派每場 <b>+3 點</b>、副流派 <b>+1 點</b>；每 <b>30 點</b> 升 1 級，<b>上限 10 級</b>（＝主流派約 100 場滿級）。精通等級會記錄「用哪一種武器格子打出來的」。
+</div>
+
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.90</b> — <code>NODES</code>（<code>cat: '流派'</code> 共 129 條）、<code>SCHOOLS</code>、<code>BLADES</code>、<code>NPC_TEACHER</code>。
   花費為遊戲實際值（已含平衡倍率 ×1.5）。全部在瀏覽器裡直接讀遊戲本體變數。
@@ -138,6 +146,26 @@
       c.classList.toggle('on', (c.dataset.g || '') === name);
     });
     draw();
+  }
+
+  /* 流派面板加成 */
+  var STAT = { hp: 'HP', sp: 'SP', atk: 'ATK', def: 'DEF', spd: 'SPD', int: 'INT', wil: 'WIL', hit: '命中', eva: '迴避', cri: '爆擊' };
+  function pct(v) { return (v > 1 ? '+' : '') + Math.round((v - 1) * 100) + '%'; }
+  function panelText(p) {
+    var out = [];
+    Object.keys(p.mul || {}).forEach(function (k) { out.push('<span style="color:' + (p.mul[k] >= 1 ? 'var(--hp)' : 'var(--b)') + '">' + (STAT[k] || k) + ' ' + pct(p.mul[k]) + '</span>'); });
+    Object.keys(p.add || {}).forEach(function (k) {
+      var v = p.add[k]; var t = (k === 'cri') ? Math.round(v * 100) + '%' : v;
+      out.push('<span style="color:' + (v >= 0 ? 'var(--hp)' : 'var(--b)') + '">' + (STAT[k] || k) + ' ' + (v >= 0 ? '+' : '') + t + '</span>');
+    });
+    return out.length ? out.join('、') : '<span class="dim">無（機制型）</span>';
+  }
+  if (document.getElementById('styleTable')) {
+    document.querySelector('#styleTable tbody').innerHTML = (D.styles || []).map(function (st) {
+      return '<tr><td><b>' + esc(st.n) + '</b><br><span class="dim">' + esc(st.id) + (st.mainOnly ? '・限主流派' : '') + '</span></td>' +
+        '<td>' + esc(st.kind) + '</td><td class="dim">' + esc(st.weaponText) + '</td>' +
+        '<td>' + panelText(st.panel) + '</td><td class="dim">' + esc(st.mode || '—') + '</td></tr>';
+    }).join('');
   }
 
   function draw() {
