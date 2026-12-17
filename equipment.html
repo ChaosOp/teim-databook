@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裝備與食譜 — The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--coin:#c08a55;--evo:#c9a4ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1050px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1200px;margin:0 auto}
+  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl input{flex:1 1 240px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .count{color:var(--muted);font-size:12px}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#0f141d;color:var(--muted);cursor:pointer}
+  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
+  h2.sec{font-size:16px;margin:28px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  table{width:100%;border-collapse:collapse;margin:8px 0 18px;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
+  td.nm{min-width:130px}
+  td.nm b{font-size:13.5px}
+  .dim{color:var(--muted)}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp)}
+  .foot{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  .empty{color:var(--muted);text-align:center;padding:28px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>裝備與食譜<small>THE EXPERIENCE IS MINE · v1.90</small></h1>
+  <p class="sub">商店裝備 67 件、打鐵配方 14 種、料理 25 道。素材名可點到素材頁；料理的增益只維持指定場數。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="monsters.html">全怪物</a>
+    <a href="npcs.html">NPC</a>
+    <a href="races.html">種族進化</a>
+    <a href="skills.html">技能</a>
+    <a href="materials.html">素材</a>
+    <a href="mechanics.html">機制</a>
+  </nav>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋裝備／材料（例如 法杖、山銅、智力）" autocomplete="off">
+  <span class="count" id="cnt"></span>
+</div>
+<div class="bar" id="bar"></div>
+<div id="app"></div>
+<div class="foot">
+  資料來源：<code>SHOP</code>／<code>NEW_GEAR</code>／<code>SMITH_RECIPES</code>／<code>FOODS</code>（v1.90）。
+  打鐵配方每家鐵匠鋪 2 種，其中 1 種要打倒當地魔物才解鎖。
+</div>
+<script src="geardata.js"></script>
+<script>
+(function () {
+  var G = window.GEARDATA || { gear: [], smith: [], food: [] };
+  var app = document.getElementById('app');
+  var SLOT = { weapon: '武器', weapon2: '雙手武器', armor: '防具', body: '身體', shield: '盾', head: '頭', hands: '手', feet: '腳', accessory: '飾品' };
+  var state = { q: '', sec: 'all' };
+  var SECTIONS = [['all', '全部'], ['gear', '商店裝備'], ['smith', '打鐵配方'], ['food', '料理']];
+  var bar = document.getElementById('bar');
+  SECTIONS.forEach(function (f) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (f[0] === 'all' ? ' on' : '');
+    b.textContent = f[1] + '（' + (f[0] === 'all' ? (G.gear.length + G.smith.length + G.food.length) : G[f[0]].length) + '）';
+    b.onclick = function () {
+      state.sec = f[0];
+      Array.prototype.forEach.call(bar.children, function (x) { x.classList.remove('on'); });
+      b.classList.add('on'); draw();
+    };
+    bar.appendChild(b);
+  });
+  var q = document.getElementById('q');
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function matLinks(mats) {
+    if (!mats || !mats.length) return '<span class="dim">—</span>';
+    return mats.map(function (m) { return '<a class="l" href="materials.html#mat-' + m.id + '">' + esc(m.n) + '×' + m.q + '</a>'; }).join('、');
+  }
+  function hit(o, extra) {
+    if (!state.q) return true;
+    return (o.n + ' ' + (extra || '')).toLowerCase().indexOf(state.q) >= 0;
+  }
+  function draw() {
+    var h = '', shown = 0;
+    if (state.sec === 'all' || state.sec === 'gear') {
+      var g = G.gear.filter(function (x) { return hit(x, x.b + ' ' + x.slot + ' ' + (SLOT[x.slot] || '')); });
+      shown += g.length;
+      h += '<h2 class="sec">商店裝備<span>' + g.length + ' 件・買了放背包，換裝免費，可半價賣回</span></h2>';
+      h += '<table><thead><tr><th>名稱</th><th>部位</th><th>加成</th><th>價格</th></tr></thead><tbody>';
+      g.forEach(function (x) {
+        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
+          '<td>' + (SLOT[x.slot] || x.slot) + '</td><td>' + esc(x.b) + '</td><td class="n">' + x.p + ' 金</td></tr>';
+      });
+      h += '</tbody></table>';
+      if (!g.length) h += '<p class="empty">沒有符合的裝備。</p>';
+    }
+    if (state.sec === 'all' || state.sec === 'smith') {
+      var s = G.smith.filter(function (x) { return hit(x, (x.kind || '') + ' ' + x.mats.map(function (m) { return m.n; }).join(' ')); });
+      shown += s.length;
+      h += '<h2 class="sec">打鐵配方<span>' + s.length + ' 種・各城鎮鐵匠鋪，數值固定</span></h2>';
+      h += '<table><thead><tr><th>名稱</th><th>部位／種類</th><th>素材</th><th>城鎮</th></tr></thead><tbody>';
+      s.forEach(function (x) {
+        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b><br><span class="dim">' + esc(x.id) + '</span></td>' +
+          '<td>' + (SLOT[x.slot] || x.slot) + '／' + esc(x.kind) + '</td><td>' + matLinks(x.mats) + '</td><td class="dim">' + esc(x.town) + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      if (!s.length) h += '<p class="empty">沒有符合的配方。</p>';
+    }
+    if (state.sec === 'all' || state.sec === 'food') {
+      var f = G.food.filter(function (x) { return hit(x, x.buff + ' ' + x.mats.map(function (m) { return m.n; }).join(' ')); });
+      shown += f.length;
+      h += '<h2 class="sec">料理<span>' + f.length + ' 道・吃完回 HP 並獲得維持數場的增益</span></h2>';
+      h += '<table><thead><tr><th>名稱</th><th>回復</th><th>增益</th><th>維持</th><th>材料</th><th>賣的地方</th><th>價格</th></tr></thead><tbody>';
+      f.forEach(function (x) {
+        h += '<tr><td class="nm"><b>' + esc(x.n) + '</b>' + (x.basic ? ' <span class="dim">基本</span>' : '') +
+          '<br><span class="dim" style="font-size:11px">' + esc(x.d || '') + '</span></td>' +
+          '<td class="n">' + (x.heal ? Math.round(x.heal * 100) + '%' : '—') + '</td>' +
+          '<td>' + (x.buff || '<span class="dim">—</span>') + '</td>' +
+          '<td class="n">' + (x.fights ? x.fights + ' 場' : '—') + '</td>' +
+          '<td>' + matLinks(x.mats) + '</td>' +
+          '<td class="dim">' + (x.menu.join('、') || '—') + '</td>' +
+          '<td class="n">' + (x.price ? x.price + ' 金' : '—') + '</td></tr>';
+      });
+      h += '</tbody></table>';
+      if (!f.length) h += '<p class="empty">沒有符合的料理。</p>';
+    }
+    app.innerHTML = h;
+    document.getElementById('cnt').textContent = shown + ' / ' + (G.gear.length + G.smith.length + G.food.length) + ' 筆';
+  }
+  draw();
+})();
+</script>
+
+</main>
+</body>
+</html>
