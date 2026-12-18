@@ -87,8 +87,8 @@
 <table id="eyeTable"><thead><tr><th>眼睛</th><th>花費 exp</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
 <div class="warn">
   <b>追獵魔眼的取得細節（v1.56，原始碼 21182‑21240 實測）</b><br>
-  ① <b>最後一擊必須是你本人</b>（<code>hit.caster === P</code>）：眷屬、召喚物、持續傷害造成的收頭都不算。<br>
-  ② <b>HP &lt; 20% 是「戰鬥中即時」的血量</b>（每一下傷害結算後判定），不是進場前的狀態；而且你必須還活著（<code>P.isAlive</code>），同歸於盡不算。<br>
+  ① <b>最後一擊必須是你本人</b>（<code>hit.caster === P</code>）：眷屬、召喚物的收頭不算；<b>中毒／燃燒／流血的收頭也不算</b>（DoT 結算只帶 <code>source:'DOT'</code>、沒有 caster）；<b>「支配」把目標搬出戰鬥也不算</b>（它是文字技能，直接 <code>hp=0／isAlive=false</code>，沒有傷害事件）。<br>
+  ② <b>判定時點＝「把目標打到 HP 歸零的那一擊」的瞬間</b>，看的是你<b>當下</b>的血量（<code>P.stats.hp &lt; P.stats.maxHp × 0.2</code>）——不是進場前、也不是戰鬥結束時；之後補血或再被打都不影響。而且你必須還活著（<code>P.isAlive</code>），同歸於盡不算。<br>
   ③ <b>累計與首領是分開兩段判定</b>：程式在「+1 之前」先檢查，所以<b>剛好第 500 隻若是首領 → 不算觸發</b>；要<b>滿 500 之後</b>再擊倒的首領才算（實務上等於第 501 隻起、且那隻要是首領）。<br>
   ④ <b>首領用「名字」認定</b>：所有 <code>boss: true</code> 的魔物都算（九淵階層主、黑色魔獸、遠古精靈獸、礦坑之主…），名字前帶「<b>殘響・</b>」的也算。<br>
   ⑤ 覺醒時會<b>自動放進空的眼位</b>（<code>eyeAutoSlot</code>）；兩眼都滿了就只學到技能、要自己換上才生效。<br>
