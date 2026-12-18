@@ -225,19 +225,26 @@
   </table>
   <span class="dim">魔法流：<b>Ansuz＋Ansuz</b>（INT×1.1236）純堆 INT；想要「靜謐」就把第二層換 Wunjo。</span>
   <h3 style="margin:18px 0 6px;color:var(--hp)">該刻哪些？用算式比（8 件 × 2 層 = 16 層）</h3>
-  傷害是這樣算的（<code>Formulas.calculateDamage</code> 9950‑9956）：<br>
-  <b>傷害 ＝ 基礎 × (1 ＋ <span style="color:#f0c75e">一般傷害加成總和</span>) × (1 ＋ <span style="color:#f0c75e">最終傷害總和</span>)</b><br>
-  兩個桶<b>內部都是相加</b>（奔牛每件 +8%、破曉之炬每件 +2%），兩桶之間才相乘；而 <b>Ansuz 是乘在 INT 上</b>（每層 ×1.06），傷害又跟 INT 成正比 → 等於每層獨立 ×1.06。
+  <b>先看爆擊怎麼算</b>（<code>critStats</code> 7319、<code>CRIT_OVER</code> 7246）：<br>
+  <code>爆擊率</code> 上限 100%，<b>超過 100% 的部分每 5% 轉成 1% 爆擊傷害</b>（基礎 150%）。<br>
+  <code>爆擊傷害 = 150% ＋ (爆擊率−100%)÷5 ＋ 15%×Thurisaz 層數</code>（盧恩的爆傷是<b>另外加上去</b>的，10101）。<br>
+  傷害（<code>calculateDamage</code> 9950‑9956）：<b>基礎 ×（1＋增傷總和）×（1＋終傷總和）</b>，爆率滿了就再乘爆擊傷害。<br>
+  <span class="dim">→ 重點：<b>Kenaz（爆率 +4%）在你爆率已經破百時只值 +0.37%</b>（4÷5＝0.8 個爆傷百分點）；<b>Thurisaz（爆傷 +15%）是實打實的 +0.15</b>。</span>
   <table class="t">
-    <tr><th>刻法</th><th>cri 10%</th><th>cri 20%</th><th>cri 30%</th><th>cri 40%</th></tr>
-    <tr><td class="k">全 Ansuz（16 層）</td><td><b>×2.540</b></td><td><b>×2.540</b></td><td><b>×2.540</b></td><td>×2.540</td></tr>
-    <tr><td class="k">全破曉之炬（8 件）</td><td>×1.988</td><td>×2.185</td><td>×2.383</td><td><b>×2.580</b></td></tr>
-    <tr><td class="k">4 件破曉＋4 件奔牛</td><td>×1.833</td><td>×1.990</td><td>×2.147</td><td>×2.304</td></tr>
-    <tr><td class="k">全奔牛（8 件）</td><td>×1.640</td><td>×1.640</td><td>×1.640</td><td>×1.640</td></tr>
+    <tr><th>刻法（16 層）</th><th>爆傷 150%（爆率剛滿）</th><th>爆傷 218%</th><th>爆傷 260%</th></tr>
+    <tr><td class="k">全 Ansuz（16 層）</td><td>×3.811</td><td><b>×5.538</b></td><td><b>×6.605</b></td></tr>
+    <tr><td class="k">2–3 層 Thurisaz ＋ 其餘 Ansuz</td><td>—</td><td><b>×5.61</b>（最佳）</td><td>×6.62</td></tr>
+    <tr><td class="k">全 Thurisaz（16 層）</td><td><b>×3.900</b></td><td>×4.580</td><td>×5.000</td></tr>
+    <tr><td class="k">4 件破曉＋4 件奔牛</td><td>×3.039</td><td>×4.009</td><td>×4.608</td></tr>
+    <tr><td class="k">全破曉之炬（8 件）</td><td>×3.206</td><td>×3.995</td><td>×4.482</td></tr>
+    <tr><td class="k">全奔牛（8 件）</td><td>×2.460</td><td>×3.575</td><td>×4.264</td></tr>
   </table>
-  <b>結論</b>：<b>全 Ansuz 幾乎都贏</b>——要爆擊流刻到 <b>cri ≈ 38% 以上</b>破曉之炬才會反超；<b>全奔牛最差</b>（+8% 只是加在加法桶）。<br>
-  Ansuz 另外還每層 <b>SP 上限 +10%</b>（16 層＝+160%），對 50 SP 的奧義很有感；<span class="dim">想換續戰就 1–2 層改 Wunjo（靜謐：SP +15%、戰勝回 5% HP），代價是少 6–12% INT。</span><br>
-  <span class="dim">（以上是純 INT 的比較；如果你同時打 ATK 系傷害，終傷／增傷的價值才會上升。）</span>
+  <b>結論</b>：<br>
+  ・爆傷低（≈150%）時 <b>Thurisaz 疊滿略勝</b>（×2.60 vs Ansuz ×2.54）；爆傷越高，<b>Ansuz（乘法、不稀釋）越贏</b>。<br>
+  ・爆傷 200% 以上時實務最佳＝<b>全 Ansuz</b>；想最佳化就留 <b>2–3 層 Thurisaz</b>，差距只有 1% 左右。<br>
+  ・<b>破曉之炬是陷阱</b>：Kenaz 的爆率幾乎沒價值，只剩 2% 終傷（終傷也是加法桶）。<b>奔牛</b> +8% 在加法桶，墊底。<br>
+  ・Ansuz 每層還 <b>SP 上限 +10%</b>；要續戰就 1 層換 Wunjo（靜謐：SP +15%、戰勝回 5% HP）。<br>
+  ・<b>別再點爆率</b>：+20% 爆率大約只換到 <b>+1.8% 傷害</b>（在爆傷 218% 時），同樣資源拿去堆 INT 划算得多。
 </div>
 
 <div class="foot">
