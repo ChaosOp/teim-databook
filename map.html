@@ -101,6 +101,7 @@
   </main>
 </div>
 <script src="mapdata.js"></script>
+<script src="hidden_data.js"></script>
 <script>
 (function () {
   var M = window.MAPDATA || {};
@@ -495,27 +496,21 @@
 <script>
 (function () {
   var M = window.MAPDATA || {}, INFO = M.regionInfo || {};
-  var ORDER = [
-    ['東之大陸', ['eastcoast', 'gensokyo', 'meikai', 'higan', 'chitei', 'tenkai', 'moon', 'kishin', 'dream', 'akitsu', 'kimon', 'kouya']],
-    ['武林', ['wl_netherworld', 'wl_central', 'wl_peaks', 'wl_shu', 'wl_maoshan', 'wl_forge', 'wl_qingqiu', 'wl_dragon', 'hourai']],
-    ['永夜陵／天空列島', ['ug_abyss', 'sky_harbor', 'sky_forbidden']],
-    ['九淵', ['jy1', 'jy2', 'jy3', 'jy4', 'jy5', 'jy6', 'jy7', 'jy8', 'jy9']]
-  ];
-  var esc = function (s) { return String(s == null ? '' : s); };
+  var H = window.HIDDEN_DATA || { DETAIL: {}, ORDER: [] };
+  var ENTRY = {};                       // 入口條件在 mapdata 的 lands[].regions[].entry
+  (M.lands || []).forEach(function (L) { (L.regions || []).forEach(function (r) { if (r.entry) ENTRY[r.id] = r.entry; }); });
+  var NAME = {}, NB = {};
+  Object.keys(INFO).forEach(function (id) { NAME[id] = INFO[id].n; NB[id] = INFO[id].nb || []; });
   var html = '';
-  ORDER.forEach(function (g) {
+  H.ORDER.forEach(function (g) {
     var rows = g[1].map(function (id) {
-      var r = INFO[id]; if (!r) return '';
-      return '<tr><td class="an">' + esc(r.n) + '</td><td class="am">' + esc(r.entry || '—') + '</td><td class="am">' +
-        esc((r.nb || []).map(function (x) { return (INFO[x] && INFO[x].n) || x; }).join('、') || '無陸路') + '</td></tr>';
+      var nb = (NB[id] || []).map(function (x) { return NAME[x] || x; }).join('、') || '無陸路';
+      return '<tr><td class="an"><b>' + (NAME[id] || id) + '</b><br><span class="dim" style="font-size:11px">' + nb + '</span></td>' +
+        '<td class="am">' + (ENTRY[id] || '—') + '</td><td class="am">' + (H.DETAIL[id] || '—') + '</td></tr>';
     }).join('');
-    if (!rows) return;
     html += '<table style="margin-top:10px"><thead><tr><th colspan="3" style="text-align:left">' + g[0] + '</th></tr>' +
-      '<tr><th>區域</th><th>入口條件</th><th>相鄰</th></tr></thead><tbody>' + rows + '</tbody></table>';
+      '<tr><th style="width:9em">區域</th><th style="width:15em">入口條件（原始碼 <code>entry</code>）</th><th>詳細走法／注意</th></tr></thead><tbody>' + rows + '</tbody></table>';
   });
-  html += '<div class="am" style="margin-top:10px"><b>月之都特別提醒</b>：滿月＝第 8、16、24…天（<code>day % 8 === 0</code>）；' +
-    '鈴仙好感 60 才會給<b>月兔的耳朵</b>（沒戴進不去綿月邸，而且被認出的機率從 6% 變 20%）；' +
-    '在月之都探索被認出 → 月之使者×3 強制戰鬥；回程走區域地圖的「回地上的路」。</div>';
   var el = document.getElementById('hiddenTable');
   if (el) el.innerHTML = html;
 })();
