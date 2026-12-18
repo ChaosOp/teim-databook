@@ -65,47 +65,81 @@
   </div>
 </div>
 <div id="app"></div>
-<h2>七、聖地的聖獸（被動與稱號）</h2>
-  <p class="dim" style="margin:4px 0 10px">聖地高原（西之大陸）的整條線：進入聖地後<b>每次移動到聖地地區都會被 7 隻高等聖獸突襲</b>，一路推進到<b>精靈湖</b>打「遠古精靈獸」。第一次打贏之後，聖地會依天數進入「聖獸繼位」的四個階段。</p>
-  <table>
-    <thead><tr><th>被動</th><th>效果</th><th>怎麼拿</th></tr></thead>
-    <tbody>
-      <tr><td><b>弒聖獸者</b></td><td>ATK ×1.12、HP ×1.08</td><td>第一次打贏<b>遠古精靈獸</b>（精靈湖）。同時拿到素材（極大賢者的角 1・湖之珍珠 3・極大魔石 3・世界樹葉 2・神聖之角 3）＋8,000 經驗；<b>聖地永久通緝你</b>（往後進聖地都被追殺，聖地裡不能休息）</td></tr>
-      <tr><td><b>篡奪的聖權</b></td><td class="ok">全能力 ×1.06（含 INT）</td><td>殺王後 <b>0～6 天（湖底的光）</b>到精靈湖「<b>奪取權能</b>」，打 2 隻湖之精靈＋3 隻高等聖獸。同時得到技能「<b>聖獸的咆哮</b>」（全體 ATK×0.9＋INT×0.9 兩段、30 SP）與 6,000 經驗。<b>通緝不會解除</b>，聖地永遠沒有王</td></tr>
-      <tr><td><b>聖獸的認可</b></td><td>HP ×1.10、DEF ×1.08、SPD ×1.05</td><td>先<b>贖罪</b>（見下），等牠長成<b>成年（41 天後）</b>再「<b>切磋</b>」，贏第一次就有（湖之珍珠 2・世界樹葉 1・3,000 經驗）。之後每天可以再切磋一次換 800 經驗</td></tr>
-      <tr><td><b>斷絕的血脈</b></td><td class="ok">ATK ×1.06、INT ×1.06</td><td><b>不贖罪</b>，直接在成年階段把第二代的遠古精靈獸<b>打死</b>（極大賢者的角 1・湖之珍珠 2・神聖之角 3・極大魔石 2＋10,000 經驗），然後下一輪繼位重新開始</td></tr>
-    </tbody>
-  </table>
-  <div class="box" style="font-size:13.5px">
-    <b>贖罪（解除通緝的唯一方法）</b>：殺王後 <b>7～20 天（幼獸）／21～40 天（年輕）</b>，在精靈湖依序完成四段——<br>
-    ① <b>湖邊的月光草</b>：月光草 ×10　｜　② <b>盜獵者</b>：打 3 隻盜獵者＋盜獵團頭目　｜　③ <b>湖畔的魔族</b>：打 2 隻魔騎士＋2 隻小惡魔　｜　④ <b>前代的心</b>（要年輕階段）：把極大賢者的角 ×1（或湖之珍珠 3＋神聖之角 3）還給湖<br>
-    四段完成 → 稱號「<b>被原諒的人</b>」＋聖地解除通緝，之後才能走「切磋」路線拿「聖獸的認可」。
-  </div>
-    <h3 style="font-size:15px;color:var(--exp);margin:16px 0 6px">★ 聖地的祝福（唯一「要點數」的那個）</h3>
-  <table>
-    <thead><tr><th>被動</th><th>點數</th><th>效果</th><th>怎麼拿</th></tr></thead>
-    <tbody>
-      <tr><td><b>聖地的祝福</b></td><td class="num">1,000</td><td>HP ×1.10、SPD ×1.05</td><td>由<b>遠古精靈獸（NPC）」</b>傳授，好感 <b>35</b>。位置：聖地高原・<b>聖域（sanctum）</b></td></tr>
-    </tbody>
-  </table>
-  <div class="box" style="font-size:13.5px">
-    <b>關鍵：牠只在「calm（和平）」狀態出現。</b><code>hideIf: state !== 'calm'</code><br>
-    聖地裡<b>每打贏一場戰鬥都會累積「殺戮值」</b>：<b>40</b> → 牠開始警告；<b>60</b> → 牠<b>變成 BOSS</b>（之後就只剩「被打 → 被驅逐 → 殺王」那條線，NPC 消失、<b>永遠學不到聖地的祝福</b>）。<br>
-    壓低殺戮值的兩個方法：<b>①</b> 在聖域「獻上月光草祈禱」<b>−5／次</b>　<b>②</b> 完成牠的委託 <b>−20／次</b>（月光草 ×5、世界樹葉 ×1）。<br>
-    <b>所以流程是：</b>進聖地後<b>少打怪</b> → 直接衝到聖域見牠 → 送禮／解委託把好感拉到 <b>35</b> → 花 1,000 點學「聖地的祝福」→ 之後再決定要不要走弒王或贖罪路線。
-  </div>
-  <p class="dim">牠同時是<b>高位存在</b>：好感 35 可以請牠替你取真名，真名效果是 <b>HP +12%、SPD +8%</b>（跟「無名的觀測者」的 INT +15% 不同，走哪個看你缺什麼）。</p>
+<h2>七、聖地的聖獸：完整流程</h2>
+  <p class="dim" style="margin:4px 0 10px">聖地高原（從<b>星星之地</b>步行過去）共有 5 個地方：聖地入口 D6 → 靈獸之森 D6 → 霧之谷 D7 → 精靈湖 D7 → <b>聖域</b>（遠古精靈獸所在）。<b>在聖地裡每打贏一場戰鬥，殺戮值就 +該場死亡敵數</b>——這是整條線的分岔點。</p>
 
-  <h3 style="font-size:15px;color:var(--exp);margin:16px 0 6px">另外兩個也叫「祝福」的東西（別搞混）</h3>
+  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 0：殺戮值的兩條線</h3>
+  <table>
+    <thead><tr><th>殺戮值</th><th>會發生什麼</th></tr></thead>
+    <tbody>
+      <tr><td>1 ~ 39</td><td>正常。遠古精靈獸是<b>可對話的 NPC</b>（聖域）</td></tr>
+      <tr><td><b>40</b></td><td>牠開始警告你（湖的方向傳來吼叫）</td></tr>
+      <tr><td><b>60</b></td><td>牠<b>變成 BOSS</b>（state=boss）→ 和平路線結束，只能打</td></tr>
+      <tr><td>降回方法</td><td>在聖域「<b>獻上月光草祈禱</b>」<b>−5／次</b>；完成牠的委託 <b>−20／次</b></td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 1A：和平派（唯一能拿「聖地的祝福」的路線）</h3>
+  <ol style="margin:4px 0 4px 20px;font-size:13.5px;line-height:1.75">
+    <li>進聖地後<b>少打怪</b>，直接走到<b>聖域</b>見遠古精靈獸（NPC）</li>
+    <li>把好感拉到 <b>35（熟識）</b>：送禮、解委託（<b>月光草 ×5</b>、<b>世界樹葉 ×1</b>）；種族是精靈王有 +30 開場加成</li>
+    <li>花 <b>1,000 點</b> 學被動「<b>聖地的祝福</b>」（HP ×1.10、SPD ×1.05）</li>
+    <li>順便可請牠替你取<b>真名</b>（好感 35）→ 真名效果 <b>HP +12%、SPD +8%</b></li>
+    <li>要保持和平：每次擊殺後回聖域獻月光草（−5／次）或解委託（−20／次）</li>
+  </ol>
+  <p class="dim" style="margin:2px 0 0">⚠️ 這條線與下面的「弒王」<b>互斥</b>：一旦把牠打成 BOSS、殺掉，NPC 消失，聖地的祝福就永遠拿不到。</p>
+
+  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 1B：弒王派</h3>
+  <ol style="margin:4px 0 4px 20px;font-size:13.5px;line-height:1.75">
+    <li>把殺戮值打到 <b>60</b> → 牠變 BOSS</li>
+    <li>推進到聖域挑戰，<b>第一次打贏</b> → state=<b>banished</b>：被丟回星星之地、殺戮值歸 0、<b>特殊通緝</b>（每次移動到聖地地區先被 <b>7 隻高等聖獸</b>突襲；聖地內<b>不能休息</b>）</li>
+    <li><b>再挑戰一次</b>（王強化 <b>×1.6</b>）並打贏 → state=<b>dead</b><br>
+      → 被動「<b>弒聖獸者</b>」（ATK ×1.12、HP ×1.08）＋素材（極大賢者的角 1・湖之珍珠 3・極大魔石 3・世界樹葉 2・神聖之角 3）＋8,000 經驗</li>
+    <li>之後是<b>永久通緝</b>；NPC 再也不會出現</li>
+  </ol>
+
+  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 2：殺王之後的「聖獸繼位」（依天數）</h3>
+  <table>
+    <thead><tr><th>天數</th><th>階段</th><th>你能做的事</th><th>結果</th></tr></thead>
+    <tbody>
+      <tr><td><b>0~6 天</b></td><td>湖底的光</td><td><b>奪取權能</b>（精靈湖，打 2 隻湖之精靈＋3 隻高等聖獸）</td><td>被動「<b>篡奪的聖權</b>」<b>全能力 ×1.06（含 INT）</b>＋技能「聖獸的咆哮」（全體 ATK×0.9＋INT×0.9、30 SP）＋6,000 經驗。通緝不解除，<b>聖地永遠沒有王</b></td></tr>
+      <tr><td><b>7~20 天</b></td><td>湖之幼獸</td><td><b>贖罪 ①</b> 月光草 ×10　<b>②</b> 趕走盜獵者（3 盜獵者＋頭目）<br><b>③</b> 守住湖畔（2 魔騎士＋2 小惡魔）</td><td>每完成一段記 1／4（第 ④ 段要等「年輕」）</td></tr>
+      <tr><td><b>21~40 天</b></td><td>年輕的精靈獸</td><td><b>贖罪 ④ 前代的心</b>：把極大賢者的角 ×1（或湖之珍珠 3＋神聖之角 3）還給湖</td><td>四段完成 → 稱號「<b>被原諒的人</b>」＋<b>解除通緝</b>（聖地可以正常移動、可休息）</td></tr>
+      <tr><td><b>41 天＋</b></td><td>遠古精靈獸（第二代）</td><td><b>已贖罪</b> → <b>切磋</b>（每天一次）<br><b>沒贖罪</b> → <b>生死決鬥</b></td><td>切磋首勝：被動「<b>聖獸的認可</b>」（HP ×1.10、DEF ×1.08、SPD ×1.05）＋湖之珍珠 2＋世界樹葉 1＋3,000 經驗（之後每天 800 經驗）<br>決鬥勝：被動「<b>斷絕的血脈</b>」（ATK ×1.06、<b>INT ×1.06</b>）＋素材（極大賢者的角 1・湖之珍珠 2・神聖之角 3・極大魔石 2）＋10,000 經驗，並<b>重置下一輪</b>（湖底再亮，回到 0~6 天）</td></tr>
+    </tbody>
+  </table>
+  <p class="dim"><b>注意：</b>「奪取權能」之後 stage 會固定成 usurped，<b>再也無法贖罪／切磋／決鬥</b>——所以它是「結束這條線」的選擇。<br>
+  「決鬥殺第二代」會重置繼位，所以可以<b>先殺第二代拿「斷絕的血脈」，再在 0~6 天內奪取權能拿「篡奪的聖權」</b>，兩個都拿到（INT 合計 ×1.06×1.06 ≈ <b>×1.124</b>）。</p>
+
+  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">全部加成總表</h3>
+  <table>
+    <thead><tr><th>加成</th><th>效果</th><th>點數</th><th>怎麼拿</th></tr></thead>
+    <tbody>
+      <tr><td><b>聖地的祝福</b></td><td>HP ×1.10、SPD ×1.05</td><td class="num">1,000</td><td>遠古精靈獸 NPC 好感 35（<b>只在 calm</b>）</td></tr>
+      <tr><td>弒聖獸者</td><td>ATK ×1.12、HP ×1.08</td><td class="num">0</td><td>第二次挑戰打死牠（王 ×1.6）</td></tr>
+      <tr><td>篡奪的聖權</td><td class="ok">全能力 ×1.06（含 INT）</td><td class="num">0</td><td>殺王後 0~6 天奪取權能</td></tr>
+      <tr><td>聖獸的咆哮（技能）</td><td>全體 ATK×0.9＋INT×0.9、30 SP</td><td class="num">0</td><td>同上</td></tr>
+      <tr><td>被原諒的人（稱號）</td><td>無加成（解除通緝）</td><td>—</td><td>四段贖罪</td></tr>
+      <tr><td>聖獸的認可</td><td>HP ×1.10、DEF ×1.08、SPD ×1.05</td><td class="num">0</td><td>贖罪後、成年切磋首勝</td></tr>
+      <tr><td>斷絕的血脈</td><td class="ok">ATK ×1.06、<b>INT ×1.06</b></td><td class="num">0</td><td>未贖罪、成年決鬥殺第二代</td></tr>
+      <tr><td>真名（遠古精靈獸）</td><td>HP +12%、SPD +8%</td><td class="num">12,000 經驗</td><td>好感 35 請牠取名</td></tr>
+    </tbody>
+  </table>
+  <div class="box" style="font-size:13.5px">
+    <b>怎麼選</b><br>
+    ・<b>要生存／機動</b>（HP、SPD、DEF）：和平派拿「聖地的祝福」＋真名，再走贖罪→切磋拿「聖獸的認可」。<br>
+    ・<b>要魔法輸出</b>（INT）：走黑暗線 —— 殺王 → 等 41 天不贖罪殺第二代（INT ×1.06）→ 0~6 天奪取權能（全能力 ×1.06）＝ <b>INT ×1.124</b>。失去的是聖地的祝福（HP/SPD）與切磋（HP/DEF/SPD），對魔法流影響不大。<br>
+    ・<b>想全拿是不可能的</b>：聖地的祝福需要 NPC 活著；篡奪／殺第二代會讓他永遠消失。
+  </div>
+
+  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">另外兩個也叫「祝福」的（別搞混）</h3>
   <table>
     <thead><tr><th>來源</th><th>效果</th><th>持續</th><th>成本</th></tr></thead>
     <tbody>
-      <tr><td>索拉利斯・大聖堂主教</td><td>全能力 <b>+5%</b></td><td>接下來幾場戰鬥</td><td>金幣；<b>一天一次</b></td></tr>
-      <tr><td>北大陸・祈禱壇（守護者地區的事件）</td><td>戰神 ATK+12%／守護 DEF+15% HP+8%／疾風 SPD+12%／<b>賢者 INT+12%</b></td><td><b>這一趟限定</b>（離開或倒下就消失）</td><td>免費，隨機出現</td></tr>
+      <tr><td>索拉利斯・大聖堂主教</td><td>全能力 <b>+5%</b></td><td>接下來幾場戰鬥</td><td>金幣，<b>一天一次</b></td></tr>
+      <tr><td>北大陸・祈禱壇（守護者地區事件）</td><td>戰神 ATK+12%／守護 DEF+15% HP+8%／疾風 SPD+12%／<b>賢者 INT+12%</b></td><td><b>這一趟限定</b>（離開或倒下就消失）</td><td>免費、隨機出現</td></tr>
     </tbody>
   </table>
-
-<p class="dim">四個被動都是<b>自動獲得（0 點數）</b>，只要條件達成。對魔法流最有價值的是「篡奪的聖權（全能力 +6%）」與「斷絕的血脈（INT +6%）」，兩者都是乘算。</p>
 
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.90</b> — <code>TRAIT</code>／<code>TRAIT_FLIP</code>／<code>TRAIT_AWAKEN</code>／<code>TRUENAME</code>／<code>TRUE_MEANINGS</code>／<code>HIGH_BEINGS</code>／
