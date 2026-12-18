@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>魔物巢穴・地底 11 洞室｜The Experience is Mine v1.90</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55;--d1:#5f9f6f;--d2:#8fbf5f;--d3:#f0c75e;--d4:#e08a4a;--d5:#e06a5a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1150px;margin:0 auto}
+  h2{font-size:17px;color:var(--exp);margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h2 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  .box{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .box b{color:var(--exp)}
+  .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+  .card{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+  .card.secret{border-style:dashed;border-color:var(--evo)}
+  .card h3{font-size:14px;margin:0 0 6px}
+  .mapwrap{background:#0b1017;border:1px solid var(--line);border-radius:12px;padding:8px;margin:12px 0}
+  svg.map{width:100%;height:auto;display:block}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:6px 4px 2px}
+  .legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .dg{display:inline-block;min-width:1.4em;text-align:center;border-radius:4px;padding:0 5px;font-weight:700;font-size:12px;color:#12161f}
+  .dg1{background:var(--d1)}.dg2{background:var(--d2)}.dg3{background:var(--d3)}.dg4{background:var(--d4)}.dg5{background:var(--d5)}
+  .dim{color:var(--muted)}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12px}
+  .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  a.roomlink{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--line)}
+  a.roomlink:hover{color:var(--exp)}
+  tr.hl td{background:#2a2412 !important}
+</style>
+</head>
+<body>
+<header>
+  <h1>魔物巢穴・地底 11 洞室
+    <small>THE EXPERIENCE IS MINE · v1.90</small>
+  </h1>
+  <p class="sub">黑淵荒野（abyss）底下的洞窟群。地圖上只是荒野的一個點，進去以後是 <b>11 個用隧道相連的洞室</b>（危險度 1–5）。
+  這些洞室是 <code>under: 'nest'</code>，所以<b>不會出現在區域地圖</b>，只能在巢穴的專屬地底圖裡看到——這頁把它們全部畫出來。</p>
+  <nav>
+    <a href="index.html">← 首頁</a>
+    <a href="map.html">地圖</a>
+    <a href="items.html">物品</a>
+    <a href="nest.html">巢穴</a>
+    <a href="materials.html">素材</a>
+    <a href="monsters.html">怪物</a>
+    <a href="npcs.html">NPC</a>
+    <a href="equipment.html">裝備</a>
+    <a href="skills.html">技能</a>
+    <a href="races.html">種族進化</a>
+    <a href="special.html">特殊系統</a>
+    <a href="mechanics.html">機制</a>
+  </nav>
+</header>
+<main>
+  <div class="box">
+    <b>怎麼去</b>：黑淵荒野（abyss）的區域地圖 →「魔物巢穴」（<code>MAP.regions.abyss.places.nest</code>）。黑淵荒野鄰接<b>翠影大森林</b>與<b>鐵脊山脈</b>，城鎮是「<b>哥布林部落</b>」（篝火／族長的帳篷／以物易物的攤子／角力場／哥布林的鍛冶場）。<br>
+    <b>魔物出生點</b>：<code>BIRTHPLACES</code> 有 <code>nest</code>（<code>kinds: ['smartmonster','monster']</code>）→ 魔物／智慧魔物開局就生在這裡。<br>
+    <b>金幣產出 0</b>（<code>gold: 0</code>）：靠賣素材換錢；洞室照一般狩獵地區的規則（狩獵／探索／採集）。
+  </div>
+  <h2>地底地圖<span>節點顏色＝危險度；點名字可以跳到下方的洞室列</span></h2>
+  <div class="mapwrap">
+    <svg class="map" id="map" viewBox="0 0 800 480" role="img" aria-label="魔物巢穴地底地圖"></svg>
+    <div class="legend">
+      <span><i style="background:var(--d1)"></i>危險度 1</span>
+      <span><i style="background:var(--d2)"></i>2</span>
+      <span><i style="background:var(--d3)"></i>3</span>
+      <span><i style="background:var(--d4)"></i>4</span>
+      <span><i style="background:var(--d5)"></i>5</span>
+      <span class="dim">線＝隧道；這張圖是遊戲裡「已經全部找到」的樣子</span>
+    </div>
+  </div>
+
+  <h2>洞室一覽<span>魔物欄＝名字（HP／ATK／DEF）</span></h2>
+  <div id="table"></div>
+
+  <h2>探索＝開圖<span>不是走過去，是「探索」找到岔路</span></h2>
+  <div class="box">
+    在任一洞室按<b>探索</b>，有 <b>30% × 探索加成</b> 的機率「找到一條岔路」通往相鄰洞室（<code>actExplore</code> 的 <code>a.links</code> 分支，5562‑5570）。<br>
+    探索加成 <code>findMul</code> ＝ <code>(1 + 探索熟練度×0.04)</code> × 直覺(×1.5) × 強運(×1.2) × 洞察(×1.2)；「路痴」×0.7。<br>
+    地圖只會畫出<b>已知</b>的洞室與<b>跟已知相鄰</b>的洞室（還沒找到的顯示「？？？」）。<br>
+    <span class="dim">探索完還有 50%（魔物 70%）機率遇敵，所以一路上也會一直打；遇敵池就是該洞室的魔物。</span>
+  </div>
+
+  <h2>兩個隱藏地點<span>都是「在洞室裡探索」才會冒出來</span></h2>
+  <div class="grid2" id="secrets"></div>
+
+  <h2>採集重點</h2>
+  <div class="box">
+    <b>亡者迴廊</b>是唯一穩定採到<b>不死者的裝備</b>的地方：靈質 4／靈魂碎片 1／不死者的裝備 1 → <b>66.7% / 16.7% / 16.7%</b>。
+    每次採集拿 2–4 個（採集專精 +1、熟練度與種族特性再加），換算一趟約 0.3–0.6 個。<br>
+    <b>地底湖</b>同時給<b>月光草</b>（28.6%）與<b>銀礦</b>（28.6%）——月光露、真名獻祭、盧恩刻印都要。<br>
+    <b>地底湖</b>與<b>亡者迴廊</b>的探索還會分別開出「賢者的墓室」與「地底遺跡」。<br>
+    <span class="dim">採集是 <code>weighted()</code> 抽權重，不是逐項機率；表上的 % 是「該洞室內的權重占比」。</span>
+  </div>
+
+  <div class="foot">
+    資料來源：The Experience is Mine v1.90 — <code>NEST_ROOMS</code> 7618‑7642、<code>GATHER</code> 7647‑7652、<code>actExplore</code> 5547‑5590、
+    <code>SITES.nest</code> 7655、<code>nestEnter</code> 7664、地底遺跡／不死者之王 7658‑7692、賢者的墓室 9510‑9525、<code>BIRTHPLACES</code> 4387。<br>
+    魔物數值取自 <code>mondata2.js</code>（v1.90）；採集百分比為權重換算。
+  </div>
+</main>
+<script src="nestdata.js"></script>
+<script>
+/* SVG 地底圖 + 洞室表 + 隱藏地點 */
+(function () {
+  var D = window.NESTDATA;
+  var COL = { 1: '#5f9f6f', 2: '#8fbf5f', 3: '#f0c75e', 4: '#e08a4a', 5: '#e06a5a' };
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var svg = document.getElementById('map');
+  // 背景
+  mk('rect', { x: 0, y: 0, width: 800, height: 480, fill: '#0a0e14' }, svg);
+  mk('rect', { x: 6, y: 6, width: 788, height: 468, fill: 'none', stroke: '#28303f', rx: 10 }, svg);
+  var byId = {};
+  D.rooms.forEach(function (r) { byId[r.id] = r; });
+  // 隧道（去重）
+  var seen = {};
+  D.rooms.forEach(function (r) {
+    r.links.forEach(function (to) {
+      var key = [r.id, to].sort().join('-');
+      if (seen[key] || !byId[to]) return;
+      seen[key] = 1;
+      mk('line', { x1: r.pos[0], y1: r.pos[1], x2: byId[to].pos[0], y2: byId[to].pos[1],
+        stroke: '#3a4557', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .9 }, svg);
+    });
+  });
+  // 節點
+  D.rooms.forEach(function (r) {
+    var g = mk('g', { style: 'cursor:pointer' }, svg);
+    g.addEventListener('click', function () { jump(r.id); });
+    mk('circle', { cx: r.pos[0], cy: r.pos[1], r: 15, fill: '#0d1016', stroke: COL[r.d], 'stroke-width': 3 }, g);
+    mk('text', { x: r.pos[0], y: r.pos[1] + 4, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700,
+      fill: COL[r.d], 'font-family': 'sans-serif' }, g).textContent = 'D' + r.d;
+    var label = mk('text', { x: r.pos[0], y: r.pos[1] + (r.pos[1] > 380 ? -24 : 34), 'text-anchor': 'middle',
+      'font-size': 13, fill: '#e6e3da', 'font-family': 'sans-serif' }, g);
+    label.textContent = r.n;
+    g.addEventListener('mouseenter', function () { g.querySelector('circle').setAttribute('r', 18); });
+    g.addEventListener('mouseleave', function () { g.querySelector('circle').setAttribute('r', 15); });
+  });
+  // 兩個隱藏點標記
+  function star(x, y, name, color, dy) {
+    var g = mk('g', {}, svg);
+    mk('path', { d: 'M' + x + ' ' + (y - 10) + ' L' + (x + 3) + ' ' + (y - 3) + ' L' + (x + 10) + ' ' + (y - 2) +
+      ' L' + (x + 5) + ' ' + (y + 3) + ' L' + (x + 6) + ' ' + (y + 10) + ' L' + x + ' ' + (y + 6) +
+      ' L' + (x - 6) + ' ' + (y + 10) + ' L' + (x - 5) + ' ' + (y + 3) + ' L' + (x - 10) + ' ' + (y - 2) +
+      ' L' + (x - 3) + ' ' + (y - 3) + ' Z', fill: color, opacity: .9 }, g);
+    mk('text', { x: x, y: y + (dy || 26), 'text-anchor': 'middle', 'font-size': 12, fill: color, 'font-family': 'sans-serif' }, g).textContent = name;
+  }
+  star(742, 236, '地底遺跡（30%）', '#c9a4ff', 26);
+  star(196, 320, '賢者的墓室（30%）', '#c9a4ff', -18);
+
+  function jump(id) {
+    var tr = document.getElementById('room-' + id);
+    if (!tr) return;
+    Array.prototype.forEach.call(document.querySelectorAll('tr.hl'), function (t) { t.classList.remove('hl'); });
+    tr.classList.add('hl');
+    tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  // 洞室表
+  var out = '<table><thead><tr><th style="width:15em">洞室</th><th style="width:5em">危險度</th><th style="width:10em">隧道通往</th>' +
+    '<th>魔物（HP／ATK／DEF）</th><th style="width:12em">採集（權重→%）</th><th style="width:5em">金幣</th></tr></thead><tbody>';
+  D.rooms.forEach(function (r) {
+    var tw = r.gather.reduce(function (a, g) { return a + g[1]; }, 0);
+    var gs = r.gather.map(function (g) {
+      return g[0] + ' <span class="dim">' + Math.round(g[1] / tw * 1000) / 10 + '%</span>';
+    }).join('<br>');
+    var ms = r.mobs.map(function (m) {
+      return '<a href="monsters.html?q=' + encodeURIComponent(m[1]) + '" class="roomlink">' + m[1] + '</a>' +
+        ' <span class="dim">' + m[2] + '／' + m[3] + '／' + m[4] + '</span>';
+    }).join('<br>');
+    var links = r.links.map(function (l) { return byId[l] ? '<a href="#room-' + l + '" class="roomlink" onclick="return false">' + byId[l].n + '</a>' : l; }).join('、');
+    out += '<tr id="room-' + r.id + '"><td><b>' + r.n + '</b><br><span class="dim">' + r.desc + '</span></td>' +
+      '<td class="n"><span class="dg dg' + r.d + '">' + r.d + '</span></td>' +
+      '<td>' + links + '</td><td>' + ms + '</td><td>' + gs + '</td>' +
+      '<td class="n">' + r.gold[0] + '–' + r.gold[1] + '</td></tr>';
+  });
+  out += '</tbody></table>';
+  document.getElementById('table').innerHTML = out;
+
+  // 隱藏地點卡
+  var sec = '';
+  sec += '<div class="card secret"><h3>地底遺跡<span class="dim">（nestRuin）</span></h3>' +
+    '<p><b>開法</b>：在<b>亡者迴廊</b>探索 <b>30%</b>（<code>finds: nestRuin 0.3</code>）→ 看到刻滿古代文字的石門。</p>' +
+    '<p><b>裡面</b>：NPC <b>不死者之王</b>（沉睡中的高位存在，<code>monsterOk</code> 所以魔物也談得下去）。</p>' +
+    '<p><b>好感 35</b> 可請他取真名：<b>INT +12%、HP +10%</b>。<br><b>傳授</b>被動「亡者的智慧」（INT +10%、HP +6%，800 經驗）。<br>' +
+    '<b>委託</b>：獻上靈魂碎片 ×2（700 經驗／300 金）、讓怨靈安靜（擊殺怨靈 ×8，900 經驗／400 金）。</p></div>';
+  sec += '<div class="card secret"><h3>賢者的墓室<span class="dim">（sageCrypt）</span></h3>' +
+    '<p><b>開法</b>：在<b>地底湖</b>探索 <b>30%</b> → 湖畔岩壁後點著藍色燭火的小石室。</p>' +
+    '<p><b>裡面</b>：NPC <b>不死族賢者 歐斯瓦德</b>——<b>只收魔物當弟子</b>（智慧種會被趕出去）。</p>' +
+    '<p><b>拜師</b>：打贏「墓室的守衛骸骨」（HP 1600／ATK 70／DEF 55，試煉 15 體力；輸了不算戰敗）→ 之後用供品（骨頭、靈質、靈魂碎片…）換<b>學識</b>，' +
+    '再拿學識換高階魔法傳授（和學院高階課程同一批，學院祕傳的流星雨除外）。替他狩獵亡者也給學識。</p></div>';
+  document.getElementById('secrets').innerHTML = sec;
+})();
+
+</script>
+</body>
+</html>
