@@ -5,7 +5,7 @@
     { t: '地圖', items: [['map.html', '地圖與解鎖'], ['map.html#nest', '魔物巢穴（地底 11 洞室）']] },
     { t: '成長', items: [['races.html', '種族進化'], ['skills.html', '技能一覽'], ['schools.html', '流派圖鑑'], ['bonuses.html', '加成總表']] },
     { t: '圖鑑', items: [['monsters.html', '怪物'], ['npcs.html', 'NPC'], ['materials.html', '素材'], ['items.html', '物品'], ['equipment.html', '裝備'], ['books.html', '書籍']] },
-    { t: '攻略', items: [['mechanics.html', '遊戲機制'], ['special.html', '特殊系統'], ['build-magic.html', '魔法 build'], ['guide-ladder.html', '階梯攻略']] }
+    { t: '攻略', items: [['mechanics.html', '遊戲機制'], ['special.html', '特殊系統'], ['build-magic.html', '魔法 build'], ['guide-ladder.html', '階梯攻略'], ['updates.html', '更新紀錄']] }
   ];
   var CSS = ''
     + '#site-nav{position:sticky;top:0;z-index:60;background:rgba(11,14,20,.96);backdrop-filter:blur(10px);'

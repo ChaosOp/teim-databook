@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新紀錄 v1.91 — 改了什麼｜The Experience is Mine</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1000px;margin:6px 0 0}
+  main{padding:0 20px 70px;max-width:1000px;margin:0 auto}
+  h2{font-size:17px;color:var(--exp);margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h2 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  .card{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13.5px}
+  .card b{color:var(--exp)}
+  .card .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--muted)}
+  .tag.new{border-color:var(--hp);color:var(--hp)} .tag.fix{border-color:var(--b);color:var(--b)} .tag.bal{border-color:var(--exp);color:var(--exp)} .tag.ui{border-color:var(--evo);color:var(--evo)}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12px}
+  .dim{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
+<header>
+  <h1>更新紀錄：v1.91
+    <small>GAME VERSION 1.91</small>
+  </h1>
+  <p class="sub">從遊戲本體（<code>the-experience-is-mine.pages.dev</code>）的原始碼逐條對出來的。<b>v1.91 沒有新增或刪除任何魔物、素材、技能、配方</b>（筆數與 v1.90 完全相同，檔案 +23 KB），改動全在<b>規則</b>與<b>介面</b>。</p>
+</header>
+<main>
+
+<h2>A. 新東西<span>3 項</span></h2>
+<div class="card"><span class="tag new">新</span><b>掉落紀錄（紀錄 → DROPS）</b><br>
+每種素材都記「累計拿到幾個、<b>從哪些魔物掉的</b>、<b>第一次在哪個地區</b>」；存檔欄位 <code>s.dropBook[素材] = { n, by: {魔物: 數量}, first: 地區 }</code>，可依數量排序。</div>
+<div class="card"><span class="tag new">新</span><b>攻略組留言板（多人版）</b><br>
+各地的<b>獵人公會</b>最上方多一顆按鈕。分類：<b>攻略／提問／閒聊</b>；用角色名發文、只能刪自己的；<b>發文 2 分鐘一次、回覆 20 秒一次</b>；打開視窗才讀資料，不會自動刷新（省伺服器額度）。</div>
+<div class="card"><span class="tag new">新</span><b>真覺醒改成「資格」</b><br>
+勇者／惡人／守護者／災厄在畫面上與種族進化<b>分開放</b>（本來就不換種族，只是UI改清楚）。</div>
+
+<h2>B. 規則改動<span>影響實際玩法</span></h2>
+<table>
+  <thead><tr><th style="width:11em">系統</th><th>v1.91 變成怎樣</th></tr></thead>
+  <tbody>
+    <tr><td><b>逆流沙漏</b>（洗點）</td><td>只洗掉「<b>在技能樹上花經驗值自己買的</b>」。事件、NPC 傳授、魔眼、祝福類、種族本身的技能<b>全部保留</b>；<b>大罪、美德整條歸零</b>（已經是聖人的美德點數保留）。</td></tr>
+    <tr><td><b>時間停止</b></td><td>被「必定生效」的時停停住（咲夜的時間暫停、時間魔眼、必定生效的時間停止：<code>lunadial</code>／<code>te_stop1</code>／<code>timestop</code>）→ <b>不擲閃避、一定打中</b>。以前停住的敵人還會用自己的閃避＋速度差在躲；機率型（沒真的停住）不算。</td></tr>
+    <tr><td><b>奧義判定</b></td><td>改看<b>技能本身</b>（子分類＝奧義，或名稱／說明含「奧義」），<b>不再看引擎 tier</b>。結果：幻想鄉流派的全體招（七曜五符、迷津慈航斬、極彩颱風、不夜城紅）不再被當奧義；反過來武林門派的奧義（降龍掌、梅開五瓣…）現在算奧義。</td></tr>
+    <tr><td><b>武器大師</b>（流派）</td><td>拿掉「只能主流派」，<b>可以當副流派、效果減半</b>：手上照常拿自己的武器，每回合從手套九格依序抽一把、用那把的普攻先出手一次（ATK ×0.5）；<b>奧義只有主流派能用</b>。</td></tr>
+    <tr><td><b>支配</b>（精神系）</td><td>對<b>玩家角色</b>（多人對戰的 ap／bp、組隊隊友）：D100 成功之後<b>再擲一顆 D6，擲出 6 才真的被控制</b>。</td></tr>
+    <tr><td><b>解析彈</b>（六分儀）</td><td>玩家對戰（襲擊、切磋）<b>也能解析</b>：打贏＋帶著六分儀＋這場真的射過解析彈 → 從對手（含眷屬）身上讀一招，結果會加進雙方結算。</td></tr>
+    <tr><td><b>擊殺扣聲望</b></td><td>不再只限衛兵、騎士：<b>聖獸類、守護者類</b>（<code>elderbeast</code>／<code>elderheir</code>／<code>holybeast</code>／<code>spiritbeast</code>／<code>elderguard</code>／<code>lakespirit</code>）也扣，訊息文字會分開。</td></tr>
+    <tr><td><b>傳送</b></td><td>轉移／隙間<b>先判定</b>：以前九淵的樓梯判斷排在前面，傳送進出九淵被當成走樓梯、白吃 1 分鐘冷卻。</td></tr>
+  </tbody>
+</table>
+
+<h2>C. 介面／手機<span>不影響數值</span></h2>
+<div class="card"><span class="tag ui">UI</span>判定與具名資格的演出文字太長會超出螢幕 → 依字數縮小（<code>clamp</code>）、再長就換行。</div>
+<div class="card"><span class="tag ui">UI</span>手機上點地圖上的東西：<b>不再在地圖下面多一張小卡</b>，改成打開「地點一覽」、在那一項下面展開。</div>
+<div class="card"><span class="tag ui">UI</span>城鎮設施文字改成照<b>實際有的設施</b>寫（例如東之港沒有獵人公會，就不會再寫「旅店、公會、市集」）。</div>
+
+<h2>D. 對資料站的影響</h2>
+<div class="card">
+  <b>數值表不用重做</b>：魔物（349 個 <code>tame</code> 欄）、素材（34 次 <code>MATERIALS.push</code>）、技能與進化的 <code>cost</code>（512）、配方（6 次 <code>RECIPES.push</code>）、掉落（20 次 <code>DROPS</code> 設定）在 v1.90 → v1.91 <b>筆數完全一樣</b>。<br>
+  這次更新的是：<b>物品頁的逆流沙漏</b>、<b>流派頁的奧義／武器大師</b>、以及這頁的規則差異。
+</div>
+
+<div class="foot">
+  來源：遊戲本體 v1.91（下載 3,606,717 bytes）與 v1.90（3,583,495 bytes）逐條比對；
+  以原始碼內 33 段標了 <code>v1.91</code> 的註解為依據（掉落紀錄 394217、時停 1333102、奧義 1656000、武器大師副流派 1709656、支配 D6 586388、留言板 3597397、逆流沙漏 14052/14053 段）。
+</div>
+</main>
+</body>
+</html>
