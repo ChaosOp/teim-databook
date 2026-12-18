@@ -224,6 +224,20 @@
     <tr><td>ᚨ Ansuz ＋ ᚹ Wunjo</td><td><b>靜謐</b></td><td>SP 上限再 +15%、戰勝後再回復 5% HP</td></tr>
   </table>
   <span class="dim">魔法流：<b>Ansuz＋Ansuz</b>（INT×1.1236）純堆 INT；想要「靜謐」就把第二層換 Wunjo。</span>
+  <h3 style="margin:18px 0 6px;color:var(--hp)">該刻哪些？用算式比（8 件 × 2 層 = 16 層）</h3>
+  傷害是這樣算的（<code>Formulas.calculateDamage</code> 9950‑9956）：<br>
+  <b>傷害 ＝ 基礎 × (1 ＋ <span style="color:#f0c75e">一般傷害加成總和</span>) × (1 ＋ <span style="color:#f0c75e">最終傷害總和</span>)</b><br>
+  兩個桶<b>內部都是相加</b>（奔牛每件 +8%、破曉之炬每件 +2%），兩桶之間才相乘；而 <b>Ansuz 是乘在 INT 上</b>（每層 ×1.06），傷害又跟 INT 成正比 → 等於每層獨立 ×1.06。
+  <table class="t">
+    <tr><th>刻法</th><th>cri 10%</th><th>cri 20%</th><th>cri 30%</th><th>cri 40%</th></tr>
+    <tr><td class="k">全 Ansuz（16 層）</td><td><b>×2.540</b></td><td><b>×2.540</b></td><td><b>×2.540</b></td><td>×2.540</td></tr>
+    <tr><td class="k">全破曉之炬（8 件）</td><td>×1.988</td><td>×2.185</td><td>×2.383</td><td><b>×2.580</b></td></tr>
+    <tr><td class="k">4 件破曉＋4 件奔牛</td><td>×1.833</td><td>×1.990</td><td>×2.147</td><td>×2.304</td></tr>
+    <tr><td class="k">全奔牛（8 件）</td><td>×1.640</td><td>×1.640</td><td>×1.640</td><td>×1.640</td></tr>
+  </table>
+  <b>結論</b>：<b>全 Ansuz 幾乎都贏</b>——要爆擊流刻到 <b>cri ≈ 38% 以上</b>破曉之炬才會反超；<b>全奔牛最差</b>（+8% 只是加在加法桶）。<br>
+  Ansuz 另外還每層 <b>SP 上限 +10%</b>（16 層＝+160%），對 50 SP 的奧義很有感；<span class="dim">想換續戰就 1–2 層改 Wunjo（靜謐：SP +15%、戰勝回 5% HP），代價是少 6–12% INT。</span><br>
+  <span class="dim">（以上是純 INT 的比較；如果你同時打 ATK 系傷害，終傷／增傷的價值才會上升。）</span>
 </div>
 
 <div class="foot">
