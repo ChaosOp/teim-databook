@@ -491,11 +491,18 @@ FAM.push({ name:'荷姆克魯斯（人造生命）', note:'智慧魔物 → 第 
 <tr><td><b>慷慨的聖人</b><br><span class="dim">saintm_generosity</span></td><td>第 4 階<br><span class="dim">智慧魔物</span></td><td>覺醒「慷慨」、權能熟練 0／250、種族第 3 階以上</td><td>慷慨的聖人：種族不變，基礎能力 ×1.2，原本種族的特性全部保留，慷慨的權能效果 ×1.5</td><td style="text-align:right">6,000</td></tr>
 <tr><td><b>貞潔的聖人</b><br><span class="dim">saintm_chastity</span></td><td>第 4 階<br><span class="dim">智慧魔物</span></td><td>覺醒「貞潔」、權能熟練 0／250、種族第 3 階以上</td><td>貞潔的聖人：種族不變，基礎能力 ×1.2，原本種族的特性全部保留，貞潔的權能效果 ×1.5</td><td style="text-align:right">6,000</td></tr>
 <tr><td><b>人狼</b><br><span class="dim">werewolf</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>在滿月的夜晚打贏 10 場（0）</td><td>月下的獸：白天是人形，會說話、能偽裝進城。滿月夜強制變回狼形，進不了城，ATK、SPD 再 +25%。夜晚的戰鬥經驗值 +20%</td><td style="text-align:right">6,500</td></tr>
-<tr><td><b>烈海王</b><br><span class="dim">retsu</span></td><td>第 4 階<br><span class="dim">智慧種</span></td><td>—</td><td>中國拳法四千年：空手或拳套時 ATK ×1.35、SPD ×1.2｜消力：受到物理攻擊時 25% 機率只吃 25% 傷害｜不需要魔法：INT 很低，但受到的魔法傷害 -40%</td><td style="text-align:right">—</td></tr>
-<tr><td><b>栽培人</b><br><span class="dim">saibaman</span></td><td>第 2 階<br><span class="dim">魔物</span></td><td>—</td><td>栽培：戰鬥開場 30% 機率旁邊多長出一隻小栽培人幫忙｜專屬主動技「自爆」</td><td style="text-align:right">—</td></tr>
-<tr><td><b>柱之男</b><br><span class="dim">pillarman</span></td><td>第 4 階<br><span class="dim">智慧種</span></td><td>—</td><td>吸收：攻擊時回復傷害的 15%｜肉體自在：物理傷害 -20%、被會心時再 -30%｜陽光：白天在戶外晴天或多雲時全能力 ×0.6</td><td style="text-align:right">—</td></tr>
-<tr><td><b>究極生命體</b><br><span class="dim">ultimatelife</span></td><td>第 5 階<br><span class="dim">智慧種</span></td><td>—</td><td>克服陽光｜吸收：攻擊時回復傷害的 30%｜肉體自在：物理傷害 -40%、被會心時再 -50%、每回合回復 3% HP｜三種流法全開</td><td style="text-align:right">—</td></tr>
+<tr><td><b>烈海王</b><br><span class="dim">retsu</span></td><td>第 4 階<br><span class="dim">智慧種</span></td><td><b>轉生限定</b>：轉生過至少 <b>1 次</b>＋<b>空手（含拳套）打贏 300 場</b>＋<b>打贏「認真的紅美鈴」</b>；要 1 顆轉生之種<br><span class="dim">（清單在「轉生過 1 次」或「空手勝利 100 場」後才會出現）</span></td><td>中國拳法四千年：空手或拳套時 ATK ×1.35、SPD ×1.2｜消力：受到物理攻擊時 25% 機率只吃 25% 傷害｜不需要魔法：INT 很低，但受到的魔法傷害 -40%</td><td style="text-align:right">—</td></tr>
+<tr><td><b>栽培人</b><br><span class="dim">saibaman</span></td><td>第 2 階<br><span class="dim">魔物</span></td><td><b>轉生限定</b>：在基地的<b>樹苗園</b>種下 1 顆<b>轉生之種</b> → <b>3 天後發芽</b> → 直接轉生<br><span class="dim">不用經驗值、<b>也沒有繭期</b>（已經在土裡長好了）</span></td><td>栽培：戰鬥開場 30% 機率旁邊多長出一隻小栽培人幫忙｜專屬主動技「自爆」</td><td style="text-align:right">—</td></tr>
+<tr><td><b>柱之男</b><br><span class="dim">pillarman</span></td><td>第 4 階<br><span class="dim">智慧種</span></td><td><b>轉生限定（彩蛋）</b>：<br>① 讀完三組<b>北大陸的書</b>＋找到《<b>根源記</b>》<br>② 在<b>封印外環探索</b> <b>25%</b> 發現「刻著古代紋路的石柱」（<code>flags.pillarFound</code>）<br>③ <b>鍊金工坊的轉生清單</b>就會出現柱之男 → 轉生後<b>選一種流法</b>（風／熱／刃）<br><span class="dim">陽光：白天＋戶外＋晴或多雲 → 全能力 ×0.6（夜晚、雨天、霧、無天氣、地下城不受影響）</span></td><td>吸收：攻擊時回復傷害的 15%｜肉體自在：物理傷害 -20%、被會心時再 -30%｜陽光：白天在戶外晴天或多雲時全能力 ×0.6</td><td style="text-align:right">—</td></tr>
+<tr><td><b>究極生命體</b><br><span class="dim">ultimatelife</span></td><td>第 5 階<br><span class="dim">智慧種</span></td><td><b>柱之男限定進化</b>：<br>① 拿到「<b>恩嘉紅寶石</b>」——王都下水道<b>夜梟的委託</b>（打聽 → 潛入貴族區 → 寶庫）；王都陷落的話改打「住進貴族宅邸的吸血鬼伯爵」<br>② 在<b>曬得到太陽的地方</b>把紅寶石<b>舉向太陽</b> → 進化<br><span class="dim">克服陽光、吸收與肉體自在加倍、每回合回 3% HP、三種流法全學會</span></td><td>克服陽光｜吸收：攻擊時回復傷害的 30%｜肉體自在：物理傷害 -40%、被會心時再 -50%、每回合回復 3% HP｜三種流法全開</td><td style="text-align:right">—</td></tr>
 </tbody></table>
 
+<div class="note" style="margin:10px 0 0">
+  <b>柱之男的流法</b>（轉生時選一種，學會後是專屬戰技）：<br>
+  ・<b>風</b>：全體攻擊，之後 2 回合閃避 +15<br>
+  ・<b>熱</b>：單體重擊（<b>200%</b>），附加 3 回合灼傷<br>
+  ・<b>刃</b>：<b>無視防禦</b>的 3 連斬（每下 85%）<br>
+  <span class="dim">恩嘉紅寶石（<code>ajaruby</code>）是古代遺物、mag 90，但 <b><code>role</code> 是空的 → 不能當打造素材</b>，只能拿去曬太陽。</span>
+</div>
 </body>
 </html>
