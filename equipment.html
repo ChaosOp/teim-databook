@@ -98,6 +98,10 @@
   <b>哪些情況吃得到</b>：<b>自己在打鐵舖／鍛造台打</b>、以及<b>付錢委託打鐵舖</b>（<code>smithQueueWrap</code> 包在最外層，最後還是走同一個 <code>forge</code> → <code>dwarfStamp</code> 會蓋上去；多人只是多 20–40 分鐘排隊）。<br>
   <span style="color:#e06a5a"><b>眷屬代打沒有加成（0 加成）</b></span>：程式寫的是 <code>fDwarfMul(f) = 1+(m−1)/2</code>，但 <code>m</code> 取自「眷屬的 <code>kind</code> 是不是矮人系種族」或「魔物名含『矮人』」——<b>魔物表 507 隻裡沒有任何矮人</b>（<code>mondata2.js</code> 實查 0 筆），所以 <code>fDwarfMul</code> 永遠回 <b>1.0</b>。也就是說「讓眷屬在鍛造台代打」＝<b>完全拿不到矮人手藝</b>（不是 1.35）。<br>
   眷屬代打的另一個代價：<b>城鎮專長的品質 +10 不生效</b>（<code>_selfForge</code>），但手工費 0、品質 +鍛造台Lv×2。<br>
+  <b>多人（冷卻模式）三條路的等待方式不同</b>：<br>
+  ・<b>自己敲</b>（打鐵舖借爐／基地鍛造台）＝<b>沒有排隊</b>，但會 <code>cdSet</code> 一道「<b>打鐵</b>」行動冷卻：矮人系 ×0.75 → <b>15／22.5／30 分</b>（普通／猛火／淬火），非矮人 20／30／40 分；<b>冷卻期間所有行動都被鎖</b>（<code>cdBusy</code>），不能連敲。<br>
+  ・<b>委託打鐵舖</b>＝<b>排隊 20–40 分</b>（<code>smithQ</code>，同一城鎮一次一件），<b>不鎖你</b>，可以去做別的事再回來取件。<br>
+  ・<b>眷屬代打</b>＝也是排隊（鍛造台 key <code>anvil</code>），20–40 分，不鎖你，但眷屬那段時間不在身邊（<code>f.base='anvil'</code>）。<br>
   <b>特性</b>最多 3 個（鋒利 CRI+5%／魔導 INT+8 SP+10／神聖 INT+4 HP+30／堅韌 HP+60／輕盈 SPD+6 EVA+4／火焰 ATK+6／劇毒 ATK+3 CRI+3%／雷霆 ATK+4 SPD+4），數值再乘（0.4＋0.6×品質）。<br>
   <b>名字加成</b>一種（ATK+4／DEF+4／HP+30／SPD+4／<b>INT+5</b>／EVA+3／CRI+2%／SP+8），再乘（1＋稀有度 rank×0.5）與（0.7～1.3）。<br>
   手工費 60（淬火 ×3），礦山鎮 8 折；素材各消耗 1 個。<br>
