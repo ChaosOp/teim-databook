@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全 INT 頂裝鍛造攻略｜The Experience is Mine v1.91</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1000px;margin:6px 0 0}
+  main{padding:0 20px 70px;max-width:1100px;margin:0 auto}
+  h2{font-size:17px;color:var(--exp);margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h2 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  h3{font-size:14px;margin:16px 0 6px;color:var(--hp)}
+  .box{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .box b{color:var(--exp)}
+  .hl{background:#1a1710;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .hl b{color:var(--exp)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+  td.n b{color:var(--exp)}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12px}
+  .dim{color:var(--muted)}
+  ol.steps{padding-left:22px}
+  ol.steps li{margin:7px 0}
+  .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--muted)}
+  .tag.best{border-color:var(--hp);color:var(--hp)}
+  .tag.bad{border-color:var(--b);color:var(--b)}
+</style>
+</head>
+<body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
+<header>
+  <h1>全 INT 頂裝：鍛造完整攻略
+    <small>THE EXPERIENCE IS MINE · v1.91</small>
+  </h1>
+  <p class="sub">目標：把 8 個部位全部換成「INT 為主」的鍛造品，並且一路走到 <b>+10・質變・刻盧恩</b>。
+  所有數字都是照原始碼公式（<code>forgeBase</code> 6183‑6186、<code>forgeRangeFor</code> 6210、<code>dwarfStamp</code> 25409、<code>gearBonus</code> 5256、<code>EXPFORGE</code> 13772）實算。</p>
+</header>
+<main>
+
+<div class="hl">
+  <b>三句話結論</b><br>
+  ① 材料固定用 <b>遠古精靈獸之心（主）＋復原的魔導核（輔）＋無光晶或天頂光塵（觸媒）</b>。<br>
+  ② <b>不要用根源結晶</b>（mag 50 最高）——它只有「傳說」稀有度，做出來的裝備 <b>不能質變</b>，少 ×1.3 也少名字倍率。<br>
+  ③ 想拿滿品質：<b>去晶坑（nd_crystal，專長「杖」）委託打鐵舖打「雙手杖」，火候選淬火</b> → 品質保證 93–100，而且委託照樣吃鍛造大師 ×1.7。
+</div>
+
+<h2>1. 為什麼是這三件素材<span>以 INT 為目標的最佳組合</span></h2>
+<table>
+  <thead><tr><th>位置</th><th>素材</th><th>魔導</th><th>品級</th><th>稀有度</th><th>特性</th><th>備註</th></tr></thead>
+  <tbody>
+    <tr><td>主（main）</td><td><b>遠古精靈獸之心</b></td><td class="n">40</td><td class="n">98</td><td>古代遺物</td><td>神聖、堅韌</td><td><b>唯一能質變的 INT 主材</b>（古代遺物＝rank 6）；神聖給 INT+4</td></tr>
+    <tr><td>主（替代）</td><td>古代遺物碎片</td><td class="n">30</td><td class="n">96</td><td>古代遺物</td><td>魔導、堅韌</td><td><span class="tag bad">INT 少 10</span>便宜很多（崩落遺物谷 87%／格）</td></tr>
+    <tr><td>主（陷阱）</td><td>根源結晶</td><td class="n">50</td><td class="n">98</td><td>傳說</td><td>魔導</td><td><b>不能質變</b>（rank 4 &lt; 獨特 5）→ 少 ×1.3，實測反而更低</td></tr>
+    <tr><td>輔（sub）</td><td><b>復原的魔導核</b></td><td class="n">34</td><td class="n">82</td><td>史詩</td><td>魔導</td><td>sub 裡魔導最高；維爾瑪工坊做（好感 15）</td></tr>
+    <tr><td>輔（替代）</td><td>世界樹枝</td><td class="n">32</td><td class="n">92</td><td>傳說</td><td>魔導、神聖</td><td>品級高、又好拿（世界樹 27.8%／格）</td></tr>
+    <tr><td>觸媒（cat）</td><td><b>無光晶／天頂光塵</b></td><td class="n">55</td><td class="n">95</td><td>傳說</td><td>無</td><td>兩者<b>完全等價</b>；無光晶＝長眠之底 1.6%／格，天頂光塵＝天頂 2.4%／格</td></tr>
+    <tr><td>觸媒（替代）</td><td>極大魔石</td><td class="n">45</td><td class="n">86</td><td>史詩</td><td>無</td><td>最好量產（九淵／寶箱／掉落）</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  特性只取<b>前 3 個不重複的</b>（主→輔→觸媒）。心臟（神聖 INT+4）＋魔導核（魔導 INT+8）＝ <b>INT +12</b>；
+  觸媒沒特性，所以不會擠掉。滿月／暴風雨會額外塞「神聖／雷霆」（40%），但神聖已經有了，不影響。
+</div>
+
+<h2>2. 公式<span>知道這個才知道為什麼要選雙手杖</span></h2>
+<table>
+  <thead><tr><th>部位</th><th>INT 基礎公式</th><th>係數</th></tr></thead>
+  <tbody>
+    <tr><td><b>雙手（weapon2）</b></td><td>(主魔＋輔魔)×0.8 ＋ 觸媒魔×0.6，<b>再 ×1.6</b></td><td class="n"><b>×1.6</b></td></tr>
+    <tr><td>單手（weapon）</td><td>(主魔＋輔魔)×0.8 ＋ 觸媒魔×0.6</td><td class="n">×1.0</td></tr>
+    <tr><td><b>飾品（accessory）</b></td><td>(主魔＋輔魔)×0.6 ＋ 觸媒魔×0.6</td><td class="n">×0.6 級</td></tr>
+    <tr><td>身體／全身防具</td><td>(主魔＋輔魔)×0.4 ＋ 觸媒魔×0.3</td><td class="n">×0.4</td></tr>
+    <tr><td>盾 / 頭 / 手 / 腳</td><td>同防具，再乘 0.6 / 0.35 / 0.3 / 0.3</td><td class="n">很小</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  ① <b>品質</b>：分數 = 素材平均品級×0.8 ＋ 觸媒品級×0.2 ＋ 城鎮加成(+5) ＋ 隨機 −15~+15（＋專長 10 或鍛造台 Lv×2 加在下限）。
+  數值 = 基礎 × <code>0.7 + 0.6×(分數/100)</code> → 100 分 = <b>×1.3</b>。<br>
+  ② <b>特性</b>：神聖 INT+4、魔導 INT+8，再乘 <code>0.4+0.6×分數/100</code>。<br>
+  ③ <b>名字</b>：固定給 1 種加成（INT+5 有機會），值 = 5 × (1＋稀有度 rank×0.5) × (0.7~1.3)；古代遺物 rank 6 → <b>×4</b>（大約 14–26 INT）。<br>
+  ④ <b>矮人手藝</b>（鍛造大師）<b>×1.7</b>，在打造那一刻寫進裝備。<br>
+  ⑤ <b>強化到 +10</b>：<code>×(1 + 0.15×lv)</code> → <b>×2.5</b>。<br>
+  ⑥ <b>質變</b>：<b>×1.3</b>（100,000 經驗，需稀有度 ≥ 獨特、且 +5 以上）。
+</div>
+  <h2>3. 八部位實算<span>心臟＋魔導核＋無光晶、鍛造大師 ×1.7、+10、質變</span></h2>
+  <table>
+    <thead><tr><th>部位</th><th>建議種類</th><th class="n">品質 100<br>＋名字 INT</th><th class="n">品質 85<br>（沒刷到名字）</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td><b>雙手 weapon2</b></td><td><b>杖</b></td><td class="n"><b>1,261</b></td><td class="n">1,044</td><td>全身上下最肥的一件，優先做</td></tr>
+      <tr><td><b>飾品 accessory</b></td><td>—</td><td class="n"><b>758</b></td><td class="n">582</td><td>第二肥（0.6＋0.6）</td></tr>
+      <tr><td>單手 weapon</td><td><b>杖</b></td><td class="n"><b>862</b></td><td class="n">680</td><td>佔 rhand，跟雙手可分開做</td></tr>
+      <tr><td>身體 body</td><td>—</td><td class="n"><b>530</b></td><td class="n">371</td><td>防具本體</td></tr>
+      <tr><td>盾 shield</td><td>—</td><td class="n">397</td><td class="n">244</td><td>×0.6</td></tr>
+      <tr><td>頭 head</td><td>—</td><td class="n">316</td><td class="n">173</td><td>×0.35</td></tr>
+      <tr><td>手 hands</td><td>—</td><td class="n">299</td><td class="n">156</td><td>×0.3（另帶一點 ATK）</td></tr>
+      <tr><td>腳 feet</td><td>—</td><td class="n">299</td><td class="n">156</td><td>×0.3（另帶一點 SPD）</td></tr>
+      <tr><td colspan="2"><b>合計（8 部位）</b></td><td class="n"><b>4,722</b></td><td class="n">3,406</td><td>純裝備加成，還沒算基礎 INT／能力購買／盧恩</td></tr>
+    </tbody>
+  </table>
+  <div class="box">
+    對照：換成<b>根源結晶</b>（不能質變）→ 同樣品質下雙手只有 <b>884</b>（比心臟的 1,261 少 <b>377</b>）；
+    換<b>古代遺物碎片</b>（可質變、便宜）→ 雙手 <b>1,144</b>。
+  </div>
+
+  <h2>4. 流程<span>照這個順序做，一步都不浪費</span></h2>
+  <ol class="steps">
+    <li><b>先確定種族是鍛造大師</b>：矮人 → 山嶺矮人（DEF ≥ 70、1,900 經驗）→ 鍛造大師（採集 Lv6＝105 點、3 件以上裝備、5,500 經驗）。<br>
+      <span class="dim">只有山嶺矮人是 ×1.4、古代矮人 ×1.5，差很多。</span></li>
+    <li><b>備料（一件的量）</b>：遠古精靈獸之心 ×1、復原的魔導核 ×1、無光晶／天頂光塵 ×1。<br>
+      <span class="dim">8 件＝心臟 8、魔導核 8、觸媒 8。心臟來源：決鬥（每代 1 顆）／深層詛咒門 ≈1.2%／玩家市場。</span></li>
+    <li><b>選地點</b>：
+      <ul style="margin:4px 0 4px 18px">
+        <li><b>杖類（雙手／單手）→ 晶坑（晶坑礦區 nd_crystal）</b>：打鐵舖專長「杖・魔導書」＝<b>品質下限 +10</b>。</li>
+        <li><b>飾品・防具</b>→ <b>礦山鎮</b> 或 <b>晶石鎮（鐵脊東麓）</b>：<code>townBonus = 5</code>，<b>品質整體 +5</b>。</li>
+        <li>兩者只能選一邊；<b>自己敲（self）會失去專長 +10</b>，所以杖類一定要用「委託」。</li>
+      </ul></li>
+    <li><b>選火候</b>：<b>淬火</b>（手工費 ×3）＝保證落在區間上半段。<br>
+      以心臟＋魔導核＋無光晶算：晶坑杖 <b>93–100</b>、礦山／晶石鎮 <b>91–100</b>；想賭 100 分才用猛火（下限掉 15）。</li>
+    <li><b>命名刷「INT」</b>：名字決定固定那一項額外加成（<code>nameRng(名字＋部位)</code>）。<br>
+      <span class="dim">技巧：先用便宜素材用同一個名字＋同一個部位試作，看它給哪一項，確定是 INT 再拿心臟去打。</span></li>
+    <li><b>打造</b>：素材委託 → 選部位（雙手＝weapon2）→ 種類選「杖」→ 火候淬火 → 取名。<br>
+      多人冷卻模式：委託是<b>排隊 20–40 分</b>、<b>不鎖你</b>，可以先去做別的事再回來取件（同城鎮一次一件）。</li>
+    <li><b>金幣強化到 +5</b>：<code>round(price × (0.3+0.2×lv))</code>，約 <b>2.2k→3.7k→5.2k→6.7k→8.2k</b>（合計 ≈26,000 金／件）。</li>
+    <li><b>熔鑄到 +10</b>（經驗）：20k→40k→60k→80k→100k ＝ <b>300,000 經驗</b>。</li>
+    <li><b>質變</b>（經驗 <b>100,000</b>）：要 +5 以上、稀有度 ≥ 獨特（心臟做的＝古代遺物 ✓）→ <b>正面加成 ×1.3</b>。</li>
+    <li><b>刻盧恩</b>：每件 2 層，<b>Ansuz（ᚨ 智慧）＝ INT +6%</b>，乘法疊加。<br>
+      ・矮人自己刻：要會該盧恩、在城鎮打鐵舖、<b>免工錢</b>（材料：第 1 層 魔晶礦×2、第 2 層 魔晶礦×2＋隕星鐵×1）。<br>
+      ・找盧恩匠：第 1 層 600 金、第 2 層 1,500 金。<br>
+      ・兩層都刻 Ansuz 也可以；想要綁定盧恩「靜謐」（Ansuz＋Wunjo）就把第 2 層換 Wunjo。</li>
+  </ol>
+  <h2>5. 成本總表<span>一件 / 八件</span></h2>
+  <table>
+    <thead><tr><th>項目</th><th class="n">每件</th><th class="n">8 件</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>手工費（淬火）</td><td class="n">180 金</td><td class="n">1,440 金</td><td>礦山鎮 8 折＝144；鍛造台 0（但沒有專長）</td></tr>
+      <tr><td>金幣強化 +5</td><td class="n">≈26,000 金</td><td class="n">≈208,000 金</td><td>成品越貴、強化越貴（心臟做的會偏高）</td></tr>
+      <tr><td>熔鑄 +10</td><td class="n">300,000 經驗</td><td class="n">2,400,000 經驗</td><td>20k／40k／60k／80k／100k</td></tr>
+      <tr><td>質變</td><td class="n">100,000 經驗</td><td class="n">800,000 經驗</td><td><b>必須 +5 之後</b>，一次定案</td></tr>
+      <tr><td>盧恩（Ansuz×2）</td><td class="n">2,100 金＋魔晶礦×4＋隕星鐵×1</td><td class="n">16,800 金＋魔晶礦×32＋隕星鐵×8</td><td>自己刻免工錢，材料照樣要</td></tr>
+      <tr><td><b>合計</b></td><td class="n"><b>≈28,000 金＋40 萬經驗</b></td><td class="n"><b>≈226,000 金＋320 萬經驗</b></td><td>素材（心臟等）另計</td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. 五個一定要避開的坑</h2>
+  <table>
+    <thead><tr><th>坑</th><th>為什麼</th></tr></thead>
+    <tbody>
+      <tr><td><span class="tag bad">坑</span><b>用根源結晶做主材</b></td><td>mag 50 看起來最高，但稀有度只到「傳說」（rank 4），<b>不能質變</b>（要 rank ≥ 獨特 5）→ 少 ×1.3、名字倍率也低，實算反而比心臟低。</td></tr>
+      <tr><td><span class="tag bad">坑</span><b>讓眷屬在鍛造台代打</b></td><td><code>fDwarfMul</code> 取眷屬 kind／名稱是否矮人，而魔物表 507 隻<b>沒有任何矮人</b> → 恆回 1.0，<b>完全沒有 ×1.7</b>（還會失去城鎮專長 +10）。</td></tr>
+      <tr><td><span class="tag bad">坑</span><b>自己敲（借爐／鍛造台）</b></td><td><code>_selfForge</code> 會讓 <code>forgeSpecial</code> 回 null → <b>沒有專長下限 +10</b>。想衝品質就委託。</td></tr>
+      <tr><td><span class="tag bad">坑</span><b>先質變再強化</b></td><td>順序固定：<b>+10 之後才按質變</b>（質變要 +5 以上，而且已經質變過的不能再質變）。</td></tr>
+      <tr><td><span class="tag bad">坑</span><b>忘記「雙手」比「單手」肥 1.6 倍</b></td><td>同素材，weapon2 的 INT 是 weapon 的 1.6 倍；而且 <b>rhand 與 weapon2 是兩個欄位</b>，兩把杖可同時戴。</td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot">
+    資料來源：遊戲 v1.91 — <code>forgeBase</code> 6179‑6186、<code>forgeScoreRange</code> 6192‑6196、<code>forgeRangeFor</code> 6210‑6218、
+    <code>forgeFromMats</code> 6234‑6266、<code>MAT_TRAITS</code> 4831、<code>NAME_BONUS</code> 4749、<code>RARITY</code> 4757、
+    <code>DWARF_CRAFT</code>／<code>dwarfStamp</code> 25404‑25418、<code>gearBonus</code> 5256、<code>UPGRADE</code> 4741、<code>EXPFORGE</code> 13772、
+    <code>RUNES</code> 9978、<code>SMITH_SPECIAL</code> 6203、<code>MAT_FORGE</code> 4889（<code>townBonus.eastridge = 5</code>）。<br>
+    實算組合：主＝遠古精靈獸之心（mag 40／g98／古代遺物）、輔＝復原的魔導核（34／g82）、觸媒＝無光晶（55／g95）、品質 100、名字加成為 INT。
+  </div>
+</main>
+</body>
+</html>
