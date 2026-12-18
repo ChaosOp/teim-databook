@@ -85,7 +85,8 @@
     <small>GAME VERSION 1.90</small>
   </h1>
   <p class="sub">160 項素材：採集權重、怪物掉落、鍊金／加工配方、用途。採集機率是「該素材在該區採集表中的權重占比」，
-  <b>每次期望</b>以「採集專精（6 體力／3 個 pick）」估算；掉落率是單隻機率。沒有列出的怪物代表不會掉。</p>
+  <b>每次期望</b>以「採集專精（6 體力／3 個 pick）」估算；掉落率是單隻機率。沒有列出的怪物代表不會掉。<br>
+ <b>打造值</b>：<b>魔導（mag）</b>→ 打造的 INT（武器：主 mag×0.8＋輔 mag×0.8＋觸媒 mag×0.6）、<b>強度（pow）</b>→ ATK／DEF／HP（武器 ATK：主 pow×1.6＋輔 pow×0.6）。素材要放在對的格子（<code>role</code> 只能是 main／sub／cat），例如遠古精靈獸之心只有 main／cat。</p>
   <nav>
     <a href="index.html">← 首頁</a>
     <a href="map.html">地圖</a>
@@ -104,6 +105,7 @@
     <option value="grade">依品級</option>
     <option value="name">依名稱</option>
     <option value="price">依價格</option>
+<option value="mag">依魔導（打造 INT）</option>
   </select>
   <span class="count" id="cnt"></span>
 </div>
@@ -313,14 +315,16 @@
     });
     if (state.sort === 'name') rows.sort(function (a, b) { return a.n.localeCompare(b.n, 'zh-Hant'); });
     else if (state.sort === 'price') rows.sort(function (a, b) { return (b.p || 0) - (a.p || 0); });
+    else if (state.sort === 'mag') rows.sort(function (a, b) { return (b.mg || 0) - (a.mg || 0) || (b.g || 0) - (a.g || 0); });
     else rows.sort(function (a, b) { return (b.g || 0) - (a.g || 0); });
-    var html = '<table class="full"><thead><tr><th>素材</th><th>品級</th><th>採集（機率／每次≈）</th><th>擊殺掉落</th><th>其他取得（兌換／委託／懸賞／基地）</th><th>配方／用途</th></tr></thead><tbody>';
+    var html = '<table class="full"><thead><tr><th>素材</th><th>品級</th><th title="打造時：魔導→INT、強度→ATK／DEF／HP">打造值<br><span style="font-weight:400;font-size:11px">魔導／強度</span></th><th>採集（機率／每次≈）</th><th>擊殺掉落</th><th>其他取得（兌換／委託／懸賞／基地）</th><th>配方／用途</th></tr></thead><tbody>';
     rows.forEach(function (m) {
       var cc = CATC[m.c] || '#666';
       html += '<tr id="mat-' + esc(m.id) + '">' +
         '<td><b>' + esc(m.n) + '</b><i class="cat" style="border-color:' + cc + ';color:' + cc + '">' + esc(m.c) + '</i>' +
         (m.p ? '<span class="pr">' + m.p + ' 金</span>' : '') + '</td>' +
         '<td class="n">' + (m.g || '-') + '<br><span class="rar r-' + (m.r || 'common') + '">' + (RAR[m.r] || '') + '</span></td>' +
+        '<td class="n">' + (m.mg == null ? '-' : '<b>' + m.mg + '</b>') + '<br><span class="dim">' + (m.pw || 0) + '</span></td>' +
         '<td>' + gatherCell(m) + '</td>' +
         '<td>' + dropCell(m) + '</td>' +
         '<td class="xtd">' + (m.x ? esc(m.x) : '<span class="dim">—</span>') + '</td>' +
