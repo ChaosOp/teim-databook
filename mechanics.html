@@ -409,6 +409,32 @@ const LADDER = [
 
 
 
+<h2 class="sec">J. 式神：把眷屬的能力穿在身上<span>v0.78／八雲藍線</span></h2>
+<div class="lead">
+  <b>怎麼拿</b>：八雲藍（東之海岸・隙間，魔物也能談）好感 <b>35</b> → 學 <b>「式神術」4,000 經驗</b>；藍的好感到 <b>60（摯友）</b> 後比率從 <b>15% → 25%</b>。
+  貼式符的眷屬<b>不上場、自動待機</b>，<b>同時只能一隻</b>，派遣中的不能當式神。<br>
+  <b>算式</b>：把該眷屬<b>最終能力</b>（<code>followerStats</code>，含羈絆、具名、融合、裝備…）× 比率，<b>直接加到你的能力上</b>（HP 也是加在上限）。
+</div>
+<h3>為什麼大家都拿「黑色魔獸」當式神</h3>
+<div class="lead">
+  <b>黑色魔獸</b>（境界最深處，深層戰鬥 <b>8%</b> 遇到）是 <code>jyBoss(12, …)</code>：<b>血量直接是第 12 層基底的 10 倍</b>。
+  基底 <code>REALM_STD[12] = 7,400 / 255 / 240 / 195 / 260</code> → 實際數值 <b>HP 74,000／ATK 464／DEF 406／SPD 215／INT 473</b>（exp 4,000、gold 1,800、爆擊 20%）。<br>
+  <b>而且牠可以收</b>：支配的禁收名單只排除 <code>rl_jin／rl_ragna／rl_hakumen／rl_susanoo</code>，<b>rl_beast 不在裡面</b>——支配成功、打贏就變眷屬。
+</div>
+<table>
+  <thead><tr><th>眷屬倍率</th><th>HP</th><th>式神 +HP</th><th>ATK</th><th>+ATK</th><th>DEF</th><th>+DEF</th><th>SPD</th><th>+SPD</th><th>INT</th><th>+INT</th></tr></thead>
+  <tbody>
+    <tr><td class="k">×1</td><td class="n">74,000</td><td class="n good">+18,500</td><td class="n">464</td><td class="n good">+116</td><td class="n">406</td><td class="n good">+102</td><td class="n">215</td><td class="n good">+54</td><td class="n">473</td><td class="n good">+118</td></tr>
+    <tr><td class="k">×1.7</td><td class="n">125,800</td><td class="n good">+31,450</td><td class="n">789</td><td class="n good">+197</td><td class="n">690</td><td class="n good">+173</td><td class="n">366</td><td class="n good">+92</td><td class="n">804</td><td class="n good">+201</td></tr>
+    <tr><td class="k">×2.6</td><td class="n">192,400</td><td class="n good">+48,100</td><td class="n">1,206</td><td class="n good">+302</td><td class="n">1,056</td><td class="n good">+264</td><td class="n">559</td><td class="n good">+140</td><td class="n">1,230</td><td class="n good">+308</td></tr>
+  </tbody>
+</table>
+<div class="warn">
+  <b>倍率怎麼疊</b>（都是加在 <code>mul</code> 上，最後才乘）：羈絆 <b>+0.2</b>、敘事詩 <b>+0.1</b>、<b>具名</b> +0.3、馴獸天賦 <b>+0.1</b>、魂縛／調教／死靈（對應物種）、<b>融合疊加</b>（<code>fuseBonus</code>）、種族 <code>folMul</code>；另外<b>契約</b>會再把你的 ATK/DEF/INT 一部分灌給眷屬、<code>command</code> 給眷屬 ATK ×1.15、眷屬自己穿的裝備也算。<br>
+  <b>所以「×2.6」不是極限</b>：羈絆＋敘事詩＋具名＋馴獸＝1.7，再靠融合往上堆到 2.5～3 很常見——那時式神光 HP 就 <b>+4～6 萬</b>、ATK/DEF/INT 各 <b>+300 上下</b>。
+</div>
+<p class="lead"><b>注意</b>：式神待機＝不參戰，所以牠的<b>主動技能、被動（例如聖獸線的祝福、眷屬舍產出）在待機期間都不做事</b>；要打要採集就先解除。另外血量是加上限，<b>變更式神會用 <code>withHpKept</code> 保住現有 HP 比例</b>，不會因為換人而爆血或暴斃。</p>
+
 <h2 class="sec" id="transmute">魔導人的「吸收」與「質變化」<span>半人半偶／魔導人專屬</span></h2>
 <p>只有 <b>半人半偶（dollsoul）</b>與 <b>魔導人（magitech）</b>能「吸收」素材；能「質變化」的<b>只有魔導人</b>。</p>
 <table>
