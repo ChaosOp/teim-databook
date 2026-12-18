@@ -62,21 +62,8 @@
     <small>THE EXPERIENCE IS MINE · v1.90</small>
   </h1>
   <p class="sub" id="subline">依遊戲的 <code>MAP</code> 座標分大陸顯示（西之大陸 12／東之大陸 12／北大陸 28／武林 9／永夜陵 8／天空列島 4／九淵 9）。點區域 → 區域地圖與地區解鎖表。</p>
-  <nav>
-    <a href="index.html">← 首頁</a>
-    <a href="schools.html">流派</a>
-    <a href="special.html">特殊系統</a>
-    <a href="monsters.html">怪物</a>
-    <a href="npcs.html">NPC</a>
-    <a href="materials.html">素材</a>
-    <a href="books.html">書籍</a>
-    <a href="equipment.html">裝備</a>
-    <a href="bonuses.html">加成</a>
-    <a href="mechanics.html">機制</a>
-
-    <a href="items.html">物品</a>
-    <a href="nest.html">巢穴</a>
-  </nav>
+  <nav id="site-nav"></nav>
+<script src="nav.js"></script>
 </header>
 <div class="wrap">
   <aside class="side">
@@ -101,7 +88,49 @@
       資料來源：<code>AREAS[].finds</code>（隱藏發現：26 個地區、36 條）、<code>MAP.world</code>（大陸地圖座標）、<code>MAP.regions</code>（區域地圖的地點座標與出口）、<code>REGIONS</code>、<code>AREAS</code>。
       永夜陵／天空列島／九淵在世界地圖上是佔位座標（遊戲只用它們的區域地圖），所以只列區域、不畫大陸圖。
     </div>
-  </main>
+    <section id="nest">
+    <style>
+      #nest{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}
+      #nest h2.nh{font-size:18px;color:var(--exp);margin:0 0 4px}
+      #nest h2.nh span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+      #nest .nbox{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+      #nest .nbox b{color:var(--exp)}
+      #nest .nmap{background:#0b1017;border:1px solid var(--line);border-radius:12px;padding:8px;margin:12px 0}
+      #nest svg.nsvg{width:100%;height:auto;display:block}
+      #nest .nlegend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);padding:6px 4px 2px}
+      #nest .nlegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px}
+      #nest table.nt{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
+      #nest table.nt th,#nest table.nt td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+      #nest table.nt th{background:#10151e;color:var(--exp);white-space:nowrap}
+      #nest table.nt tr:nth-child(even) td{background:#0f141d}
+      #nest tr.hl td{background:#2a2412 !important}
+      #nest .dg{display:inline-block;min-width:1.4em;text-align:center;border-radius:4px;padding:0 5px;font-weight:700;font-size:12px;color:#12161f}
+      #nest .dg1{background:#5f9f6f}#nest .dg2{background:#8fbf5f}#nest .dg3{background:#f0c75e}#nest .dg4{background:#e08a4a}#nest .dg5{background:#e06a5a}
+      #nest .ncards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+      #nest .ncard{background:#0f141d;border:1px dashed var(--evo);border-radius:10px;padding:12px 14px;font-size:13px}
+      #nest .ncard h3{font-size:14px;margin:0 0 6px}
+      #nest a.nl{color:var(--fg);text-decoration:none;border-bottom:1px dotted var(--line)}
+      #nest .ndim{color:var(--muted)}
+    </style>
+    <h2 class="nh">魔物巢穴・地底 11 洞室<span>黑淵荒野 → 魔物巢穴；under:'nest' 所以不畫在區域地圖上</span></h2>
+    <div class="nbox">
+      <b>怎麼去</b>：黑淵荒野（abyss）區域地圖 →「魔物巢穴」。魔物／智慧魔物開局出生在這裡；<b>金幣產出 0</b>，靠狩獵、探索、採集。
+      <b>探索＝開圖</b>：在洞室探索有 <b>30% × 探索加成</b> 找到相鄰岔路（<code>actExplore</code> 5562‑5570），地圖只畫「已知＋相鄰」。
+    </div>
+    <div class="nmap">
+      <svg class="nsvg" id="nest-map" viewBox="0 0 800 480" role="img" aria-label="魔物巢穴地底地圖"></svg>
+      <div class="nlegend">
+        <span><i style="background:#5f9f6f"></i>危險度 1</span><span><i style="background:#8fbf5f"></i>2</span>
+        <span><i style="background:#f0c75e"></i>3</span><span><i style="background:#e08a4a"></i>4</span>
+        <span><i style="background:#e06a5a"></i>5</span>
+        <span class="ndim">★＝探索 30% 才會出現的隱藏地點；點洞室跳到下方列</span>
+      </div>
+    </div>
+    <div id="nest-table"></div>
+    <h2 class="nh" style="margin-top:26px">兩個隱藏地點<span>都是在洞室裡探索才會冒出來</span></h2>
+    <div class="ncards" id="nest-secrets"></div>
+  </section>
+</main>
 </div>
 <script src="mapdata.js"></script>
 <script src="hidden_data.js"></script>
@@ -518,6 +547,88 @@
   });
   var el = document.getElementById('hiddenTable');
   if (el) el.innerHTML = html;
+})();
+</script>
+<script src="nestdata.js"></script>
+<script>
+/* 魔物巢穴（併在地圖頁）：SVG 地底圖 + 洞室表 + 隱藏地點 */
+(function () {
+  var D = window.NESTDATA; if (!D) return;
+  var COL = { 1: '#5f9f6f', 2: '#8fbf5f', 3: '#f0c75e', 4: '#e08a4a', 5: '#e06a5a' };
+  var NS = 'http://www.w3.org/2000/svg';
+  function mk(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  var svg = document.getElementById('nest-map'); if (!svg) return;
+  mk('rect', { x: 0, y: 0, width: 800, height: 480, fill: '#0a0e14' }, svg);
+  mk('rect', { x: 6, y: 6, width: 788, height: 468, fill: 'none', stroke: '#28303f', rx: 10 }, svg);
+  var byId = {};
+  D.rooms.forEach(function (r) { byId[r.id] = r; });
+  var seen = {};
+  D.rooms.forEach(function (r) {
+    r.links.forEach(function (to) {
+      var key = [r.id, to].sort().join('-');
+      if (seen[key] || !byId[to]) return;
+      seen[key] = 1;
+      mk('line', { x1: r.pos[0], y1: r.pos[1], x2: byId[to].pos[0], y2: byId[to].pos[1],
+        stroke: '#3a4557', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .9 }, svg);
+    });
+  });
+  D.rooms.forEach(function (r) {
+    var g = mk('g', { style: 'cursor:pointer' }, svg);
+    g.addEventListener('click', function () { jump(r.id); });
+    mk('circle', { cx: r.pos[0], cy: r.pos[1], r: 15, fill: '#0d1016', stroke: COL[r.d], 'stroke-width': 3 }, g);
+    mk('text', { x: r.pos[0], y: r.pos[1] + 4, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700,
+      fill: COL[r.d], 'font-family': 'sans-serif' }, g).textContent = 'D' + r.d;
+    mk('text', { x: r.pos[0], y: r.pos[1] + (r.pos[1] > 380 ? -24 : 34), 'text-anchor': 'middle',
+      'font-size': 13, fill: '#e6e3da', 'font-family': 'sans-serif' }, g).textContent = r.n;
+    g.addEventListener('mouseenter', function () { g.querySelector('circle').setAttribute('r', 18); });
+    g.addEventListener('mouseleave', function () { g.querySelector('circle').setAttribute('r', 15); });
+  });
+  function star(x, y, name, dy) {
+    var g = mk('g', {}, svg);
+    mk('path', { d: 'M' + x + ' ' + (y - 10) + ' L' + (x + 3) + ' ' + (y - 3) + ' L' + (x + 10) + ' ' + (y - 2) +
+      ' L' + (x + 5) + ' ' + (y + 3) + ' L' + (x + 6) + ' ' + (y + 10) + ' L' + x + ' ' + (y + 6) +
+      ' L' + (x - 6) + ' ' + (y + 10) + ' L' + (x - 5) + ' ' + (y + 3) + ' L' + (x - 10) + ' ' + (y - 2) +
+      ' L' + (x - 3) + ' ' + (y - 3) + ' Z', fill: '#c9a4ff', opacity: .9 }, g);
+    mk('text', { x: x, y: y + (dy || 26), 'text-anchor': 'middle', 'font-size': 12, fill: '#c9a4ff',
+      'font-family': 'sans-serif' }, g).textContent = name;
+  }
+  star(742, 236, '地底遺跡（30%）', 26);
+  star(196, 320, '賢者的墓室（30%）', -18);
+  function jump(id) {
+    var tr = document.getElementById('nest-room-' + id); if (!tr) return;
+    Array.prototype.forEach.call(document.querySelectorAll('#nest tr.hl'), function (t) { t.classList.remove('hl'); });
+    tr.classList.add('hl'); tr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  var out = '<table class="nt"><thead><tr><th style="width:15em">洞室</th><th style="width:5em">危險度</th>' +
+    '<th style="width:10em">隧道通往</th><th>魔物（HP／ATK／DEF）</th><th style="width:12em">採集（權重→%）</th>' +
+    '<th style="width:5em">金幣</th></tr></thead><tbody>';
+  D.rooms.forEach(function (r) {
+    var tw = r.gather.reduce(function (a, g) { return a + g[1]; }, 0);
+    var gs = r.gather.map(function (g) { return g[0] + ' <span class="ndim">' + Math.round(g[1] / tw * 1000) / 10 + '%</span>'; }).join('<br>');
+    var ms = r.mobs.map(function (m) {
+      return '<a href="monsters.html?q=' + encodeURIComponent(m[1]) + '" class="nl">' + m[1] + '</a>' +
+        ' <span class="ndim">' + m[2] + '／' + m[3] + '／' + m[4] + '</span>';
+    }).join('<br>');
+    var links = r.links.map(function (l) { return byId[l] ? byId[l].n : l; }).join('、');
+    out += '<tr id="nest-room-' + r.id + '"><td><b>' + r.n + '</b><br><span class="ndim">' + r.desc + '</span></td>' +
+      '<td><span class="dg dg' + r.d + '">' + r.d + '</span></td><td>' + links + '</td><td>' + ms + '</td>' +
+      '<td>' + gs + '</td><td>' + r.gold[0] + '–' + r.gold[1] + '</td></tr>';
+  });
+  document.getElementById('nest-table').innerHTML = out + '</tbody></table>';
+  document.getElementById('nest-secrets').innerHTML =
+    '<div class="ncard"><h3>地底遺跡<span class="ndim">（nestRuin）</span></h3>' +
+    '<p><b>開法</b>：在<b>亡者迴廊</b>探索 <b>30%</b> → 刻滿古代文字的石門。</p>' +
+    '<p><b>裡面</b>：NPC <b>不死者之王</b>（高位存在，<code>monsterOk</code>）。好感 35 可請他取真名：<b>INT +12%、HP +10%</b>；' +
+    '傳授被動「亡者的智慧」（INT +10%、HP +6%，800 經驗）；委託：靈魂碎片 ×2、擊殺怨靈 ×8。</p></div>' +
+    '<div class="ncard"><h3>賢者的墓室<span class="ndim">（sageCrypt）</span></h3>' +
+    '<p><b>開法</b>：在<b>地底湖</b>探索 <b>30%</b> → 藍色燭火的小石室。</p>' +
+    '<p><b>裡面</b>：不死族賢者 <b>歐斯瓦德</b>，<b>只收魔物</b>當弟子。打贏守衛骸骨（HP 1600／ATK 70／DEF 55，試煉 15 體力）拜師，' +
+    '之後用骨頭／靈質／靈魂碎片換學識，再換高階魔法傳授（學院同一批，祕傳流星雨除外）。</p></div>';
 })();
 </script>
 </body>
