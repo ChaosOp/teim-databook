@@ -52,7 +52,8 @@
   <b>三句話結論</b><br>
   ① 材料固定用 <b>遠古精靈獸之心（主）＋復原的魔導核（輔）＋無光晶或天頂光塵（觸媒）</b>。<br>
   ② <b>不要用根源結晶</b>（mag 50 最高）——它只有「傳說」稀有度，做出來的裝備 <b>不能質變</b>，少 ×1.3 也少名字倍率。<br>
-  ③ 想拿滿品質：<b>去晶坑（nd_crystal，專長「杖」）委託打鐵舖打「雙手杖」，火候選淬火</b> → 品質保證 93–100，而且委託照樣吃鍛造大師 ×1.7。
+  ③ 想拿滿品質：<b>去晶坑（nd_crystal，專長「杖」）委託打鐵舖打「單手杖」，火候選淬火</b> → 品質保證 93–100，而且委託照樣吃鍛造大師 ×1.7。<br>
+  ④ 武器是<b>兩把單手杖雙持</b>（rhand＋lhand＝1,724），比雙手杖的 1,261 高；雙手武器會佔掉兩隻手，<b>不能</b>再拿單手或盾。
 </div>
 
 <h2>1. 為什麼是這三件素材<span>以 INT 為目標的最佳組合</span></h2>
@@ -73,7 +74,7 @@
   觸媒沒特性，所以不會擠掉。滿月／暴風雨會額外塞「神聖／雷霆」（40%），但神聖已經有了，不影響。
 </div>
 
-<h2>2. 公式<span>知道這個才知道為什麼要選雙手杖</span></h2>
+<h2>2. 公式<span>知道係數，才知道為什麼要雙持</span></h2>
 <table>
   <thead><tr><th>部位</th><th>INT 基礎公式</th><th>係數</th></tr></thead>
   <tbody>
@@ -93,24 +94,40 @@
   ⑤ <b>強化到 +10</b>：<code>×(1 + 0.15×lv)</code> → <b>×2.5</b>。<br>
   ⑥ <b>質變</b>：<b>×1.3</b>（100,000 經驗，需稀有度 ≥ 獨特、且 +5 以上）。
 </div>
-  <h2>3. 八部位實算<span>心臟＋魔導核＋無光晶、鍛造大師 ×1.7、+10、質變</span></h2>
+  <h2>3. 部位配置與實算<span>心臟＋魔導核＋無光晶、鍛造大師 ×1.7、+10、質變</span></h2>
+  <div class="hl">
+    <b>武器怎麼選？「雙手 ×1.6」只算單件，總和其實是雙持贏</b><br>
+    ・<b>單手杖 ×2（rhand＋lhand）＝ 1,724</b> ← 最高<br>
+    ・雙手杖 ×1（rhand，左手被佔住）＝ 1,261<br>
+    ・單手杖＋盾 ＝ 862＋397 ＝ 1,259<br>
+    <span class="dim">雙手武器會佔掉兩隻手（<code>putGear</code> 會把 lhand 清空），所以「雙手杖＋單手杖」是<b>不可能</b>的；但單手武器可以放 rhand 或 lhand（<code>SLOT_POS.weapon = ['rhand','lhand']</code>）→ <b>雙持兩把單手杖</b>才是 INT 最高。</span>
+  </div>
   <table>
-    <thead><tr><th>部位</th><th>建議種類</th><th class="n">品質 100<br>＋名字 INT</th><th class="n">品質 85<br>（沒刷到名字）</th><th>備註</th></tr></thead>
+    <thead><tr><th>方案</th><th>部位配置</th><th class="n">武器合計</th><th class="n">全身合計<br>（品質100＋名字INT）</th></tr></thead>
     <tbody>
-      <tr><td><b>雙手 weapon2</b></td><td><b>杖</b></td><td class="n"><b>1,261</b></td><td class="n">1,044</td><td>全身上下最肥的一件，優先做</td></tr>
-      <tr><td><b>飾品 accessory</b></td><td>—</td><td class="n"><b>758</b></td><td class="n">582</td><td>第二肥（0.6＋0.6）</td></tr>
-      <tr><td>單手 weapon</td><td><b>杖</b></td><td class="n"><b>862</b></td><td class="n">680</td><td>佔 rhand，跟雙手可分開做</td></tr>
-      <tr><td>身體 body</td><td>—</td><td class="n"><b>530</b></td><td class="n">371</td><td>防具本體</td></tr>
-      <tr><td>盾 shield</td><td>—</td><td class="n">397</td><td class="n">244</td><td>×0.6</td></tr>
+      <tr><td><b>A（推薦）</b></td><td>rhand 單手杖＋lhand 單手杖＋body＋head＋hands＋feet＋acc1＋acc2</td><td class="n"><b>1,724</b></td><td class="n"><b>4,684</b></td></tr>
+      <tr><td>B</td><td>雙手杖＋body＋head＋hands＋feet＋acc1＋acc2（左手空）</td><td class="n">1,261</td><td class="n">4,221</td></tr>
+      <tr><td>C</td><td>單手杖＋盾＋body＋head＋hands＋feet＋acc1＋acc2</td><td class="n">1,259</td><td class="n">4,219</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th>部位</th><th>建議種類</th><th class="n">品質 100<br>＋名字 INT</th><th class="n">品質 85</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>單手 weapon</td><td><b>杖</b></td><td class="n"><b>862</b></td><td class="n">680</td><td>做兩把，rhand＋lhand 雙持</td></tr>
+      <tr><td><b>飾品 accessory ×2</b></td><td>—</td><td class="n"><b>758 ×2</b></td><td class="n">582 ×2</td><td>acc1／acc2 兩個欄位，做兩件</td></tr>
+      <tr><td>身體 body</td><td>—</td><td class="n">530</td><td class="n">371</td><td>×0.4</td></tr>
       <tr><td>頭 head</td><td>—</td><td class="n">316</td><td class="n">173</td><td>×0.35</td></tr>
       <tr><td>手 hands</td><td>—</td><td class="n">299</td><td class="n">156</td><td>×0.3（另帶一點 ATK）</td></tr>
       <tr><td>腳 feet</td><td>—</td><td class="n">299</td><td class="n">156</td><td>×0.3（另帶一點 SPD）</td></tr>
-      <tr><td colspan="2"><b>合計（8 部位）</b></td><td class="n"><b>4,722</b></td><td class="n">3,406</td><td>純裝備加成，還沒算基礎 INT／能力購買／盧恩</td></tr>
+      <tr><td colspan="2"><b>方案 A 合計</b></td><td class="n"><b>4,684</b></td><td class="n">3,380</td><td>純裝備加成，不含基礎值／能力購買／盧恩</td></tr>
     </tbody>
   </table>
   <div class="box">
-    對照：換成<b>根源結晶</b>（不能質變）→ 同樣品質下雙手只有 <b>884</b>（比心臟的 1,261 少 <b>377</b>）；
-    換<b>古代遺物碎片</b>（可質變、便宜）→ 雙手 <b>1,144</b>。
+    <b>材質比較（單手杖，品質 100＋名字 INT / 品質 85）</b>：<br>
+    ・遠古精靈獸之心：<b>862 / 680</b>（可質變 ✓）<br>
+    ・古代遺物碎片：<b>780 / 602</b>（可質變 ✓，便宜很多）<br>
+    ・根源結晶：<b>663 / 545</b>（<b>不可質變</b>，雖然 mag 50 最高，實算最差）<br>
+    <span class="dim">雙手杖同材質是 1,261 / 1,044；但只能拿一把，總和輸雙持兩把單手杖。</span>
   </div>
 
   <h2>4. 流程<span>照這個順序做，一步都不浪費</span></h2>
@@ -129,7 +146,7 @@
       以心臟＋魔導核＋無光晶算：晶坑杖 <b>93–100</b>、礦山／晶石鎮 <b>91–100</b>；想賭 100 分才用猛火（下限掉 15）。</li>
     <li><b>命名刷「INT」</b>：名字決定固定那一項額外加成（<code>nameRng(名字＋部位)</code>）。<br>
       <span class="dim">技巧：先用便宜素材用同一個名字＋同一個部位試作，看它給哪一項，確定是 INT 再拿心臟去打。</span></li>
-    <li><b>打造</b>：素材委託 → 選部位（雙手＝weapon2）→ 種類選「杖」→ 火候淬火 → 取名。<br>
+    <li><b>打造</b>：素材委託 → 部位選「<b>單手武器</b>」（要做兩件）→ 種類選「杖」→ 火候淬火 → 取名。<br>
       多人冷卻模式：委託是<b>排隊 20–40 分</b>、<b>不鎖你</b>，可以先去做別的事再回來取件（同城鎮一次一件）。</li>
     <li><b>金幣強化到 +5</b>：<code>round(price × (0.3+0.2×lv))</code>，約 <b>2.2k→3.7k→5.2k→6.7k→8.2k</b>（合計 ≈26,000 金／件）。</li>
     <li><b>熔鑄到 +10</b>（經驗）：20k→40k→60k→80k→100k ＝ <b>300,000 經驗</b>。</li>
@@ -160,7 +177,7 @@
       <tr><td><span class="tag bad">坑</span><b>讓眷屬在鍛造台代打</b></td><td><code>fDwarfMul</code> 取眷屬 kind／名稱是否矮人，而魔物表 507 隻<b>沒有任何矮人</b> → 恆回 1.0，<b>完全沒有 ×1.7</b>（還會失去城鎮專長 +10）。</td></tr>
       <tr><td><span class="tag bad">坑</span><b>自己敲（借爐／鍛造台）</b></td><td><code>_selfForge</code> 會讓 <code>forgeSpecial</code> 回 null → <b>沒有專長下限 +10</b>。想衝品質就委託。</td></tr>
       <tr><td><span class="tag bad">坑</span><b>先質變再強化</b></td><td>順序固定：<b>+10 之後才按質變</b>（質變要 +5 以上，而且已經質變過的不能再質變）。</td></tr>
-      <tr><td><span class="tag bad">坑</span><b>忘記「雙手」比「單手」肥 1.6 倍</b></td><td>同素材，weapon2 的 INT 是 weapon 的 1.6 倍；而且 <b>rhand 與 weapon2 是兩個欄位</b>，兩把杖可同時戴。</td></tr>
+      <tr><td><span class="tag bad">坑</span><b>把「雙手」當成最強</b></td><td>雙手武器<b>佔兩隻手</b>（<code>putGear</code> 會清掉 lhand），所以不能同時拿單手武器或盾。<br>單件雖然高（1,261 vs 862），但<b>兩把單手杖雙持＝1,724</b>，總和反而多 463；雙手只有在你「不想做兩把、想留一手給盾」時才有意義（1,261 ＋ 但不能拿盾）。</td></tr>
     </tbody>
   </table>
 
