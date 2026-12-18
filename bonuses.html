@@ -81,7 +81,31 @@
     ① <b>湖邊的月光草</b>：月光草 ×10　｜　② <b>盜獵者</b>：打 3 隻盜獵者＋盜獵團頭目　｜　③ <b>湖畔的魔族</b>：打 2 隻魔騎士＋2 隻小惡魔　｜　④ <b>前代的心</b>（要年輕階段）：把極大賢者的角 ×1（或湖之珍珠 3＋神聖之角 3）還給湖<br>
     四段完成 → 稱號「<b>被原諒的人</b>」＋聖地解除通緝，之後才能走「切磋」路線拿「聖獸的認可」。
   </div>
-  <p class="dim">四個被動都是<b>自動獲得（0 點數）</b>，只要條件達成。對魔法流最有價值的是「篡奪的聖權（全能力 +6%）」與「斷絕的血脈（INT +6%）」，兩者都是乘算。</p>
+    <h3 style="font-size:15px;color:var(--exp);margin:16px 0 6px">★ 聖地的祝福（唯一「要點數」的那個）</h3>
+  <table>
+    <thead><tr><th>被動</th><th>點數</th><th>效果</th><th>怎麼拿</th></tr></thead>
+    <tbody>
+      <tr><td><b>聖地的祝福</b></td><td class="num">1,000</td><td>HP ×1.10、SPD ×1.05</td><td>由<b>遠古精靈獸（NPC）」</b>傳授，好感 <b>35</b>。位置：聖地高原・<b>聖域（sanctum）</b></td></tr>
+    </tbody>
+  </table>
+  <div class="box" style="font-size:13.5px">
+    <b>關鍵：牠只在「calm（和平）」狀態出現。</b><code>hideIf: state !== 'calm'</code><br>
+    聖地裡<b>每打贏一場戰鬥都會累積「殺戮值」</b>：<b>40</b> → 牠開始警告；<b>60</b> → 牠<b>變成 BOSS</b>（之後就只剩「被打 → 被驅逐 → 殺王」那條線，NPC 消失、<b>永遠學不到聖地的祝福</b>）。<br>
+    壓低殺戮值的兩個方法：<b>①</b> 在聖域「獻上月光草祈禱」<b>−5／次</b>　<b>②</b> 完成牠的委託 <b>−20／次</b>（月光草 ×5、世界樹葉 ×1）。<br>
+    <b>所以流程是：</b>進聖地後<b>少打怪</b> → 直接衝到聖域見牠 → 送禮／解委託把好感拉到 <b>35</b> → 花 1,000 點學「聖地的祝福」→ 之後再決定要不要走弒王或贖罪路線。
+  </div>
+  <p class="dim">牠同時是<b>高位存在</b>：好感 35 可以請牠替你取真名，真名效果是 <b>HP +12%、SPD +8%</b>（跟「無名的觀測者」的 INT +15% 不同，走哪個看你缺什麼）。</p>
+
+  <h3 style="font-size:15px;color:var(--exp);margin:16px 0 6px">另外兩個也叫「祝福」的東西（別搞混）</h3>
+  <table>
+    <thead><tr><th>來源</th><th>效果</th><th>持續</th><th>成本</th></tr></thead>
+    <tbody>
+      <tr><td>索拉利斯・大聖堂主教</td><td>全能力 <b>+5%</b></td><td>接下來幾場戰鬥</td><td>金幣；<b>一天一次</b></td></tr>
+      <tr><td>北大陸・祈禱壇（守護者地區的事件）</td><td>戰神 ATK+12%／守護 DEF+15% HP+8%／疾風 SPD+12%／<b>賢者 INT+12%</b></td><td><b>這一趟限定</b>（離開或倒下就消失）</td><td>免費，隨機出現</td></tr>
+    </tbody>
+  </table>
+
+<p class="dim">四個被動都是<b>自動獲得（0 點數）</b>，只要條件達成。對魔法流最有價值的是「篡奪的聖權（全能力 +6%）」與「斷絕的血脈（INT +6%）」，兩者都是乘算。</p>
 
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.90</b> — <code>TRAIT</code>／<code>TRAIT_FLIP</code>／<code>TRAIT_AWAKEN</code>／<code>TRUENAME</code>／<code>TRUE_MEANINGS</code>／<code>HIGH_BEINGS</code>／
