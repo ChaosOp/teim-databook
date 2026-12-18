@@ -188,6 +188,46 @@
     <tr><td class="k">修練</td><td><b>修練經驗 +12%</b>、能力值強化花費 −1%</td><td>每修練一次 +1</td></tr>
   </tbody>
 </table>
+<h3>採集：去哪採最划算（每格素材價值）</h3>
+<div class="lead">
+  採集熟練度<b>不分地區都是每次 +1</b>，所以「去哪」只看兩件事：<b>素材值不值錢</b>與<b>順便拿到的經驗</b>（經驗＝1~3 × 危險度）。
+  「每格」＝一次抽選的平均金幣價值（依素材售價 × 權重算出）；採集專精一次抽 3 格。
+</div>
+<table>
+  <thead><tr><th style="width:10em">地區（區域）</th><th>危險</th><th>每格金幣</th><th>經驗／次</th><th>重點素材</th></tr></thead>
+  <tbody>
+    <tr><td class="k">靜海（月）</td><td class="n">1</td><td class="n">300</td><td class="n">2</td><td><b>極大魔石 67%</b>、月之石 33%（要先到月之都）</td></tr>
+    <tr><td class="k">羅生門跡（鬼門）</td><td class="n">8</td><td class="n">253</td><td class="n">16</td><td><b>極大魔石 67%</b></td></tr>
+    <tr><td class="k">大江山（鬼門）</td><td class="n">9</td><td class="n">205</td><td class="n">18</td><td>鬼角 50%、鬼的酒</td></tr>
+    <tr><td class="k">魔王城的深處（深淵）</td><td class="n">9</td><td class="n">180</td><td class="n">18</td><td>山銅 67%</td></tr>
+    <tr><td class="k">白鷺古城（秋津）</td><td class="n">7</td><td class="n">167</td><td class="n">14</td><td>玉鋼 67%</td></tr>
+    <tr><td class="k">魔王城遺跡（深淵）</td><td class="n">6</td><td class="n">116</td><td class="n">12</td><td>山銅 27%、亞德曼</td></tr>
+    <tr><td class="k">精靈湖（聖地）</td><td class="n">7</td><td class="n">87</td><td class="n">14</td><td>湖之珍珠、秘銀</td></tr>
+    <tr><td class="k">水晶礦脈（東麓）</td><td class="n">5</td><td class="n">76</td><td class="n">10</td><td>魔晶礦 44%、隕星鐵 11%、<b>奧利哈鋼 1.6%</b></td></tr>
+    <tr><td class="k">沉沒神殿（山脈）</td><td class="n">5</td><td class="n">75</td><td class="n">10</td><td>秘銀 52%、亞德曼 10%</td></tr>
+    <tr><td class="k">飛龍巢（東麓）</td><td class="n">6</td><td class="n">56</td><td class="n">12</td><td><b>隕星鐵 20%</b></td></tr>
+    <tr><td class="k">精靈之泉（翠影）</td><td class="n">3</td><td class="n">3</td><td class="n">6</td><td>藥草、樹液（純練熟練度用，怪最弱）</td></tr>
+  </tbody>
+</table>
+<div class="warn">
+  <b>世界樹外圍（78 金／格）不在表上</b>——v1.50 起該區的採集被程式擋掉，只會回「精靈的守護」，不給素材／經驗／熟練度（詳見素材頁）。<br>
+  <b>沒在表上的地區</b>多半是<b>沒有採集表</b>（北大陸、幻想鄉、冥界、天界、月、九淵…的一部分），採下去只會給<b>藥草</b>，除非你要的就是藥草，不然別去。
+</div>
+
+<h3>掛機（多人冷卻模式）：哪些有意義、哪些是陷阱</h3>
+<table>
+  <thead><tr><th style="width:12em">行動</th><th>節奏</th><th>掛完拿到什麼</th><th>陷阱</th></tr></thead>
+  <tbody>
+    <tr><td class="k">採集（有採集表的地區）</td><td>每 <b>5 分</b> 1 份（採集專精 <b>4 分</b>），上限 <b>48 份</b></td><td>素材＋經驗＋<b>採集熟練度</b>（每份 +1）</td><td>—</td></tr>
+    <tr><td class="k">採集（<b>世界樹外圍</b>）</td><td>同上</td><td class="bad"><b>0</b>（每份都被程式擋掉）</td><td>❌ 掛 3 小時也只會看到「沒什麼東西，+0 經驗值」</td></tr>
+    <tr><td class="k">採集（沒有採集表的地區）</td><td>同上</td><td>只有<b>藥草</b></td><td>⚠️ 期望值極低</td></tr>
+    <tr><td class="k">修練</td><td>固定 <b>1／2／4／8 小時</b></td><td>經驗 <b>500／900／1,600／3,000</b>×倍率＋修練熟練度（每小時 +1）</td><td><b>時間到才給</b>，中途停＝白練</td></tr>
+    <tr><td class="k">休息</td><td>旅館 <b>20 分</b>／野外 <b>30 分</b>回滿</td><td>HP 全回</td><td>野外休息<b>每 10 分鐘判定偷襲</b>（魔物／通緝／惡人之名）</td></tr>
+    <tr><td class="k">眷屬派遣</td><td>一趟 <b>1 小時</b>、最多囤 <b>4 趟</b></td><td>素材＋經驗</td><td>派出去期間<b>世界樹不產枝葉</b>、眷屬不在場</td></tr>
+  </tbody>
+</table>
+<p class="lead"><b>結論</b>：掛機首選<b>修練</b>（經驗＋熟練度，最穩）或<b>有採集表的地區採集</b>；<b>世界樹外圍不能掛</b>，掛了就是純浪費；想邊掛邊休息就挑<b>城鎮裡</b>（不會被偷襲）。</p>
+
 <h2 class="sec">F. 流派專精與九格武器<span>v1.80：九格亮完＝武器大師</span></h2>
 <div class="lead">
   <b>流派熟練度</b>：當<b>主流派</b>打贏 <b>+3</b>、當<b>副流派</b>用了它的招並打贏 <b>+1</b>；每級 30 點、<b>Lv10（300 點）＝專精</b>。
