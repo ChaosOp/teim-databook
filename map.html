@@ -123,10 +123,12 @@
     list.sort(function (x, y) { return x.d - y.d; });
     return list;
   }
+  var LAND_ENTRY = {};                    // mapdata 的入口條件放在 lands[].regions[].entry（regionInfo 沒有）
+  (M.lands || []).forEach(function (L) { (L.regions || []).forEach(function (r) { if (r.entry) LAND_ENTRY[r.id] = r.entry; }); });
   Object.keys(INFO).forEach(function (id) {
     var inf = INFO[id];
     var nb = (inf.nb && inf.nb.length) ? inf.nb : Object.keys(((RM[id] || {}).exits) || {});
-    var rec = { id: id, n: inf.n, land: inf.land || 'west', town: inf.town || '', nb: nb, areas: areaList(id), entry: inf.entry || '' };
+    var rec = { id: id, n: inf.n, land: inf.land || 'west', town: inf.town || '', nb: nb, areas: areaList(id), entry: inf.entry || LAND_ENTRY[id] || '' };
     BYID[id] = rec;
     if (!LANDS[rec.land]) LANDS[rec.land] = [];
     LANDS[rec.land].push(rec);
