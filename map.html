@@ -17,7 +17,7 @@
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   .wrap{display:grid;grid-template-columns:230px 1fr;gap:18px;max-width:1400px;margin:0 auto;padding:0 18px 60px}
   @media (max-width:880px){ .wrap{grid-template-columns:1fr} .side{position:static !important;max-height:none !important} }
-  .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:12px 0 24px;background:var(--bg);z-index:3}
+  .side{position:sticky;top:44px;align-self:start;max-height:100vh;overflow:auto;padding:12px 0 24px;background:var(--bg);z-index:3}
   .side input{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
   .side input:focus{border-color:var(--exp)}
   .side h3{font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin:14px 0 6px;font-weight:600}
@@ -57,13 +57,13 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>地圖圖鑑
     <small>THE EXPERIENCE IS MINE · v1.91</small>
   </h1>
   <p class="sub" id="subline">依遊戲的 <code>MAP</code> 座標分大陸顯示（西之大陸 12／東之大陸 12／北大陸 28／武林 9／永夜陵 8／天空列島 4／九淵 9）。點區域 → 區域地圖與地區解鎖表。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <div class="wrap">
   <aside class="side">

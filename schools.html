@@ -20,7 +20,7 @@
   @media (max-width:900px){ .wrap{grid-template-columns:1fr} .side{position:static !important;max-height:none !important} }
 
   /* 側欄 */
-  .side{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:14px 0 30px}
+  .side{position:sticky;top:44px;align-self:start;max-height:100vh;overflow:auto;padding:14px 0 30px}
   .side h3{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:16px 0 7px;font-weight:600}
   .side input{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
   .side input:focus{border-color:var(--exp)}
@@ -56,13 +56,13 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>流派圖鑑
     <small>THE EXPERIENCE IS MINE · v1.91</small>
   </h1>
   <p class="sub" id="subline">只列遊戲裡真正的流派：<b>37 派・187 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <div class="wrap">
   <aside class="side">

@@ -21,7 +21,7 @@
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   nav a:hover{color:#fff}
   main{padding:0 20px 70px;max-width:1180px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
+  .ctl{position:sticky;top:44px;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .ctl input{flex:1 1 280px;min-width:180px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
     background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
@@ -80,6 +80,8 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>The Experience is Mine — 全素材取得表
     <small>GAME VERSION 1.91</small>
@@ -87,8 +89,6 @@
   <p class="sub">160 項素材：採集權重、怪物掉落、鍊金／加工配方、用途。採集機率是「該素材在該區採集表中的權重占比」，
   <b>每次期望</b>以「採集專精（6 體力／3 個 pick）」估算；掉落率是單隻機率。沒有列出的怪物代表不會掉。<br>
  <b>打造值</b>：<b>魔導（mag）</b>→ 打造的 INT（武器：主 mag×0.8＋輔 mag×0.8＋觸媒 mag×0.6）、<b>強度（pow）</b>→ ATK／DEF／HP（武器 ATK：主 pow×1.6＋輔 pow×0.6）。素材要放在對的格子（<code>role</code> 只能是 main／sub／cat），例如遠古精靈獸之心只有 main／cat。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <main>
 <div class="ctl">

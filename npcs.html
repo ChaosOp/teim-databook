@@ -16,7 +16,7 @@
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
+  .ctl{position:sticky;top:44px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .ctl input{flex:1 1 240px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
   .count{color:var(--muted);font-size:12px}
@@ -44,12 +44,12 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>NPC 一覽<small>THE EXPERIENCE IS MINE · v1.91</small></h1>
   <p class="sub">148 位 NPC：稱號、所在地、可傳授的技能（點擊跳到技能頁）、委託內容與素材獎勵（點擊跳到素材頁）。標「高位存在」的可替你取真名。<br>
   <b>會旅行的 NPC</b>（帕可、歐恩、薩爾克、可疑的商人、拉普拉斯、無名的觀測者…）沒有固定位置，要在地區探索時隨機遇到：每次探索 <b>14%</b> 觸發遭遇，其中 <b>40%</b> 是 NPC（若該區域當天的事件都用掉了就必定是 NPC）；他們的委託也要下次在野外遇到才能回報。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <main>
 <div class="ctl">

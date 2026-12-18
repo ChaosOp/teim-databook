@@ -17,7 +17,7 @@
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   main{padding:0 20px 70px;max-width:1300px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .ctl{position:sticky;top:44px;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .ctl input{flex:1 1 240px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
   .ctl input:focus{border-color:var(--exp)}
@@ -45,13 +45,13 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>全裝備圖鑑
     <small>THE EXPERIENCE IS MINE · v1.91</small>
   </h1>
   <p class="sub" id="subline">全部 <b>237 項</b>：商店裝備、打鐵成品、<b>神代遺物（真品／劣質品／磨損）</b>、<b>事象兵器</b>、活體裝備、獨特飾品與武器、料理。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <main>
 <div class="ctl">

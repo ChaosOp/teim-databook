@@ -17,7 +17,7 @@
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   main{max-width:1080px;margin:0 auto;padding:14px 20px 70px}
-  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl{position:sticky;top:44px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .ctl input{flex:1 1 260px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
   .ctl input:focus{border-color:var(--exp)}
   .chip{all:unset;cursor:pointer;font-size:12.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:#aab3c2;white-space:nowrap}
@@ -49,13 +49,13 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>書籍與書庫
     <small>THE EXPERIENCE IS MINE · v1.91</small>
   </h1>
   <p class="sub">全部 <b>35 本</b>：<b>9 間書庫</b>（含 22 本）＋ <b>北大陸 13 本</b>。每一本都寫出<b>在哪</b>、<b>怎麼讀</b>、<b>讀完得到什麼</b>（永久加成／解鎖／稱號）。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <main>
   <div class="box">

@@ -17,7 +17,7 @@
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   main{padding:0 20px 70px;max-width:1500px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);
+  .ctl{position:sticky;top:44px;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .ctl input{flex:1 1 240px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
@@ -36,6 +36,8 @@
   .bg.b{color:#ffb4a2;border-color:#a04a3a;background:#2a1512}
   .bg.h{color:#ffd47a;border-color:#5c4a1e}
   .bg.t{color:var(--hp);border-color:#2f4a35}
+  .bg.rep{color:#ff8f7a;border-color:#7a3128;background:#2a1412}
+  .bg.rep.plus{color:var(--hp);border-color:#2f4a35;background:#12211a}
   .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:8px 0 6px;font-size:11.5px;text-align:center}
   .stats div{background:#10151e;border:1px solid #1e2634;border-radius:5px;padding:3px 2px}
   .stats span{display:block;color:var(--muted);font-size:10px;letter-spacing:.06em}
@@ -66,13 +68,13 @@
   .hidden{display:none !important}
 </style>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>怪物圖鑑
     <small>THE EXPERIENCE IS MINE · v1.91</small>
   </h1>
   <p class="sub" id="subline">507 種敵人，逐隻列出能力值、技能、掉落率與出沒地區。點卡片底部的「詳細」可展開技能說明、完整掉落清單與所有出沒地點。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <main>
 <div class="ctl">
@@ -94,7 +96,8 @@
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.91</b> — <code>MONSTERS</code>（507 筆）、<code>DROPS</code>、<code>AREAS</code>（地區→魔物對應）、
   <code>MON_DANGER</code>、技能名稱與說明取自 <code>NODES</code>。全部是在瀏覽器裡直接讀遊戲本體變數，掉落率已換算為百分比。
-  「首領」＝ boss 標記；「獵人」＝ 依危險度派出的獵人／追捕隊。沒有出沒地區的，通常是護衛、決鬥對手、階層主或特定事件專用。
+  「首領」＝ boss 標記；「獵人」＝ 依危險度派出的獵人／追捕隊。沒有出沒地區的，通常是護衛、決鬥對手、階層主或特定事件專用。<br>
+<b>聲望徽章</b>＝打倒牠的聲望變化（v1.91）：<span style="color:#ff8f7a">扣聲望</span>的是衛兵／騎士／獵人／商隊護衛／傭兵／浪人／忍者／追捕隊／聖騎士，以及<b>聖獸・守護者類</b>（遠古精靈獸 −5、古樹守護者 −3、湖之精靈 −3…）；<span style="color:#7fbf7f">加聲望</span>的只有小偷 +1、山賊 +1、山賊頭目 +3（每遊戲日最多 +5）。
 </div>
 <script src="mondata2.js"></script>
 <script>
@@ -118,7 +121,7 @@
   Object.keys(rs).sort().forEach(function (r) {
     rsel.insertAdjacentHTML('beforeend', '<option value="' + esc(r) + '">' + esc(r) + '</option>');
   });
-  var TYPES = [['', '全部'], ['boss', '首領'], ['hunter', '獵人'], ['tame', '可捕獲'], ['drop', '有掉落'], ['normal', '一般']];
+  var TYPES = [['', '全部'], ['boss', '首領'], ['hunter', '獵人'], ['tame', '可捕獲'], ['drop', '有掉落'], ['repneg', '扣聲望'], ['reppos', '加聲望'], ['normal', '一般']];
   TYPES.forEach(function (t, i) {
     var b = document.createElement('span');
     b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = t[1]; b.dataset.t = t[0];
@@ -137,6 +140,7 @@
     if (m.boss) badges += '<span class="bg b">首領</span>';
     if (m.hunter) badges += '<span class="bg h">獵人</span>';
     if (m.tame > 0) badges += '<span class="bg t">捕獲 ' + Math.round(m.tame * 100) + '%</span>';
+    if (m.rep) badges += '<span class="bg rep' + (m.rep > 0 ? ' plus' : '') + '">聲望 ' + (m.rep > 0 ? '+' : '−') + Math.abs(m.rep) + '</span>';
 
     var stat = function (cls, label, v) { return '<div class="' + cls + '"><span>' + label + '</span><b>' + num(v) + '</b></div>'; };
     var head = '<div class="top"><b>' + esc(m.n) + '</b>' + badges + '</div>' +
@@ -190,11 +194,13 @@
     if (state.type === 'hunter' && !m.hunter) return false;
     if (state.type === 'tame' && !(m.tame > 0)) return false;
     if (state.type === 'drop' && !m.drops.length) return false;
+    if (state.type === 'repneg' && !(m.rep < 0)) return false;
+    if (state.type === 'reppos' && !(m.rep > 0)) return false;
     if (state.type === 'normal' && (m.boss || m.hunter)) return false;
     if (state.d && String(m.danger || '') !== state.d) return false;
     if (state.r && !m.sp.some(function (s) { return s.rn === state.r; })) return false;
     if (state.q) {
-      if (!cache[m.id]) cache[m.id] = (m.n + ' ' + m.skn + ' ' + m.skd + ' ' + m.id + ' ' +
+      if (!cache[m.id]) cache[m.id] = (m.n + ' ' + m.skn + ' ' + m.skd + ' ' + m.id + ' ' + (m.rep ? '聲望' : '') + ' ' +
         m.drops.map(function (d) { return d.n; }).join(' ') + ' ' +
         m.sp.map(function (s) { return s.n + s.rn; }).join(' ')).toLowerCase();
       if (cache[m.id].indexOf(state.q) < 0) return false;

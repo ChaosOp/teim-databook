@@ -17,7 +17,7 @@
   nav{display:flex;gap:16px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
+  .ctl{position:sticky;top:44px;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
     backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .ctl input{flex:1 1 260px;min-width:170px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
     background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
@@ -51,14 +51,14 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>The Experience is Mine — 全技能一覽
     <small>GAME VERSION 1.91</small>
   </h1>
   <p class="sub"><b id="total">559</b> 項技能節點：戰技、魔法、被動、眷屬、融合技、流派／NPC 傳授。
   花費已含 v1.85 平衡倍率（節點 ×1.5）；SP／倍率取自戰鬥技能實作。🔒 = 隱藏（要先達成發現條件）。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <main>
 <div class="ctl">

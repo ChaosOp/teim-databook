@@ -17,7 +17,7 @@
   nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
   nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
   main{padding:0 20px 70px;max-width:1250px;margin:0 auto}
-  .ctl{position:sticky;top:0;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .ctl{position:sticky;top:44px;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   .ctl input{flex:1 1 260px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
   .ctl input:focus{border-color:var(--exp)}
@@ -41,13 +41,13 @@
 </style>
 </head>
 <body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
 <header>
   <h1>加成總表
     <small>THE EXPERIENCE IS MINE · v1.91</small>
   </h1>
   <p class="sub" id="subline">把散在各系統的「永久加成」集中成一頁：<b>開局特質 13</b>、<b>特性覺醒 7</b>、<b>真名（意義 7・命名者 6）</b>、<b>熟練度 7 種（Lv1–10 門檻）</b>、<b>盧恩刻印 8</b>。</p>
-  <nav id="site-nav"></nav>
-<script src="nav.js"></script>
 </header>
 <main>
 <div class="ctl">
