@@ -284,6 +284,51 @@
     </tbody>
   </table>
 
+  <h2>7. 打鐵舖的「工作台」<span>只有冷卻模式才有排單；看不到別鎮的單先按 F5</span></h2>
+  <p class="dim">單機版是當場打好，<b>完全沒有排單</b>；冷卻模式（<code>S.cdMode</code>）才會把打好的東西先寄在鐵匠那裡（<code>smithHold</code> 27104、取件 <code>smithTake</code> 27129）。</p>
+  <table>
+    <thead><tr><th>你在打鐵舖看到什麼</th><th>代表什麼</th></tr></thead>
+    <tbody>
+      <tr><td><b>整塊「鐵匠的工作台」不出現</b></td><td>① 單機模式 ② 這個城鎮<b>沒有打鐵舖</b> ③ <code>S.smithQ</code> 是空的（全部取完了）<br><span class="dim">條件是 <code>if (!q &amp;&amp; !others.length) return ''</code>（29385）</span></td></tr>
+      <tr><td>「爐火正旺。鐵匠頭也不抬：『XX』？還要 <b>X 分</b>」<br>或「鐵匠把東西用布包好…」＋<b>取件</b></td><td>你腳下這間店有你的一件。<b>同一間店一次只能放一件</b>，再委託會被擋「你上一件還在我這裡呢」（27117）。</td></tr>
+      <tr><td>「還放在別的打鐵舖：<b>某鎮的「YY」</b>」</td><td>別的城鎮還有沒取的單。<b>如果只有這一行</b>＝你站在「第三個」有打鐵舖的城鎮，本鎮沒有你的單（所以沒有取件按鈕）。</td></tr>
+    </tbody>
+  </table>
+  <div class="box">
+    <b>排單要多久</b>（<code>SMITH_Q</code> 27098）：穩定火候 <b>20 分</b>／猛火 <b>30 分</b>／淬火 <b>40 分</b>／付錢指定 <b>20 分</b>／配方打造 <b>20 分</b>。
+    礦山鎮（<code>mountain</code>）的打鐵舖<b>便宜 20%</b>（<code>SMITH_DISCOUNT</code>）。
+  </div>
+  <div class="hl">
+    <b>看不到別鎮的排單？</b>這是同步時機，不是 bug。客戶端的隊伍輪詢（<code>ptLoad</code> 39498‑39513）只有在
+    <b>HP 或所在地變了</b>的時候才會重新抓整份存檔；所以你在<b>別的分頁／別台裝置</b>排的單不會自己長出來。<br>
+    解法：<b>按 F5</b>，或在遊戲裡做任何一個動作（走一步、狩獵）—— 伺服器會回整份存檔（<code>onlineApply</code> 39228）就補上了。<br>
+    想確認：Console 打 <code>Object.keys(S.smithQ)</code>，正常應該同時列出你排過的每個城鎮；<b>只有一個 key</b> 就是還沒同步。
+  </div>
+  <h3>有打鐵舖的地方（16 個城鎮）</h3>
+  <table>
+    <thead><tr><th>區域</th><th>城鎮</th><th>店名</th><th>備註</th></tr></thead>
+    <tbody>
+      <tr><td>拂曉邊境 <code>frontier</code></td><td>托爾村</td><td>打鐵舖</td><td></td></tr>
+      <tr><td>王冠平原 <code>crown</code></td><td>王都艾斯特拉</td><td>打鐵舖</td><td>還有圖書館</td></tr>
+      <tr><td>鐵脊山脈 <code>mountain</code></td><td>礦山鎮格倫德</td><td>打鐵舖</td><td><b>手續費 −20%</b>（<code>SMITH_DISCOUNT</code>）</td></tr>
+      <tr><td>鐵脊東麓 <code>eastridge</code></td><td>晶石鎮</td><td>晶石工坊</td><td>專長「杖」→ 品質下限高</td></tr>
+      <tr><td>黑淵荒野 <code>abyss</code></td><td>哥布林部落</td><td>哥布林的鍛冶場</td><td></td></tr>
+      <tr><td>潮汐海岸 <code>harbor</code></td><td>港都中樞</td><td>打鐵舖</td><td></td></tr>
+      <tr><td>灰石伯爵領 <code>nl_south</code></td><td>灰石城</td><td>打鐵舖</td><td></td></tr>
+      <tr><td>黑松邊伯領 <code>nl_east</code></td><td>黑松城</td><td>打鐵舖</td><td></td></tr>
+      <tr><td>秋津國 <code>akitsu</code></td><td>千鳥京</td><td>刀鍛冶</td><td></td></tr>
+      <tr><td>潮門灣岸 <code>nn_tidegate</code></td><td>潮門港</td><td>船釘鐵舖</td><td></td></tr>
+      <tr><td>風驛中原 <code>nn_windpost</code></td><td>風驛城</td><td>風驛鍛冶街</td><td></td></tr>
+      <tr><td>北境哨線 <code>nn_frontline</code></td><td>劍冠堡</td><td>軍械庫</td><td></td></tr>
+      <tr><td>晶坑礦區 <code>nd_crystal</code></td><td>晶坑</td><td>坑口鍛爐</td><td></td></tr>
+      <tr><td>黑曜城 <code>nd_obsidian</code></td><td>黑曜城</td><td>魔族的鍛造所</td><td></td></tr>
+      <tr><td>河冠谷地 <code>nn_rivercrown</code></td><td>河冠城</td><td>總督府御用鍛冶</td><td></td></tr>
+      <tr><td>中原 <code>wl_central</code></td><td>臨江城</td><td>鐵鋪</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="dim">判定方式是 <code>TOWN_FACILITIES[region].list</code> 含 <code>'smith'</code>（4637‑4643 與後續追加）。
+    另外「委託」視窗（<code>sysWin</code> → 委託）在冷卻模式一定有「<b>打造中（n）</b>」分頁，會把每間店的單連<b>地點與倒數</b>一起列出來（<code>smithOrdersHtml</code> 29373）。</p>
+
   <div class="foot">
     資料來源：遊戲 v1.91 — <code>forgeBase</code> 6179‑6186、<code>forgeScoreRange</code> 6192‑6196、<code>forgeRangeFor</code> 6210‑6218、
     <code>forgeFromMats</code> 6234‑6266、<code>MAT_TRAITS</code> 4831、<code>NAME_BONUS</code> 4749、<code>RARITY</code> 4757、
