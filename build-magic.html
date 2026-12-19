@@ -165,6 +165,48 @@
     </tbody>
   </table>
   <p class="mu">實戰是「削血 → 上恐怖／魅惑 → 支配收」。成功就是<b>直接少一隻</b>（不是打傷害）。首領級多數不給帶走（<code>dominateKeepable</code> 排除劇情敵人與特殊 NPC），一般怪、智慧種、人類都可以；眷屬格滿了只會退出戰鬥、不會加入。</p>
+  <div class="warn">
+    <b>v1.91：對「玩家角色」再擲一顆 D6，要 6 才算成功</b>（<code>isPlayerChar</code>：多人對戰／組隊的玩家）→
+    實際成功率 = 上表 <b>÷ 6</b>，<b>上限 15.8%</b>。所以 PvP 的支配是「補充手段」，別當主攻；對魔物沒有這層。<br>
+    <b>加成還有這些</b>：<code>調教</code> vs 野獸類 <b>+15</b>、<code>死靈</code> vs 不死種 <b>+15</b>、讀完《精神魔法入門》<b>+6</b>；
+    WIL 來源＝種族基礎 <code>10＋階級×4＋種族INT×0.1</code>＋能力購買（+2／點）＋buff（戰吼 +8、魔力護盾 +10、守誓 +8）。完整公式見
+    <a href="mechanics.html" style="color:var(--exp)">遊戲機制 §H 精神判定</a>。
+  </div>
+
+  <h2>五之二、眼位（魔眼）怎麼配<span>魔法 build 的「打不到」問題</span></h2>
+  <p>先看命中率（<code>Formulas.isHit</code> 3112‑3131）：</p>
+  <p><code>命中率 = 1 + hit/100 − eva/(eva+100)</code>，保底 10%、上限 100%。</p>
+  <table>
+    <thead><tr><th>對手的 eva</th><th>閃避率</th><th>你（hit 35）的實際命中</th></tr></thead>
+    <tbody>
+      <tr><td>100</td><td class="num">50%</td><td class="num">85%</td></tr>
+      <tr><td>200</td><td class="num">67%</td><td class="num ok">68%</td></tr>
+      <tr><td><b>340</b></td><td class="num no">77%</td><td class="num no">58%</td></tr>
+      <tr><td>600</td><td class="num no">86%</td><td class="num no">49%</td></tr>
+      <tr><td>900</td><td class="num no">90%</td><td class="num no">45%</td></tr>
+    </tbody>
+  </table>
+  <p class="mu"><b>hit 每 1 點只 +1%</b>，而裝備幾乎不給 hit（全遊戲只有天賦「讀心」+20、技能「獵人之眼」+10）。
+  所以對手把 eva 疊上去時，<b>沒有「必中」就是打不到</b>——這是公式上限，不是運氣。</p>
+  <table>
+    <thead><tr><th>必中手段</th><th>佔眼槽</th><th>條件</th><th>覆蓋範圍</th></tr></thead>
+    <tbody>
+      <tr><td><b>境界眼</b> <code>boundaryeye</code></td><td>要（1 格）</td><td>開局特徵「<b>天才</b>」＋戰鬥熟練度 <b>Lv8</b>（自動覺醒、自動進空眼槽）</td><td><b>整場所有攻擊</b>（<code>hit +1000</code>，含魔法）</td></tr>
+      <tr><td><b>踏入境界</b> <code>boundarystep</code></td><td><b>不用</b></td><td>戰鬥熟練度 <b>Lv10</b>＋2 個流派奧義→訓練場閉關</td><td><b>每回合第一次行動</b>必中、不可反擊、穿減傷／護盾；流派技能 +25% 傷害、SP −20%</td></tr>
+      <tr><td><b>時間魔眼</b> <code>timeeye</code></td><td>要（1 格）</td><td>時之加護（偽）＋<b>預知眼</b>＋時間魔女好感 35</td><td>一場一次全體時停（HP ≤50% 或第 3 回合）→ <b>被時停的對象不擲閃避</b></td></tr>
+      <tr><td>魔眼捕捉 <code>dl_eye</code></td><td>要（1 格）</td><td><b>只有魔王</b>（elfdemon）</td><td>行動後 35% 觸發、D100 ≥65 → <b>下一次</b>攻擊必中（≈12.6%／行動）＋魔法花費 −15%、迴避 +15</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <b>結論（魔法 build 的兩格）</b><br>
+    ① 有「天才」→ 把<b>戰鬥熟練度刷到 Lv8</b>，系統自動給 <b>境界眼</b>：一勞永逸的全攻擊必中，最省事。<br>
+    ② 第二格給 <b>時間魔眼</b>（多一個「敵全體停一回合」的爆發窗，那段時間等於必中）；前置要<b>預知眼</b>，所以預知眼可以先放著用。<br>
+    ③ 都拿不到時放 <b>預知眼</b>（每回合擋第一次攻擊 30%）——但它<b>每回合吃 4% 最大 SP</b>，
+    SP 6,000 的法師等於每回合燒 240，長期戰會喘。<br>
+    ④ <b>直死之魔眼對魔法完全無效</b>（<code>deathMeleeHit</code> 排除 <code>stat:'int'</code> 與魔法技能），魔法流派別占格子。<br>
+    ⑤ 追獵魔眼只追擊「標記的那一隻」、且要 HP &lt;20% 收 500 隻，群體魔法吃不到；魔眼（魔王）除非你轉生魔王。
+  </div>
+  <p class="mu">全部 7 種眼睛（含破壞之眼、追獵魔眼的覺醒流程）→ <a href="special.html" style="color:var(--exp)">特殊系統 §二 魔眼與眼睛</a>。</p>
 
   <h2>六、傷害與續航實算</h2>
   <p class="mu">條件：INT 800（精靈王、強化約 80 次、四格裝備）、敵 DEF 300、精靈王魔法傷害 ×1.2。</p>
