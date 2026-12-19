@@ -195,6 +195,35 @@
   ⑤ 吃到 ×1.7 的話，上面第 3 節的 q100 數值<b>再 ×1.7</b>（單手 117→199、雙手 184→313、飾品 SPD 33→56）。
 </div>
 
+<h2>7. 「SPD 加倍率」型技能：腳要怎麼穿<span>以射命丸文的「幻想風靡」為例</span></h2>
+<p class="dim">這一類技能的倍率<b>不是固定的</b>：<code>aya_fubi</code>（「幻想風靡」，3500 exp／好感 35）在 <code>buildPlayer</code> 裡被改寫成
+<code>power = 1.2 + SPD / 300</code>（<code>FUBI.perSpd = 300</code>，28 SP、單體）。所以傷害是：</p>
+<div class="hl">
+  <b>傷害 = ATK × (1.2 ＋ SPD/300) × 300/(敵DEF＋300)</b><br>
+  → <b>1 點 SPD 值 <code>ATK/300</code>、1 點 ATK 值 <code>1.2 + SPD/300</code></b>；
+  令兩者相等 → <b>交叉點是 <code>ATK = SPD + 360</code></b>。<br>
+  ATK <b>大於</b> SPD+360（一般物理 build 都成立）→ <b>堆 SPD</b>；ATK <b>小於</b> SPD+360（ATK 偏低／SPD 已經很高）→ <b>堆 ATK</b>。
+</div>
+<p class="dim">但<b>腳的公式沒有 ATK</b>（<code>spd／def／hp／int</code>），所以「ATK＋SPD 的腳」只能用<b>名字</b>或<b>火焰特性</b>湊出來。實算四種做法：</p>
+<table>
+  <thead><tr><th>腳的做法</th><th>成品（+10・質變後）</th><th>ATK 1200／SPD 900</th><th>ATK 2000／SPD 1200</th><th>ATK 3000／SPD 1500</th></tr></thead>
+  <tbody>
+    <tr><td><b>名字「大扇」（SPD+21）</b><br><span class="dim">心臟｜無色鱗｜月之羽衣布</span></td><td>SPD <b>134</b>、DEF 26、HP 199、INT 17、EVA 4</td><td class="n ok">+10.6%</td><td class="n ok"><b>+8.6%</b></td><td class="n ok"><b>+7.2%</b></td></tr>
+    <tr><td><b>名字挑 ATK（泡芙／溜冰鞋／小扇／新鐘／銀箱／厚刀，+21）</b><br><span class="dim">同一組素材</span></td><td>ATK <b>69</b>＋SPD 65</td><td class="n ok"><b>+11.2%</b></td><td class="n">+7.8%</td><td class="n">+5.9%</td></tr>
+    <tr><td>SPD 名 +20（湯匙／壽司／味噌湯／新燈…）</td><td>SPD 130</td><td class="n">+10.3%</td><td class="n">+8.3%</td><td class="n">+7.0%</td></tr>
+    <tr><td>純公式 SPD（不挑名字）</td><td>SPD 65</td><td class="n">+5.2%</td><td class="n">+4.2%</td><td class="n">+3.5%</td></tr>
+    <tr><td>用古龍鱗換火焰（<span class="dim">心臟｜古龍鱗｜月布</span>）</td><td>ATK 19＋SPD 49</td><td class="n">+5.5%</td><td class="n">+4.1%</td><td class="n">+3.3%</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <b>結論</b>：<br>
+  ① 對「幻想風靡」這種 <b>SPD 加倍率</b>的技能，<b>腳穿 SPD 特化＋名字挑 SPD（大扇）</b>通常最高；
+  只有在 <b>ATK 低於 SPD+360</b>（ATK 還沒長起來、或你 SPD 已經爆表）時，<b>名字改挑 ATK</b> 才會贏。<br>
+  ② <b>不要為了 +6 ATK 去換古龍鱗</b>：火焰特性只值 +4%，卻讓 SPD 少 16（飾品／腳都一樣）。<br>
+  ③ 純公式的 SPD 只有 20‑22 基礎值（→ 65），<b>名字的 +21（→ 68）比素材本身還重要</b>——名字一定要填。<br>
+  ④ SPD 另外還有<b>先手、連擊（速度比 ≥2 最多 6 下）、閃避</b>的價值，所以實戰上 SPD 通常又比表上的純傷害更划算。
+</div>
+
 <div class="foot">
   資料來源：遊戲 v1.91 — <code>forgeBase</code> 6179‑6186、<code>FORGE_FROM</code> 5056、<code>forgeScoreRange</code> 6192‑6196、
   <code>forgeRangeFor</code> 6210‑6218、<code>forgeFromMats</code> 6234‑6266、<code>MAT_TRAITS</code> 4831、<code>NAME_BONUS</code> 4749、
