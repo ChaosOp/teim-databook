@@ -1,75 +1,38 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Experience is Mine — 全技能一覽（v1.91）</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{--bg:#0d1016;--card:#161b26;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;
-    --exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55;--sp:#6fa8dc}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 6px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1020px;margin:6px 0 0}
-  nav{display:flex;gap:16px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
-  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .ctl input{flex:1 1 260px;min-width:170px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
-    background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .ctl select{padding:9px 10px;border-radius:8px;border:1px solid var(--line);
-    background:#0b0f16;color:var(--fg);font-size:13px}
-  .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
-    background:#0f141d;color:var(--muted);cursor:pointer}
-  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
-  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
-  th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
   td.sk{min-width:170px}
   td.sk b{font-size:13.5px}
-  td.how{min-width:230px;font-size:12px;color:#b8c0cc;line-height:1.55}
-  .tag{font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px;margin-left:5px;color:var(--muted)}
+  td.how{min-width:230px;font-size:13px;color:#b8c0cc;line-height:1.55}
   .sp{color:var(--sp);font-variant-numeric:tabular-nums}
-  .dim{color:var(--muted)}
   .hid{color:var(--evo)}
-  tr:target td{background:#241f10;box-shadow:inset 3px 0 0 var(--exp)}
-  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f} a.l:hover{color:var(--exp)}
-  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
-  .warn b{color:var(--exp)}
-  .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  .empty{color:var(--muted);text-align:center;padding:30px 0}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>The Experience is Mine — 全技能一覽
-    <small>GAME VERSION 1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>全技能一覽</h1>
   <p class="sub"><b id="total">559</b> 項技能節點，分成 11 大類；選大類後可以再選小類（職業、流派、NPC 傳授…）。
   花費已含 v1.85 平衡倍率（節點 ×1.5）；SP／倍率取自戰鬥技能實作。🔒 = 隱藏（要先達成發現條件）。</p>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋技能／效果（例如 火球、吸魂、必中、爆擊、SP）" autocomplete="off">
-  <select id="sub"><option value="">小類：全部</option></select>
-  <select id="type">
+  <input class="form-control" id="q" type="search" placeholder="搜尋技能／效果（例如 火球、吸魂、必中、爆擊、SP）" autocomplete="off">
+  <select class="form-select" id="sub"><option value="">小類：全部</option></select>
+  <select class="form-select" id="type">
     <option value="all">全部類型</option>
     <option value="active">只看主動</option>
     <option value="passive">只看被動</option>
   </select>
-  <select id="sort">
+  <select class="form-select" id="sort">
     <option value="cost">依花費</option>
     <option value="name">依名稱</option>
     <option value="pw">依倍率</option>
@@ -104,7 +67,7 @@
   var bar = document.getElementById('bar');
   CATS.forEach(function (c) {
     var b = document.createElement('button');
-    b.className = 'chip' + (c === '全部' ? ' on' : '');
+    b.className = 'btn btn-sm chip' + (c === '全部' ? ' on' : '');
     b.textContent = c + '（' + (c === '全部' ? D.length : D.filter(function (x) { return x.g1 === c; }).length) + '）';
     b.onclick = function () { state.cat = c; state.sub = ''; sync(); fillSub(); draw(); };
     bar.appendChild(b);
@@ -158,12 +121,12 @@
     else if (state.sort === 'pw') rows.sort(function (a, b) { return (b.pw || 0) - (a.pw || 0); });
     else if (state.sort === 'sp') rows.sort(function (a, b) { return (b.sp || 0) - (a.sp || 0); });
     else rows.sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); });
-    var html = '<table><thead><tr><th>技能</th><th>分類</th><th>花費 exp</th><th>SP</th><th>倍率</th><th>效果</th><th>取得條件</th></tr></thead><tbody>';
+    var html = '<table class="table table-hover"><thead><tr><th>技能</th><th>分類</th><th>花費 exp</th><th>SP</th><th>倍率</th><th>效果</th><th>取得條件</th></tr></thead><tbody>';
     rows.forEach(function (m) {
       html += '<tr id="sk-' + m.id + '"><td class="sk"><b>' + esc(m.n) + '</b>' +
-        (m.mag ? '<span class="tag" style="border-color:#4a6fa5;color:#8ab0d8">魔法</span>' : '') +
-        (m.pas ? '' : '<span class="tag" style="border-color:#7a5aa8;color:#c9a4ff">主動</span>') +
-        '<br><span class="dim" style="font-size:11px">' + esc(m.id) + '</span></td>' +
+        (m.mag ? '<span class="tag" style="border-color:#4a6fa5;color:var(--link)">魔法</span>' : '') +
+        (m.pas ? '' : '<span class="tag" style="border-color:#7a5aa8;color:var(--evo)">主動</span>') +
+        '<br><span class="dim" style="font-size:12.5px">' + esc(m.id) + '</span></td>' +
         '<td>' + esc(m.g1) + '<br><span class="dim">' + esc(m.g2) + '</span>' + '</td>' +
         '<td class="n">' + (m.cost == null ? '<span class="dim">自動</span>' : m.cost) + '</td>' +
         '<td class="sp">' + (m.sp == null ? '<span class="dim">—</span>' : m.sp) + '</td>' +

@@ -1,4 +1,4 @@
-// 全站導覽列（分類下拉）：每個頁面只要放 <nav id="site-nav"></nav><script src="nav.js"></script>
+// 全站骨架：每頁放 <nav id="site-nav"></nav><script src="nav.js"></script>，就會有導覽列、麵包屑、同類分頁與本頁目錄。
 (function () {
   var here = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
   // 全站頁面登記表：新頁面一定要加在這裡，首頁也要放進同一類（規範見 TAXONOMY.md）
@@ -10,88 +10,96 @@
     { id: 'guides', t: '攻略', items: [['build-magic.html', '魔法 build'], ['forge-int.html', 'INT 頂裝鍛造'], ['forge-gear.html', 'ATK／SPD 裝鍛造'], ['guide-ladder.html', '奧義「天之梯」']] },
     { id: 'site', t: '更新', items: [['updates.html', '更新紀錄']] }
   ];
-  var GROUPS = SITE_CATEGORIES;
-  var CSS = ''
-    + '#site-nav{position:sticky;top:0;z-index:60;background:rgba(11,14,20,.97);backdrop-filter:blur(10px);'
-    + 'border-bottom:1px solid #28303f;font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}'
-    + '#site-nav{display:block;margin:0;padding:0}#site-nav a{border-bottom:0}'
-    + '#site-nav .nw{max-width:1360px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}'
-    + '#site-nav .brand{display:inline-flex;align-items:center;gap:8px;color:#f0c75e;text-decoration:none;font-weight:700;'
-    + 'white-space:nowrap;font-size:14px;padding:7px 12px;border-radius:9px;margin-right:4px}'
-    + '#site-nav .brand i{width:8px;height:8px;border-radius:50%;background:#f0c75e;box-shadow:0 0 8px #f0c75e99}'
-    + '#site-nav .brand:hover{background:#1b2130}'
-    + '#site-nav .gd{position:relative}'
-    + '#site-nav .gt{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;color:#cfd6e2;'
-    + 'cursor:pointer;user-select:none;font-weight:600;font-size:14px;white-space:nowrap;transition:background .12s,color .12s}'
-    + '#site-nav .gt::after{content:"";width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;'
-    + 'border-top:5px solid currentColor;opacity:.55;margin-top:2px}'
-    + '#site-nav .gd:hover>.gt,#site-nav .gd.open>.gt,#site-nav .gd:focus-within>.gt{background:#1b2130;color:#f0c75e}'
-    + '#site-nav .gd.has>.gt{color:#f0c75e}'
-    + '#site-nav .gp{position:absolute;top:100%;left:0;padding-top:10px;display:none;z-index:70}'
-    + '#site-nav .gd:hover>.gp,#site-nav .gd.open>.gp,#site-nav .gd:focus-within>.gp{display:block}'
-    + '#site-nav .gp>.gi{min-width:210px;padding:7px;background:#10151e;border:1px solid #28303f;border-radius:12px;'
-    + 'box-shadow:0 16px 34px #000c}'
-    + '#site-nav .gp a{display:block;padding:9px 13px;border-radius:8px;color:#cfd6e2;text-decoration:none;'
-    + 'white-space:nowrap;font-size:13.5px;line-height:1.4}'
-    + '#site-nav .gp a:hover{background:#1b2130;color:#f0c75e}'
-    + '#site-nav .gp a.on{background:#f0c75e;color:#12161f;font-weight:700}'
-    + '#site-nav .home{display:inline-flex;align-items:center;padding:8px 13px;border-radius:9px;color:#cfd6e2;'
-    + 'text-decoration:none;font-weight:600;white-space:nowrap}'
-    + '#site-nav .home:hover{background:#1b2130;color:#f0c75e}'
-    + '#site-nav .home.on{background:#f0c75e;color:#12161f}'
-    + '#site-nav .sp{flex:1 1 auto}'
-    + '@media(max-width:760px){#site-nav .nw{gap:2px;padding:6px 10px}#site-nav .brand{font-size:13px;padding:6px 8px}'
-    + '#site-nav .gt{padding:7px 11px;font-size:13.5px}#site-nav .gp{position:static;padding-top:4px}'
-    + '#site-nav .gp>.gi{min-width:0;box-shadow:none;margin:2px 0 6px 6px}}'
-    + '@media(max-width:760px){body table{display:block;overflow-x:auto;max-width:100%}}';
-
   var nav = document.getElementById('site-nav');
   if (!nav) return;
-  var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+  function isHere(it) { return it[0] === here; }
+  var cur = SITE_CATEGORIES.filter(function (c) { return c.items.some(isHere); })[0];
 
-  var html = '<div class="nw"><a class="brand" href="index.html"><i></i>The Experience is Mine</a>' +
-    '<a class="home' + (here === 'index.html' ? ' on' : '') + '" href="index.html">首頁</a>';
-  GROUPS.forEach(function (g, gi) {
-    var has = g.items.some(function (it) { return it[0].split('#')[0] === here; });
-    html += '<div class="gd' + (has ? ' has' : '') + '" data-g="' + gi + '">' +
-      '<span class="gt" role="button" tabindex="0" aria-haspopup="true" aria-expanded="false">' + g.t + '</span>' +
-      '<div class="gp"><div class="gi">';
-    g.items.forEach(function (it) {
-      var file = it[0].split('#')[0];
-      var on = file === here && it[0].indexOf('#') < 0;
-      html += '<a href="' + it[0] + '"' + (on ? ' class="on"' : '') + '>' + it[1] + '</a>';
+  /* ---------- 導覽列（Bootstrap navbar＋offcanvas＋dropdown） ---------- */
+  nav.innerHTML = '<div class="navbar navbar-expand-lg"><div class="container-fluid px-3 px-lg-4">' +
+    '<a class="navbar-brand" href="index.html">The Experience is Mine</a>' +
+    '<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navPanel" aria-controls="navPanel" aria-label="開啟選單"><span class="navbar-toggler-icon"></span></button>' +
+    '<div class="offcanvas offcanvas-end" tabindex="-1" id="navPanel" aria-label="全站選單">' +
+    '<div class="offcanvas-header"><span class="fw-bold">全站選單</span><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉"></button></div>' +
+    '<div class="offcanvas-body"><ul class="navbar-nav ms-lg-3 gap-lg-1">' +
+    SITE_CATEGORIES.map(function (c) {
+      var on = c === cur ? ' active' : '';
+      if (c.items.length === 1) return '<li class="nav-item"><a class="nav-link' + on + '" href="' + c.items[0][0] + '">' + c.t + '</a></li>';
+      return '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle' + on + '" href="index.html#cat-' + c.id + '" role="button" data-bs-toggle="dropdown" aria-expanded="false">' + c.t + '</a>' +
+        '<ul class="dropdown-menu">' + c.items.map(function (it) {
+          return '<li><a class="dropdown-item' + (isHere(it) ? ' active' : '') + '" href="' + it[0] + '">' + it[1] + '</a></li>';
+        }).join('') + '</ul></li>';
+    }).join('') + '</ul></div></div></div></div>';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    /* 手機選單：直接攤開目前這一類 */
+    var panel = document.getElementById('navPanel');
+    panel.addEventListener('show.bs.offcanvas', function () {
+      var t = panel.querySelector('.dropdown-toggle.active');
+      if (t && window.bootstrap) setTimeout(function () { bootstrap.Dropdown.getOrCreateInstance(t).show(); }, 50);
     });
-    html += '</div></div></div>';
+    /* 選單裡連到本頁錨點時，瀏覽器不會換頁，要自己關 */
+    panel.addEventListener('click', function (e) {
+      var a = e.target.closest('.dropdown-item'), oc = window.bootstrap && bootstrap.Offcanvas.getInstance(panel);
+      if (a && oc) oc.hide();
+    });
+
+    /* ---------- 麵包屑＋同類分頁 ---------- */
+    var head = document.querySelector('.page-head');
+    if (head && cur) {
+      head.insertAdjacentHTML('afterbegin', '<nav aria-label="位置"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">首頁</a></li>' +
+        '<li class="breadcrumb-item"><a href="index.html#cat-' + cur.id + '">' + cur.t + '</a></li></ol></nav>');
+      var pages = cur.items.filter(function (it) { return it[0].indexOf('#') < 0; });
+      if (pages.length > 1) head.insertAdjacentHTML('beforeend', '<nav class="siblings" aria-label="' + cur.t + '的其他頁">' + pages.map(function (it) {
+        return '<a href="' + it[0] + '"' + (isHere(it) ? ' class="on" aria-current="page"' : '') + '>' + it[1] + '</a>';
+      }).join('') + '</nav>');
+      else head.style.paddingBottom = '22px';
+      var tabs = head.querySelector('.siblings'), on = head.querySelector('.siblings .on');
+      if (on) tabs.scrollLeft = on.offsetLeft - tabs.clientWidth / 2 + on.clientWidth / 2;
+    }
+
+    /* ---------- 篩選列高度：錨點與表頭要避開它 ---------- */
+    var ctl = document.querySelector('.ctl');
+    function measure() { document.documentElement.style.setProperty('--ctl-h', ctl && getComputedStyle(ctl).position === 'sticky' ? ctl.offsetHeight + 'px' : '0px'); }
+    if (ctl) { measure(); if (window.ResizeObserver) new ResizeObserver(measure).observe(ctl); }
+
+    /* ---------- 純文字頁的關鍵字篩選：<input id="q" data-filter> ---------- */
+    var q = document.querySelector('input[data-filter]');
+    if (q) {
+      var cnt = document.getElementById('cnt');
+      var nodes = [].slice.call(document.querySelectorAll('main tbody tr, main .card, main .note, main .box, main .intro, main .warn, main li'));
+      var apply = function () {
+        var v = q.value.trim().toLowerCase(), shown = 0;
+        nodes.forEach(function (n) { var hit = !v || n.textContent.toLowerCase().indexOf(v) >= 0; n.classList.toggle('hide', !hit); if (hit) shown++; });
+        document.querySelectorAll('main table').forEach(function (t) { t.classList.toggle('hide', !!v && !t.querySelector('tbody tr:not(.hide)')); });
+        if (cnt) cnt.textContent = v ? shown + ' 筆符合' : '';
+      };
+      q.addEventListener('input', apply);
+      var pre = new URLSearchParams(location.search).get('q');
+      if (pre) { q.value = pre; apply(); }
+    }
+
+    /* ---------- 本頁目錄：3 個以上的 h2 就自動產生 ---------- */
+    var main = document.querySelector('main');
+    var hs = main && !document.querySelector('.side') && !document.querySelector('.home') ? [].slice.call(main.querySelectorAll('h2')) : [];
+    if (hs.length >= 3) {
+      var wrap = document.createElement('div'); wrap.className = 'with-toc';
+      main.parentNode.insertBefore(wrap, main); wrap.appendChild(main);
+      var wide = window.matchMedia('(min-width:1100px)');
+      main.insertAdjacentHTML('beforebegin', '<details class="page-toc" id="page-toc"' + (wide.matches ? ' open' : '') + '><summary>本頁目錄</summary><nav class="nav flex-column">' +
+        hs.map(function (h, i) {
+          if (!h.id) h.id = 'sec-auto-' + (i + 1);
+          var c = h.cloneNode(true); [].forEach.call(c.querySelectorAll('span'), function (s) { s.remove(); });
+          return '<a class="nav-link" href="#' + h.id + '">' + c.textContent.trim().replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</a>';
+        }).join('') + '</nav></details>');
+      var toc = document.getElementById('page-toc');
+      wide.addEventListener('change', function (e) { toc.open = e.matches; });
+      if (window.bootstrap) new bootstrap.ScrollSpy(document.body, { target: '#page-toc', rootMargin: '-15% 0px -70%' });
+    }
+    /* 內容與骨架都是 JS 產生的，錨點要等排好之後再對一次 */
+    if (location.hash.length > 1) {
+      var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (t) requestAnimationFrame(function () { t.scrollIntoView(); });
+    }
   });
-  html += '<span class="sp"></span></div>';
-  nav.innerHTML = html;
-  function setOpen(gd, on) {
-    var t = gd.querySelector('.gt');
-    gd.classList.toggle('open', on);
-    if (t) t.setAttribute('aria-expanded', on ? 'true' : 'false');
-  }
-  function closeAll(except) {
-    Array.prototype.forEach.call(nav.querySelectorAll('.gd.open'), function (x) { if (x !== except) setOpen(x, false); });
-  }
-  Array.prototype.forEach.call(nav.querySelectorAll('.gd'), function (gd) {
-    var t = gd.querySelector('.gt'), timer = null;
-    function open() { clearTimeout(timer); closeAll(gd); setOpen(gd, true); }
-    function closeLater() { clearTimeout(timer); timer = setTimeout(function () { setOpen(gd, false); }, 180); }
-    // 滑鼠：移入就開；移出延遲 180ms 才關（配合選單上方 10px 透明橋接區，不會一移就消失）
-    gd.addEventListener('mouseenter', open);
-    gd.addEventListener('mouseleave', closeLater);
-    // 鍵盤：Enter／空白開關、Esc 關
-    t.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (gd.classList.contains('open')) setOpen(gd, false); else open(); }
-      if (e.key === 'Escape') setOpen(gd, false);
-    });
-    // 觸控／點擊
-    t.addEventListener('click', function (e) {
-      e.stopPropagation();
-      if (gd.classList.contains('open')) setOpen(gd, false); else open();
-    });
-    gd.querySelector('.gp').addEventListener('click', function () { clearTimeout(timer); closeLater(); });
-  });
-  document.addEventListener('click', function () { closeAll(null); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(null); });
 })();

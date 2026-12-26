@@ -1,73 +1,45 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>流派圖鑑（47 派・238 招）｜The Experience is Mine v1.91</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8;--panel:#161b26}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:24px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:5px}
-  .sub{color:var(--muted);font-size:13px;max-width:1100px;margin:6px 0 0}
-  .sub b{color:var(--exp)}
-  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  .wrap{display:grid;grid-template-columns:250px 1fr;gap:22px;max-width:1440px;margin:0 auto;padding:0 20px 70px}
-  @media (max-width:900px){ .wrap{grid-template-columns:1fr} .side{position:static !important;max-height:none !important} }
-
-  /* 側欄 */
-  .side{position:sticky;top:50px;align-self:start;max-height:100vh;overflow:auto;padding:14px 0 30px}
-  .side h3{font-size:11px;letter-spacing:.18em;color:var(--muted);margin:16px 0 7px;font-weight:600}
-  .side input{width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
-  .side input:focus{border-color:var(--exp)}
+  .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;max-width:1440px;margin:0 auto;padding:0 20px 70px}
+  @media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} .side{position:static;max-height:none}}
   .tlist,.slist{display:flex;flex-direction:column;gap:3px}
   .tlist button,.slist button{all:unset;cursor:pointer;padding:5px 9px;border-radius:6px;font-size:13px;color:#aab3c2;display:flex;justify-content:space-between;gap:6px}
-  .tlist button:hover,.slist button:hover{background:#151d28;color:var(--fg)}
-  .tlist button.on,.slist button.on{background:#22303f;color:var(--exp)}
-  .tlist button em,.slist button em{font-style:normal;color:var(--muted);font-size:11px}
+  .tlist button:hover,.slist button:hover{background:var(--raise);color:var(--fg)}
+  .tlist button.on,.slist button.on{background:var(--raise);color:var(--exp)}
+  .tlist button em,.slist button em{font-style:normal;color:var(--muted);font-size:12.5px}
   .slist button.on em{color:#c9b788}
-  .reset{all:unset;cursor:pointer;font-size:12px;color:var(--muted);margin-top:10px;border-bottom:1px dotted var(--line)}
-
-  /* 內容 */
-  main{padding-top:14px}
-  .count{color:var(--muted);font-size:12px;margin-bottom:6px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:0 0 14px}
+  .reset{all:unset;cursor:pointer;font-size:13px;color:var(--muted);margin-top:10px;border-bottom:1px dotted var(--line)}
   .chead{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:6px}
   .chead b{font-size:16.5px;color:var(--exp)}
-  .tag{font-size:10.5px;padding:1px 6px;border-radius:4px;border:1px solid #3a4a5e;color:#9fb0c4}
-  .chead .cost{margin-left:auto;font-size:12px;color:var(--muted)}
-  .meta{font-size:12.5px;color:#a9b3c4;margin:3px 0}
-  .meta i{font-style:normal;color:var(--muted);font-size:11px;letter-spacing:.1em;margin-right:5px}
-  .panel{background:#10151e;border:1px solid #1e2634;border-radius:7px;padding:7px 9px;margin:7px 0;font-size:12.5px}
-  .panel .p{color:var(--hp)} .panel .n{color:var(--b)}
-  .mech{color:#c9a4ff;font-size:12.5px}
-  table{width:100%;border-collapse:collapse;margin:8px 0 0;font-size:12.5px}
-  th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap;font-weight:600}
+  .chead .cost{margin-left:auto;font-size:13px;color:var(--muted)}
+  .meta{font-size:13px;color:#b7c0cf;margin:3px 0}
+  .meta i{font-style:normal;color:var(--muted);font-size:12.5px;letter-spacing:.1em;margin-right:5px}
+  .panel{background:var(--bg2);border:1px solid var(--line);border-radius:7px;padding:7px 9px;margin:7px 0;font-size:13px}
+  .panel .p{color:var(--hp)}
+  .panel .n{color:var(--b)}
+  .mech{color:var(--evo);font-size:13px}
   td.cost{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .dim{color:var(--muted);font-size:11.5px}
-  .nomove{color:var(--muted);font-size:12.5px;padding:6px 0}
-  .foot{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  @media(max-width:760px){.wrap{display:block!important}.side{width:auto!important;max-width:none!important;position:static!important;max-height:none!important}main{min-width:0;padding-top:14px}}
+  .nomove{color:var(--muted);font-size:13px;padding:6px 0}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>流派圖鑑
-    <small>THE EXPERIENCE IS MINE · v1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>流派圖鑑</h1>
   <p class="sub" id="subline">只列遊戲裡真正的流派：<b>47 派・238 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
 </header>
 <div class="wrap">
   <aside class="side">
-    <input id="q" type="search" placeholder="搜尋流派／招式／師傅" autocomplete="off">
+    <input class="form-control" id="q" type="search" placeholder="搜尋流派／招式／師傅" autocomplete="off">
     <h3>體系（在哪裡學）</h3>
     <div class="tlist" id="groups"></div>
     <h3>類型</h3>
@@ -82,7 +54,7 @@
     <div class="card" id="join">
       <div class="chead"><b>入派流程</b><span class="dim">（含怎麼走到門派所在的區域）</span></div>
       <p style="margin:8px 0 4px"><b>① 先到武林（唯一入口：鬼門的裂縫）</b></p>
-      <ol style="margin:4px 0 4px 20px;font-size:12.5px;line-height:1.7">
+      <ol style="margin:4px 0 4px 20px">
         <li>港都中樞（潮汐海岸）搭<b>航海船</b> → 東之海岸（600 金＋體力 10）</li>
         <li>東之海岸 → <b>秋津國</b>：探索 <b>10%</b> 發現，或在千鳥京獵人公會花 80 金打聽</li>
         <li>秋津國 → <b>鬼門荒野</b>（探索 <b>10%</b> 發現，或千鳥京獵人公會 80 金）→ 步行到 <b>鬼門北嶺</b>（兩區相鄰）</li>
@@ -94,7 +66,7 @@
       <p class="dim" style="margin:4px 0">中原（臨江城）↔ <b>五嶽群峰</b>／<b>蜀中深山</b>／<b>茅山與趕屍道</b>／鑄兵谷／東海龍宮（全部相鄰，步行即可）<br>
       五嶽群峰 → <b>蓬萊之鄉</b>（在五嶽的古棧道探索 <b>12%</b>，雲海裂開）｜蜀中深山 → <b>青丘</b></p>
       <p style="margin:10px 0 4px"><b>③ 七個門派在哪、試煉是什麼</b></p>
-      <table>
+      <table class="table table-hover">
         <thead><tr><th>門派</th><th>所在區域</th><th>地點</th><th>入門試煉</th><th>誰進不去</th></tr></thead>
         <tbody>
           <tr><td>丐幫</td><td>中原</td><td>丐幫分舵（臨江城邊的破廟）</td><td><b>打狗陣</b>：5 個乞丐一起上</td><td>—</td></tr>
@@ -109,7 +81,7 @@
       <p class="dim" style="margin:6px 0">試煉<b>眷屬不跟</b>（一人上場），失敗可以重來；撐回合型的試煉只要「你沒倒下」就算過。<br>
       <b>單機版</b>：花 <b>20 體力</b>。　<b>多人版（冷卻模式）</b>：<b>沒有體力</b>，試煉走的是「決鬥」冷卻＝<b>5 分鐘</b>（畫面按鈕上的「體力 20」是單機的字樣，實際不消耗）。</p>
       <p style="margin:10px 0 4px"><b>單機 vs 多人版的移動成本</b></p>
-      <table>
+      <table class="table table-hover">
         <thead><tr><th>動作</th><th>單機版</th><th>多人版（冷卻模式）</th></tr></thead>
         <tbody>
           <tr><td>步行一個區域</td><td>體力 50</td><td><b>冷卻 3 分</b>（危險度 ≥7 的區域 <b>5 分</b>；有「健腳」×0.6）</td></tr>
@@ -201,9 +173,9 @@
       shown += moves.length;
       html += '<div class="card">' +
         '<div class="chead"><b>' + esc(x.n) + '</b>' +
-        '<span class="tag" style="color:#8ab0d8;border-color:#2f4a66">' + esc(x.g1) + '</span><span class="tag">' + esc(x.kind) + '</span>' +
+        '<span class="tag" style="color:var(--link);border-color:#2f4a66">' + esc(x.g1) + '</span><span class="tag">' + esc(x.kind) + '</span>' +
         (x.mainOnly ? '<span class="tag" style="color:#ffd47a;border-color:#5c4a1e">只能主流派</span>' : '') +
-        '<span class="tag" style="color:#c9a4ff;border-color:#4a3a5e">' + x.moves.length + ' 招</span>' +
+        '<span class="tag" style="color:var(--evo);border-color:#4a3a5e">' + x.moves.length + ' 招</span>' +
         '<span class="cost">整套 ' + (x.totalCost || 0).toLocaleString('en-US') + ' exp</span></div>' +
         '<div class="meta"><i>武器</i>' + esc(x.weaponText || '—') +
         (x.npcs && x.npcs.length ? '　<i>傳授</i>' + esc(x.npcs.join('、')) + (x.affs && x.affs.length ? '（好感 ' + x.affs.map(affName).join('／') + '）' : '') : '') +
@@ -212,7 +184,7 @@
         (x.mode ? '<div class="mech">普攻機制：' + esc(x.mode) + '</div>' : '') +
         (x.note ? '<div class="dim">' + esc(x.note) + '</div>' : '');
       if (moves.length) {
-        html += '<table><thead><tr><th>招式</th><th>花費</th><th>SP</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>' +
+        html += '<table class="table table-hover"><thead><tr><th>招式</th><th>花費</th><th>SP</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>' +
           moves.map(function (m) {
             return '<tr id="sc-' + esc(m.id) + '"><td><b>' + esc(m.n) + '</b><br><span class="dim">' + esc(m.id) + '</span></td>' +
               '<td class="cost">' + (m.cost ? m.cost.toLocaleString('en-US') : '—') + '</td>' +

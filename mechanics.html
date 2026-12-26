@@ -1,76 +1,31 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Experience is Mine — 遊戲機制速查（v1.91）</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{
-    --bg:#0d1016; --card:#161b26; --line:#28303f; --fg:#e6e3da; --muted:#8b93a5;
-    --exp:#f0c75e; --hp:#7fbf7f; --b:#e06a5a; --evo:#c9a4ff; --coin:#c08a55; --d:#4a6fa5;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 16px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 6px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1020px;margin:6px 0 0}
-  nav{display:flex;gap:16px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  nav a:hover{color:#fff}
-  main{padding:0 20px 70px;max-width:1180px;margin:0 auto}
-  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .ctl input{flex:1 1 280px;min-width:180px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
-    background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  h2.sec{font-size:17px;margin:36px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--exp)}
-  h2.sec span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
-  h3{font-size:14px;color:var(--evo);margin:20px 0 6px;font-weight:600}
-  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap;font-weight:600}
-  tr:nth-child(even) td{background:#0f141d}
-  tr.hide{display:none}
-  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
-  td.k{white-space:nowrap;font-weight:600}
-  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
-  .warn b{color:var(--exp)}
-  .formula{background:#101720;border:1px solid #24303f;border-radius:8px;padding:10px 12px;margin:10px 0;
-    font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;color:#c9c2b0;overflow-x:auto;white-space:pre}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:10px 0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px}
-  .card.hide{display:none}
-  .card b{color:var(--fg)}
-  .card .h{font-size:15px;color:var(--exp);margin-bottom:4px;display:block}
-  .muted{color:var(--muted)}
-  .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  .empty{color:var(--muted);text-align:center;padding:30px 0}
-  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .note b{color:var(--exp)}
-  h2.sec[id],h3[id]{scroll-margin-top:120px}
+  .formula{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0; font-family:"JetBrains Mono",Consolas,monospace;font-size:13px;color:#c9c2b0;overflow-x:auto;white-space:pre}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>The Experience is Mine — 遊戲機制速查
-    <small>GAME VERSION 1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>遊戲機制速查</h1>
   <p class="sub">探索開圖機率、行動成本、經驗與熟練度、聲望、戰鬥規則、時間流速。數字全部從原始碼抽出；機率是最終乘算前的<b>基礎值</b>，實際會再乘上發現率加成。</p>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋機制（例如 探索 / 疲勞 / 熟練度 / 聲望 / 冷卻）" autocomplete="off">
+  <input class="form-control" id="q" type="search" placeholder="搜尋機制（例如 探索 / 疲勞 / 熟練度 / 聲望 / 冷卻）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
 <h2 class="sec" id="explore">A. 探索與開圖<span>一次探索只會產生一個結果（第一個命中就 return）</span></h2>
 <h3>判定順序</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>#</th><th>判定</th><th>基礎機率</th><th>說明</th></tr></thead>
   <tbody>
     <tr><td class="n">1</td><td class="k">地區特殊發現（<code>finds</code>）</td><td class="n">2% ～ 30%</td><td>每個地區自帶的隱藏事件，解鎖新地點／新區域。清單見下方。已觸發過就不會再抽。</td></tr>
@@ -90,7 +45,7 @@
   × 種族 findMul（隙間妖怪 / 精靈王 1.3）
   × 洞察 n_insight（1.2）</div>
 <h3>加成疊起來有多扯</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>狀態</th><th>findMul</th><th>25% 的「下一個地區」實際</th><th>10% 的「新區域」實際</th></tr></thead>
   <tbody>
     <tr><td>剛開局</td><td class="n">×1.00</td><td class="n">25%</td><td class="n">10%</td></tr>
@@ -105,7 +60,7 @@
   路痴（−30%）會直接拖慢開圖，這也是為什麼它是最該「特性覺醒」或乾脆別選的負面天賦。
 </div>
 <h3>25 個特殊發現（地區限定）</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>地區</th><th>機率</th><th>會發生什麼</th></tr></thead>
   <tbody id="findrows"></tbody>
 </table>
@@ -116,7 +71,7 @@
   <b>三個例外</b>：① 巢穴類地區（<code>under</code>）走的是「岔路 30%」而不是階梯；② 標了 <code>noChain</code> 的地區不會往後推；③ 九淵／星階要打贏每 5 層的階層主才會開下一層，探索找不到。
 </div>
 <h2 class="sec" id="cost">C. 行動成本<span>同一件事在兩種模式下成本完全不同</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>行動</th><th>體力模式（單機）</th><th>冷卻模式（多人／登入後）</th><th>備註</th></tr></thead>
   <tbody>
     <tr><td class="k">狩獵</td><td class="n">10</td><td class="n">30 秒</td><td>經驗效率最高，直接打一場</td></tr>
@@ -130,7 +85,7 @@
   </tbody>
 </table>
 <h2 class="sec" id="exp">D. 經驗值來源<span>所有成長都花經驗值，金幣只用在市集</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>來源</th><th>公式</th><th>備註</th></tr></thead>
   <tbody>
     <tr><td class="k">戰鬥</td><td>打倒的每隻怪 exp 加總 ×（1＋戰鬥熟練×3%）× 狩獵補正 × 種族倍率 × 經驗倍率</td><td>狩獵補正：非智慧種 ×1.3；經驗倍率：讀書／守矢奇蹟／黑名真名</td></tr>
@@ -144,7 +99,7 @@
   </tbody>
 </table>
 <h2 class="sec" id="prof">E. 熟練度<span>六種，各自有專屬加成</span></h2>
-<p class="muted">各級門檻與滿級效果 → <a href="bonuses.html" style="color:#8ab0d8">特質與加成・熟練度</a>；這裡只寫怎麼練最快。</p>
+<p class="muted">各級門檻與滿級效果 → <a href="bonuses.html">特質與加成・熟練度</a>；這裡只寫怎麼練最快。</p>
 <div class="warn">
   <b>門檻差很多：</b>戰鬥／魔導／統率的 Lv5 要 3,000 次，幾乎是長期目標；<b>探索 Lv5 只要 500 次、採集／修練 Lv5 只要 75 次</b>。
   所以「採集專精（採集 Lv5）」「冥想（修練 Lv5）」「探索直覺（探索 Lv5）」都是前期就能拿到的強力被動。
@@ -160,11 +115,11 @@
   <b>「勤勉」的熟練度 +30%</b>：現在直接乘、保留到小數第三位（以前是擲骰進位，看起來像沒加到）；特質「晚熟」−30% 和勤勉 +30% <b>相加</b>，剛好抵銷。
 </div>
 <h3>採集：去哪採最划算（每格素材價值）</h3>
-<div class="lead">
+<div class="intro">
   採集熟練度<b>不分地區都是每次 +1</b>，所以「去哪」只看兩件事：<b>素材值不值錢</b>與<b>順便拿到的經驗</b>（經驗＝1~3 × 危險度）。
   「每格」＝一次抽選的平均金幣價值（依素材售價 × 權重算出）；採集專精一次抽 3 格。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th style="width:10em">地區（區域）</th><th>危險</th><th>每格金幣</th><th>經驗／次</th><th>重點素材</th></tr></thead>
   <tbody>
     <tr><td class="k">靜海（月）</td><td class="n">1</td><td class="n">300</td><td class="n">2</td><td><b>極大魔石 67%</b>、月之石 33%（要先到月之都）</td></tr>
@@ -186,7 +141,7 @@
 </div>
 
 <h3>掛機（多人冷卻模式）：哪些有意義、哪些是陷阱</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th style="width:12em">行動</th><th>節奏</th><th>掛完拿到什麼</th><th>陷阱</th></tr></thead>
   <tbody>
     <tr><td class="k">採集（有採集表的地區）</td><td>每 <b>5 分</b> 1 份（採集專精 <b>4 分</b>），上限 <b>48 份</b></td><td>素材＋經驗＋<b>採集熟練度</b>（每份 +1）</td><td>—</td></tr>
@@ -197,14 +152,14 @@
     <tr><td class="k">眷屬派遣</td><td>一趟 <b>1 小時</b>、最多囤 <b>4 趟</b></td><td>素材＋經驗</td><td>派出去期間<b>世界樹不產枝葉</b>、眷屬不在場</td></tr>
   </tbody>
 </table>
-<p class="lead"><b>結論</b>：掛機首選<b>修練</b>（經驗＋熟練度，最穩）或<b>有採集表的地區採集</b>；<b>世界樹外圍不能掛</b>，掛了就是純浪費；想邊掛邊休息就挑<b>城鎮裡</b>（不會被偷襲）。</p>
+<p class="intro"><b>結論</b>：掛機首選<b>修練</b>（經驗＋熟練度，最穩）或<b>有採集表的地區採集</b>；<b>世界樹外圍不能掛</b>，掛了就是純浪費；想邊掛邊休息就挑<b>城鎮裡</b>（不會被偷襲）。</p>
 
 <h2 class="sec" id="mastery">F. 流派專精與九格武器<span>v1.80：九格亮完＝武器大師</span></h2>
-<div class="lead">
+<div class="intro">
   <b>流派熟練度</b>：當<b>主流派</b>打贏 <b>+3</b>、當<b>副流派</b>用了它的招並打贏 <b>+1</b>；每級 30 點、<b>Lv10（300 點）＝專精</b>。
   專精那一刻會點亮<b>那場實際拿的武器格</b>（系統會記每一場用哪一格，取用得最多的）。所以<b>主流派 100 勝</b>＝一個流派專精。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th style="width:7em">格</th><th>能點亮它的流派（括號是武器）</th></tr></thead>
   <tbody>
     <tr><td class="k">劍</td><td>王國劍術（劍＋盾）、華山（劍）、妖夢（樓觀劍／白樓劍）、武當（劍或空手）、茅山（桃木劍）、椛（右劍或刀＋盾）、劍聖流（拿劍時）</td></tr>
@@ -224,7 +179,7 @@
   九格全亮＋讀完《漆黑靜默之書》（每場勝利 1% 掉落）→ 可以迎戰書裡的黑影（v1.82 武器大師線）。
 </div>
 <h2 class="sec" id="rep">G. 聲望<span>妖異分岔、真覺醒、部分進化的門檻</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>來源</th><th>數值</th></tr></thead>
   <tbody>
     <tr><td>完成城鎮委託</td><td class="n">+1 ～ +3（依危險度）</td></tr>
@@ -239,7 +194,7 @@
   </tbody>
 </table>
 <h3>關鍵門檻</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>聲望</th><th>用途</th></tr></thead>
   <tbody>
     <tr><td class="n">+15</td><td>能進翠影大森林的精靈村落（希爾瓦）；開著「<b>人皮面具</b>」（2,250 exp，誰都能學）可以無視這條，王都貴族街、天翼族聖域也一樣</td></tr>
@@ -254,7 +209,7 @@
 <div class="note">
   <b>什麼算「人類」</b>（<code>HUMAN_FOES</code>，4370／8353／8364／8973／15521／15827）：小偷、山賊、山賊頭目、獵人 1–4、海盜、叛逃騎士、城鎮衛兵、商隊護衛、王城近衛、代理騎士團長、野武士、盜獵者（＋頭目）、以及動態產生的傭兵／傭兵團長／浪人／忍者／空賊／綠林大盜／魔教徒／掠奪者／盜墓者、追捕隊、聖騎士。<br>
   <b>數量門檻</b>：覺的讀心台詞 <b>100</b>｜特定災害生物認定 <b>1,500</b>（還要另一項：花費經驗 ≥30 萬或眷屬 ≥10）｜惡人真覺醒 <b>10,000</b>｜大罪點數也把擊殺數算進去（<code>sin = 擊殺數 + …</code>）。
-  <table>
+  <table class="table table-hover">
     <tr><th>想不想掉聲望</th><th>刷哪裡</th><th>說明</th></tr>
     <tr><td class="k">不掉（推薦）</td><td><b>王都近郊・小偷</b>（HP100・D1）／<b>王都街道・山賊＋山賊頭目</b>（240／380・D2）</td><td>小偷 +1、山賊 +1、頭目 +3 聲望（<b>加聲望</b>，每日上限 +5）；擊殺數照算</td></tr>
     <tr><td class="k">不掉</td><td><b>珊瑚礁・海盜</b>（360・D3）／<b>灰石丘陵・叛逃騎士</b>（1,000・D4）／<b>宿場街道・野武士</b>（1,500・D5）</td><td>這幾隻<b>不列入 <code>REP_ON_KILL</code></b> → 聲望不變</td></tr>
@@ -263,7 +218,7 @@
   <b>加速</b>：① 公會<b>通緝令每天 3 張</b>（指定人類敵人）② <b>誘魔香</b>遇敵 ×1.6、<b>引怪鈴</b>每場 +1–2 隻 ③ 魔物種族探索遇敵率 70%（智慧種 50%）④ 被認定為<b>特定災害生物</b>後，阿斯特拉大陸探索 <b>8%</b> 騎士團討伐隊主動上門（也是人類）。
 </div>
 <h2 class="sec" id="battle">H. 戰鬥規則<span>自動結算，但每一個判定都寫在戰報裡</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>項目</th><th>數值／規則</th></tr></thead>
   <tbody>
     <tr><td class="k">回合上限</td><td class="n">60 回合</td></tr>
@@ -278,11 +233,11 @@
     <tr><td class="k">煙霧彈</td><td>戰敗時自動使用：不扣經驗、不回出生點（200 金）</td></tr>
     <tr><td class="k">切磋／試煉</td><td>輸了不算死亡，也不扣經驗</td></tr>
     <tr><td class="k">連段（蒼翼流派）</td><td>普攻或招式<b>打中</b>後，有機率同一回合接下一招：普攻起手 40%；招式起手 60%→50%→40%→30%，最多 5 段，傷害 100%→90%→80%→70%→60%。同一段連段每招只出一次，沒打中就斷；接奧義的機率第 2 段 0%、第 3 段 35%、第 4 段 60%、第 5 段 100%</td></tr>
-    <tr><td class="k">境界 vs 境界</td><td>兩邊都有境界能力時的判定見 <a href="ascension.html#systems" style="color:#8ab0d8">覺醒與突破・境界</a></td></tr>
+    <tr><td class="k">境界 vs 境界</td><td>兩邊都有境界能力時的判定見 <a href="ascension.html#systems">覺醒與突破・境界</a></td></tr>
   </tbody>
 </table>
 <h3>精神判定（自失／恐怖／魅惑／支配）<span>原始碼 8649‑8731；對玩家角色多一層 D6</span></h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>項目</th><th>規則</th></tr></thead>
   <tbody>
     <tr><td class="k">成功率</td><td><code>p = clamp(5, 95, round(base + (我的 wil − 對方 wil) × 1.2 + 對方已失 HP 比例 × 40 + 15 × 狀態數))</code>；<br>擲 D100，<b>≥ 101 − p</b> 成功（也就是成功率 = p%）</td></tr>
@@ -296,7 +251,7 @@
   </tbody>
 </table>
 <h2 class="sec" id="time">I. 時間流速<span>所有「一天」都以這裡為準</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>項目</th><th>規則</th></tr></thead>
   <tbody>
     <tr><td class="k">一天</td><td><b>冷卻模式：現實 4 小時</b>（白天 3＋夜晚 1），全伺服器共用同一份日曆；<b>單機：每按一次休息</b></td></tr>
@@ -310,7 +265,7 @@
 </table>
   <h2 class="sec" id="stats">J. 能力值怎麼算<span>哪些加成互相相乘、哪些不會被放大</span></h2>
   <p class="mu">遊戲算能力值只有一個函式 <code>playerStats</code>，順序固定。搞懂順序就知道「為什麼精靈王 ×1.2 跟被動 ×1.08 是同一個乘區、但讀書 +8 不是」。</p>
-  <table>
+  <table class="table table-hover">
     <thead><tr><th>#</th><th>步驟</th><th>屬於哪一類</th><th>魔法流的例子</th></tr></thead>
     <tbody>
       <tr><td>1</td><td>種族基礎 ＋ 買的點數 ×成長 ＋ 裝備 ＋ <b>讀書</b></td><td>加算（在乘算之前）</td><td>精靈王 165、每點 +4、Sornael +160、精靈魔法概論 +8</td></tr>

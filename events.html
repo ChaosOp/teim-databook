@@ -1,81 +1,32 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>事件與首領戰：難題・蓬萊・聖獸・深海・活動｜The Experience is Mine v1.91</title>
-<style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
-  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1200px;margin:0 auto}
-  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .ctl input{flex:1 1 260px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .count{color:var(--muted);font-size:12px}
-  h2.sec{font-size:17px;margin:32px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
-  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  h3{font-size:14px;color:var(--evo);margin:18px 0 6px}
-  .lead{color:var(--muted);font-size:13px;margin:6px 0 10px}
-  .lead b{color:var(--exp)}
-  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  td.k{white-space:nowrap;font-weight:700}
-  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
-  .good{color:var(--hp)} .bad{color:var(--b)} .dim{color:var(--muted)}
-  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
-  a.l:hover{color:var(--exp)}
-  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
-  .warn b{color:var(--exp)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:10px 0}
-  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
-  .card b.h{display:block;color:var(--exp);font-size:14.5px;margin-bottom:4px}
-  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-h2.sec[id]{scroll-margin-top:120px}
-  .note,.box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .note b,.box b{color:var(--exp)}
-  td.num,th.num{text-align:right;white-space:nowrap}
-  .ok{color:var(--hp)}
-  .toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
-  .toc a,.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);text-decoration:none;cursor:pointer}
-  .toc a:hover,.chip.on{border-color:var(--exp);color:var(--exp)}
-  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0;flex-basis:100%}
-  :root{--link:#8ab0d8}
-</style>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>事件與首領戰
-    <small>THE EXPERIENCE IS MINE · v1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>事件與首領戰</h1>
   <p class="sub">要<b>跑好幾步</b>或<b>有特殊機制</b>的內容都在這裡：輝夜的五個難題、蓬萊之鄉、妖刀與滅國、聖獸繼位、利維坦、限時活動。單純的魔物數值看 <a class="l" href="monsters.html">怪物圖鑑</a>，地點怎麼解鎖看 <a class="l" href="map.html">地圖</a>。</p>
-  <div class="toc"><a href="#kaguya">輝夜的五個難題</a><a href="#hourai">蓬萊之鄉</a><a href="#multistage">多階段事件</a><a href="#sacred">聖獸繼位</a><a href="#deepsea">冰下海・利維坦</a><a href="#shinjuku">新宿・咒術高專</a></div>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋事件（例如 佛御石之缽、煉丹、滅國、贖罪、利維坦）" autocomplete="off">
+  <input class="form-control" id="q" data-filter type="search" placeholder="搜尋事件（例如 佛御石之缽、煉丹、滅國、贖罪、利維坦）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
 <h2 class="sec" id="kaguya">一、輝夜的五個難題<span>v0.74：把傳說的寶物帶回永遠亭（5/5）</span></h2>
-<div class="lead">
+<div class="intro">
   <b>前置：先找到永遠亭。</b>在幻想鄉的<b>迷途竹林</b>（危險 6）探索，<b>12%</b> 出現「一隻白兔在前面蹦蹦跳跳，像是在帶路」→ 解鎖地點<b>永遠亭</b>與<b>竹林的小屋</b>（藤原妹紅）。
   之後把寶物交給<b>蓬萊山輝夜</b>，條件是<b>人在幻想鄉</b>、且已找到永遠亭。<br>
   <b>獎勵固定</b>：每交一件 <b>+6,000 經驗</b>＋輝夜好感 <b>+15</b>，台詞隨件數變化（第 2 件：「以前那五個人加起來，一個都沒拿到」）。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th>難題</th><th>在哪裡</th><th>怎麼拿（機率）</th><th>注意</th></tr></thead>
   <tbody>
     <tr><td class="k">龍頸之玉</td><td>東嶺・飛龍巢（危險 6）</td><td>飛龍 <b>5%</b>、亞龍 <b>2%</b> 掉落</td><td>純掉落，可以刷</td></tr>
@@ -91,7 +42,7 @@ h2.sec[id]{scroll-margin-top:120px}
 </div>
 
 <h3>攻略：從零到 5/5（照這個順序跑）</h3>
-<ol style="margin:6px 0 8px 22px;font-size:13.5px;line-height:1.85">
+<ol>
   <li><b>先進得了幻想鄉。</b>幻想鄉（東之大陸）的鄰接是<b>東之海岸</b>、妖怪之山、冥界；從東之海岸走過去，落腳點是<b>人間之里</b>（城鎮，魔物也能進）。</li>
   <li><b>找到永遠亭。</b>迷途竹林（危險 6）一直探索，等 <b>12%</b> 的白兔帶路。這一步沒完成，輝夜與妹紅都不會出現，<b>難題也不能交</b>（交付條件寫死「已找到永遠亭」）。</li>
   <li><b>先打礦坑之主。</b>佛御石之缽要的沉沒神殿，<b>只有打倒礦坑深處的「礦坑之主」之後才會出現</b>（<code>bossDown</code>）。礦坑之主 HP 2,400、危險 4、出現率 25%。<b>這是最容易卡住的一步</b>。</li>
@@ -110,7 +61,7 @@ h2.sec[id]{scroll-margin-top:120px}
 
 
 <h2 class="sec" id="hourai">二、蓬萊之鄉（仙山）<span>v0.75：解開 4 個難題後才會浮現</span></h2>
-<div class="lead">
+<div class="intro">
   <b>去法（v1.74「武林裂片」後改走武林）</b>：東之海岸 → <b>秋津國・千鳥京</b> → <b>鬼門荒野／鬼門北嶺</b>探索 <b>5%</b> 找到「<b>鬼門的裂縫</b>」→ 穿過裂縫到 <b>地府</b>（第一次穿越會自動解鎖往中原的活路）→ <b>中原・臨江城</b> → <b>五嶽群峰</b> → 五嶽的「<b>古棧道</b>」探索 <b>12%</b>：「雲海忽然裂開，群峰之上浮著一座仙山」。<br>
   <b>只有古棧道算</b>：同一個區域的「<b>會武崖</b>」（危險 8，刀客／劍客／拳師）探索<b>不會</b>出蓬萊，那裡是給人挑戰門派用的。<br>
   <b>到了五嶽，古棧道不用再解鎖</b>：走進一個新區域時，遊戲會自動把<b>該區第一個野外</b>標成已知（<code>arrive()</code> 設 <code>s.areas[regionAreas(dest)[0].id]</code>），五嶽的第一個就是古棧道，所以一抵達就能按探索。<b>發現本身沒有任何旗標前置</b>（只看「還沒找到過」），命中後<b>同一次探索就會把蓬萊的區域打開</b>，可以直接從五嶽走過去。<br>
@@ -118,7 +69,7 @@ h2.sec[id]{scroll-margin-top:120px}
   <span class="bad">舊法不能用</span><span class="dim">：秋津國・荒廢稻荷神社探索 20% 那條路 <b>v1.74 已被移除</b>（原始碼直接把該發現濾掉），現在在稻荷神社刷多久都不會出蓬萊。蓬萊也不再需要「蓬萊的傳聞」——沒交過難題也去得了，只是地圖上會顯示成「？？？」。</span><br>
   蓬萊是<b>隱藏區域</b>（只能靠發現）、沒有城鎮，落腳點是<b>仙鄉</b>；<b>鄰接只有五嶽群峰</b>，回程也只有一條路。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th>地區</th><th>危險</th><th>魔物</th><th>採集</th></tr></thead>
   <tbody>
     <tr><td class="k">雲海棧道</td><td class="n">9</td><td>雲鶴、金甲天兵</td><td>仙草 2／藥草 3</td></tr>
@@ -127,7 +78,7 @@ h2.sec[id]{scroll-margin-top:120px}
   </tbody>
 </table>
 <h3>仙鄉的三個人</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>NPC</th><th>位置</th><th>能給你什麼</th><th>條件</th></tr></thead>
   <tbody>
     <tr><td class="k">符師雲篆</td><td>仙鄉</td><td>雷符「五雷正法」（全體 INT×1.4、24 SP）／封符「鎮魂符」（單體 INT×1.7＋ATK・INT −20%、20 SP）／陣法「八卦陣」（自身 DEF・INT +25%、閃避 +10、26 SP）</td><td>好感 0／15／35</td></tr>
@@ -136,7 +87,7 @@ h2.sec[id]{scroll-margin-top:120px}
   </tbody>
 </table>
 <h3>煉丹：永久能力丹（每種上限 5 顆）</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>丹藥</th><th>材料</th><th>手續費</th><th>效果</th></tr></thead>
   <tbody>
     <tr><td class="k">培元丹</td><td>仙草 3＋藥草 6</td><td class="n">2,000</td><td class="good">HP 上限 +2%／顆</td></tr>
@@ -146,14 +97,14 @@ h2.sec[id]{scroll-margin-top:120px}
     <tr><td class="k">破烈丹</td><td>丹砂 2＋仙草 2</td><td class="n">2,500</td><td class="good">ATK +2%／顆</td></tr>
   </tbody>
 </table>
-<p class="lead"><b>成功率</b>＝<b>60% ＋ 青蘿好感每 15 點 +5%</b>（上限 90%）；<b>失敗材料與錢都不退</b>，只會「砰」一聲冒黑煙。<br>
+<p class="intro"><b>成功率</b>＝<b>60% ＋ 青蘿好感每 15 點 +5%</b>（上限 90%）；<b>失敗材料與錢都不退</b>，只會「砰」一聲冒黑煙。<br>
 五種全吃滿＝ HP／ATK／DEF／SPD／INT 各 <b>+10%</b>（乘算，不用佔裝備格，也不會被換裝洗掉）。</p>
 <h3>玉枝之樹（第五個難題）</h3>
-<p class="lead">白鶴真人好感 <b>15</b> 之後才會出現在仙鄉北邊。花 <b>30 體力</b>挑戰守樹的<b>金甲天將</b>（HP 16,000／ATK 250／DEF 260／SPD 180／INT 200）。
+<p class="intro">白鶴真人好感 <b>15</b> 之後才會出現在仙鄉北邊。花 <b>30 體力</b>挑戰守樹的<b>金甲天將</b>（HP 16,000／ATK 250／DEF 260／SPD 180／INT 200）。
 贏了折下<b>蓬萊的玉枝</b>（根是銀、莖是金、結白玉果實），回永遠亭交給輝夜＝第 5 個難題。</p>
 
 <h3>攻略：蓬萊一次跑完（採集・煉丹・玉枝）</h3>
-<ol style="margin:6px 0 8px 22px;font-size:13.5px;line-height:1.85">
+<ol>
   <li><b>先學免費的那招。</b>雲篆好感 0 就能學「雷符・五雷正法」（3,200 經驗、全體 INT×1.4），是蓬萊最便宜的即戰力；危險 9～10 的地區沒有一點群體傷害會很痛苦。</li>
   <li><b>補素材。</b>把<b>仙草</b>堆到 30 以上、<b>丹砂</b>與<b>靈竹</b>各 10 以上（雲海棧道給仙草、無盡竹海給靈竹、仙山之顛給丹砂）。</li>
   <li><b>先拉青蘿好感再煉丹。</b>成功率＝60%＋每 15 點好感 +5%；好感 30 就有 70%。<b>失敗材料與錢都不退</b>，所以不要一開始就砸素材。</li>
@@ -170,7 +121,7 @@ h2.sec[id]{scroll-margin-top:120px}
 
 
 <h2 class="sec" id="multistage">三、其他多階段事件<span>都有獨立 flag、要跑好幾步的那種</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>事件</th><th>觸發條件</th><th>流程</th><th>結果</th></tr></thead>
   <tbody>
     <tr><td class="k">妖刀・夜啼</td><td>斷劍塚最深處（打倒饕餮之後）</td><td>拔刀 → 和前任主人的殘念打一場</td><td>刀 ATK+78／SPD+6／爆擊 +10%；代價：每場戰鬥開始吸持有者 6% HP，打倒敵人吸回 6%</td></tr>
@@ -187,7 +138,7 @@ h2.sec[id]{scroll-margin-top:120px}
   </tbody>
 </table>
 <h3>這三條最容易卡住：怎麼跑</h3>
-<ol style="margin:6px 0 8px 22px;font-size:13.5px;line-height:1.85">
+<ol>
   <li><b>異界的妖刀 ×4</b>：筆記是<b>探索時的低機率掉落</b>，而且每一把只認一個地點——紫＝結界邊緣的森林、幽幽子＝冥界的庭園、愛麗絲＝魔法森林、映姬＝三途川的河岸。拿到筆記<b>先去找河城荷取</b>（好感「認識」）她才會讀給你聽、才會開啟打造；打造要「筆記＋該角色的專屬材料（好感熟識）＋幻想鄉礦石＋工錢」。<b>覺醒</b>要那位角色好感「信任」，之後才是斬殺數 100／300／1000 的三段強化。</li>
   <li><b>野生的啵啵怪 → 底線啵</b>：遇到啵啵怪的那場戰鬥是<b>演的</b>，牠一定跑掉、也沒有獎勵，別以為打輸了——<b>第 3 次</b>才會停下來變眷屬。之後要<b>帶著牠上場探索</b>才會遇到底線啵（5%），筆是純探索撿（3%），撿到後<b>再帶牠出門</b>才會再遇到她。<b>順序錯了就領不到畫</b>。</li>
   <li><b>滅國</b>：前置是「<b>特定災害生物</b>」身分＋<b>魔王城的王座廳已重建</b>（v1.62）。攻城是四連戰、<b>中途不能休息</b>（按休息＝撤退），敵人是<b>混編大軍</b>（盾兵／長槍兵／弓兵／魔術師／神官／騎士），強度跟著你走。打輸或撤退要等<b>一週</b>；打贏之後王女一定逃走，在銀湖侯爵領另立流亡王廷。</li>
@@ -197,8 +148,8 @@ h2.sec[id]{scroll-margin-top:120px}
 <h2 class="sec" id="sacred">四、聖地的聖獸：完整流程</h2>
   <p class="dim" style="margin:4px 0 10px">聖地高原（從<b>星星之地</b>步行過去）共有 5 個地方：聖地入口 D6 → 靈獸之森 D6 → 霧之谷 D7 → 精靈湖 D7 → <b>聖域</b>（遠古精靈獸所在）。<b>在聖地裡每打贏一場戰鬥，殺戮值就 +該場死亡敵數</b>——這是整條線的分岔點。</p>
 
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 0：殺戮值的兩條線</h3>
-  <table>
+  <h3>階段 0：殺戮值的兩條線</h3>
+  <table class="table table-hover">
     <thead><tr><th>殺戮值</th><th>會發生什麼</th></tr></thead>
     <tbody>
       <tr><td>1 ~ 39</td><td>正常。遠古精靈獸是<b>可對話的 NPC</b>（聖域）</td></tr>
@@ -209,8 +160,8 @@ h2.sec[id]{scroll-margin-top:120px}
   </table>
 
     <p class="dim" style="margin:8px 0 0">📌 <b>殺戮值是一條「單行道」</b>：只在上表 calm 狀態累積；第一次打贏牠（state=banished）時 <b>kills 直接歸 0</b>，之後 state 只會是 banished／dead，<b>程式裡沒有任何地方把它設回 calm</b>。所以殺王之後獻月光草只會得到「聖域很平靜」，後面所有分支都跟殺戮值無關。<br></p>
-<h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 1A：和平派（唯一能拿「聖地的祝福」的路線）</h3>
-  <ol style="margin:4px 0 4px 20px;font-size:13.5px;line-height:1.75">
+<h3>階段 1A：和平派（唯一能拿「聖地的祝福」的路線）</h3>
+  <ol>
     <li>進聖地後<b>少打怪</b>，直接走到<b>聖域</b>見遠古精靈獸（NPC）</li>
     <li>把好感拉到 <b>35（熟識）</b>：送禮、解委託（<b>月光草 ×5</b>、<b>世界樹葉 ×1</b>）；種族是精靈王有 +30 開場加成</li>
     <li>花 <b>1,000 點</b> 學被動「<b>聖地的祝福</b>」（HP ×1.10、SPD ×1.05）</li>
@@ -220,8 +171,8 @@ h2.sec[id]{scroll-margin-top:120px}
   <p class="dim" style="margin:2px 0 0">✅ <b>1A 和 1B 不互斥，正確順序是先 1A 再 1B</b>：被動（1,000 點）與真名（12,000 經驗）一旦拿到就是永久的，牠之後消失也不影響。只要把「好感 35 能換的東西」全部換完（被動、真名、兩個委託獎勵），再開殺就好。<br>
   ⚠️ 唯一會絕版的情況是「<b>還沒學</b>就先把牠打成 BOSS／殺掉」——那時 NPC 消失，聖地的祝福與這個真名就真的拿不到了。</p>
 
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 1B：弒王派</h3>
-  <ol style="margin:4px 0 4px 20px;font-size:13.5px;line-height:1.75">
+  <h3>階段 1B：弒王派</h3>
+  <ol>
     <li>把殺戮值打到 <b>60</b> → 牠變 BOSS</li>
     <li>推進到聖域挑戰，<b>第一次打贏</b> → state=<b>banished</b>：被丟回星星之地、殺戮值歸 0、<b>特殊通緝</b>（每次移動到聖地地區先被 <b>7 隻高等聖獸</b>突襲；聖地內<b>不能休息</b>）</li>
     <li><b>再挑戰一次</b>（王強化 <b>×1.6</b>）並打贏 → state=<b>dead</b><br>
@@ -229,8 +180,8 @@ h2.sec[id]{scroll-margin-top:120px}
     <li>之後是<b>永久通緝</b>；NPC 再也不會出現</li>
   </ol>
 
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 2：殺王之後的「聖獸繼位」（依天數）</h3>
-  <table>
+  <h3>階段 2：殺王之後的「聖獸繼位」（依天數）</h3>
+  <table class="table table-hover">
     <thead><tr><th>天數</th><th>階段</th><th>你能做的事</th><th>結果</th></tr></thead>
     <tbody>
       <tr><td><b>0~6 天</b></td><td>湖底的光</td><td><b>奪取權能</b>（精靈湖，打 2 隻湖之精靈＋3 隻高等聖獸）</td><td>被動「<b>篡奪的聖權</b>」<b>全能力 ×1.06（含 INT）</b>＋技能「聖獸的咆哮」（全體 ATK×0.9＋INT×0.9、30 SP）＋6,000 經驗。通緝不解除，<b>聖地永遠沒有王</b></td></tr>
@@ -242,8 +193,8 @@ h2.sec[id]{scroll-margin-top:120px}
   <p class="dim"><b>注意：</b>「奪取權能」之後 stage 會固定成 usurped，<b>再也無法贖罪／切磋／決鬥</b>——所以它是「結束這條線」的選擇。<br>
   「決鬥殺第二代」會重置繼位，所以可以<b>先殺第二代拿「斷絕的血脈」，再在 0~6 天內奪取權能拿「篡奪的聖權」</b>，兩個都拿到（INT 合計 ×1.06×1.06 ≈ <b>×1.124</b>）。</p>
 
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">全部加成總表</h3>
-  <table>
+  <h3>全部加成總表</h3>
+  <table class="table table-hover">
     <thead><tr><th>加成</th><th>效果</th><th>點數</th><th>怎麼拿</th></tr></thead>
     <tbody>
       <tr><td><b>聖地的祝福</b></td><td>HP ×1.10、SPD ×1.05</td><td class="num">1,000</td><td>遠古精靈獸 NPC 好感 35（<b>只在 calm</b>）</td></tr>
@@ -275,8 +226,8 @@ h2.sec[id]{scroll-margin-top:120px}
     ・<b>贖罪 ④「前代的心」</b>可以用心臟，或<b>湖之珍珠 ×3＋神聖之角 ×3</b> 代替——想留素材做裝備就走替代路線。
   </div>
 
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">另外兩個也叫「祝福」的（別搞混）</h3>
-  <table>
+  <h3>另外兩個也叫「祝福」的（別搞混）</h3>
+  <table class="table table-hover">
     <thead><tr><th>來源</th><th>效果</th><th>持續</th><th>成本</th></tr></thead>
     <tbody>
       <tr><td>索拉利斯・大聖堂主教</td><td>全能力 <b>+5%</b></td><td>接下來幾場戰鬥</td><td>金幣，<b>一天一次</b></td></tr>
@@ -286,12 +237,12 @@ h2.sec[id]{scroll-margin-top:120px}
 
 
 <h2 class="sec" id="deepsea">五、冰下海與利維坦<span>北大陸・凍結海岸的冰層底下，危險度 10～12</span></h2>
-<div class="lead">
+<div class="intro">
   <b>路線</b>：凍結海岸 → 船墓之下 → 沉船坡 → 沉沒的海都 → 無光海溝；在「無光之淵」探索 <b>10%</b> 發現「<b>利維坦的巢</b>」。飛不進去，也沒有城鎮。<br>
   <b>水壓</b>：越深我方 SPD 扣越多——船底 10%／沉船堆 20%／海都 30%／無光之淵 40%／巢 50%，<b>不是減益、解除不掉</b>。
   水棲種族（小魚、努西、湖之主、螭、龍）與水棲眷屬不受影響；帶頭的人穿「<b>深潛者的鱗靴</b>」（劍冠堡、黑曜城打造：沉船木 ×6、海溝鱗 ×4、燈籠魚的燈 ×1）<b>全隊水壓減半</b>。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th>利維坦</th><th>內容</th></tr></thead>
   <tbody>
     <tr><td class="k">進場</td><td>體力 15；先打一波（海龍＋燈籠魚怪），再打本體，中間不回血。首殺後每 <b>7 天（遊戲日；多人版＝現實 28 小時）</b>一次，進場就算</td></tr>
@@ -305,13 +256,13 @@ h2.sec[id]{scroll-margin-top:120px}
 </table>
 
 <h2 class="sec" id="shinjuku">六、活動「新宿」與咒術高專<span>多人版限時裂片，到 2027/1/3 23:59（台灣時間）</span></h2>
-<div class="lead">
+<div class="intro">
   <b>新宿</b>：全服一起打<b>宿儺</b>，四個階段共用血量（試探 → 伏魔御廚子 → 適應 → 世界斬）。進場用活動專用的六種流派和<b>固定面板</b>，跟自己的裝備、種族、眷屬無關，打完也不影響 HP。
   次數每 <b>10 分鐘</b>回 1 場、最多存 <b>3 場</b>，一場 10 回合。<br>
   <b>兩種打法</b>：「專注一招」同一招越打越重（一次 +5%，最多 +25%）；「輪番出招」奧義冷卻較短。第 3 階段宿儺會<b>適應</b>——連續用同一招傷害掉到 100%→65%→40%→25%，<b>這一階段要選輪番出招</b>。<br>
   <b>獎勵</b>：打一場＝自己累積經驗的 0.3%（3,000～100,000）；每打完一個階段，有參加的人可領 3%（30,000～1,000,000），第一次領再附「黑色的眼罩」。另有 18 個稱號（見 <a class="l" href="titles.html?q=新宿">稱號圖鑑</a>）。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th>咒術高專的教練<br><span class="dim">秋津國</span></th><th>流派</th><th>入門條件</th><th>普攻機制</th><th>奧義（7,000 exp）</th></tr></thead>
   <tbody>
     <tr><td class="k">五條悟</td><td>無下限</td><td>3,000 金</td><td>普攻改吃 INT ×0.9；受到的普攻傷害 −15%</td><td>虛式・茈：INT×3.2</td></tr>
@@ -322,34 +273,12 @@ h2.sec[id]{scroll-margin-top:120px}
     <tr><td class="k">日車寬見</td><td>誅伏賜死</td><td>3,000 金</td><td>普攻 20% 讓對方 ATK −10%</td><td>最終判決：1.1 倍 ×3</td></tr>
   </tbody>
 </table>
-<div class="lead">
+<div class="intro">
   <b>高專什麼時候開</b>：<b>現在還看不到</b>。多人版要等官方在後台開啟；單機版在 2027/1/3 活動結束後自動出現。流程和其他教練一樣：入門 → 學三招 → 流派熟練度 Lv5 → 打贏本人學奧義。
 </div>
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.91</b> — 永遠亭與五個難題（<code>NANDAI</code>）、蓬萊與煉丹（<code>PILLS</code>、<code>JADE</code>）、獨特武器、異界的妖刀、啵啵怪、滅國、聖獸繼位（<code>sacredSt</code>）、<code>SD</code>（深海）、<code>SJ</code>（新宿）、<code>COACHES</code>（咒術高專）。
 </div>
-<script>
-(function () {
-  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
-  var nodes = Array.prototype.slice.call(document.querySelectorAll('main tbody tr, main .card, main .note, main .box, main .lead, main .warn, main li'));
-  function apply() {
-    var v = q.value.trim().toLowerCase(), shown = 0;
-    nodes.forEach(function (n) {
-      var hit = !v || n.textContent.toLowerCase().indexOf(v) >= 0;
-      n.style.display = hit ? '' : 'none';
-      if (hit) shown++;
-    });
-    document.querySelectorAll('main table').forEach(function (t) {
-      t.style.display = (!v || t.querySelector('tbody tr:not([style*="none"])')) ? '' : 'none';
-    });
-    cnt.textContent = v ? shown + ' 筆符合' : '';
-  }
-  q.addEventListener('input', apply);
-  var pre = new URLSearchParams(location.search).get('q');
-  if (pre) q.value = pre;
-  apply();
-})();
-</script>
 </main>
 </body>
 </html>

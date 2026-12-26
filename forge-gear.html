@@ -1,46 +1,21 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ATK／SPD 裝與通用鍛造規則｜The Experience is Mine v1.91</title>
-<style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1000px;margin:6px 0 0}
-  main{padding:0 20px 70px;max-width:1150px;margin:0 auto}
-  h2{font-size:17px;color:var(--exp);margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  h2 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
-  h3{font-size:14px;margin:16px 0 6px;color:var(--hp)}
-  .box{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .box b{color:var(--exp)}
-  .hl{background:#1a1710;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .hl b{color:var(--exp)}
-  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  td.n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-  td.n b{color:var(--exp)}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12px}
-  .dim{color:var(--muted)}
-  .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-</style>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>ATK／SPD 裝：鍛造完整攻略
-    <small>THE EXPERIENCE IS MINE · v1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>ATK／SPD 裝：鍛造完整攻略</h1>
   <p class="sub">同一套 <code>forgeBase</code> 公式、換一個素材欄位（<code>pow</code> 強度）就能打 ATK／SPD 裝。
   這一頁也放<b>通用規則</b>（打鐵舖工作台、強化／熔鑄／質變、城鎮與火候）。想要 INT 版（杖、魔導書、八部位頂裝）→
-  <a href="forge-int.html" style="color:var(--exp)">INT 頂裝鍛造攻略</a>。</p>
+  <a href="forge-int.html">INT 頂裝鍛造攻略</a>。</p>
 </header>
 <main>
 
@@ -52,7 +27,7 @@
   ④ <b>觸媒只決定稀有度與特性</b>——想質變（×1.3）就<b>固定放古代遺物碎片</b>，別放毒腺。
 </div>
 <h2>1. 部位公式<span><code>forgeBase</code> 6179‑6186、<code>FORGE_FROM</code> 5056</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>部位</th><th>公式</th><th>說明</th></tr></thead>
   <tbody>
     <tr><td>單手武器 <code>weapon</code></td><td><code>ATK = 主pow × 1.6 ＋ 輔pow × 0.6</code></td><td>INT 另外算 <code>(主mag+輔mag)×0.8 + 觸媒mag×0.6</code></td></tr>
@@ -75,7 +50,7 @@
 </div>
 
 <h2>2. 強度（pow）排行與產地<span>主材要 main、輔材要 sub、觸媒要 cat</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>素材</th><th class="n">pow</th><th class="n">品級</th><th>稀有度</th><th>角色</th><th>特性</th><th>取得</th></tr></thead>
   <tbody>
     <tr><td><b>無色鱗</b> <code>colorscale</code></td><td class="n"><b>40</b></td><td class="n">95</td><td>傳說</td><td>main／sub</td><td>—</td><td><b>阿爾赫</b>（每 7 天 1 次，2‑3 個）／玩家市場</td></tr>
@@ -92,7 +67,7 @@
   </tbody>
 </table>
 <h2>3. 成品實算<span>品質 100；<code>+10</code> 是每級 +15%×10；<code>質變</code> 再 ×1.3</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>部位</th><th>主｜輔｜觸媒</th><th class="n">q100</th><th class="n">+10</th><th class="n">質變</th><th>其他加成</th></tr></thead>
   <tbody>
     <tr><td>單手武器</td><td>無色鱗｜古龍鱗｜古代遺物碎片</td><td class="n">ATK <b>117</b></td><td class="n">293</td><td class="n"><b>381</b></td><td>INT 77、HP 60、SP 10</td></tr>
@@ -112,7 +87,7 @@
   <b>381 > 300</b>、<b>108 > 93</b>，長線反而輸。
 </div>
 <h3>替代組合：無色鱗＋無色鱗＋古代遺物碎片<span>只吃兩種素材，不用古龍鱗／心臟</span></h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th>部位</th><th>產出（q100）</th><th class="n">+10</th><th class="n">質變</th><th>和「無色鱗＋古龍鱗」比</th></tr></thead>
   <tbody>
     <tr><td>單手武器</td><td>ATK <b>114</b>、INT 81、HP 60、SP 10</td><td class="n">285</td><td class="n">371</td><td class="no">−10（117→381 那組贏：火焰 +6）</td></tr>
@@ -134,7 +109,7 @@
 <h2>4. 名字加成：ATK／SPD 要挑什麼名字<span>古代遺物（rank 6）＝ 這一項固定 +11～+21</span></h2>
 <p class="dim">名字加成是 <code>nameRng(名字 + '|' + 部位)</code> 算的：<b>同一個名字＋同一個部位＋同一個稀有度 → 永遠同一個數值</b>，八種加成等機率。
 <b>換部位就換一個結果</b>（「雨衣」在飾品是 INT、拿去打腳可能是 ATK）。下表是 840 個生活用品名掃出來的實算值。</p>
-<table>
+<table class="table table-hover">
   <thead><tr><th>部位</th><th>ATK 名字</th><th>SPD 名字</th></tr></thead>
   <tbody>
     <tr><td><b>單手武器</b></td><td><b>+21：</b>斗篷、大枕頭<br><b>+20：</b>暖爐、襪子、烤盤、布丁、訂書機、小刀、新盒、藍刀、花抱枕、格紋毯</td><td><b>+21：</b>皮帶、新傘、藍盒、金梳、白剪<br><b>+20：</b>咖哩飯、調色盤、藍尺、白枕頭、條紋桌、透明被、透明針線</td></tr>
@@ -169,7 +144,7 @@
   → <b>1 點 ATK 永遠等於 2 點 SPD</b>，沒有交叉點。例：ATK 2000／SPD 1200，倍率從 5.2 倍降到相當於 <b>2.6 倍</b>（傷害剩一半）。
 </div>
 <p class="dim">同樣四種腳的做法，用新公式重算（只算這一招的傷害增幅）：</p>
-<table>
+<table class="table table-hover">
   <thead><tr><th>腳的做法</th><th>成品（+10・質變後）</th><th>ATK 1200／SPD 900</th><th>ATK 2000／SPD 1200</th><th>ATK 3000／SPD 1500</th></tr></thead>
   <tbody>
     <tr><td><b>名字挑 ATK（泡芙／溜冰鞋／小扇／新鐘／銀箱／厚刀，+21）</b><br><span class="dim">心臟｜無色鱗｜月之羽衣布</span></td><td>ATK <b>69</b>＋SPD 65</td><td class="n ok"><b>+6.2%</b></td><td class="n ok"><b>+3.9%</b></td><td class="n ok"><b>+2.7%</b></td></tr>

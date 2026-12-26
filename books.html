@@ -1,60 +1,30 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>書籍與書庫 — The Experience is Mine v1.91</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8;--panel:#161b26}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.62;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:24px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:5px}
-  .sub{color:var(--muted);font-size:13px;max-width:1080px;margin:6px 0 0}
-  .sub b{color:var(--exp)}
-  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{max-width:1080px;margin:0 auto;padding:14px 20px 70px}
-  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .ctl input{flex:1 1 260px;padding:7px 10px;border-radius:7px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .chip{all:unset;cursor:pointer;font-size:12.5px;padding:4px 10px;border-radius:6px;border:1px solid var(--line);color:#aab3c2;white-space:nowrap}
-  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
-  .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;margin:12px 0}
-  .card > b.h{display:block;color:var(--exp);font-size:15.5px;margin-bottom:2px}
-  .where{color:var(--muted);font-size:12px;margin-bottom:8px}
+  .where{color:var(--muted);font-size:13px;margin-bottom:8px}
   .book{border-top:1px solid var(--line);padding:9px 0}
   .book:first-of-type{border-top:none}
   .bt{font-weight:600;color:#dfe4ec}
-  .bt i{font-style:normal;color:var(--muted);font-size:11.5px;margin-left:6px}
-  .eff{font-size:12.5px;color:#a9b3c4;margin:3px 0}
+  .bt i{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:6px}
+  .eff{font-size:13px;color:#b7c0cf;margin:3px 0}
   .eff b{color:var(--hp)}
   .eff .no{color:var(--muted)}
   details{margin-top:5px}
-  details summary{cursor:pointer;font-size:12px;color:var(--link);outline:none}
-  details p{margin:6px 0;font-size:12.5px;color:#c3cad6;background:#10151e;border:1px solid #1e2634;border-radius:6px;padding:8px 10px;white-space:pre-wrap}
-  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:12.8px}
-  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  .box{background:#131823;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .box b.h{display:block;color:var(--exp);margin-bottom:5px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12.5px}
-  .foot{margin-top:30px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  .empty{color:var(--muted);font-size:13px;padding:16px 0}
-  .dim{color:var(--muted)}
+  details p{margin:6px 0;font-size:13px;color:#c3cad6;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;white-space:pre-wrap}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>書籍與書庫
-    <small>THE EXPERIENCE IS MINE · v1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>書籍與書庫</h1>
   <p class="sub">全部 <b>35 本</b>：<b>9 間書庫</b>（含 22 本）＋ <b>北大陸 13 本</b>。每一本都寫出<b>在哪</b>、<b>怎麼讀</b>、<b>讀完得到什麼</b>（永久加成／解鎖／稱號）。</p>
 </header>
 <main>
@@ -66,13 +36,13 @@
     <span class="dim">效果都是一次性、永久生效；<code>flag</code> 類是解鎖（技能／地點／區域），<code>bonus</code> 類是永久能力加成，魔物百科類是「對該類魔物傷害 +4%／次，最多 +12%」。</span>
   </div>
   <div class="ctl">
-    <input id="q" type="search" placeholder="搜尋書名／書庫／效果（例如 九字、INT、魔物百科）" autocomplete="off">
+    <input class="form-control" id="q" type="search" placeholder="搜尋書名／書庫／效果（例如 九字、INT、魔物百科）" autocomplete="off">
     <span class="count" id="cnt"></span>
   </div>
   <div id="libs"></div>
   <div class="box">
     <b class="h">永久加成彙總（讀完就有的）</b>
-    <table>
+    <table class="table table-hover">
       <thead><tr><th>書</th><th>效果</th></tr></thead>
       <tbody>
         <tr><td>《精靈魔法概論》頁 2、3</td><td><b>INT +4 ×2（合計 +8，永久）</b></td></tr>

@@ -53,7 +53,7 @@
 - 可以列舉、超過 30 筆、需要自己的篩選；或
 - 現有頁面的某一段已經超過整頁的三分之一，而且會被別頁單獨連結。
 
-開新頁要做三件事：在 `nav.js` 的 `SITE_CATEGORIES` 登記、在 `index.html` 同一個分類放卡片、在上面的表補一列。**不要再開「特殊」「其他」這種頁面**，分不出來就是規則要補。
+開新頁要做三件事：在 `nav.js` 的 `SITE_CATEGORIES` 登記、在 `index.html` 同一個分類放卡片、在上面的表補一列。版面照現有頁面的骨架：載入 `assets/bootstrap/bootstrap.min.css`、`assets/site.css` 和 `nav.js`，標題放 `.page-head`，表格用 `.table table-hover`；共用樣式只寫在 `assets/site.css`。**不要再開「特殊」「其他」這種頁面**，分不出來就是規則要補。
 
 改名或拆頁時，舊網址留一個轉址頁（參考 `special.html`）。
 

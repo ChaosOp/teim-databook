@@ -25,14 +25,16 @@ node tools/check_taxonomy.js --fix
 
 | 檔案 | 用途 |
 |---|---|
-| `nav.js` | 導覽列＋全站頁面登記表 |
+| `nav.js` | 全站頁面登記表；產生導覽列、麵包屑、同類頁籤、本頁目錄 |
+| `assets/site.css` | 全站主題與共用樣式（建在 Bootstrap 上） |
+| `assets/bootstrap/` | Bootstrap 5.3.9 原檔，不要改 |
 | `taxonomy.js` | 技能、素材、魔物、流派、稱號、道具的分類規則 |
 | `*data.js`、`mondata2.js` | 各圖鑑的資料 |
 | `tools/check_taxonomy.js` | 檢查分類、頁面登記、站內連結、首頁數字 |
 
 ## 本機預覽
 
-直接用瀏覽器開 `index.html` 即可（純靜態、無外部依賴）。
+直接用瀏覽器開 `index.html` 即可（純靜態、不用建置；Bootstrap 已放在 repo 裡，離線也能看）。
 若想用伺服器預覽：
 
 ```bash

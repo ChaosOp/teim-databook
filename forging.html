@@ -1,70 +1,26 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鍛造與盧恩：品質・強化・熔鑄・質變・刻印｜The Experience is Mine v1.91</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:24px 20px 12px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:5px}
-  .sub{color:var(--muted);font-size:13px;max-width:1120px;margin:6px 0 0}
-  .sub b{color:var(--exp)}
-  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1300px;margin:0 auto}
-  .ctl{position:sticky;top:50px;z-index:9;padding:9px 0;background:rgba(13,16,22,.97);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .ctl input{flex:1 1 240px;padding:8px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  select{padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:13px}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);cursor:pointer;user-select:none}
-  .chip.on{background:#22303f;color:var(--exp);border-color:var(--exp)}
-  .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  h2.sec{font-size:17px;color:var(--exp);margin:30px 0 4px;border-bottom:1px solid var(--line);padding-bottom:6px}
-  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap;font-weight:600}
-  tr:nth-child(even) td{background:#0f141d}
   td.nm b{font-size:13.5px}
-  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-  .dim{color:var(--muted);font-size:11.5px}
-  .r-common{color:#cfcfcf}.r-uncommon{color:#6fcf7c}.r-rare{color:#5aa4ef}.r-epic{color:#f0954a}
-  .r-legend{color:#f0c75e}.r-unique{color:#e0651c}.r-ancient{color:#d33a4c}.r-divine{color:#a970ff}.r-otherworld{color:#b4b8c4}
-  .note{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
-  .note b{color:var(--exp)}
-  .box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  .hide{display:none !important}
-  .toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
-  .toc a,.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);text-decoration:none;cursor:pointer}
-  .toc a:hover,.chip.on{border-color:var(--exp);color:var(--exp)}
-  .ctl{display:flex;gap:8px;align-items:center}
-  h2.sec[id],h3[id]{scroll-margin-top:120px}
-  a.l{color:var(--link);text-decoration:none;border-bottom:1px dotted #3d4c5f}
-  .good,.ok{color:var(--hp)} .bad{color:var(--b)}
-  td.k{white-space:nowrap;font-weight:700}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>鍛造與盧恩
-    <small>THE EXPERIENCE IS MINE · v1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>鍛造與盧恩</h1>
   <p class="sub">裝備<b>怎麼做、怎麼變強</b>的規則與算式。查單件裝備的數值看 <a class="l" href="equipment.html">裝備圖鑑</a>；直接照著做的配裝看 <a class="l" href="forge-int.html">INT 頂裝</a>、<a class="l" href="forge-gear.html">ATK／SPD 裝</a>。</p>
-  <div class="toc"><a href="#forge">鍛造與遺物</a><a href="#craft">強化・熔鑄・質變</a><a href="#where">在哪裡打</a><a href="#compare">鍛造 vs 商店 vs 遺物</a><a href="#staff">杖 vs 魔導書</a><a href="#runes">盧恩</a><a href="#names">名字加成</a><a href="#workbench">工作台・排單</a></div>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋規則（例如 質變、破曉、銀色匣子、杖）" autocomplete="off">
+  <input class="form-control" id="q" data-filter type="search" placeholder="搜尋規則（例如 質變、破曉、銀色匣子、杖）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
 <h2 class="sec" id="forge">一、鍛造與遺物<span>怎麼做出來、怎麼拿到</span></h2>
@@ -80,7 +36,7 @@
   ・<b>真品</b>：資料裡存在（數值更高、附專屬技能），目前開箱只會給劣質品——所以實際拿到的 Sornael 是 <b>INT +160／SP +60</b>（真品 +175／+80），滿強化是 <b>520</b> 而不是 569。
 </div>
 <h2 class="sec" id="craft">二、裝備工藝：強化・熔鑄・質變<span>單件最多推到基本值的 ×3.25</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>階段</th><th>上限</th><th>效果</th><th>成本</th><th>限制</th></tr></thead>
   <tbody>
     <tr><td><b>金幣強化</b></td><td>+5</td><td>正面加成每級 <b>+15%</b>（+5＝×1.75）</td><td>原價 ×（0.3＋0.2×目前等級），礦山鎮 8 折</td><td>無</td></tr>
@@ -99,10 +55,10 @@
   往上推的手法：<b>鐵匠專長</b>（在擅長那種武器的城鎮打造，下限 +10）、<b>矮人的鍛造台</b>（上下限 +baseLv×2）、<b>淬火</b>（多付 2 倍手工費，保證落在區間上半）、<b>猛火</b>（上下限各拉 15，賭至高傑作）。<br>
   <b>矮人的手藝（craftMul，v1.88）</b>：在<b>打造那一刻</b>把成品的正面加成乘上去，之後的強化與質變都吃得到——本人是矮人 <b>×1.25</b>／矮人＋ <b>×1.4</b>／<b>鍛造大師 ×1.7</b>／古代矮人 <b>×1.5</b>。<br>
   <b>哪些情況吃得到</b>：<b>自己在打鐵舖／鍛造台打</b>、以及<b>付錢委託打鐵舖</b>（<code>smithQueueWrap</code> 包在最外層，最後還是走同一個 <code>forge</code> → <code>dwarfStamp</code> 會蓋上去；多人只是多 20–40 分鐘排隊）。<br>
-  <span style="color:#e06a5a"><b>眷屬代打沒有加成（0 加成）</b></span>：程式寫的是 <code>fDwarfMul(f) = 1+(m−1)/2</code>，但 <code>m</code> 取自「眷屬的 <code>kind</code> 是不是矮人系種族」或「魔物名含『矮人』」——<b>魔物表 507 隻裡沒有任何矮人</b>（<code>mondata2.js</code> 實查 0 筆），所以 <code>fDwarfMul</code> 永遠回 <b>1.0</b>。也就是說「讓眷屬在鍛造台代打」＝<b>完全拿不到矮人手藝</b>（不是 1.35）。<br>
+  <span style="color:var(--b)"><b>眷屬代打沒有加成（0 加成）</b></span>：程式寫的是 <code>fDwarfMul(f) = 1+(m−1)/2</code>，但 <code>m</code> 取自「眷屬的 <code>kind</code> 是不是矮人系種族」或「魔物名含『矮人』」——<b>魔物表 507 隻裡沒有任何矮人</b>（<code>mondata2.js</code> 實查 0 筆），所以 <code>fDwarfMul</code> 永遠回 <b>1.0</b>。也就是說「讓眷屬在鍛造台代打」＝<b>完全拿不到矮人手藝</b>（不是 1.35）。<br>
   眷屬代打的另一個代價：<b>城鎮專長的品質 +10 不生效</b>（<code>_selfForge</code>），但手工費 0、品質 +鍛造台Lv×2。<br>
-  <b>想看「全 INT 頂裝」的完整流程</b>（材料、地點、火候、八部位實算、成本）→ <a href="forge-int.html" style="color:var(--exp)">INT 頂裝鍛造攻略</a>。<br>
-  <b>想打 ATK／SPD 裝</b>（部位公式、<code>pow</code> 素材排行、成品實算、8 部位 × 840 個名字的加成清單）→ <a href="forge-gear.html" style="color:var(--exp)">ATK／SPD 裝：鍛造完整攻略</a>。<br>
+  <b>想看「全 INT 頂裝」的完整流程</b>（材料、地點、火候、八部位實算、成本）→ <a href="forge-int.html">INT 頂裝鍛造攻略</a>。<br>
+  <b>想打 ATK／SPD 裝</b>（部位公式、<code>pow</code> 素材排行、成品實算、8 部位 × 840 個名字的加成清單）→ <a href="forge-gear.html">ATK／SPD 裝：鍛造完整攻略</a>。<br>
   <b>多人（冷卻模式）三條路的等待方式不同</b>：<br>
   ・<b>自己敲</b>（打鐵舖借爐／基地鍛造台）＝<b>沒有排隊</b>，但會 <code>cdSet</code> 一道「<b>打鐵</b>」行動冷卻：矮人系 ×0.75 → <b>15／22.5／30 分</b>（普通／猛火／淬火），非矮人 20／30／40 分；<b>冷卻期間所有行動都被鎖</b>（<code>cdBusy</code>），不能連敲。<br>
   ・<b>委託打鐵舖</b>＝<b>排隊 20–40 分</b>（<code>smithQ</code>，同一城鎮一次一件），<b>不鎖你</b>，可以去做別的事再回來取件。<br>
@@ -114,7 +70,7 @@
   <b>輔材料</b>的 mag 排序：世界樹枝 32 ＞ 魔族之角／妖精絲 18 ＞ 精靈木 12 ＞ 火蜥蜴鱗 8 ＞ 半魚人鱗 6。世界樹枝同時是 <code>main/sub</code>，所以<b>主＋輔都放世界樹枝</b>合法（吃 2 根），純 INT 最佳；魔族之角的價值是 pow 24（武器 ATK ≈148），屬魔武雙修折衷。<b>觸媒</b>：世界樹葉（mag 40＋神聖 INT+4、品級 94）優於極大魔石（mag 45、品級 86）。
 </div>
 <h2 class="sec" id="where">三、在哪裡鍛造・給誰鍛造<span>同一份素材，成品可以差 1.7 倍</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>你要做的</th><th>去哪</th><th>為什麼</th></tr></thead>
   <tbody>
     <tr><td>武器（依種類）</td><td><b>專長城鎮</b>：晶坑＝<b>杖／魔導書</b>、王都＝劍／大劍、托爾村＝劍／長槍、礦山鎮＝錘／斧、晶石鎮＝斧／拳套、港都中樞・潮門港＝長槍／飛刀、灰石城＝大劍／長槍、黑松城＝弓／弩、風驛城＝弓／匕首、劍冠堡＝大劍／斧、黑曜城＝鐮刀／匕首、河冠城＝劍／弩、臨江城＝劍／拳套、千鳥京＝刀</td><td>鐵匠專長 → 品質<b>下限 +10</b></td></tr>
@@ -123,7 +79,7 @@
     <tr><td>想拉高成品倍率</td><td><b>自己就是矮人系</b></td><td>最高 ×1.7（見下表）；眷屬代打沒有加成</td></tr>
   </tbody>
 </table>
-<table>
+<table class="table table-hover">
   <thead><tr><th>給誰打</th><th>成品加成</th><th>條件</th></tr></thead>
   <tbody>
     <tr><td><b>鍛造大師（smith・矮人系第 3 階）自己打</b></td><td class="ok"><b>×1.7</b></td><td>矮人 → 山嶺矮人 → <b>鍛造大師</b>；在城鎮或自家鍛造台都行</td></tr>
@@ -140,7 +96,7 @@
   ・矮人種族自己在<b>任何地方</b>打都吃 ×1.7，所以矮人流的最佳解是「專長城鎮 ＋ 淬火 ＋ 好素材」。
 </div>
 <h2 class="sec" id="compare">四、鍛造 vs 商店 vs 遺物<span>單件上限（同部位比較）</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>裝備</th><th>稀有度</th><th>基礎</th><th>+10</th><th>＋質變</th></tr></thead>
   <tbody>
     <tr><td>學院的魔導書（商店）INT</td><td>稀有</td><td>24</td><td>60</td><td class="dim">不可</td></tr>
@@ -171,7 +127,7 @@
 <h2 class="sec" id="staff">五、杖 vs 魔導書<span>同樣吃 INT，差在槽位與取得</span></h2>
 <div class="note">
   <b>戰鬥上完全一樣</b>：手上任一件是「杖」或「魔導書」→ 普攻從吃 ATK 改成<b>吃 INT</b>，威力 <b>×0.8</b>（<code>AI.staffPower = 0.8</code>，25505）。所以兩者對魔法流是同一個分類（熟練度九格也都算「<b>遠程</b>」那一格）。<br>
-  <table class="t">
+  <table class="table table-hover t">
     <tr><th></th><th>杖</th><th>魔導書</th></tr>
     <tr><td class="k">可做的槽位</td><td><b>單手＋雙手</b>（<code>weapon</code>／<code>weapon2</code>）</td><td><b>只有單手</b>（<code>weapon</code>）</td></tr>
     <tr><td class="k">商店貨取向</td><td><code>staff1</code>(int16)／<code>staff2</code>(atk6/int36，雙手)，偏 INT＋一點 ATK</td><td><code>tome1</code>(int10/sp10)／<code>tome2</code>(int24/sp24)，偏 <b>INT＋SP</b></td></tr>
@@ -186,7 +142,7 @@
   <b>刻印規則</b>：每件裝備 2 層（少數 3 層）；第 1 層 <b>600 金＋魔晶礦×2</b>、第 2 層 <b>1,500 金＋魔晶礦×2＋隕星鐵×1</b>。
   <b>矮人</b>在城鎮打鐵舖可以自己刻（免工錢，但要會那個盧恩）；其他人找<b>盧恩匠</b>（有盧恩舖的城鎮）。<br>
   <b>效果是「乘法」</b>（<code>runeEffects</code> 把每件的 mul 相乘）——刻越多件越強。<br>
-  <table class="t">
+  <table class="table table-hover t">
     <tr><th>盧恩</th><th>意思</th><th>效果</th></tr>
     <tr><td class="k">ᚠ Fehu</td><td>財富</td><td>戰鬥金幣 +10%</td></tr>
     <tr><td class="k">ᚢ Uruz</td><td>力量</td><td>ATK +6%</td></tr>
@@ -198,7 +154,7 @@
     <tr><td class="k">ᚹ Wunjo</td><td>喜悅</td><td>戰勝後回復 5% HP</td></tr>
   </table>
   <b>綁定盧恩</b>（<code>BINDRUNES</code>）：<b>同一件裝備的兩層</b>剛好是下列兩個（順序不拘、但不能同一種）→ 自動生效，<b>不需要額外材料</b>：<br>
-  <table class="t">
+  <table class="table table-hover t">
     <tr><th>組合</th><th>名稱</th><th>效果</th></tr>
     <tr><td>ᚲ Kenaz ＋ ᚦ Thurisaz</td><td><b>破曉之炬</b></td><td>最終傷害 +2%（每件都算 → 刻幾件就疊幾次）</td></tr>
     <tr><td>ᚢ Uruz ＋ ᚱ Raidho</td><td><b>奔牛</b></td><td>一般傷害加成 +8%</td></tr>
@@ -212,7 +168,7 @@
   <code>爆擊傷害 = 150% ＋ (爆擊率−100%)÷5 ＋ 15%×Thurisaz 層數</code>（盧恩的爆傷是<b>另外加上去</b>的，10101）。<br>
   傷害（<code>calculateDamage</code> 9950‑9956）：<b>基礎 ×（1＋增傷總和）×（1＋終傷總和）</b>，爆率滿了就再乘爆擊傷害。<br>
   <span class="dim">→ 重點：<b>Kenaz（爆率 +4%）在你爆率已經破百時只值 +0.37%</b>（4÷5＝0.8 個爆傷百分點）；<b>Thurisaz（爆傷 +15%）是實打實的 +0.15</b>。</span>
-  <table class="t">
+  <table class="table table-hover t">
     <tr><th>刻法（16 層）</th><th>爆傷 150%（爆率剛滿）</th><th>爆傷 218%</th><th>爆傷 260%</th></tr>
     <tr><td class="k">全 Ansuz（16 層）</td><td>×3.811</td><td><b>×5.538</b></td><td><b>×6.605</b></td></tr>
     <tr><td class="k">2–3 層 Thurisaz ＋ 其餘 Ansuz</td><td>—</td><td><b>×5.61</b>（最佳）</td><td>×6.62</td></tr>
@@ -236,7 +192,7 @@
     ③ 數值 ＝ 表定值 × <b>(1 ＋ 稀有度 rank × 0.5)</b> × (0.7～1.3)。<br>
     ④ <b>關鍵</b>：亂數種子只來自「名字＋部位」，所以<b>同名＋同部位＋同稀有度 → 完全相同的加成</b>（不是每次隨機！）
   </div>
-  <table>
+  <table class="table table-hover">
     <thead><tr><th>稀有度</th><th>rank</th><th>倍率</th><th>INT（表定 5）</th><th>SP（8）</th><th>HP（30）</th><th>ATK/DEF/SPD（4）</th><th>CRI（2%）</th></tr></thead>
     <tbody>
       <tr><td>稀有</td><td>2</td><td>×2.0</td><td>7–13</td><td>11–21</td><td>42–78</td><td>6–10</td><td>2.8–5.2%</td></tr>
@@ -253,26 +209,26 @@
   <h3 id="namecheck">名字加成查詢器</h3>
   <div class="box">
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <label>名字 <input id="nc-name" type="text" value="烈夢" maxlength="12" style="width:9em;padding:5px 8px;background:#0b0f16;border:1px solid var(--line);border-radius:6px;color:var(--fg)"></label>
-      <label>部位 <select id="nc-slot" style="padding:5px 8px;background:#0b0f16;border:1px solid var(--line);border-radius:6px;color:var(--fg)">
+      <label>名字 <input class="form-control" id="nc-name" type="text" value="烈夢" maxlength="12"></label>
+      <label>部位 <select class="form-select" id="nc-slot">
         <option value="weapon">單手武器</option><option value="weapon2">雙手武器</option><option value="shield">盾</option>
         <option value="head">頭</option><option value="body">身體</option><option value="hands">手</option>
         <option value="feet">腳</option><option value="accessory">飾品</option>
       </select></label>
-      <label>稀有度 <select id="nc-rank" style="padding:5px 8px;background:#0b0f16;border:1px solid var(--line);border-radius:6px;color:var(--fg)">
+      <label>稀有度 <select class="form-select" id="nc-rank">
         <option value="2">稀有（rank2）</option><option value="3">史詩（3）</option><option value="4">傳說（4）</option>
         <option value="6" selected>古代遺物（6）</option><option value="7">神代遺物（7）</option>
       </select></label>
     </div>
     <p id="nc-out" style="margin:10px 0 0;color:var(--hp);font-weight:700">—</p>
-    <table id="nc-all" style="margin-top:10px"></table>
+    <table class="table table-hover" id="nc-all" style="margin-top:10px"></table>
     <p class="dim" style="margin-top:8px">同一個名字在不同部位會給不同結果；名字決定種子，所以<b>同名字＋同部位＋同稀有度永遠一樣</b>。<br>
     遊戲裡<b>不會顯示</b>名字加成是哪一項（它被併進裝備的 <code>bonus</code> 裡），但存檔有記：<code>S.custom[裝備id].extras</code> 就是那一項。</p>
   </div>
 
 <h2 class="sec" id="workbench">八、打鐵舖的「工作台」<span>只有多人（冷卻模式）才有排單</span></h2>
 <p class="dim">單機版是當場打好、<b>沒有排單</b>；冷卻模式（<code>S.cdMode</code>）才會把成品先寄在鐵匠那裡（<code>smithHold</code> 27104、取件 <code>smithTake</code> 27129）。</p>
-<table>
+<table class="table table-hover">
   <thead><tr><th>你在打鐵舖看到什麼</th><th>代表什麼</th></tr></thead>
   <tbody>
     <tr><td><b>整塊「鐵匠的工作台」不出現</b></td><td>① 單機模式 ② 這個城鎮<b>沒有打鐵舖</b> ③ <code>S.smithQ</code> 是空的（全取完了）<br><span class="dim">條件：<code>if (!q &amp;&amp; !others.length) return ''</code>（29385）</span></td></tr>
@@ -297,28 +253,6 @@
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.91</b> — <code>forgeBase</code>、<code>FORGE_FROM</code>、<code>critStats</code>、<code>CRIT_OVER</code>、<code>calculateDamage</code>、<code>RUNES</code>、<code>AEL_FORMS</code>。
 </div>
-<script>
-(function () {
-  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
-  var nodes = Array.prototype.slice.call(document.querySelectorAll('main tbody tr, main .card, main .note, main .box, main .lead, main .warn, main li'));
-  function apply() {
-    var v = q.value.trim().toLowerCase(), shown = 0;
-    nodes.forEach(function (n) {
-      var hit = !v || n.textContent.toLowerCase().indexOf(v) >= 0;
-      n.style.display = hit ? '' : 'none';
-      if (hit) shown++;
-    });
-    document.querySelectorAll('main table').forEach(function (t) {
-      t.style.display = (!v || t.querySelector('tbody tr:not([style*="none"])')) ? '' : 'none';
-    });
-    cnt.textContent = v ? shown + ' 筆符合' : '';
-  }
-  q.addEventListener('input', apply);
-  var pre = new URLSearchParams(location.search).get('q');
-  if (pre) q.value = pre;
-  apply();
-})();
-</script>
 </main>
 <script>
 /* 名字加成查詢器：複刻 site2.html 的 nameRng / NAME_BONUS / forgeFromMats 取名那一段 */
@@ -355,7 +289,7 @@
     tbl.innerHTML = '<tr><th>部位</th><th>加成</th></tr>' + SLOTS.map(function (pair) {
       const x = roll(name, pair[0], rank);
       return '<tr><td class="k"' + (pair[0] === slot ? ' style="color:var(--exp)"' : '') + '>' + pair[1] + '</td><td' +
-        (x && x.k === 'int' ? ' style="color:#7fbf7f;font-weight:700"' : '') + '>' + fmt(x) + '</td></tr>';
+        (x && x.k === 'int' ? ' style="color:var(--hp);font-weight:700"' : '') + '>' + fmt(x) + '</td></tr>';
     }).join('');
   }
   [nam, sl, rk].forEach(function (x) { x.addEventListener('input', draw); x.addEventListener('change', draw); });

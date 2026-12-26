@@ -1,48 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>全 INT 頂裝鍛造攻略｜The Experience is Mine v1.91</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1000px;margin:6px 0 0}
-  main{padding:0 20px 70px;max-width:1100px;margin:0 auto}
-  h2{font-size:17px;color:var(--exp);margin:30px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  h2 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
-  h3{font-size:14px;margin:16px 0 6px;color:var(--hp)}
-  .box{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .box b{color:var(--exp)}
-  .hl{background:#1a1710;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .hl b{color:var(--exp)}
-  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  td.n{white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
-  td.n b{color:var(--exp)}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12px}
-  .dim{color:var(--muted)}
   ol.steps{padding-left:22px}
   ol.steps li{margin:7px 0}
-  .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-  .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--muted)}
-  .tag.best{border-color:var(--hp);color:var(--hp)}
-  .tag.bad{border-color:var(--b);color:var(--b)}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>全 INT 頂裝：鍛造完整攻略
-    <small>THE EXPERIENCE IS MINE · v1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>全 INT 頂裝：鍛造完整攻略</h1>
   <p class="sub">目標：把 8 個部位全部換成「INT 為主」的鍛造品，並且一路走到 <b>+10・質變・刻盧恩</b>。
   所有數字都是照原始碼公式（<code>forgeBase</code> 6183‑6186、<code>forgeRangeFor</code> 6210、<code>dwarfStamp</code> 25409、<code>gearBonus</code> 5256、<code>EXPFORGE</code> 13772）實算。</p>
 </header>
@@ -57,7 +31,7 @@
 </div>
 
 <h2>1. 為什麼是這三件素材<span>以 INT 為目標的最佳組合</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>位置</th><th>素材</th><th>魔導</th><th>品級</th><th>稀有度</th><th>特性</th><th>備註</th></tr></thead>
   <tbody>
     <tr><td>主（main）</td><td><b>遠古精靈獸之心</b></td><td class="n">40</td><td class="n">98</td><td>古代遺物</td><td>神聖、堅韌</td><td><b>唯一能質變的 INT 主材</b>（古代遺物＝rank 6）；神聖給 INT+4</td></tr>
@@ -75,7 +49,7 @@
 </div>
 
 <h2>2. 公式<span>知道係數，才知道為什麼要雙持</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>部位</th><th>INT 基礎公式</th><th>係數</th></tr></thead>
   <tbody>
     <tr><td><b>雙手（weapon2）</b></td><td>(主魔＋輔魔)×0.8 ＋ 觸媒魔×0.6，<b>再 ×1.6</b></td><td class="n"><b>×1.6</b></td></tr>
@@ -102,7 +76,7 @@
     ・單手杖＋盾 ＝ 862＋397 ＝ 1,259<br>
     <span class="dim">雙手武器會佔掉兩隻手（<code>putGear</code> 會把 lhand 清空），所以「雙手杖＋單手杖」是<b>不可能</b>的；但單手武器可以放 rhand 或 lhand（<code>SLOT_POS.weapon = ['rhand','lhand']</code>）→ <b>雙持兩把單手杖</b>才是 INT 最高。</span>
   </div>
-  <table>
+  <table class="table table-hover">
     <thead><tr><th>方案</th><th>部位配置</th><th class="n">武器合計</th><th class="n">全身合計<br>（品質100＋名字INT）</th></tr></thead>
     <tbody>
       <tr><td><b>A（推薦）</b></td><td>rhand 單手杖＋lhand 單手杖＋body＋head＋hands＋feet＋acc1＋acc2</td><td class="n"><b>1,724</b></td><td class="n"><b>4,684</b></td></tr>
@@ -110,7 +84,7 @@
       <tr><td>C</td><td>單手杖＋盾＋body＋head＋hands＋feet＋acc1＋acc2</td><td class="n">1,259</td><td class="n">4,219</td></tr>
     </tbody>
   </table>
-  <table>
+  <table class="table table-hover">
     <thead><tr><th>部位</th><th>建議種類</th><th class="n">品質 100<br>＋名字 INT</th><th class="n">品質 85</th><th>備註</th></tr></thead>
     <tbody>
       <tr><td>單手 weapon</td><td><b>杖</b></td><td class="n"><b>862</b></td><td class="n">680</td><td>做兩把，rhand＋lhand 雙持</td></tr>
@@ -134,7 +108,7 @@
   <div class="hl">
     <b>為什麼可以代替</b>：古代遺物碎片（<code>relicshard</code>）是<b>古代遺物</b>（rank 6）、品級 <b>96</b>、mag 30、<code>role: ['main','cat']</code> → <b>可以當主材、也能質變</b>。差別只有：魔導 30（心臟 40）＋特性「魔導・堅韌」（心臟是「神聖・堅韌」，少 INT +4）。
   </div>
-  <table>
+  <table class="table table-hover">
     <thead><tr><th>項目</th><th>心臟版</th><th>遺物碎片版</th><th>差</th></tr></thead>
     <tbody>
       <tr><td>配方</td><td colspan="2">主 1 ＋ 輔 <b>復原的魔導核</b> 1 ＋ 觸媒 <b>無光晶／天頂光塵</b> 1</td><td>—</td></tr>
@@ -207,7 +181,7 @@
   <h2 id="names">3.7 會出 INT 的名字<span>規則與查詢器在<a class="l" href="forging.html#names">鍛造與盧恩・名字加成</a></span></h2>
   <div class="box">
     <b>依 <code>nameRng</code> 複刻算出的「會出 INT」名字</b>（古代遺物 rank 6；<b>未在遊戲內逐一驗證</b>，用碎片先試一把最保險）：
-    <table>
+    <table class="table table-hover">
       <tr><th>部位</th><th>名字（括號＝INT 值）</th></tr>
       <tr><td class="k">單手 weapon</td><td>烈夢(26)、玉境(26)、殞夜(26)、風謐(26)、霜銀石(26)、靜夢華(26)、深導光(26)、杖石心(26)、金雷蓮(26)、冰珠永(26)</td></tr>
       <tr><td class="k">雙手 weapon2</td><td>淵青(26)、書恆(26)、夢雷玉(26)、恆導杖(26)、青華(26)、碧虛(26)、光界(26)、珠賢心(26)、闇炎殞(26)、月の導(26)</td></tr>
@@ -219,7 +193,7 @@
 
   <div class="box">
     <b>「不像裝備名」的版本</b>（我拿 528 個生活化詞——食物、動物、家用品、職業——逐部位掃，只挑 INT 24 以上的；<b>古代遺物 rank 6</b>）：
-    <table>
+    <table class="table table-hover">
       <tr><th>部位</th><th>名字（括號＝INT）</th></tr>
       <tr><td class="k">單手 weapon</td><td><b>大腸麵線(26)、遙控器(26)</b>、洋蔥(25)、蔥油餅(25)、電鍋(25)、雲海(25)、甜不辣(25)、青江菜(24)、貓咪(24)、四神湯(24)</td></tr>
       <tr><td class="k">雙手 weapon2</td><td><b>蜻蜓(26)</b>、果汁(25)、猴子(25)、無尾熊(25)、剪刀(25)、防曬乳(25)、綠繡眼(25)、鳳梨酥(24)、太陽餅(24)、蕎麥麵(24)</td></tr>
@@ -261,7 +235,7 @@
       ・兩層都刻 Ansuz 也可以；想要綁定盧恩「靜謐」（Ansuz＋Wunjo）就把第 2 層換 Wunjo。</li>
   </ol>
   <h2>5. 成本總表<span>一件 / 八件</span></h2>
-  <table>
+  <table class="table table-hover">
     <thead><tr><th>項目</th><th class="n">每件</th><th class="n">8 件</th><th>備註</th></tr></thead>
     <tbody>
       <tr><td>手工費（淬火）</td><td class="n">180 金</td><td class="n">1,440 金</td><td>礦山鎮 8 折＝144；鍛造台 0（但沒有專長）</td></tr>
@@ -274,7 +248,7 @@
   </table>
 
   <h2>6. 五個一定要避開的坑</h2>
-  <table>
+  <table class="table table-hover">
     <thead><tr><th>坑</th><th>為什麼</th></tr></thead>
     <tbody>
       <tr><td><span class="tag bad">坑</span><b>用根源結晶做主材</b></td><td>mag 50 看起來最高，但稀有度只到「傳說」（rank 4），<b>不能質變</b>（要 rank ≥ 獨特 5）→ 少 ×1.3、名字倍率也低，實算反而比心臟低。</td></tr>

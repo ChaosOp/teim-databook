@@ -1,43 +1,23 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>更新紀錄 v1.91（12/26 比對）— 改了什麼｜The Experience is Mine</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1000px;margin:6px 0 0}
-  main{padding:0 20px 70px;max-width:1000px;margin:0 auto}
-  h2{font-size:17px;color:var(--exp);margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
-  h3{font-size:14.5px;margin:18px 0 6px} h3 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
-  a.l{color:var(--exp)}
-  h2 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
-  .card{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13.5px}
-  .card b{color:var(--exp)}
-  .card .tag{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--muted)}
-  .tag.new{border-color:var(--hp);color:var(--hp)} .tag.fix{border-color:var(--b);color:var(--b)} .tag.bal{border-color:var(--exp);color:var(--exp)} .tag.ui{border-color:var(--evo);color:var(--evo)}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0;font-size:12px}
-  .dim{color:var(--muted)}
-  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  .foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  .card .tag{display:inline-block;font-size:12.5px;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-right:6px;color:var(--muted)}
+  .tag.bal{border-color:var(--exp);color:var(--exp)}
+  .tag.ui{border-color:var(--evo);color:var(--evo)}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>更新紀錄：v1.91
-    <small>GAME VERSION 1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>更新紀錄：v1.91</h1>
   <p class="sub">從遊戲本體（<code>the-experience-is-mine.pages.dev</code>）的原始碼逐條對出來的。v1.91 剛上線時只改規則與介面；<b>之後沿用同一個版號陸續加了大量新內容</b>，最新一次比對在最上面。</p>
 </header>
 <main>
@@ -62,7 +42,7 @@
 程式已經在裡面，但<b>現在還看不到</b>：多人版等官方開啟，單機版在新宿活動結束後自動出現。</div>
 
 <h3>平衡與規則</h3>
-<table>
+<table class="table table-hover">
   <thead><tr><th style="width:11em">項目</th><th>改成怎樣</th></tr></thead>
   <tbody>
     <tr><td><b>幻想風靡</b>（射命丸文）</td><td><b>大幅下修</b>：從 <code>ATK × (1.2 + SPD/300)</code> 改成 <code>(ATK + SPD×0.5) × 2</code>，ATK 和 SPD 不再互乘。ATK 2000／SPD 1200 時傷害剩一半。→ <a class="l" href="forge-gear.html">腳要怎麼穿</a>已重算</td></tr>
@@ -109,7 +89,7 @@
  <code>88bba73a9724</code> → <code>6ad1a08333d1</code>。<b>版本號仍是 v1.91、數值表沒有任何增減</b>（魔物／素材／技能／配方筆數不變）。</div>
 
 <h2>B. 規則改動<span>影響實際玩法</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th style="width:11em">系統</th><th>v1.91 變成怎樣</th></tr></thead>
   <tbody>
     <tr><td><b>逆流沙漏</b>（洗點）</td><td>只洗掉「<b>在技能樹上花經驗值自己買的</b>」。事件、NPC 傳授、魔眼、祝福類、種族本身的技能<b>全部保留</b>；<b>大罪、美德整條歸零</b>（已經是聖人的美德點數保留）。</td></tr>

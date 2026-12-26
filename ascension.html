@@ -1,95 +1,46 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>覺醒與突破：大罪・美德・魔眼・真覺醒・境界｜The Experience is Mine v1.91</title>
-<style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
-  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1200px;margin:0 auto}
-  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .ctl input{flex:1 1 260px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .count{color:var(--muted);font-size:12px}
-  h2.sec{font-size:17px;margin:32px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
-  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  h3{font-size:14px;color:var(--evo);margin:18px 0 6px}
-  .lead{color:var(--muted);font-size:13px;margin:6px 0 10px}
-  .lead b{color:var(--exp)}
-  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  td.k{white-space:nowrap;font-weight:700}
-  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
-  .good{color:var(--hp)} .bad{color:var(--b)} .dim{color:var(--muted)}
-  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
-  a.l:hover{color:var(--exp)}
-  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
-  .warn b{color:var(--exp)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:10px 0}
-  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
-  .card b.h{display:block;color:var(--exp);font-size:14.5px;margin-bottom:4px}
-  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-h2.sec[id]{scroll-margin-top:120px}
-  .note,.box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .note b,.box b{color:var(--exp)}
-  td.num,th.num{text-align:right;white-space:nowrap}
-  .ok{color:var(--hp)}
-  .toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
-  .toc a,.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);text-decoration:none;cursor:pointer}
-  .toc a:hover,.chip.on{border-color:var(--exp);color:var(--exp)}
-  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0;flex-basis:100%}
-  :root{--link:#8ab0d8}
-</style>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>覺醒與突破
-    <small>THE EXPERIENCE IS MINE · v1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>覺醒與突破</h1>
   <p class="sub">「疊在種族上面」的成長系統：大罪或美德選一個、眼睛左右各一格、真覺醒與境界、龍之碎片、式神、質變化。<b>種族本身</b>看 <a class="l" href="races.html">種族進化</a>，<b>稱號</b>看 <a class="l" href="titles.html">稱號</a>，<b>特質／真名／熟練度</b>看 <a class="l" href="bonuses.html">特質與加成</a>。</p>
-  <div class="toc"><a href="#sins">大罪・美德</a><a href="#eyes">魔眼</a><a href="#systems">昇華・真覺醒・境界</a><a href="#dragonshard">狩龍線</a><a href="#shikigami">式神</a><a href="#transmute">質變化</a><a href="#pick">不能回頭的選擇</a></div>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋條件（例如 暴食、時停、境界、龍之碎片）" autocomplete="off">
+  <input class="form-control" id="q" data-filter type="search" placeholder="搜尋條件（例如 暴食、時停、境界、龍之碎片）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
 <h2 class="sec" id="sins">一、大罪與美德<span>七選一，大罪與美德互斥；只能「昇華」一次</span></h2>
-<div class="lead">
+<div class="intro">
   <b>流程</b>：用對應行為累積 <b>100 點</b> → 技能樹出現「XX因子」→ 花 <b>3,000 exp</b> 學會＝<b>覺醒</b>（同時獲得主動技）→
   繼續同樣行為把「權能熟練」累積到 <b>250</b> → 出現 <b>魔人／聖人</b>（<b>6,000 exp</b>，基礎能力 ×1.2、權能 ×1.5、原種族特性全部保留）。
   <br><b>大罪 7 選 1、美德 7 選 1</b>，而且兩邊互斥——一輩子只能選一邊一個。
 </div>
 <h3>七大罪（覺醒方式 → 權能 → 代價）</h3>
-<table id="sinTable"><thead><tr><th>大罪</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>代價</th><th>主動技</th></tr></thead><tbody></tbody></table>
+<table class="table table-hover" id="sinTable"><thead><tr><th>大罪</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>代價</th><th>主動技</th></tr></thead><tbody></tbody></table>
 <h3>七美德（與對應大罪互為鏡像）</h3>
-<table id="vtTable"><thead><tr><th>美德</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>限制</th><th>主動技</th></tr></thead><tbody></tbody></table>
+<table class="table table-hover" id="vtTable"><thead><tr><th>美德</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>限制</th><th>主動技</th></tr></thead><tbody></tbody></table>
 
 <h2 class="sec" id="eyes">二、魔眼與眼睛<span>左眼／右眼各一格，只有裝上去才生效</span></h2>
-<div class="lead">
+<div class="intro">
   全遊戲共 <b>7 種</b>可裝的眼睛。其中 <b>魔眼（魔王）</b>只有魔王種族能學、<b>境界眼</b>要開局特徵「天才」＋戰鬥熟練度極高，一般人實際可用的是預知眼、時間魔眼、追獵魔眼、破壞之眼、直死之魔眼。
 </div>
-<table id="eyeTable"><thead><tr><th>眼睛</th><th>花費 exp</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
-<div class="lead">
+<table class="table table-hover" id="eyeTable"><thead><tr><th>眼睛</th><th>花費 exp</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
+<div class="intro">
   <b>兩格要怎麼配？看你的流派。</b> 魔法 build 的答案是「必中」——命中率 <code>1 + hit/100 − eva/(eva+100)</code>，
   對手 eva 340 就是 <b>77% 閃避</b>，而 hit 每點只 +1%、裝備幾乎不給 hit。
   眼位（魔眼）的選擇、四種必中手段的比較與推薦配法 →
-  <a href="build-magic.html" style="color:var(--exp)">魔法 build §五之二「眼位（魔眼）怎麼配」</a>。<br>
+  <a href="build-magic.html">魔法 build §五之二「眼位（魔眼）怎麼配」</a>。<br>
   <span class="dim">近戰／物理流派：直死之魔眼＋境界眼；防禦向：預知眼（每回合 −4% 最大 SP）。</span>
 </div>
 <div class="warn">
@@ -104,7 +55,7 @@ h2.sec[id]{scroll-margin-top:120px}
 </div>
 
 <h2 class="sec" id="systems">三、昇華・真覺醒・境界<span>昇華、大妖怪、真覺醒、蓬萊之藥、境界、魔王之翼</span></h2>
-<p class="lead"><b>真名</b>（第 3 階進化的門檻）與<b>特性覺醒</b>的條件和加成 → <a class="l" href="bonuses.html">特質與加成</a>。</p>
+<p class="intro"><b>真名</b>（第 3 階進化的門檻）與<b>特性覺醒</b>的條件和加成 → <a class="l" href="bonuses.html">特質與加成</a>。</p>
 <div class="grid">
   <div class="card"><b class="h">昇華：魔人／聖人</b>
     覺醒大罪或美德後，把權能熟練練到 250，花 <b>6,000 exp</b> 昇華。<br>
@@ -138,10 +89,10 @@ h2.sec[id]{scroll-margin-top:120px}
 </div>
 
 <h2 class="sec" id="dragonshard">四、狩龍線：龍之碎片、銀氣鬥法<span>龍族吞碎片、龍族以外的人學銀氣，兩邊互斥</span></h2>
-<div class="lead">
+<div class="intro">
   <b>龍之碎片（只有龍族）</b>：打倒龍時 <b>3%</b> 吞下那種龍的碎片，每種一片、效果常駐；古龍、古龍的幼體、白龍林德蟲、利維坦<b>必得</b>。七種吃齊 → 第 5 階「<b>完美之龍</b>」。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th>碎片</th><th>來源</th><th>效果</th></tr></thead>
   <tbody>
     <tr><td class="k">亞龍</td><td>亞龍、龍人戰士</td><td class="good">HP +5%</td></tr>
@@ -153,7 +104,7 @@ h2.sec[id]{scroll-margin-top:120px}
     <tr><td class="k">海龍</td><td>海龍（無光之淵）、利維坦（必得）</td><td class="good">SP +5%</td></tr>
   </tbody>
 </table>
-<div class="lead">
+<div class="intro">
   <b>銀氣鬥法（龍族以外）</b>：教練是<b>龍骨冰川「巨大的龍骨」的老狩龍人</b>。<br>
   ① 打倒 <b>30 隻龍</b> → 入門，可買三招（狩龍閃 3,000／霜銀・連斬 3,600／銀氣纏身 4,200）。<br>
   ② 到<b>枯魔荒原</b>（枯魔林、吞魔泉盆地）探索，<b>5%</b> 遇到<b>白龍林德蟲</b>（HP 26,000、SPD 330，全遊戲只有一隻）→ 打贏後解鎖奧義「<b>狩龍雙閃</b>」（10,500）。<br>
@@ -162,18 +113,18 @@ h2.sec[id]{scroll-margin-top:120px}
 </div>
 
 <h2 class="sec" id="shikigami">五、式神：把眷屬的能力穿在身上<span>v0.78／八雲藍線</span></h2>
-<div class="lead">
+<div class="intro">
   <b>怎麼拿</b>：八雲藍（東之海岸・隙間，魔物也能談）好感 <b>35</b> → 學 <b>「式神術」4,000 經驗</b>；藍的好感到 <b>60（摯友）</b> 後比率從 <b>15% → 25%</b>。
   貼式符的眷屬<b>不上場、自動待機</b>，<b>同時只能一隻</b>，派遣中的不能當式神。<br>
   <b>算式</b>：把該眷屬<b>最終能力</b>（<code>followerStats</code>，含羈絆、具名、融合、裝備…）× 比率，<b>直接加到你的能力上</b>（HP 也是加在上限）。
 </div>
 <h3>為什麼大家都拿「黑色魔獸」當式神</h3>
-<div class="lead">
+<div class="intro">
   <b>黑色魔獸</b>（境界最深處，深層戰鬥 <b>8%</b> 遇到）是 <code>jyBoss(12, …)</code>：<b>血量直接是第 12 層基底的 10 倍</b>。
   基底 <code>REALM_STD[12] = 7,400 / 255 / 240 / 195 / 260</code> → 實際數值 <b>HP 74,000／ATK 464／DEF 406／SPD 215／INT 473</b>（exp 4,000、gold 1,800、爆擊 20%）。<br>
   <b>而且牠可以收</b>：支配的禁收名單只排除 <code>rl_jin／rl_ragna／rl_hakumen／rl_susanoo</code>，<b>rl_beast 不在裡面</b>——支配成功、打贏就變眷屬。
 </div>
-<table>
+<table class="table table-hover">
   <thead><tr><th>眷屬倍率</th><th>HP</th><th>式神 +HP</th><th>ATK</th><th>+ATK</th><th>DEF</th><th>+DEF</th><th>SPD</th><th>+SPD</th><th>INT</th><th>+INT</th></tr></thead>
   <tbody>
     <tr><td class="k">×1</td><td class="n">74,000</td><td class="n good">+18,500</td><td class="n">464</td><td class="n good">+116</td><td class="n">406</td><td class="n good">+102</td><td class="n">215</td><td class="n good">+54</td><td class="n">473</td><td class="n good">+118</td></tr>
@@ -185,12 +136,12 @@ h2.sec[id]{scroll-margin-top:120px}
   <b>倍率怎麼疊</b>（都是加在 <code>mul</code> 上，最後才乘）：羈絆 <b>+0.2</b>、敘事詩 <b>+0.1</b>、<b>具名</b> +0.3、馴獸天賦 <b>+0.1</b>、魂縛／調教／死靈（對應物種）、<b>融合疊加</b>（<code>fuseBonus</code>）、種族 <code>folMul</code>；另外<b>契約</b>會再把你的 ATK/DEF/INT 一部分灌給眷屬、<code>command</code> 給眷屬 ATK ×1.15、眷屬自己穿的裝備也算。<br>
   <b>所以「×2.6」不是極限</b>：羈絆＋敘事詩＋具名＋馴獸＝1.7，再靠融合往上堆到 2.5～3 很常見——那時式神光 HP 就 <b>+4～6 萬</b>、ATK/DEF/INT 各 <b>+300 上下</b>。
 </div>
-<p class="lead"><b>注意</b>：式神待機＝不參戰，所以牠的<b>主動技能、被動（例如聖獸線的祝福、眷屬舍產出）在待機期間都不做事</b>；要打要採集就先解除。另外血量是加上限，<b>變更式神會用 <code>withHpKept</code> 保住現有 HP 比例</b>，不會因為換人而爆血或暴斃。</p>
+<p class="intro"><b>注意</b>：式神待機＝不參戰，所以牠的<b>主動技能、被動（例如聖獸線的祝福、眷屬舍產出）在待機期間都不做事</b>；要打要採集就先解除。另外血量是加上限，<b>變更式神會用 <code>withHpKept</code> 保住現有 HP 比例</b>，不會因為換人而爆血或暴斃。</p>
 
 
 <h2 class="sec" id="transmute">六、魔導人的「吸收」與「質變化」<span>半人半偶／魔導人專屬</span></h2>
 <p>只有 <b>半人半偶（dollsoul）</b>與 <b>魔導人（magitech）</b>能「吸收」素材；能「質變化」的<b>只有魔導人</b>。</p>
-<table>
+<table class="table table-hover">
   <tr><th>可吸收的東西</th><th>要幾個</th><th>吸收得到的經驗</th></tr>
   <tr><td>賢者之石</td><td>1（吸第二顆沒用）</td><td class="n">300</td></tr>
   <tr><td>銅礦</td><td rowspan="5">質變化要 10 個</td><td class="n">2</td></tr>
@@ -203,7 +154,7 @@ h2.sec[id]{scroll-margin-top:120px}
 <p class="sub" style="font-size:13px">吸收＝素材消失、換經驗值、記錄「這一種吸了幾個」。<b>不算進化條件</b>的只有緋緋色金。</p>
 
 <h3>質變化：右手（攻擊）＋身體（防禦）各一格，<b>和裝備分開算</b></h3>
-<table>
+<table class="table table-hover">
   <tr><th>素材</th><th>右手（攻擊）</th><th>身體（防禦）</th></tr>
   <tr><td>銅礦</td><td>ATK +20</td><td>DEF +20</td></tr>
   <tr><td>鐵礦</td><td>ATK +40</td><td>DEF +45</td></tr>
@@ -249,35 +200,13 @@ h2.sec[id]{scroll-margin-top:120px}
     return '<tr><td class="k">' + esc(x.n) + '</td><td>' + esc(x.how) + '</td><td class="good">' + esc(x.power) + '</td><td class="bad">' + esc(x.cost) + '</td><td>' + sk(x.skill, skillName[x.skill] || x.skill) + '</td></tr>';
   });
   rows('#vtTable', VT_ORDER.map(function (id) { return S.virtues.find(function (x) { return x.id === id; }); }).filter(Boolean), function (x) {
-    return '<tr><td class="k">' + esc(x.n) + '<br><span class="dim" style="font-size:11px">對應大罪：' + (VSN[x.id] || '') + '</span></td><td>' + esc(x.how) + '</td><td class="good">' + esc(x.power) + '</td><td class="bad">' + esc(x.cost) + '</td><td>' + sk(x.skill, vtSkill[x.skill] || x.skill) + '</td></tr>';
+    return '<tr><td class="k">' + esc(x.n) + '<br><span class="dim" style="font-size:12.5px">對應大罪：' + (VSN[x.id] || '') + '</span></td><td>' + esc(x.how) + '</td><td class="good">' + esc(x.power) + '</td><td class="bad">' + esc(x.cost) + '</td><td>' + sk(x.skill, vtSkill[x.skill] || x.skill) + '</td></tr>';
   });
   rows('#eyeTable', S.eyes, function (x) {
-    return '<tr><td class="k"><a class="l" href="skills.html#sk-' + x.id + '">' + esc(x.n) + '</a><br><span class="dim" style="font-size:11px">' + esc(x.id) + '</span></td>' +
+    return '<tr><td class="k"><a class="l" href="skills.html#sk-' + x.id + '">' + esc(x.n) + '</a><br><span class="dim" style="font-size:12.5px">' + esc(x.id) + '</span></td>' +
       '<td class="n">' + (x.cost == null ? '—' : x.cost) + '</td>' +
       '<td>' + esc(x.h || '—') + '</td><td>' + esc(x.d || '') + '</td></tr>';
   });
-})();
-</script>
-<script>
-(function () {
-  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
-  var nodes = Array.prototype.slice.call(document.querySelectorAll('main tbody tr, main .card, main .note, main .box, main .lead, main .warn, main li'));
-  function apply() {
-    var v = q.value.trim().toLowerCase(), shown = 0;
-    nodes.forEach(function (n) {
-      var hit = !v || n.textContent.toLowerCase().indexOf(v) >= 0;
-      n.style.display = hit ? '' : 'none';
-      if (hit) shown++;
-    });
-    document.querySelectorAll('main table').forEach(function (t) {
-      t.style.display = (!v || t.querySelector('tbody tr:not([style*="none"])')) ? '' : 'none';
-    });
-    cnt.textContent = v ? shown + ' 筆符合' : '';
-  }
-  q.addEventListener('input', apply);
-  var pre = new URLSearchParams(location.search).get('q');
-  if (pre) q.value = pre;
-  apply();
 })();
 </script>
 </main>

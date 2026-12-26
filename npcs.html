@@ -1,74 +1,40 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NPC 一覽 — The Experience is Mine v1.91</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.6;font-size:15px;
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
-  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1050px;margin:6px 0 0}
-  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
-  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
-  main{padding:0 20px 70px;max-width:1240px;margin:0 auto}
-  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
-    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .ctl input{flex:1 1 240px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .count{color:var(--muted);font-size:12px}
-  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 4px}
-  .chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#0f141d;color:var(--muted);cursor:pointer}
-  .chip.on{border-color:var(--exp);color:var(--exp);background:#1b1a12}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;margin:10px 0}
-  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
   .card:target{border-color:var(--exp);box-shadow:0 0 0 2px rgba(240,199,94,.25)}
-  .card.hide{display:none}
   .ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
   .ch b{font-size:15.5px}
-  .ch i{font-style:normal;color:var(--exp);font-size:12px}
-  .loc{color:var(--muted);font-size:12px;margin-bottom:6px}
-  .tag{font-size:10.5px;border:1px solid;border-radius:999px;padding:0 5px}
+  .ch i{font-style:normal;color:var(--exp);font-size:13px}
+  .loc{color:var(--muted);font-size:13px;margin-bottom:6px}
   .hi{border-color:var(--evo);color:var(--evo)}
-  .rows{font-size:12.5px;color:#b8c0cc}
+  .rows{font-size:13px;color:#b8c0cc}
   .rows b{color:var(--fg);font-weight:600}
-  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
-  a.l:hover{color:var(--exp);border-color:var(--exp)}
-  .dim{color:var(--muted)}
-  .foot{margin-top:36px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
-  .empty{color:var(--muted);text-align:center;padding:30px 0}
-  h2.sec{font-size:17px;margin:40px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px;scroll-margin-top:120px}
-  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
-  h3{font-size:14px;color:var(--evo);margin:18px 0 6px}
-  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);white-space:nowrap}
-  td.k{white-space:nowrap;font-weight:700}
-  .note{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
-  .note b{color:var(--exp)}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>NPC 一覽<small>THE EXPERIENCE IS MINE · v1.91</small></h1>
+<header class="page-head">
+  <h1>NPC 一覽</h1>
   <p class="sub">148 位 NPC：稱號、所在地、可傳授的技能（點擊跳到技能頁）、委託內容與素材獎勵（點擊跳到素材頁）。標「高位存在」的可替你取真名。<br>
   <b>會旅行的 NPC</b>（帕可、歐恩、薩爾克、可疑的商人、拉普拉斯、無名的觀測者…）沒有固定位置，要在地區探索時隨機遇到：每次探索 <b>14%</b> 觸發遭遇，其中 <b>40%</b> 是 NPC（若該區域當天的事件都用掉了就必定是 NPC）；他們的委託也要下次在野外遇到才能回報。誰<b>隔幾天才出現</b>、有什麼<b>隱藏反應</b> → <a class="l" href="#cycle">頁尾</a>。</p>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋 NPC／技能／委託素材（例如 幽香、真名、山銅）" autocomplete="off">
+  <input class="form-control" id="q" type="search" placeholder="搜尋 NPC／技能／委託素材（例如 幽香、真名、山銅）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
 <div class="bar" id="bar"></div>
 <div id="app"></div>
 <h2 class="sec" id="cycle">NPC 的出現週期與隱藏反應<span>不是任務，而是條件式的小機制</span></h2>
-<table>
+<table class="table table-hover">
   <thead><tr><th>NPC／對象</th><th>出現條件</th><th>專屬反應／獎勵</th></tr></thead>
   <tbody>
     <tr><td class="k">古明地戀<br><span class="dim">地靈殿</span></td><td><b>每 3 天在一天</b>：<code>s.day % 3 === 0</code>（第 3、6、9…天）；不在時<b>完全看不到</b>（<code>hideIf</code>）</td><td>交談好感 <b>60</b> → 稱號「<b>無意識的朋友</b>」（<b>閃避 +15</b>）；魔物身份也談得下去</td></tr>
@@ -136,7 +102,7 @@
   var bar = document.getElementById('bar');
   F.forEach(function (f) {
     var b = document.createElement('button');
-    b.className = 'chip' + (f[0] === 'all' ? ' on' : '');
+    b.className = 'btn btn-sm chip' + (f[0] === 'all' ? ' on' : '');
     b.textContent = f[1] + '（' + (f[0] === 'all' ? D.length : D.filter(function (x) {
       return f[0] === 'teach' ? x.teach.length : f[0] === 'high' ? x.high : x.reqs.length;
     }).length) + '）';

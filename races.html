@@ -1,78 +1,50 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Experience is Mine — 全種族進化樹（v1.91）</title>
+<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-  :root{
-    --bg:#0d1016; --bg2:#12161f; --card:#161b26; --line:#28303f; --fg:#e6e3da;
-    --muted:#8b93a5; --exp:#f0c75e; --hp:#7fbf7f; --b:#e06a5a; --evo:#c9a4ff;
-    --t1:#5f6b7d; --t2:#3f7f7a; --t3:#4a6fa5; --t4:#7a5aa8; --t5:#a55a6f; --t6:#b8862f;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);
-    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
-    line-height:1.65;font-size:15px}
-  header{padding:28px 20px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
-  h1{margin:0 0 6px;font-size:24px;letter-spacing:.04em}
-  h1 small{display:block;font-size:12px;letter-spacing:.32em;color:var(--muted);font-weight:400;margin-top:4px}
-  .sub{color:var(--muted);font-size:13px;max-width:1100px}
-  main{padding:0 20px 60px;max-width:1180px;margin:0 auto}
-  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.94);backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .ctl input{flex:1 1 260px;min-width:180px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);
-    background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
-  .ctl input:focus{border-color:var(--exp)}
-  .ctl .count{color:var(--muted);font-size:12px;white-space:nowrap}
-  .lg{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+  .lg{display:flex;gap:6px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
   .lg i{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:3px}
-  h2.fam{font-size:16px;margin:34px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line);color:var(--exp);letter-spacing:.04em}
-  h2.fam span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px;letter-spacing:0}
   .route{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0}
-  .route.hide{display:none}
+  .route .note{background:none;border:0;padding:0;margin:8px 0 0;color:var(--muted);font-size:13px}
   .rtitle{font-size:13px;color:var(--muted);margin-bottom:8px}
   .flow{display:flex;flex-direction:column;align-items:flex-start;gap:0}
   .step{display:flex;align-items:flex-start;gap:8px;padding:6px 0}
-  .arrow{flex:0 0 auto;width:auto;color:var(--muted);font-size:12px;padding:2px 0 2px 6px;border-left:1px dotted var(--line);margin-left:7px}
-  .node{display:inline-flex;align-items:baseline;gap:6px;padding:3px 10px;border-radius:999px;
-    border:1px solid var(--line);background:#0f141d;font-weight:600;font-size:14px;white-space:nowrap}
-  .node b{font-size:10px;font-weight:700;opacity:.85;background:rgba(255,255,255,.08);border-radius:4px;padding:0 4px}
+  .arrow{flex:0 0 auto;width:auto;color:var(--muted);font-size:13px;padding:2px 0 2px 6px;border-left:1px dotted var(--line);margin-left:7px}
+  .node{display:inline-flex;align-items:baseline;gap:6px;padding:3px 10px;border-radius:999px; border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;white-space:nowrap}
+  .node b{font-size:12.5px;font-weight:700;opacity:.85;background:rgba(255,255,255,.08);border-radius:4px;padding:0 4px}
   .node.hid{border-style:dashed;border-color:var(--evo)}
-  .node.hid::after{content:"🔒";font-size:11px;margin-left:2px}
-  .t1{border-color:var(--t1)} .t2{border-color:var(--t2)} .t3{border-color:var(--t3)}
-  .t4{border-color:var(--t4)} .t5{border-color:var(--t5)} .t6{border-color:var(--t6)}
-  .note{margin-top:8px;font-size:12.5px;color:var(--muted)}
-  .note b{color:var(--hp);font-weight:600}
+  .node.hid::after{content:"🔒";font-size:12.5px;margin-left:2px}
+  .t1{border-color:var(--t1)}
+  .t2{border-color:var(--t2)}
+  .t3{border-color:var(--t3)}
+  .t4{border-color:var(--t4)}
+  .t5{border-color:var(--t5)}
+  .t6{border-color:var(--t6)}
   .br{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:8px;margin:10px 0}
   .brc{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--t4);border-radius:8px;padding:9px 11px;font-size:13px}
   .brc b{display:block;font-size:14px;margin-bottom:2px}
-  .brc i{color:var(--muted);font-style:normal;font-size:12px}
-  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
-  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-  th{background:#10151e;color:var(--exp);font-weight:600;white-space:nowrap}
-  tr:nth-child(even) td{background:#0f141d}
-  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:16px 0;font-size:13.5px}
-  .warn b{color:var(--exp)}
-  .src{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-  .src code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+  .brc i{color:var(--muted);font-style:normal;font-size:13px}
+  .src{margin-top:40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
   mark{background:var(--exp);color:#12161f;border-radius:3px;padding:0 2px}
-  .empty{color:var(--muted);text-align:center;padding:40px 0}
 </style>
+<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
-<header>
-  <h1>The Experience is Mine — 全種族進化樹
-    <small>GAME VERSION 1.91</small>
-  </h1>
+<header class="page-head">
+  <h1>全種族進化樹</h1>
   <p class="sub">從遊戲原始碼整理：所有種族、階級、進化條件與費用。<b>費用已含 v1.85 平衡倍率</b>（第2階×2、第3階×2.5、第4階×2、第5階×1.5、第6階×1.5）。
   <b>第 3 階以上一律需要「真名」</b>，表中不重複標示。🔒 = 隱藏進化，達成發現條件後才會出現在成長頁。</p>
 </header>
 <main>
 <div class="ctl">
-  <input id="q" type="search" placeholder="搜尋種族、條件、材料…（例如 真名 / 眷屬 / INT / 賢者之石）" autocomplete="off">
+  <input class="form-control" id="q" type="search" placeholder="搜尋種族、條件、材料…（例如 真名 / 眷屬 / INT / 賢者之石）" autocomplete="off">
   <span class="count" id="cnt"></span>
   <span class="lg">
     <span><i style="background:var(--t1)"></i>1階</span>
@@ -247,7 +219,7 @@ FAM.push({ name:'蜥蜴人 / 龍系', note:'龍系可吃礦石換經驗（銅2�
   { t:'真龍人／亞龍／鐵龍 → 完美之龍（隱藏）', steps:[
     {n:'真龍人、亞龍或鐵龍',t:3},
     {n:'完美之龍',t:5,c:'🔒吞齊<b>七種龍之碎片</b>（亞龍、飛龍、炎龍、古龍、白龍、鐵龍、海龍）',k:'15,000',hid:1} ],
-    note:'<b>完美之龍</b>：全能力 ×1.15、能力值花費 −20%、戰勝回 15% HP。<b>碎片怎麼拿</b>：龍族打倒龍時 3%（古龍、林德蟲、利維坦必得），鐵龍的碎片是<b>鐵之龍好感「信任 60」</b>時去說話就給。詳見 <a href="ascension.html#dragonshard" style="color:#8ab0d8">覺醒與突破</a>。' },
+    note:'<b>完美之龍</b>：全能力 ×1.15、能力值花費 −20%、戰勝回 15% HP。<b>碎片怎麼拿</b>：龍族打倒龍時 3%（古龍、林德蟲、利維坦必得），鐵龍的碎片是<b>鐵之龍好感「信任 60」</b>時去說話就給。詳見 <a href="ascension.html#dragonshard">覺醒與突破</a>。' },
 ]});
 FAM.push({ name:'天翼種', note:'智慧種・聖屬性與飛行', routes:[
   { t:'天翼種 → 熾天翼 → 機鎧種', steps:[
@@ -348,7 +320,7 @@ FAM.push({ name:'荷姆克魯斯（人造生命）', note:'智慧魔物 → 第 
   <b>大罪 ×7 ／ 美德 ×7（只能選 1 個，互斥）</b>：覺醒後在技能樹學「因子」（3,000 exp）→ 用同樣行為把「權能熟練」累積到 250 → 出現魔人／聖人（<b>6,000 exp</b>）。效果＝基礎能力 ×1.2、權能 ×1.5、<b>原種族特性全部保留</b>。<br>
   <b>真覺醒（稱號）</b>：不換種族，可與大罪／美德並存，<b>60,000 exp</b>。智慧種＝勇者／惡人；魔物＝守護者／災厄；特定災害生物另有<b>天災</b>（40,000 exp，智慧種與魔物都能走）。
 </div>
-<p class="sub">七大罪、七美德各自怎麼累積、給什麼、代價是什麼 → <a href="ascension.html#sins" style="color:#8ab0d8">覺醒與突破</a>；五種真覺醒的條件與數值在本頁下方「補遺」表。</p>
+<p class="sub">七大罪、七美德各自怎麼累積、給什麼、代價是什麼 → <a href="ascension.html#sins">覺醒與突破</a>；五種真覺醒的條件與數值在本頁下方「補遺」表。</p>
 <h2 class="fam">轉生限定<span>創角不能選</span></h2>
 <div class="br">
   <div class="brc" style="border-left-color:var(--t1)"><b>啵啵怪（1 階）</b><i>全能力 ×1.7、被動「滾來滾去」約 50% 閃避；<b>不能進化</b>。</i></div>
@@ -446,7 +418,7 @@ FAM.push({ name:'荷姆克魯斯（人造生命）', note:'智慧魔物 → 第 
 
 <h2 class="sec" id="extra">補遺：特殊進化與妖異系（44 個）<span>樹狀圖之外的種族；條件與費用由遊戲執行期資料產生</span></h2>
 <p class="sub" style="margin:6px 0 10px">這些種族沒有出現在上面的家族樹裡：妖異系（幻想鄉的第三階）、昇華後的魔人／聖人、真覺醒的四個稱號種族、以及境界與其他特殊路線。費用已含平衡倍率。</p>
-<table><thead><tr><th>種族</th><th>階級</th><th>進化條件</th><th>特性</th><th style="text-align:right">費用</th></tr></thead><tbody>
+<table class="table table-hover"><thead><tr><th>種族</th><th>階級</th><th>進化條件</th><th>特性</th><th style="text-align:right">費用</th></tr></thead><tbody>
 <tr><td><b>妖異・現人神</b><br><span class="dim">arahitogami</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、聲望 10 以上、INT 達到 100</td><td>奇蹟（神）：魔法花費 -25%，聖屬性魔法再 -25%，戰勝後回復 10% HP</td><td style="text-align:right">5,750</td></tr>
 <tr><td><b>妖異・厄神</b><br><span class="dim">yakujin</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、聲望 10 以上、DEF 達到 80</td><td>收集厄運（神）：DEF ×1.2，不會中毒，魔法花費 -15%</td><td style="text-align:right">5,750</td></tr>
 <tr><td><b>妖異・豐穰神</b><br><span class="dim">hojogami</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、聲望 10 以上、採集熟練度 Lv5</td><td>豐收（神）：採集多拿素材的機率 +40%，委託報酬 +20%，戰勝後回復 15% HP</td><td style="text-align:right">5,750</td></tr>
@@ -489,7 +461,7 @@ FAM.push({ name:'荷姆克魯斯（人造生命）', note:'智慧魔物 → 第 
 <tr><td><b>貞潔的聖人</b><br><span class="dim">saintm_chastity</span></td><td>第 4 階<br><span class="dim">智慧魔物</span></td><td>覺醒「貞潔」、權能熟練 0／250、種族第 3 階以上</td><td>貞潔的聖人：種族不變，基礎能力 ×1.2，原本種族的特性全部保留，貞潔的權能效果 ×1.5</td><td style="text-align:right">6,000</td></tr>
 <tr><td><b>人狼</b><br><span class="dim">werewolf</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>在滿月的夜晚打贏 10 場（0）</td><td>月下的獸：白天是人形，會說話、能偽裝進城。滿月夜強制變回狼形，進不了城，ATK、SPD 再 +25%。夜晚的戰鬥經驗值 +20%</td><td style="text-align:right">6,500</td></tr>
 <tr><td><b>烈海王</b><br><span class="dim">retsu</span></td><td>第 4 階<br><span class="dim">智慧種</span></td><td><b>轉生限定</b>：轉生過至少 <b>1 次</b>＋<b>空手（含拳套）打贏 300 場</b>＋<b>打贏「認真的紅美鈴」</b>；要 1 顆轉生之種<br><span class="dim">（清單在「轉生過 1 次」或「空手勝利 100 場」後才會出現）</span></td><td>中國拳法四千年：空手或拳套時 ATK ×1.35、SPD ×1.2｜消力：受到物理攻擊時 25% 機率只吃 25% 傷害｜不需要魔法：INT 很低，但受到的魔法傷害 -40%</td><td style="text-align:right">—</td></tr>
-<tr><td><b>栽培人</b><br><span class="dim">saibaman</span></td><td>第 2 階<br><span class="dim">魔物</span></td><td><b>轉生限定</b>：在基地的<b>樹苗園</b>種下 1 顆<b>轉生之種</b> → <b>3 天後發芽</b> → 按「轉生成栽培人」<br><span class="dim">不用經驗值、<b>也沒有繭期</b>（已經在土裡長好了）；<b>不能選種族</b>，種了就是栽培人</span><br><b style="color:#e06a5a">⚠️ 幾乎不可逆</b>：栽培人是第 2 階、沒有 <code>evo</code> → <b>不能再轉生（要第 3 階以上）也不能進化</b></td><td>栽培：戰鬥開場 30% 機率旁邊多長出一隻小栽培人幫忙｜專屬主動技「自爆」</td><td style="text-align:right">—</td></tr>
+<tr><td><b>栽培人</b><br><span class="dim">saibaman</span></td><td>第 2 階<br><span class="dim">魔物</span></td><td><b>轉生限定</b>：在基地的<b>樹苗園</b>種下 1 顆<b>轉生之種</b> → <b>3 天後發芽</b> → 按「轉生成栽培人」<br><span class="dim">不用經驗值、<b>也沒有繭期</b>（已經在土裡長好了）；<b>不能選種族</b>，種了就是栽培人</span><br><b style="color:var(--b)">⚠️ 幾乎不可逆</b>：栽培人是第 2 階、沒有 <code>evo</code> → <b>不能再轉生（要第 3 階以上）也不能進化</b></td><td>栽培：戰鬥開場 30% 機率旁邊多長出一隻小栽培人幫忙｜專屬主動技「自爆」</td><td style="text-align:right">—</td></tr>
 <tr><td><b>柱之男</b><br><span class="dim">pillarman</span></td><td>第 4 階<br><span class="dim">智慧種</span></td><td><b>轉生限定（彩蛋）</b>：<br>① 讀完三組<b>北大陸的書</b>＋找到《<b>根源記</b>》<br>② 在<b>封印外環探索</b> <b>25%</b> 發現「刻著古代紋路的石柱」（<code>flags.pillarFound</code>）<br>③ <b>鍊金工坊的轉生清單</b>就會出現柱之男 → 轉生後<b>選一種流法</b>（風／熱／刃）<br><span class="dim">陽光：白天＋戶外＋晴或多雲 → 全能力 ×0.6（夜晚、雨天、霧、無天氣、地下城不受影響）</span></td><td>吸收：攻擊時回復傷害的 15%｜肉體自在：物理傷害 -20%、被會心時再 -30%｜陽光：白天在戶外晴天或多雲時全能力 ×0.6</td><td style="text-align:right">—</td></tr>
 <tr><td><b>究極生命體</b><br><span class="dim">ultimatelife</span></td><td>第 5 階<br><span class="dim">智慧種</span></td><td><b>柱之男限定進化</b>：<br>① 拿到「<b>恩嘉紅寶石</b>」——王都下水道<b>夜梟的委託</b>（打聽 → 潛入貴族區 → 寶庫）；王都陷落的話改打「住進貴族宅邸的吸血鬼伯爵」<br>② 在<b>曬得到太陽的地方</b>把紅寶石<b>舉向太陽</b> → 進化<br><span class="dim">克服陽光、吸收與肉體自在加倍、每回合回 3% HP、三種流法全學會</span></td><td>克服陽光｜吸收：攻擊時回復傷害的 30%｜肉體自在：物理傷害 -40%、被會心時再 -50%、每回合回復 3% HP｜三種流法全開</td><td style="text-align:right">—</td></tr>
 </tbody></table>

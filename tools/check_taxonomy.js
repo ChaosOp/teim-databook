@@ -30,7 +30,7 @@ for (const c of nav) { const m = home.match(new RegExp(`<section id="cat-${c.id}
   for (const f of inHome) if (pageCat[f] !== c.id) say(`首頁把 ${f} 放在「${c.t}」，跟 nav.js 不同`); }
 // 3. 連結
 const ids = {}; for (const f of pages) ids[f] = new Set([...rd(f).matchAll(/\bid="([\w-]+)"/g)].map(x => x[1]));
-const DYN = /^(mat|sk|sc|m|npc|r|sec|it)-/;   // 由 JS 產生的錨點
+const DYN = /^((mat|sk|sc|m|npc|r|sec|it)-|cat-$)/;   // 由 JS 產生的錨點
 for (const f of [...pages, 'nav.js']) for (const [, u, , h] of rd(f).matchAll(/href=["']([\w-]+\.html)(\?[^"'#]*)?(?:#([\w-]*))?["']/g)) { if (!pages.includes(u)) say(`${f}：連到不存在的 ${u}`); else if (h && !DYN.test(h) && !ids[u].has(h)) say(`${f}：${u} 沒有錨點 #${h}`); if (u === 'special.html') say(`${f}：還連到舊頁 special.html`); }
 // 4. 數字
 const books = W.BOOKDATA.books.length + W.BOOKDATA.north.length, gear = Object.values(W.GEARDATA).reduce((a, v) => a + (v.length || 0), 0);
