@@ -22,6 +22,33 @@
 </header>
 <main>
 
+<h2>2026/12/26 資料站校對<span>遊戲沒有更新（BUILD 仍是 <code>311e91cdcf52</code>），這次是拿原始碼回頭核對資料站</span></h2>
+<div class="card">線上版和上次的快照完全相同。技能、魔物、素材、流派、稱號的基本資料逐筆比對過，<b>沒有過期的</b>；要補和要改的是下面這些。</div>
+
+<h3>補上的內容</h3>
+<div class="card"><span class="tag new">補</span><b>銀色匣子：九階、星譜、星座、天球</b><br>
+v1.91 新增的雙劍 Aeltir、大劍 Rhenael、環刃 Teyrhim，以及九階全開後的強化系統之前都沒收錄。→ <a class="l" href="events.html#silverbox">解放流程</a>、<a class="l" href="equipment.html#sec-aelFake">各型態門檻與招式倍率</a></div>
+<div class="card"><span class="tag new">補</span><b>裝備附帶的招式</b><br>
+匣子九階，以及樓觀劍・偽、白樓劍・偽、銀製飛刀・偽、神槍岡格尼爾・偽都標出招式倍率；四把偽品的取得方式原本是空白，也補齊了。→ <a class="l" href="equipment.html#sec-uniq">獨特飾品與武器</a></div>
+<div class="card"><span class="tag new">補</span><b>六件漏收的裝備</b><br>
+商店的鐵手斧、符文手斧、獵熊手斧（單手，可以配盾），與磨損的神代雙劍、大劍、環刃。磨損品另外標出能力門檻：本身能力不夠只有一半數值。</div>
+<div class="card"><span class="tag ui">功能</span><b>技能頁可以只看「無視防禦」</b><br>
+共 14 招，會加上標籤；依倍率排序改成看<b>整招總倍率</b>（以前只看第一段）。→ <a class="l" href="skills.html">技能一覽</a></div>
+
+<h3>更正</h3>
+<table class="table table-hover">
+  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>正確</th></tr></thead>
+  <tbody>
+    <tr><td><b>Sornael 的招式</b>（魔法 build）</td><td>全體 INT×3.2</td><td>全體 <b>INT×2.2</b>；3.2 是拿不到的真品。解放星譜後 INT×2.4，另附持續傷害</td></tr>
+    <tr><td><b>外神殘影的減傷</b></td><td>半血以上 35%</td><td><b>30%</b>；掉到半血時還會回 8% HP</td></tr>
+    <tr><td><b>人鬼「未來永劫斬」</b></td><td>×0.6 ×2</td><td>×0.6 ×7＋×2.0（共 6.2）</td></tr>
+    <tr><td><b>Furioso-replica</b></td><td>×0.6 ×2</td><td>×0.6 ×8＋×1.2（共 6.0）</td></tr>
+    <tr><td><b>二連光／雙天閃</b></td><td>×1.7 ×2／×2.4 ×2</td><td>×1.7＋×1.4／×2.4＋×1.2</td></tr>
+    <tr><td><b>聖獸的咆哮／符文鎚</b></td><td>兩段都寫 ATK</td><td>第二段分別吃 INT／DEF</td></tr>
+    <tr><td><b>Orunkhar</b>（匣子鎧甲）</td><td>雙手武器</td><td>全身鎧甲</td></tr>
+  </tbody>
+</table>
+
 <h2>2026/12/26 比對<span>版號仍是 v1.91，BUILD <code>dfbd62e4256d</code> → <code>311e91cdcf52</code>，原始碼 +183 KB</span></h2>
 <div class="card">版號沒變，但內容是大更新：和上一次抓的原始碼相比有 129 處改動、約 1,600 行新增。<b>這一節是最新的</b>，下面 A～D 是更早的 v1.91 紀錄。</div>
 

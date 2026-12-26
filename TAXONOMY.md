@@ -55,7 +55,7 @@
 
 開新頁要做三件事：頁面放進 `pages/` 並在 `assets/js/nav.js` 的 `SITE_CATEGORIES` 登記、在 `index.html` 同一個分類放卡片、在上面的表補一列。版面照現有頁面的骨架：載入 `../assets/` 底下的 `bootstrap/bootstrap.min.css`、`css/site.css` 和 `js/nav.js`，標題放 `.page-head`，表格用 `.table table-hover`；共用樣式只寫在 `assets/css/site.css`。**不要再開「特殊」「其他」這種頁面**，分不出來就是規則要補。
 
-改名或拆頁時，舊網址留一個轉址頁（參考 `special.html`）。
+改名或拆頁時，在 `404.html` 加上舊網址要轉到哪裡（參考裡面的 `special`）。
 
 ## 2. 條目歸哪一類
 

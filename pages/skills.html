@@ -31,6 +31,7 @@
     <option value="all">全部類型</option>
     <option value="active">只看主動</option>
     <option value="passive">只看被動</option>
+    <option value="pierce">只看無視防禦</option>
   </select>
   <select class="form-select" id="sort">
     <option value="cost">依花費</option>
@@ -88,10 +89,13 @@
   if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
   function linkHow(t) { return String(t).replace(/向「([^」]+)」/g, function (all, nm) { return NID[nm] ? '向<a class="l" href="npcs.html#npc-' + NID[nm] + '">「' + nm + '」</a>' : all; }); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function total(m) { return m.tot || (m.pw || 0) * (m.hit || 1); }
+  function pierce(m) { return !m.pas && /無視防禦/.test(m.d || ''); }   // 完全無視；只無視一部分的寫成「無視對方 N% 的 DEF」
   function power(m) {
     if (m.pw == null) return '<span class="dim">—</span>';
     var st = m.st === 'int' ? 'INT' : m.st === 'atk' ? 'ATK' : (m.st || 'ATK');
     var t = st + '×' + m.pw + (m.hit > 1 ? ' ×' + m.hit : '');
+    if (m.pt) t = m.pt;   // 每一段倍率不同的招式
     if (m.all) t += '（全體）';
     if (m.heal) t = (m.pw != null ? t + '＋回復' : '回復 ' + t);
     return t;
@@ -113,12 +117,13 @@
       if (state.sub && m.g1 + '｜' + m.g2 !== state.sub) return false;
       if (state.type === 'active' && m.pas) return false;
       if (state.type === 'passive' && !m.pas) return false;
+      if (state.type === 'pierce' && !pierce(m)) return false;
       if (!state.q) return true;
       var hay = (m.n + m.g1 + m.g2 + m.c + (m.sub || '') + (m.d || '') + (m.id || '') + (m.npc || '')).toLowerCase();
       return hay.indexOf(state.q) >= 0;
     });
     if (state.sort === 'name') rows.sort(function (a, b) { return a.n.localeCompare(b.n, 'zh-Hant'); });
-    else if (state.sort === 'pw') rows.sort(function (a, b) { return (b.pw || 0) - (a.pw || 0); });
+    else if (state.sort === 'pw') rows.sort(function (a, b) { return total(b) - total(a); });
     else if (state.sort === 'sp') rows.sort(function (a, b) { return (b.sp || 0) - (a.sp || 0); });
     else rows.sort(function (a, b) { return (b.cost || 0) - (a.cost || 0); });
     var html = '<table class="table table-hover"><thead><tr><th>技能</th><th>分類</th><th>花費 exp</th><th>SP</th><th>倍率</th><th>效果</th><th>取得條件</th></tr></thead><tbody>';
@@ -126,6 +131,7 @@
       html += '<tr id="sk-' + m.id + '"><td class="sk"><b>' + esc(m.n) + '</b>' +
         (m.mag ? '<span class="tag" style="border-color:#4a6fa5;color:var(--link)">魔法</span>' : '') +
         (m.pas ? '' : '<span class="tag" style="border-color:#7a5aa8;color:var(--evo)">主動</span>') +
+        (pierce(m) ? '<span class="tag" style="border-color:var(--exp);color:var(--exp)">無視防禦</span>' : '') +
         '<br><span class="dim" style="font-size:12.5px">' + esc(m.id) + '</span></td>' +
         '<td>' + esc(m.g1) + '<br><span class="dim">' + esc(m.g2) + '</span>' + '</td>' +
         '<td class="n">' + (m.cost == null ? '<span class="dim">自動</span>' : m.cost) + '</td>' +

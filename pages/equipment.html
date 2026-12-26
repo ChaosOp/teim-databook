@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>全裝備圖鑑（258 項・含遺物）｜The Experience is Mine v1.91</title>
+<title>全裝備圖鑑（270 項・含遺物）｜The Experience is Mine v1.91</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
@@ -16,7 +16,7 @@
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>全裝備圖鑑</h1>
-  <p class="sub" id="subline">全部 <b>258 項</b>：商店裝備、打鐵成品、<b>神代遺物（真品／劣質品／磨損）</b>、<b>事象兵器</b>、活體裝備、獨特飾品與武器、料理。</p>
+  <p class="sub" id="subline">全部 <b>270 項</b>：商店裝備、打鐵成品、<b>神代遺物（真品／劣質品／磨損）</b>、<b>事象兵器</b>、活體裝備、獨特飾品與武器、料理。</p>
 </header>
 <main>
 <div class="ctl">
@@ -29,7 +29,7 @@
   <div class="ctl-row" style="margin-top:8px" id="jump"></div>
 </div>
 <div id="app"></div>
-<div class="note"><b>這頁只放「有哪些裝備」。</b>品質、強化、熔鑄、質變、盧恩怎麼算 → <a href="forging.html">鍛造與盧恩</a>。</div>
+<div class="note"><b>這頁只放「有哪些裝備」。</b>品質、強化、熔鑄、質變、盧恩怎麼算 → <a href="forging.html">鍛造與盧恩</a>；銀色匣子怎麼解放九階和星譜 → <a href="events.html#silverbox">事件：銀色匣子</a>。</div>
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.91</b> — <code>SHOP</code>／<code>NEW_GEAR</code>／<code>SMITH_RECIPES</code>／<code>AEL_FORMS</code>／<code>AEL_COMMON</code>／<code>AEL_FAKE</code>／
   <code>BB_ITEMS</code>／<code>LIVING</code>／<code>MASTERS</code>／<code>GENSO_TRADE</code>／<code>BLADES</code>／<code>LAEVATEIN</code>／<code>MARISA_BOOK</code>／<code>FOODS</code>／<code>RARITY</code>。
@@ -55,14 +55,14 @@
   add('smith', '打鐵配方成品', (G.smith || []).length + ' 種・數值固定、各城鎮 2 種', (G.smith || []).map(function (x) {
     return { n: x.n, sub: x.id, slot: x.slot, kind: x.kind, b: x.fx || '—', rar: '優良', right: x.mats, note: x.town };
   }));
-  add('aelTrue', '神代遺物・真品', (G.aelTrue || []).length + ' 件・數值最高的一版（目前只能從資料看到）', (G.aelTrue || []).map(function (x) {
-    return { n: x.n + (x.kana ? '（' + x.kana + '）' : ''), sub: x.mean + '／' + x.k, slot: 'weapon2', kind: x.kind, b: x.b || '—', rar: '神代遺物', right: x.skill ? '專屬技能：' + x.skill : (x.kind || '-'), note: x.concept };
+  add('aelTrue', '神代遺物・真品', (G.aelTrue || []).length + ' 件・還拿不到（程式裡只有管理後台能給）', (G.aelTrue || []).map(function (x) {
+    return { n: x.n + (x.kana ? '（' + x.kana + '）' : ''), sub: x.mean + '／' + x.k, slot: x.slot, kind: x.kind, b: x.b || '—', rar: '神代遺物', right: '目前無法取得', note: x.concept };
   }));
-  add('aelFake', '神代遺物・劣質品（銀色匣子）', (G.aelFake || []).length + ' 件・開箱取得', (G.aelFake || []).map(function (x) {
-    return { n: x.n + '（劣質品）', sub: x.k, slot: 'weapon2', kind: x.kind, b: x.b, rar: '神代遺物', right: '需求 ' + String(x.need || '').replace(/[{}"]/g, ''), note: '銀色匣子開箱' };
+  add('aelFake', '神代遺物・劣質品（銀色匣子）', (G.aelFake || []).length + ' 階・開箱與裂縫解放；★＝解放星譜後的招式，同時加成 +10%', (G.aelFake || []).map(function (x) {
+    return { n: x.n + '（劣質品）', sub: x.k, slot: x.slot, kind: x.kind, b: x.b, rar: '神代遺物', right: '解放門檻 ' + x.need, note: x.sk + (x.star ? '\n★星譜 ' + x.star : '') };
   }));
   add('aelCommon', '神代遺物・磨損品', (G.aelCommon || []).length + ' 件・戰鬥掉落', (G.aelCommon || []).map(function (x) {
-    return { n: x.n, sub: x.k, slot: x.slot, kind: '', b: x.b, rar: '古代遺物', right: '沉沒神殿3%／魔王城遺跡4%／其他2%', note: x.text };
+    return { n: x.n, sub: x.k, slot: x.slot, kind: x.kind, b: x.b, rar: '古代遺物', right: '沉沒神殿 3%／魔王城遺跡 4%／其他 2%', note: '本身（不含裝備）的 ' + x.need + ' 以上才有完整數值，不到只有一半。' + x.text };
   }));
   add('bb', '事象兵器（境界）', (G.bb || []).length + ' 件・碎片合成', (G.bb || []).map(function (x) {
     return { n: x.n, sub: x.k, slot: x.slot, kind: x.kind, b: x.b, rar: '異界之物', right: x.tier, note: x.desc };
@@ -80,7 +80,7 @@
   add('uniq', '獨特飾品與武器', ((G.masters || []).length + (G.gensoAccs || []).length + (G.uniq || []).length) + ' 件', []
     .concat((G.masters || []).map(function (x) { return { n: x.n, sub: x.who, slot: 'accessory', kind: '', b: x.b, rar: '獨特', right: '師父好感 65', note: (x.region || '') + '　' + (x.text || '') }; }))
     .concat((G.gensoAccs || []).map(function (x) { return { n: x.n, sub: x.who, slot: 'accessory', kind: '', b: x.b, rar: '獨特', right: '交換：' + x.cost + ' ×' + x.pay, note: x.text }; }))
-    .concat((G.uniq || []).map(function (x) { return { n: x.n, sub: '', slot: x.slot, kind: x.kind, b: x.b, rar: '獨特', right: x.src, note: '' }; }))
+    .concat((G.uniq || []).map(function (x) { return { n: x.n, sub: '', slot: x.slot, kind: x.kind, b: x.b, rar: '獨特', right: x.src, note: x.note || '' }; }))
   );
   add('food', '料理', (G.food || []).length + ' 道', (G.food || []).map(function (x) {
     return { n: x.n, sub: x.id, slot: '', kind: '料理', b: x.buff || '—', rar: '普通', right: (x.p ? x.p + ' 金' : '—'), note: '回復 ' + x.heal + '%・維持 ' + x.fights + ' 場・' + x.mats };
@@ -114,7 +114,7 @@
           '<td>' + esc(r.b || '—') + '</td>' +
           '<td class="r-' + (RARC[r.rar] || 'common') + '">' + esc(r.rar || '—') + '</td>' +
           '<td class="dim">' + esc(r.right || '—') + '</td>' +
-          '<td class="dim">' + esc(r.note || '') + '</td></tr>';
+          '<td class="dim">' + esc(r.note || '').replace(/\n/g, '<br>') + '</td></tr>';
       });
       html += '</tbody></table>';
     });

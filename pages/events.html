@@ -13,11 +13,11 @@
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>事件與首領戰</h1>
-  <p class="sub">要<b>跑好幾步</b>或<b>有特殊機制</b>的內容都在這裡：輝夜的五個難題、蓬萊之鄉、妖刀與滅國、聖獸繼位、利維坦、限時活動。單純的魔物數值看 <a class="l" href="monsters.html">怪物圖鑑</a>，地點怎麼解鎖看 <a class="l" href="map.html">地圖</a>。</p>
+  <p class="sub">要<b>跑好幾步</b>或<b>有特殊機制</b>的內容都在這裡：輝夜的五個難題、蓬萊之鄉、妖刀與滅國、聖獸繼位、利維坦、銀色匣子、限時活動。單純的魔物數值看 <a class="l" href="monsters.html">怪物圖鑑</a>，地點怎麼解鎖看 <a class="l" href="map.html">地圖</a>。</p>
 </header>
 <main>
 <div class="ctl">
-  <input class="form-control" id="q" data-filter type="search" placeholder="搜尋事件（例如 佛御石之缽、煉丹、滅國、贖罪、利維坦）" autocomplete="off">
+  <input class="form-control" id="q" data-filter type="search" placeholder="搜尋事件（例如 佛御石之缽、煉丹、滅國、贖罪、利維坦、星譜）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
 <h2 class="sec" id="kaguya">一、輝夜的五個難題<span>v0.74：把傳說的寶物帶回永遠亭（5/5）</span></h2>
@@ -255,7 +255,35 @@
   </tbody>
 </table>
 
-<h2 class="sec" id="shinjuku">六、活動「新宿」與咒術高專<span>多人版限時裂片，到 2027/1/3 23:59（台灣時間）</span></h2>
+<h2 class="sec" id="silverbox">六、銀色匣子：九階與星譜<span>一個匣子，解放九種型態，再逐把強化</span></h2>
+<div class="intro">
+  每一階的門檻、加成、招式倍率 → <a class="l" href="equipment.html#sec-aelFake">裝備圖鑑：劣質品</a>。匣子從哪裡來 → <a class="l" href="items.html?q=銀色匣子">道具圖鑑</a>。<br>
+  拿到的都是<b>劣質品</b>。真品在程式裡只有管理後台能給，<b>現在拿不到</b>。
+</div>
+<table class="table table-hover">
+  <thead><tr><th style="width:11em">步驟</th><th>怎麼做</th><th>得到什麼</th></tr></thead>
+  <tbody>
+    <tr><td class="k">1 開箱</td><td>有<a class="l" href="bonuses.html">真名資格</a>（累計花費 150,000 經驗）、身上有匣子。型態從<b>經驗花最多的方向</b>裡、門檻有達到的隨機抽一個</td><td>第一階，匣子一生只開一次</td></tr>
+    <tr><td class="k">2 解放其餘八階</td><td><b>休息</b>時 30% 在去過的某一區出現裂縫（沒有其他裂縫時）→ 到那一區花 40 體力進去 → 打贏<b>外神殘影</b></td><td>自己選一階解放（要達到門檻，裝備也算）；之後戰鬥外免費切換</td></tr>
+    <tr><td class="k">3 解放星譜</td><td><b>九階都解放後</b>裂縫照樣出現。<b>裝著匣子</b>、切成還沒有星譜的型態進去打贏。每解放一把，殘影的 HP／ATK／DEF／INT 與經驗 ＋15%（最後一把是 ×2.2，HP 46,200）</td><td>那一階換成星譜招式，正面加成 ×1.1</td></tr>
+    <tr><td class="k">4 連結星座</td><td>3 把以上有星譜後，挑最多 <b>2 把</b>（不含手上這把）</td><td>戰鬥中也會用它們的招式，每把施放率 +5%；<b>連續用不同的匣子招式，後一招 ×1.25</b></td></tr>
+    <tr><td class="k">5 展開天球</td><td>九把全部有星譜。一場一次：HP 剩一半或第 4 回合自動展開</td><td>3 回合必中、匣子招式 ×1.2、施放率 85%，九把的招式都會出現</td></tr>
+  </tbody>
+</table>
+<table class="table table-hover">
+  <thead><tr><th style="width:11em">外神殘影</th><th>內容</th></tr></thead>
+  <tbody>
+    <tr><td class="k">能力</td><td>HP 21,000／ATK 520／DEF 380／SPD 240／INT 560，經驗 3,000</td></tr>
+    <tr><td class="k">半血以上</td><td>受到的傷害 <b>−30%</b>；開場先放「白色的寂靜」</td></tr>
+    <tr><td class="k">掉到半血</td><td>不再減傷，但回 8% HP，ATK／INT ×1.2，施放率 40% → 60%</td></tr>
+    <tr><td class="k">招式</td><td>白色的寂靜：全體 INT×0.7，DEF −30%、ATK −15%（3 回合）｜抹消：單體 ATK×1.5，<b>無視防禦</b>｜注視：INT×1.1，50% 凝固 1 回合｜星的殘骸：全體 ATK×0.32 ×6</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  <b>大太刀的星譜是另一把刀 Mireth</b>：可以隨時切回 Naeleth，星譜仍算解放。<b>鎧甲 Orunkhar</b> 穿著時不能拿拳套。匣子不能刻盧恩、不能賣，招式也不能被六分儀解析。
+</div>
+
+<h2 class="sec" id="shinjuku">七、活動「新宿」與咒術高專<span>多人版限時裂片，到 2027/1/3 23:59（台灣時間）</span></h2>
 <div class="intro">
   <b>新宿</b>：全服一起打<b>宿儺</b>，四個階段共用血量（試探 → 伏魔御廚子 → 適應 → 世界斬）。進場用活動專用的六種流派和<b>固定面板</b>，跟自己的裝備、種族、眷屬無關，打完也不影響 HP。
   次數每 <b>10 分鐘</b>回 1 場、最多存 <b>3 場</b>，一場 10 回合。<br>
