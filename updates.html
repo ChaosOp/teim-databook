@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>更新紀錄 v1.91 — 改了什麼｜The Experience is Mine</title>
+<title>更新紀錄 v1.91（12/26 比對）— 改了什麼｜The Experience is Mine</title>
 <style>
   :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff}
   *{box-sizing:border-box}
@@ -15,6 +15,8 @@
   .sub{color:var(--muted);font-size:13px;max-width:1000px;margin:6px 0 0}
   main{padding:0 20px 70px;max-width:1000px;margin:0 auto}
   h2{font-size:17px;color:var(--exp);margin:28px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h3{font-size:14.5px;margin:18px 0 6px} h3 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+  a.l{color:var(--exp)}
   h2 span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
   .card{background:#0f141d;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;font-size:13.5px}
   .card b{color:var(--exp)}
@@ -36,11 +38,59 @@
   <h1>更新紀錄：v1.91
     <small>GAME VERSION 1.91</small>
   </h1>
-  <p class="sub">從遊戲本體（<code>the-experience-is-mine.pages.dev</code>）的原始碼逐條對出來的。<b>v1.91 沒有新增或刪除任何魔物、素材、技能、配方</b>（筆數與 v1.90 完全相同，檔案 +23 KB），改動全在<b>規則</b>與<b>介面</b>。</p>
+  <p class="sub">從遊戲本體（<code>the-experience-is-mine.pages.dev</code>）的原始碼逐條對出來的。v1.91 剛上線時只改規則與介面；<b>之後沿用同一個版號陸續加了大量新內容</b>，最新一次比對在最上面。</p>
 </header>
 <main>
 
-<h2>A. 新東西<span>3 項</span></h2>
+<h2>2026/12/26 比對<span>版號仍是 v1.91，BUILD <code>dfbd62e4256d</code> → <code>311e91cdcf52</code>，原始碼 +183 KB</span></h2>
+<div class="card">版號沒變，但內容是大更新：和上一次抓的原始碼相比有 129 處改動、約 1,600 行新增。<b>這一節是最新的</b>，下面 A～D 是更早的 v1.91 紀錄。</div>
+
+<h3>新內容</h3>
+<div class="card"><span class="tag new">新</span><b>狩龍人 → 銀氣鬥神（人類隱藏線）</b><br>
+上位人類打倒 300 隻龍可走第 3 階「狩龍人」，再喝古龍之血、打倒 2,000 隻龍成為第 4 階「銀氣鬥神」。→ <a class="l" href="races.html">種族進化</a></div>
+<div class="card"><span class="tag new">新</span><b>銀氣鬥法（流派）與白龍林德蟲</b><br>
+教練在龍骨冰川，打倒 30 隻龍入門；枯魔荒原探索 5% 遇到林德蟲，打贏才有奧義。龍族學不了。→ <a class="l" href="special.html#dragonshard">狩龍線</a>、<a class="l" href="schools.html">流派圖鑑</a></div>
+<div class="card"><span class="tag new">新</span><b>龍之碎片 → 完美之龍（第 5 階）</b><br>
+龍族打倒龍 3% 吞下碎片，七種各有常駐加成，集滿可進化「完美之龍」。古龍現在必掉新素材「<b>古龍之血</b>」。</div>
+<div class="card"><span class="tag new">新</span><b>冰下海（深海）與利維坦</b><br>
+凍結海岸底下新增 4 個區域、5 個狩獵地區、8 種魔物、4 種素材和首領利維坦；越深我方 SPD 扣越多。→ <a class="l" href="special.html#deepsea">打法整理</a>、<a class="l" href="map.html">地圖</a></div>
+<div class="card"><span class="tag new">新</span><b>諾艾爾／獸兵衛（蒼翼流派）</b><br>
+事象兵器「魔銃・貝爾維克」「夢刀・六三四」各 8 片碎片，境界中層以下順流撈；附 2 個流派、18 招、2 個殘響、4 個稱號。</div>
+<div class="card"><span class="tag new">新</span><b>活動「新宿」（多人版，到 2027/1/3 23:59）</b><br>
+全服共用血量打宿儺，用活動專用流派和固定面板；18 個稱號。→ <a class="l" href="special.html#shinjuku">規則與獎勵</a></div>
+<div class="card"><span class="tag new">預載</span><b>咒術高專（秋津國，6 個流派、24 招）</b><br>
+程式已經在裡面，但<b>現在還看不到</b>：多人版等官方開啟，單機版在新宿活動結束後自動出現。</div>
+
+<h3>平衡與規則</h3>
+<table>
+  <thead><tr><th style="width:11em">項目</th><th>改成怎樣</th></tr></thead>
+  <tbody>
+    <tr><td><b>幻想風靡</b>（射命丸文）</td><td><b>大幅下修</b>：從 <code>ATK × (1.2 + SPD/300)</code> 改成 <code>(ATK + SPD×0.5) × 2</code>，ATK 和 SPD 不再互乘。ATK 2000／SPD 1200 時傷害剩一半。→ <a class="l" href="forge-gear.html">腳要怎麼穿</a>已重算</td></tr>
+    <tr><td><b>境界 vs 境界</b></td><td>兩邊都有境界能力時分四級判定：只有境界眼＝15% 閃過；只有踏入境界＝照吃；兩個都有＝照一般戰鬥算。預知眼擋不到境界裡的一擊（完全體除外）</td></tr>
+    <tr><td><b>不屈</b></td><td>觸發後<b>那一整回合</b>都不會倒下（以前多段招式的下一段就會打死）</td></tr>
+    <tr><td><b>人皮面具</b></td><td>多了三個用途：聲望不夠也能進王都貴族街、精靈的村落、天翼族的聖域</td></tr>
+    <tr><td><b>戰後治療</b></td><td>勇者／守護者的「戰勝回 8% HP」可以在戰鬥被動開關裡關掉</td></tr>
+    <tr><td><b>勤勉（美德）</b></td><td>熟練度 +30% 改成直接乘、保留小數（以前擲骰進位）；和「晚熟」−30% 相加抵銷</td></tr>
+    <tr><td><b>蒼翼連段</b></td><td><b>普攻也能起手</b>（40%）；要打中才接得下去；同一段連段每招只出一次；越後面越容易接奧義收尾</td></tr>
+    <tr><td><b>結城・照美</b></td><td>普攻打中回 8% 最大 SP（超載時加倍）；「蛇縛封焉塵」要 SP 過半才能放，會幾乎用光 SP，SP 越滿越痛（最高 ×1.8）；裝著它時不算疲勞</td></tr>
+    <tr><td><b>白面・惡滅</b></td><td>處決改成<b>當身</b>：血量夠低的敵人打過來時擋下再處決，不再主動出手</td></tr>
+    <tr><td><b>境界碎片</b></td><td>還缺的碎片超過 5 種時，總機率跟著提高，不會因為種類變多而更難撈</td></tr>
+    <tr><td><b>神獸之裔</b></td><td>遠古精靈獸第一代、第二代都算（以前只認第二代，奪取過權能的人會卡死）</td></tr>
+    <tr><td><b>不死族判定</b></td><td>北大陸、東大陸後來加的不死族也算進去，魂縛、死靈、淨化之光、冥王的條件都認得</td></tr>
+    <tr><td><b>大妖怪</b></td><td>只給 12 種妖異；轉生成別的種族會拿掉（「百鬼夜行」留著），舊存檔讀檔時也會處理</td></tr>
+    <tr><td><b>王都街道</b></td><td>新增魔物「被雇來的獵人」：打倒不扣聲望，也算進夜梟的「獵人」委託</td></tr>
+    <tr><td><b>六分儀</b></td><td>銀色匣子的招式（含星譜）全部不能解析</td></tr>
+  </tbody>
+</table>
+
+<h3>修正與介面</h3>
+<div class="card"><span class="tag fix">修正</span>境界的地獄三頭犬殘響不再打出無限大／NaN 傷害；支配、自失、恐懼的戰報文字會正確顯示名字；修練改在領取時算進基地訓練場加成。</div>
+<div class="card"><span class="tag ui">UI</span>委託會寫出目標在「區域・地區」；修練可以取消（不給經驗）；裝備可依部位篩選、依戰力排序；商會與公會倉庫的物品卡顯示完整能力；沒登入時會標明「單機版」。</div>
+
+<h3>順便補上的舊內容<span>上次快照就有、資料站之前漏收</span></h3>
+<div class="card">棗麻衣流派與「朱彈‧滅封」、人皮面具、<b>真覺醒・天災</b>、野生的地獄三頭犬／炎狼，以及 15 件首領與精英掉落的獨特裝備（骨龍之牙、赤旱珠…）。</div>
+
+<h2>A. 新東西<span>v1.91 剛上線時，3 項</span></h2>
 <div class="card"><span class="tag new">新</span><b>掉落紀錄（紀錄 → DROPS）</b><br>
 每種素材都記「累計拿到幾個、<b>從哪些魔物掉的</b>、<b>第一次在哪個地區</b>」；存檔欄位 <code>s.dropBook[素材] = { n, by: {魔物: 數量}, first: 地區 }</code>，可依數量排序。</div>
 <div class="card"><span class="tag new">新</span><b>攻略組留言板（多人版）</b><br>
@@ -85,7 +135,8 @@
 </div>
 
 <div class="foot">
-  來源：遊戲本體 v1.91（下載 3,606,717 bytes）與 v1.90（3,583,495 bytes）逐條比對；
+  12/26 比對：遊戲本體 4,584,042 bytes（BUILD 311e91cdcf52）對上一份快照 4,401,444 bytes（BUILD dfbd62e4256d）。<br>
+  更早的紀錄：遊戲本體 v1.91（下載 3,606,717 bytes）與 v1.90（3,583,495 bytes）逐條比對；
   以原始碼內 33 段標了 <code>v1.91</code> 的註解為依據（掉落紀錄 394217、時停 1333102、奧義 1656000、武器大師副流派 1709656、支配 D6 586388、留言板 3597397、逆流沙漏 14052/14053 段）。
 </div>
 </main>

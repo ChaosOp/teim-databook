@@ -1,22 +1,22 @@
 # The Experience is Mine — 資料站
 
-《The Experience is Mine》v1.90 的非官方資料站，內容從遊戲原始碼整理。
+《The Experience is Mine》v1.91 的非官方資料站，內容從遊戲原始碼整理。
 
 ## 頁面
 
 | 檔案 | 內容 |
 |---|---|
 | `index.html` | 首頁（四張卡片入口） |
-| `races.html` | 全種族進化樹（33 條路線／21 張分支卡／大罪・美德・真覺醒） |
-| `skills.html` | 全技能一覽（559 項） |
-| `materials.html` | 全素材取得表（160 項） |
+| `races.html` | 全種族進化樹（35 條路線／21 張分支卡／大罪・美德・真覺醒） |
+| `skills.html` | 全技能一覽（645 項） |
+| `materials.html` | 全素材取得表（174 項） |
 | `mechanics.html` | 遊戲機制速查（探索開圖／成本／熟練度／聲望／戰鬥／時間） |
 | `guide-ladder.html` | 攻略：奧義「天之梯」取得方式（聖女好感／花費折扣） |
-| `monsters.html` | 怪物圖鑑（507 種，能力值／技能／掉落率／出沒地區） |
-| `npcs.html` | NPC 一覽（131 位，含傳授技能與委託） |
+| `monsters.html` | 怪物圖鑑（531 種，能力值／技能／掉落率／出沒地區） |
+| `npcs.html` | NPC 一覽（148 位，含傳授技能與委託） |
 | `equipment.html` | 裝備與食譜（商店裝備／打鐵配方／料理） |
 | `special.html` | 特殊系統（大罪・美德・眼睛・稱號・真名） |
-| `map.html` | 全地圖解鎖（7 大陸／83 區域／194 地區／109 地點／11 洞室） |
+| `map.html` | 全地圖解鎖（8 大陸／87 區域／199 地區／110 地點／11 洞室） |
 | `matdata.js` | 素材資料（`window.MATDATA`） |
 | `mondata.js` | 怪物資料（`window.MONDATA`） |
 | `npcdata.js` | NPC 資料（`window.NPCDATA`） |
@@ -48,7 +48,7 @@ git push -u origin main
 
 ## 資料來源
 
-- 遊戲本體：https://the-experience-is-mine.pages.dev/ （v1.90 單檔 HTML）
+- 遊戲本體：https://the-experience-is-mine.pages.dev/ （v1.91 單檔 HTML）
 - 戰鬥框架：https://github.com/eddy3721/text-based-turn-battler-framework
 
 費用＝原始碼值 × 平衡倍率（第 2 階 ×2、第 3 階 ×2.5、第 4 階 ×2；技能節點 ×1.5）。
