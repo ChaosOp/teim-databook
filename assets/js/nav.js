@@ -1,5 +1,8 @@
-// 全站骨架：每頁放 <nav id="site-nav"></nav><script src="nav.js"></script>，就會有導覽列、麵包屑、同類分頁與本頁目錄。
+// 全站骨架：每頁放 <nav id="site-nav"></nav><script src="../assets/js/nav.js"></script>，就會有導覽列、麵包屑、同類分頁與本頁目錄。
 (function () {
+  // 站台根目錄從 <script src> 推算：首頁是 ''，pages/ 裡是 '../'
+  var ROOT = document.currentScript.getAttribute('src').replace(/assets\/js\/nav\.js.*$/, '');
+  function url(u) { return ROOT + 'pages/' + u; }
   var here = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
   // 全站頁面登記表：新頁面一定要加在這裡，首頁也要放進同一類（規範見 TAXONOMY.md）
   var SITE_CATEGORIES = [
@@ -17,17 +20,17 @@
 
   /* ---------- 導覽列（Bootstrap navbar＋offcanvas＋dropdown） ---------- */
   nav.innerHTML = '<div class="navbar navbar-expand-lg"><div class="container-fluid px-3 px-lg-4">' +
-    '<a class="navbar-brand" href="index.html">The Experience is Mine</a>' +
+    '<a class="navbar-brand" href="' + ROOT + 'index.html">The Experience is Mine</a>' +
     '<button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#navPanel" aria-controls="navPanel" aria-label="開啟選單"><span class="navbar-toggler-icon"></span></button>' +
     '<div class="offcanvas offcanvas-end" tabindex="-1" id="navPanel" aria-label="全站選單">' +
     '<div class="offcanvas-header"><span class="fw-bold">全站選單</span><button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="關閉"></button></div>' +
     '<div class="offcanvas-body"><ul class="navbar-nav ms-lg-3 gap-lg-1">' +
     SITE_CATEGORIES.map(function (c) {
       var on = c === cur ? ' active' : '';
-      if (c.items.length === 1) return '<li class="nav-item"><a class="nav-link' + on + '" href="' + c.items[0][0] + '">' + c.t + '</a></li>';
-      return '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle' + on + '" href="index.html#cat-' + c.id + '" role="button" data-bs-toggle="dropdown" aria-expanded="false">' + c.t + '</a>' +
+      if (c.items.length === 1) return '<li class="nav-item"><a class="nav-link' + on + '" href="' + url(c.items[0][0]) + '">' + c.t + '</a></li>';
+      return '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle' + on + '" href="' + ROOT + 'index.html#cat-' + c.id + '" role="button" data-bs-toggle="dropdown" aria-expanded="false">' + c.t + '</a>' +
         '<ul class="dropdown-menu">' + c.items.map(function (it) {
-          return '<li><a class="dropdown-item' + (isHere(it) ? ' active' : '') + '" href="' + it[0] + '">' + it[1] + '</a></li>';
+          return '<li><a class="dropdown-item' + (isHere(it) ? ' active' : '') + '" href="' + url(it[0]) + '">' + it[1] + '</a></li>';
         }).join('') + '</ul></li>';
     }).join('') + '</ul></div></div></div></div>';
 
@@ -47,11 +50,11 @@
     /* ---------- 麵包屑＋同類分頁 ---------- */
     var head = document.querySelector('.page-head');
     if (head && cur) {
-      head.insertAdjacentHTML('afterbegin', '<nav aria-label="位置"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">首頁</a></li>' +
-        '<li class="breadcrumb-item"><a href="index.html#cat-' + cur.id + '">' + cur.t + '</a></li></ol></nav>');
+      head.insertAdjacentHTML('afterbegin', '<nav aria-label="位置"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="' + ROOT + 'index.html">首頁</a></li>' +
+        '<li class="breadcrumb-item"><a href="' + ROOT + 'index.html#cat-' + cur.id + '">' + cur.t + '</a></li></ol></nav>');
       var pages = cur.items.filter(function (it) { return it[0].indexOf('#') < 0; });
       if (pages.length > 1) head.insertAdjacentHTML('beforeend', '<nav class="siblings" aria-label="' + cur.t + '的其他頁">' + pages.map(function (it) {
-        return '<a href="' + it[0] + '"' + (isHere(it) ? ' class="on" aria-current="page"' : '') + '>' + it[1] + '</a>';
+        return '<a href="' + url(it[0]) + '"' + (isHere(it) ? ' class="on" aria-current="page"' : '') + '>' + it[1] + '</a>';
       }).join('') + '</nav>');
       else head.style.paddingBottom = '22px';
       var tabs = head.querySelector('.siblings'), on = head.querySelector('.siblings .on');

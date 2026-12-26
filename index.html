@@ -6,12 +6,12 @@
 <title>The Experience is Mine — 資料站</title>
 <meta name="description" content="《The Experience is Mine》v1.91 的非官方資料站：種族進化樹、全技能、全素材、遊戲機制速查。">
 <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body class="home">
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="assets/js/nav.js"></script>
 <header class="home-head">
   <div class="container-xl">
     <div class="row g-4 align-items-end">
@@ -20,22 +20,22 @@
         <p class="mb-0">從遊戲原始碼整理的非官方資料，數字都是 v1.91 的實際值，費用已含平衡倍率。</p>
       </div>
       <div class="col-lg-5">
-        <form class="quick" id="quick" action="skills.html" method="get" role="search">
+        <form class="quick" id="quick" action="pages/skills.html" method="get" role="search">
           <label class="form-label fw-bold" for="quick-q">直接查資料</label>
           <div class="d-flex gap-2 flex-wrap flex-sm-nowrap">
             <select class="form-select w-auto" id="quick-in" aria-label="查哪一類">
-              <option value="skills.html">技能</option>
-              <option value="materials.html">素材</option>
-              <option value="monsters.html">怪物</option>
-              <option value="npcs.html">NPC</option>
-              <option value="equipment.html">裝備</option>
-              <option value="items.html">道具</option>
-              <option value="titles.html">稱號</option>
-              <option value="schools.html">流派</option>
-              <option value="races.html">種族</option>
-              <option value="map.html">地圖</option>
-              <option value="events.html">事件</option>
-              <option value="forging.html">鍛造規則</option>
+              <option value="pages/skills.html">技能</option>
+              <option value="pages/materials.html">素材</option>
+              <option value="pages/monsters.html">怪物</option>
+              <option value="pages/npcs.html">NPC</option>
+              <option value="pages/equipment.html">裝備</option>
+              <option value="pages/items.html">道具</option>
+              <option value="pages/titles.html">稱號</option>
+              <option value="pages/schools.html">流派</option>
+              <option value="pages/races.html">種族</option>
+              <option value="pages/map.html">地圖</option>
+              <option value="pages/events.html">事件</option>
+              <option value="pages/forging.html">鍛造規則</option>
             </select>
             <input class="form-control" id="quick-q" name="q" type="search" placeholder="例如 雷擊、賢者之石" autocomplete="off" required>
             <button class="btn btn-exp text-nowrap" type="submit">搜尋</button>
@@ -55,37 +55,37 @@
       <div class="col-lg-9">
         <div class="row g-3">
           <div class="col-md-6">
-            <a class="card" href="races.html">
+            <a class="card" href="pages/races.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>全種族進化樹</h3><span class="num"><b data-count="routes">35</b> 條路線</span></div>
               <p>15 個家族、21 張分支卡、大罪／美德／真覺醒，含每階條件與花費。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="skills.html">
+            <a class="card" href="pages/skills.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>全技能一覽</h3><span class="num"><b data-count="skills">645</b> 項技能</span></div>
               <p>11 大類（戰技、魔法、被動、流派招式、種族…）再分小類，附花費、SP、倍率與取得條件。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="schools.html">
+            <a class="card" href="pages/schools.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>流派圖鑑</h3><span class="num"><b data-count="moves">238</b> 招</span></div>
               <p>47 個真正的流派：武器需求、流派面板加成、普攻機制、傳授 NPC 與每一招的花費效果。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="ascension.html">
+            <a class="card" href="pages/ascension.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>覺醒與突破</h3><span class="num"><b>7</b> 個系統</span></div>
               <p>大罪／美德、魔眼、昇華、真覺醒、境界、龍之碎片與銀氣、式神、質變化。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="titles.html">
+            <a class="card" href="pages/titles.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>稱號圖鑑</h3><span class="num"><b data-count="titles">104</b> 個</span></div>
               <p>依「為什麼拿到」分成 10 類：真覺醒、討伐、異變・奇遇、境界、處決紀錄、活動…</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="bonuses.html">
+            <a class="card" href="pages/bonuses.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>特質與加成</h3><span class="num"><b>33</b> 項</span></div>
               <p>開局特質 13、特性覺醒 7、真名（意義 7／命名者 6）、熟練度 7 種的 Lv1–10 門檻。</p>
             </a>
@@ -103,25 +103,25 @@
       <div class="col-lg-9">
         <div class="row g-3">
           <div class="col-md-6">
-            <a class="card" href="materials.html">
+            <a class="card" href="pages/materials.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>全素材取得表</h3><span class="num"><b data-count="materials">174</b> 項素材</span></div>
               <p>採集權重、怪物掉落、兌換／委託／懸賞／基地，以及鍊金配方與用途。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="equipment.html">
+            <a class="card" href="pages/equipment.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>全裝備圖鑑</h3><span class="num"><b data-count="gear">258</b> 項</span></div>
               <p>商店裝備 130、打鐵配方 40、神代遺物（真品／劣質品／磨損）、事象兵器、活體裝備、獨特飾品、料理。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="items.html">
+            <a class="card" href="pages/items.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>道具圖鑑</h3><span class="num"><b data-count="items">28</b> 項</span></div>
               <p>回復藥／體力藥／戰鬥增益／驅魔香／煙霧彈／地方特產，以及逆流沙漏、無銘之水、銀色匣子、賢者之石、座標術式等特殊道具的實際效果與取得方式。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="books.html">
+            <a class="card" href="pages/books.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>書籍與書庫</h3><span class="num"><b data-count="books">35</b> 本</span></div>
               <p>9 間書庫＋北大陸 13 本：在哪、怎麼找書、讀完給什麼（永久加成／解鎖／稱號）。</p>
             </a>
@@ -139,31 +139,31 @@
       <div class="col-lg-9">
         <div class="row g-3">
           <div class="col-md-6">
-            <a class="card" href="map.html">
+            <a class="card" href="pages/map.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>地圖與解鎖</h3><span class="num"><b data-count="regions">87</b> 區</span></div>
               <p>8 塊大陸（含冰下海）、87 個區域、199 個狩獵地區、110 個特殊地點。大陸圖照遊戲的多邊形畫（西之大陸／東之大陸／北大陸／武林），點區域看區域地圖與出口。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="map.html#nest">
+            <a class="card" href="pages/map.html#nest">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>魔物巢穴・地底</h3><span class="num"><b>11</b> 洞室</span></div>
               <p>地圖頁最下方：黑淵荒野地底的 11 個洞室（危險度、魔物、採集權重、隧道連通圖）、探索 30% 開圖、地底遺跡與賢者的墓室。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="monsters.html">
+            <a class="card" href="pages/monsters.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>怪物圖鑑</h3><span class="num"><b data-count="monsters">531</b> 種</span></div>
               <p>HP／ATK／DEF／SPD／INT、經驗與金幣、捕獲率、會用的技能、掉落機率、出沒地區（可跳到地圖）。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="npcs.html">
+            <a class="card" href="pages/npcs.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>NPC 一覽</h3><span class="num"><b data-count="npcs">148</b> 位</span></div>
               <p>稱號、所在地、傳授技能與好感門檻、委託內容與素材獎勵。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="events.html">
+            <a class="card" href="pages/events.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>事件與首領戰</h3><span class="num"><b>6</b> 條主線</span></div>
               <p>輝夜的五個難題 → 蓬萊之鄉、妖刀、滅國、聖獸繼位、冰下海與利維坦、限時活動「新宿」。</p>
             </a>
@@ -181,13 +181,13 @@
       <div class="col-lg-9">
         <div class="row g-3">
           <div class="col-md-6">
-            <a class="card" href="mechanics.html">
+            <a class="card" href="pages/mechanics.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>遊戲機制速查</h3><span class="num"><b>10</b> 大類</span></div>
               <p>探索開圖機率、行動成本、經驗與熟練度、聲望、戰鬥規則、時間流速、能力值怎麼算。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="forging.html">
+            <a class="card" href="pages/forging.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>鍛造與盧恩</h3><span class="num"><b>×3.25</b> 上限</span></div>
               <p>品質、強化、熔鑄、質變、盧恩刻印的規則與算式，還有專長城鎮、名字加成查詢器與打鐵舖排單。</p>
             </a>
@@ -205,25 +205,25 @@
       <div class="col-lg-9">
         <div class="row g-3">
           <div class="col-md-6">
-            <a class="card" href="build-magic.html">
+            <a class="card" href="pages/build-magic.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>最強魔法 build</h3><span class="num"><b>INT</b> 特化</span></div>
               <p>精靈王＋七曜魔法＋Sornael 法杖：單體「銀龍」無視防禦、全體「皇家烈焰」。附傷害／SP 實算與裝備清單。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="forge-int.html">
+            <a class="card" href="pages/forge-int.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>INT 頂裝鍛造</h3><span class="num"><b>INT</b> 裝</span></div>
               <p>三件核心素材、各部位配置與實算、素材去哪刷、便宜版替代、INT 名字清單與避坑。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="forge-gear.html">
+            <a class="card" href="pages/forge-gear.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>裝備鍛造攻略</h3><span class="num"><b>ATK</b>／<b>SPD</b></span></div>
               <p>部位公式、素材 <code>pow</code> 排行、成品實算（+10 → 質變）、8 部位 × 840 個名字的 ATK／SPD 清單、幻想風靡的腳怎麼穿。INT 版另有專頁。</p>
             </a>
           </div>
           <div class="col-md-6">
-            <a class="card" href="guide-ladder.html">
+            <a class="card" href="pages/guide-ladder.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>奧義「天之梯」攻略</h3><span class="num"><b>1</b> 篇</span></div>
               <p>聖女在哪、好感怎麼從 0 衝到摯友 85、13,500 exp 怎麼打折、為什麼魔物學不了。</p>
             </a>
@@ -241,7 +241,7 @@
       <div class="col-lg-9">
         <div class="row g-3">
           <div class="col-md-6">
-            <a class="card" href="updates.html">
+            <a class="card" href="pages/updates.html">
               <div class="d-flex justify-content-between align-items-baseline gap-3"><h3>更新紀錄</h3><span class="num"><b>v1.91</b> 更新</span></div>
               <p>從遊戲原始碼逐條對出來的版本差異。最新（12/26）：狩龍人與銀氣鬥法、冰下海與利維坦、諾艾爾／獸兵衛、咒術高專、新宿活動，以及幻想風靡公式改動。</p>
             </a>

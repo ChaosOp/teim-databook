@@ -127,7 +127,7 @@ td.num,th.num{text-align:right}
 @media(max-width:991.98px){.table{display:block;overflow-x:auto;max-width:100%}.table td{min-width:5.5rem}}
 @media(max-width:575.98px){
   main,.with-toc{padding-inline:14px}.page-head>*{padding-inline:14px}.page-head .sub{padding-right:14px}
-  .page-head h1{font-size:1.5rem}.ctl{position:static}
+  .page-head h1{font-size:1.5rem}.ctl{position:static}.ctl-row>*{max-width:100%}.count{white-space:normal}
 }
 
 /* 稀有度 */

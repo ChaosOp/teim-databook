@@ -1,14 +1,18 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>404 — 找不到頁面</title>
 <script>
-  // 專案頁（/repo/xxx）與使用者頁（/xxx）都能回到站台根目錄
+  // 內容頁搬進 pages/ 之後，舊網址（/repo/xxx.html）在這裡轉過去，?q= 和錨點保留；其餘回首頁
+  var base = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
   (function () {
-    var p = location.pathname.replace(/[^/]*$/, '');
-    location.replace(p || '/');
+    var m = location.pathname.slice(base.length).match(/^([\w-]+?)(?:\.html)?$/), h = location.hash.slice(1);
+    if (!m) return location.replace(base);
+    var f = m[1] !== 'special' ? m[1] : h === 'deepsea' || h === 'shinjuku' ? 'events' : 'ascension';   // 「特殊系統」舊頁已拆開
+    location.replace(base + 'pages/' + f + '.html' + location.search + location.hash);
   })();
 </script>
 <style>body{background:#0d1016;color:#e6e3da;font-family:"Noto Sans TC",sans-serif;padding:60px;text-align:center}
 a{color:#f0c75e}</style></head><body>
-<p>找不到這個頁面，正在回首頁……</p>
-<p><a href="./">手動前往首頁</a></p>
+<p>找不到這個頁面，正在轉到新位置……</p>
+<p><a id="home" href="./">手動前往首頁</a></p>
+<script>document.getElementById('home').href = base;</script>
 </body></html>

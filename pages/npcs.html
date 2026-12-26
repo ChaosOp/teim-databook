@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NPC 一覽 — The Experience is Mine v1.91</title>
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
   .card:target{border-color:var(--exp);box-shadow:0 0 0 2px rgba(240,199,94,.25)}
   .ch{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:2px}
@@ -16,11 +16,11 @@
   .rows{font-size:13px;color:#b8c0cc}
   .rows b{color:var(--fg);font-weight:600}
 </style>
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>NPC 一覽</h1>
   <p class="sub">148 位 NPC：稱號、所在地、可傳授的技能（點擊跳到技能頁）、委託內容與素材獎勵（點擊跳到素材頁）。標「高位存在」的可替你取真名。<br>
@@ -73,8 +73,8 @@
 <div class="foot">
   資料來源：<code>NPCS</code>（v1.91）。好感門檻以遊戲階級表示：認識 15／熟識 35／信任 60／摯友 85。
 </div>
-<script src="matdata.js"></script>
-<script src="npcdata.js"></script>
+<script src="../data/matdata.js"></script>
+<script src="../data/npcdata.js"></script>
 <script>
 (function () {
   var D = window.NPCDATA || [];

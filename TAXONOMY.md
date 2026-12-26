@@ -53,13 +53,13 @@
 - 可以列舉、超過 30 筆、需要自己的篩選；或
 - 現有頁面的某一段已經超過整頁的三分之一，而且會被別頁單獨連結。
 
-開新頁要做三件事：在 `nav.js` 的 `SITE_CATEGORIES` 登記、在 `index.html` 同一個分類放卡片、在上面的表補一列。版面照現有頁面的骨架：載入 `assets/bootstrap/bootstrap.min.css`、`assets/site.css` 和 `nav.js`，標題放 `.page-head`，表格用 `.table table-hover`；共用樣式只寫在 `assets/site.css`。**不要再開「特殊」「其他」這種頁面**，分不出來就是規則要補。
+開新頁要做三件事：頁面放進 `pages/` 並在 `assets/js/nav.js` 的 `SITE_CATEGORIES` 登記、在 `index.html` 同一個分類放卡片、在上面的表補一列。版面照現有頁面的骨架：載入 `../assets/` 底下的 `bootstrap/bootstrap.min.css`、`css/site.css` 和 `js/nav.js`，標題放 `.page-head`，表格用 `.table table-hover`；共用樣式只寫在 `assets/css/site.css`。**不要再開「特殊」「其他」這種頁面**，分不出來就是規則要補。
 
 改名或拆頁時，舊網址留一個轉址頁（參考 `special.html`）。
 
 ## 2. 條目歸哪一類
 
-規則寫在 `taxonomy.js`，各圖鑑頁直接讀它。**不要在頁面裡另外寫分類，也不要改 `*data.js` 的原始分類**——那是遊戲給的值，鍛造等規則會用到，下次同步也會被蓋掉。
+規則寫在 `assets/js/taxonomy.js`，各圖鑑頁直接讀它。**不要在頁面裡另外寫分類，也不要改 `data/*.js` 的原始分類**——那是遊戲給的值，鍛造等規則會用到，下次同步也會被蓋掉。
 
 ### 技能 `skill()`：先看來源系統，再看效果
 
@@ -123,7 +123,7 @@
 
 ## 3. 新增內容的步驟
 
-1. 更新資料檔。
+1. 更新 `data/` 的資料檔。
 2. 用第 1 節決定要動哪幾頁，寫進去並補上互相的連結。
 3. 執行 `node tools/check_taxonomy.js --fix`。
    - **「未分類」**：在 `taxonomy.js` 對應的規則補上 id。能用前綴（例：`sd_`、`jj_`）就用前綴，同系列的新條目才會自動歸類。

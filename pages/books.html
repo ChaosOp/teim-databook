@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>書籍與書庫 — The Experience is Mine v1.91</title>
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
   .where{color:var(--muted);font-size:13px;margin-bottom:8px}
   .book{border-top:1px solid var(--line);padding:9px 0}
@@ -18,11 +18,11 @@
   details{margin-top:5px}
   details p{margin:6px 0;font-size:13px;color:#c3cad6;background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:8px 10px;white-space:pre-wrap}
 </style>
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>書籍與書庫</h1>
   <p class="sub">全部 <b>35 本</b>：<b>9 間書庫</b>（含 22 本）＋ <b>北大陸 13 本</b>。每一本都寫出<b>在哪</b>、<b>怎麼讀</b>、<b>讀完得到什麼</b>（永久加成／解鎖／稱號）。</p>
@@ -59,7 +59,7 @@
     看書成本：<code>LIBRARY = { search: 15, read: 5, shelf: 4 }</code>；多人版冷卻：找書 30 秒、看書 0 秒。
   </div>
 </main>
-<script src="bookdata.js"></script>
+<script src="../data/bookdata.js"></script>
 <script>
 (function () {
   var D = window.BOOKDATA || { libs: [], books: [], north: [] };

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>地圖圖鑑（大陸／區域／地區）｜The Experience is Mine v1.91</title>
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
   .wrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px;max-width:1400px;margin:0 auto;padding:0 18px 60px}
   @media (max-width:880px){.wrap{grid-template-columns:minmax(0,1fr)} .side{position:static;max-height:none}}
@@ -31,11 +31,11 @@
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
   .nmap{padding:16px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:13px}
 </style>
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>地圖圖鑑</h1>
   <p class="sub" id="subline">依遊戲的 <code>MAP</code> 座標分大陸顯示（西之大陸 12／東之大陸 13／北大陸 28／武林 9／永夜陵 8／冰下海 4／天空列島 4／九淵 9）。點區域 → 區域地圖與地區解鎖表。</p>
@@ -107,8 +107,8 @@
   </section>
 </main>
 </div>
-<script src="mapdata.js"></script>
-<script src="hidden_data.js"></script>
+<script src="../data/mapdata.js"></script>
+<script src="../data/hidden_data.js"></script>
 <script>
 (function () {
   var M = window.MAPDATA || {};
@@ -524,7 +524,7 @@
   if (el) el.innerHTML = html;
 })();
 </script>
-<script src="nestdata.js"></script>
+<script src="../data/nestdata.js"></script>
 <script>
 /* 魔物巢穴（併在地圖頁）：SVG 地底圖 + 洞室表 + 隱藏地點 */
 (function () {

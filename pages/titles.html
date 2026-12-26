@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>稱號圖鑑｜The Experience is Mine v1.91</title>
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>稱號圖鑑</h1>
   <p class="sub">全部 <b id="total"></b> 個稱號。滿足條件就自動獲得、掛在技能樹的「被動」裡，不花經驗；<b>不換種族、效果疊加</b>（處決紀錄之間不疊加）。「（隱藏條件）」表示遊戲內只顯示 <code>？？？</code>，要從效果描述反推。</p>
@@ -25,8 +25,8 @@
 <div class="foot">
   資料來源：<code>specialdata.js</code>（<code>NODES</code> 中 <code>sub: 稱號</code> 的項目），分類規則見 <code>taxonomy.js</code> 的 <code>title()</code>。
 </div>
-<script src="specialdata.js"></script>
-<script src="taxonomy.js"></script>
+<script src="../data/specialdata.js"></script>
+<script src="../assets/js/taxonomy.js"></script>
 <script>
 (function () {
   var T = window.SPECIALDATA.titles.map(function (x) { x.k = TAXONOMY.title(x).g; return x; }), G = TAXONOMY.GROUPS.title;

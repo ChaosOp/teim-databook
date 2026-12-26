@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Experience is Mine — 全技能一覽（v1.91）</title>
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
   td.sk{min-width:170px}
   td.sk b{font-size:13.5px}
@@ -13,11 +13,11 @@
   .sp{color:var(--sp);font-variant-numeric:tabular-nums}
   .hid{color:var(--evo)}
 </style>
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>全技能一覽</h1>
   <p class="sub"><b id="total">559</b> 項技能節點，分成 11 大類；選大類後可以再選小類（職業、流派、NPC 傳授…）。
@@ -52,10 +52,10 @@
   資料來源：The Experience is Mine <b>v1.91</b> — <code>NODES</code> 各段定義、<code>mk()</code> 技能實作（SK_CFG）、<code>BAL.nodeMul 1.5</code>（24998）。<br>
   倍率只抓第一個 DAMAGE 動作；多段技能（<code>hits</code>）另外標示。由程式組裝的節點（大罪／美德因子、稱號、眼睛、種族天賦）也已收錄。
 </div>
-<script src="skilldata.js"></script>
-<script src="schooldata.js"></script>
-<script src="taxonomy.js"></script>
-<script src="npcdata.js"></script>
+<script src="../data/skilldata.js"></script>
+<script src="../data/schooldata.js"></script>
+<script src="../assets/js/taxonomy.js"></script>
+<script src="../data/npcdata.js"></script>
 <script>
 (function () {
   var D = window.SKILLDATA || [];

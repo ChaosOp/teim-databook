@@ -13,7 +13,22 @@
 | **攻略** | `build-magic.html`、`forge-int.html`、`forge-gear.html`、`guide-ladder.html` |
 | **更新** | `updates.html` |
 
-`special.html` 是舊網址，只負責轉到拆開後的新頁面。
+以上頁面都在 `pages/`。舊網址（根目錄的 `xxx.html`、已拆開的 `special.html`）由 `404.html` 自動轉到新位置，錨點和 `?q=` 會保留。
+
+## 資料夾
+
+```
+index.html      首頁
+404.html        舊網址轉址＋找不到頁面
+pages/          所有內容頁
+data/           各圖鑑的資料
+assets/js/      nav.js、taxonomy.js
+assets/css/     site.css
+assets/bootstrap/  Bootstrap 5.3.9 原檔，不要改
+tools/          檢查工具
+```
+
+用同步工具時，`merge.js` 的 repo 參數傳 `data` 資料夾，`check_pages.py` 傳 `pages` 資料夾。
 
 ## 新增內容之前
 
@@ -25,11 +40,11 @@ node tools/check_taxonomy.js --fix
 
 | 檔案 | 用途 |
 |---|---|
-| `nav.js` | 全站頁面登記表；產生導覽列、麵包屑、同類頁籤、本頁目錄 |
-| `assets/site.css` | 全站主題與共用樣式（建在 Bootstrap 上） |
+| `assets/js/nav.js` | 全站頁面登記表；產生導覽列、麵包屑、同類頁籤、本頁目錄 |
+| `assets/css/site.css` | 全站主題與共用樣式（建在 Bootstrap 上） |
 | `assets/bootstrap/` | Bootstrap 5.3.9 原檔，不要改 |
-| `taxonomy.js` | 技能、素材、魔物、流派、稱號、道具的分類規則 |
-| `*data.js`、`mondata2.js` | 各圖鑑的資料 |
+| `assets/js/taxonomy.js` | 技能、素材、魔物、流派、稱號、道具的分類規則 |
+| `data/*.js` | 各圖鑑的資料 |
 | `tools/check_taxonomy.js` | 檢查分類、頁面登記、站內連結、首頁數字 |
 
 ## 本機預覽

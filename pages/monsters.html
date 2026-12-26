@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>怪物圖鑑（531 種）｜The Experience is Mine v1.91</title>
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
   #app{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px;margin:14px 0}
   .card.boss{border-color:#5a3030;background:#1a1417}
@@ -49,11 +49,11 @@
   .sl b{color:var(--b);font-weight:400;font-size:12.5px}
   .hidden{display:none !important}
 </style>
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>怪物圖鑑</h1>
   <p class="sub" id="subline">531 種敵人，逐隻列出能力值、技能、掉落率與出沒地區。點卡片底部的「詳細」可展開技能說明、完整掉落清單與所有出沒地點。</p>
@@ -82,8 +82,8 @@
   「首領」＝ boss 標記；「獵人」＝ 依危險度派出的獵人／追捕隊。沒有出沒地區的，通常是護衛、決鬥對手、階層主或特定事件專用。<br>
 <b>聲望徽章</b>＝打倒牠的聲望變化（v1.91）：<span style="color:#ff8f7a">扣聲望</span>的是衛兵／騎士／獵人／商隊護衛／傭兵／浪人／忍者／追捕隊／聖騎士，以及<b>聖獸・守護者類</b>（遠古精靈獸 −5、古樹守護者 −3、湖之精靈 −3…）；<span style="color:var(--hp)">加聲望</span>的只有小偷 +1、山賊 +1、山賊頭目 +3（每遊戲日最多 +5）。
 </div>
-<script src="mondata2.js"></script>
-<script src="taxonomy.js"></script>
+<script src="../data/mondata2.js"></script>
+<script src="../assets/js/taxonomy.js"></script>
 <script>
 (function () {
   var M = window.MONDATA2 || [];

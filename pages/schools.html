@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>流派圖鑑（47 派・238 招）｜The Experience is Mine v1.91</title>
-<link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
 <style>
   .wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;max-width:1440px;margin:0 auto;padding:0 20px 70px}
   @media (max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)} .side{position:static;max-height:none}}
@@ -28,11 +28,11 @@
   td.cost{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .nomove{color:var(--muted);font-size:13px;padding:6px 0}
 </style>
-<script src="assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
-<script src="nav.js"></script>
+<script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>流派圖鑑</h1>
   <p class="sub" id="subline">只列遊戲裡真正的流派：<b>47 派・238 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
@@ -108,8 +108,8 @@
     </div>
   </main>
 </div>
-<script src="schooldata.js"></script>
-<script src="taxonomy.js"></script>
+<script src="../data/schooldata.js"></script>
+<script src="../assets/js/taxonomy.js"></script>
 <script>
 (function () {
   var D = window.SCHOOLDATA || { styles: [], blades: [], stats: {} };
