@@ -308,6 +308,30 @@
     <tr><td class="k">滿月</td><td>影響狼系（滿月夜 ATK/SPD +25%）與月光草的採集</td></tr>
   </tbody>
 </table>
+  <h2 class="sec" id="stats">J. 能力值怎麼算<span>哪些加成互相相乘、哪些不會被放大</span></h2>
+  <p class="mu">遊戲算能力值只有一個函式 <code>playerStats</code>，順序固定。搞懂順序就知道「為什麼精靈王 ×1.2 跟被動 ×1.08 是同一個乘區、但讀書 +8 不是」。</p>
+  <table>
+    <thead><tr><th>#</th><th>步驟</th><th>屬於哪一類</th><th>魔法流的例子</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>種族基礎 ＋ 買的點數 ×成長 ＋ 裝備 ＋ <b>讀書</b></td><td>加算（在乘算之前）</td><td>精靈王 165、每點 +4、Sornael +160、精靈魔法概論 +8</td></tr>
+      <tr><td>2</td><td>特性與一般被動的加減</td><td>加算（在乘算之前）</td><td><code>mana</code> 特性 INT +10、冥想 SP +20</td></tr>
+      <tr><td>3</td><td>NPC／稱號被動的 <b>add</b> 與 <b>mul</b></td><td>先加、再乘</td><td>古老的見聞（×1.08）、亡者的智慧（×1.1）、普通的魔法使（×1.12）、九字真言（×1.03）</td></tr>
+      <tr><td>4</td><td><b>種族 INT 倍率</b>（<code>intMul</code>）</td><td><b>乘算</b></td><td><b>精靈王 ×1.2</b>（魔導人沒有這一條）</td></tr>
+      <tr><td>5</td><td>種族倍率（<code>fx.mul</code>）</td><td>乘算</td><td>魔王之翼、鬼怪系等</td></tr>
+      <tr><td>6</td><td>種族固定加值（<code>statAdd</code>）</td><td>加算（在乘算<b>之後</b>）</td><td>蜥蜴人鱗甲那類</td></tr>
+      <tr><td>7</td><td>真名：<b>mul</b> → <b>add</b></td><td>先乘、再加</td><td>「智」INT ×1.16、共通 ×1.1</td></tr>
+      <tr><td>8</td><td>真覺醒固定加值</td><td>加算（在乘算之後）</td><td>勇者 INT +25（<b>不會</b>被 ×1.2 放大）</td></tr>
+      <tr><td>9</td><td><b>流派面板</b></td><td>最後再乘一次</td><td>道術 INT ×1.1</td></tr>
+    </tbody>
+  </table>
+  <div class="card">
+    <b class="h">重點：4、5、7、9 都是「把目前的值再乘一次」，所以是同一個乘區</b>
+    <p>它們<b>互相相乘、順序不影響結果</b>：<code>1.2（精靈王）×1.08×1.1×1.12×1.03（四個被動）×1.16×1.1（真名）×1.1（面板）＝ ×2.31</code>（再乘料理 ×1.12 → ×2.59；<b>還沒算稱號</b>，把稱號也加進來是 ×2.97，見<a class="l" href="build-magic.html">魔法 build</a> 第十四節）。<br>
+    所以「精靈王 ×1.2」和「古老的見聞 ×1.08」是同一個乘區、地位平等——不會誰先誰後、也不是相加。</p>
+    <p class="mu"><b>但加算不一樣</b>：讀書 +8、mana +10、NPC 的 add 都在第 1~3 步，<b>會被上面所有乘法放大</b>（+8 在精靈王身上等於 +8×2.31 ≈ +18.5）；而<b>真名的 add、真覺醒的 +25</b> 在乘算之後才加，<b>不會</b>被放大。<br>
+    另外「精靈王的魔法傷害 ×1.2」不是 INT 乘區，而是技能威力的乘區（<code>boostSkill</code>），所以它是<b>另外一層</b>，等於傷害再 ×1.2。</p>
+  </div>
+
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.91</b> — <code>actExplore</code> 5547‑5590、<code>ENCOUNTER</code> 6519、<code>CDM</code> 25022‑25036、<code>PROFS</code>／<code>PROF_SCALE</code> 4505‑4515＋24987、<code>FATIGUE_*</code> 1252‑1254、<code>calculateDamage</code> 3065、<code>isHit</code> 3106、<code>BATTLE_TURNS</code> 5817、事件聲望 6740‑6800。<br>
   「實際機率」欄位是我用 <code>findMul</code> 公式換算的示例值；<code>finds</code> 的地點是依原始碼區塊位置推得，少數深層地點以「—」表示。

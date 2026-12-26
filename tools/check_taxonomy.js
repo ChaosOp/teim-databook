@@ -12,7 +12,7 @@ const T = require('../taxonomy.js'); const bad = [], say = m => bad.push(m);
 const sets = { skill: W.SKILLDATA, material: W.MATDATA, monster: W.MONDATA2, school: W.SCHOOLDATA.styles, title: W.SPECIALDATA.titles, item: W.ITEMDATA };
 for (const [k, list] of Object.entries(sets)) {
   const c = {}, seen = new Set();
-  for (const x of list) { const { g } = T[k](x); c[g] = (c[g] || 0) + 1; if (!T.GROUPS[k].includes(g)) say(`[${k}] 未分類：${x.id} ${x.n}（原始 ${x.c || x.g || x.kind || ''}/${x.sub || ''}）`); if (seen.has(x.id)) say(`[${k}] id 重複：${x.id}`); seen.add(x.id); }
+  for (const x of list) { const { g } = T[k](x); c[g] = (c[g] || 0) + 1; if (!T.GROUPS[k].includes(g)) say(`[${k}] 未分類：${x.id} ${x.n}（原始 ${x.c || x.g || x.kind || ''}/${x.sub || ''}）`); if (k === 'skill' && T.skill(x).s === '其他') say(`[skill] 小類是「其他」：${x.id} ${x.n}`); if (seen.has(x.id)) say(`[${k}] id 重複：${x.id}`); seen.add(x.id); }
   for (const g of T.GROUPS[k]) if (!c[g]) say(`[${k}] 空的分類：${g}`);
   console.log(k.padEnd(9), list.length, T.GROUPS[k].map(g => `${g} ${c[g] || 0}`).join('｜'));
 }

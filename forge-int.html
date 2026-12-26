@@ -162,28 +162,49 @@
     <span class="dim">注意：<b>不要</b>把遺物碎片當觸媒（role 有 cat 但 mag 只有 30，無光晶是 55）；也不要當輔材（role 沒有 sub）。</span>
   </div>
 
-  <h2>3.6 名字加成：規律與實測清單<span>同一名字＋同部位＝固定那一項</span></h2>
-  <div class="hl">
-    <b>規則（<code>nameRng</code> 6146＋<code>NAME_BONUS</code> 4749）</b><br>
-    ① 名字和部位一起丟進雜湊（<code>nameRng(name + '|' + slot)</code>）→ 決定<b>給哪一項</b>。<br>
-    ② 8 項<b>等機率</b>（實測各 ≈12.5%）：ATK+4、DEF+4、HP+30、SPD+4、<b>INT+5</b>、EVA+3、CRI+2%、SP+8。<br>
-    ③ 數值 ＝ 表定值 × <b>(1 ＋ 稀有度 rank × 0.5)</b> × (0.7～1.3)。<br>
-    ④ <b>關鍵</b>：亂數種子只來自「名字＋部位」，所以<b>同名＋同部位＋同稀有度 → 完全相同的加成</b>（不是每次隨機！）
-  </div>
-  <table>
-    <thead><tr><th>稀有度</th><th>rank</th><th>倍率</th><th>INT（表定 5）</th><th>SP（8）</th><th>HP（30）</th><th>ATK/DEF/SPD（4）</th><th>CRI（2%）</th></tr></thead>
-    <tbody>
-      <tr><td>稀有</td><td>2</td><td>×2.0</td><td>7–13</td><td>11–21</td><td>42–78</td><td>6–10</td><td>2.8–5.2%</td></tr>
-      <tr><td>史詩</td><td>3</td><td>×2.5</td><td>9–16</td><td>14–26</td><td>53–98</td><td>7–13</td><td>3.5–6.5%</td></tr>
-      <tr><td>傳說</td><td>4</td><td>×3.0</td><td>11–20</td><td>17–31</td><td>63–117</td><td>8–16</td><td>4.2–7.8%</td></tr>
-      <tr><td><b>古代遺物</b></td><td>6</td><td>×4.0</td><td><b>14–26</b></td><td><b>22–42</b></td><td><b>84–156</b></td><td><b>11–21</b></td><td>5.6–10.4%</td></tr>
-    </tbody>
-  </table>
-  <div class="box">
-    <b>怎麼「試名字」不浪費心臟</b>：古代遺物碎片也是 <b>古代遺物（rank 6）</b> → 用<b>碎片</b>打一把同名同部位，
-    得到的名字加成<b>跟心臟版一模一樣</b>（rank 相同、seed 相同）。確認是 <b>INT+26</b> 再拿心臟打同一個名字。<br>
-    <span class="dim">（稀有度不同會不同值——用傳說素材試，只會知道「哪一項」，值會偏低。）</span>
-  </div>
+  <h2 id="mats">3.6 素材怎麼選、怎麼拿<span>掃過 165 項素材，冰下海的 4 種還沒算進來</span></h2>
+  <h3>三格各放什麼</h3>
+  <ul>
+    <li>主材料：<b>遠古精靈獸之心</b>（mag 40、品級 98、<b>古代遺物</b>——要質變就必須靠它）。不質變的話最高是<b>根源結晶</b>（mag 50，但只到傳說）。</li>
+    <li>輔材料：<b>復原的魔導核</b>（mag <b>34</b>、品級 82、魔導）＞世界樹枝／雷鳥翎 32 ＞蛟鱗／夜絹 30 ＞月之羽衣布 28。</li>
+    <li>觸媒：<b>無光晶／天頂光塵</b>（mag <b>55</b>、品級 95、無特性）＞根源結晶 50 ＞極大魔石 45 ＞世界樹葉 40。</li>
+    <li><b>INT 最高的可質變組合＝心／復原的魔導核／無光晶＝92.2</b>（品質基準 91）；想穩穩拿 100 分就換<b>蛟鱗（品級 94）</b>或世界樹枝（92）：INT 89–90.6、品質基準 95–95.8。純看 INT 但不質變的上限是「根源結晶／復原的魔導核／無光晶」＝<b>100.2</b>，少了質變的 ×1.3 反而更差。</li>
+    <li><b>不能當打造素材的高 mag 素材</b>：極大賢者之石 120、恩嘉紅寶石 90、賢者之石 80、轉生之種 50——<code>role</code> 是空的，放不進任何一格。<b>無光晶與天頂光塵的打造結果完全相同</b>——同為魔石／傳說／品級 95／pow 0／mag 55／<b>沒有特性</b>／只能當觸媒（cat）／售價 400，也<b>沒有其他用途或配方</b>；差別只有產地與採集率：<b>天頂光塵（天空「天頂」2.4%／格、每次 ≈0.07）比無光晶（九淵「無光之底」1.6%／格、每次 ≈0.05）好刷約 40%</b>，挑你到得了的那一邊就好。</li>
+    <li><b>心臟的素材格只有 main／cat</b>（<code>role: ['main','cat']</code>）——<b>不能當輔材料</b>（<code>forgeRoles(sub)</code> 沒有 'sub'，會被擋「素材放的位置不對」）；也就是說「主＋輔都放心臟」在規則上做不到，唯一能用兩顆心的組合是<b>主＋觸媒</b>（INT 81.6，比主＋無光晶的 90.6 少 9）。</li>
+    <li><b>不要把心臟當觸媒</b>：心臟 mag 40，當觸媒只有 40×0.6＝24（無光晶 55×0.6＝33），<b>基礎 INT 少 9</b>，而且一顆要 41 天——用兩顆心做同一把約少 104 INT（兩把）；「兩顆心」的正確用法是<b>兩把各用一顆</b>。（心臟當觸媒唯一的補償是品級 98，品質區間 +0.6 分，淬火下兩者都能到 100，等於沒有。）</li>
+  </ul>
+  <h3>遠古精靈獸之心與替代品</h3>
+  <ul>
+    <li><b>素材</b>：遠古精靈獸之心是<b>聖獸線</b>的產物——殺王 1 顆，之後<b>每殺一代再給 1 顆</b>（決鬥勝 → 重置 41 天 → 再殺），所以「兩把單手武器」的素材可以刷，不用一次湊齊；贖罪 ④ 也可以用湖之珍珠 3＋神聖之角 3 代替，不必吃掉心臟。</li>
+    <li><b>心臟的替代（不想等 41 天）</b>：用<b>古代遺物碎片</b>（ancient、mag 30、品級 96、主／觸媒）——採集 <b>崩落遺物谷 87%／格</b>、巨人遺骸地／盧恩石林 50%，打沉睡者 100%、遺物碎片怪 50%、上古工坊守衛 40%。<b>完全不用心臟的最佳組合＝根源結晶（主 50）／復原的魔導核（輔 34）／古代遺物碎片（觸媒 30）＝85.2</b>（品質基準 91.2），比心臟版 92.2 少約 7；若要古代材料當主則是 遺物碎片／魔導核／無光晶＝84.2。</li>
+    <li><b>替代主材料</b>（不想每週打）：<b>月之石 36</b>（靜海採集 33%／月之使者 15%）→ 74.0；<b>千引石的碎片／魔王的核碎片 34</b>（黃泉比良坂 28.6%）→ 72.4；<b>古代遺物碎片 30</b>（崩落遺物谷 87%）→ 69.2。所以 50 的根源結晶值那 7 天。</li>
+  </ul>
+  <h3>根源結晶的三個來源</h3>
+  <ul>
+    <li><b>根源結晶怎麼拿（三個來源）</b>：極北・<b>封印核心的裂谷</b>打倒<b>阿爾赫</b>——<b>每 7 天 1 次</b>，每次給<b>根源結晶 ×1＋無色鱗 ×2～3＋極大魔石 ×2</b>。兩波：①遺物暴走體＋空殼魔獸×2 ②阿爾赫本體。<b>成本</b>：單機版每波 <b>15 體力</b>；<b>多人冷卻模式</b>每波算一次 Boss 戰，戰後冷卻 <b>5 分鐘</b>（<code>CDM.duel</code> 300 秒，沒有體力）；前置是<b>維爾瑪好感 60</b> 修好的「修復的遺物核心」（核心零件 ×3＋古代遺物碎片 ×5＋3,000 金，<b>只需修一次</b>）＋走到裂谷。<b>首殺</b>另給稱號「無色之災的封印者」（全能力 +6%）。</li>
+    <li><b>② 塔／地下城的「詛咒之門」</b>——<b>星階</b>在<b>拂曉邊境</b>（起始區域的區域地圖）、<b>九淵</b>在<b>黑淵荒野</b>（v1.91 起是往下 9 層的區域，不再是抽門地城）；星階每層 2～3 扇門，門種權重合計 127，<b>詛咒之門只佔 6（≈4.7%／扇 → 約 9～14%／層）</b>。星階的進入門檻是<b>獵人等級</b>（1–10 層 D／11–30 層 C／31–50 層 B／51 層起 A；魔物看累計經驗 1,500／5,000／15,000／40,000）。付<b>最大 HP 的 25%</b>換 <b>2 個素材</b>。池子＝「grade 落在 <code>30＋樓層危險度×14 ±（-15/+10）</code>」之間、且排除古代／神代；<b>樓層深到池子空了就 fallback 成「所有 grade ≤ 上限的素材」（連古代遺物都可能在裡面）</b>。</li>
+    <li><b>③ 多人版玩家市場</b>（<code>/api/market</code>）直接買。</li>
+  </ul>
+  <h3>刷「詛咒之門」的細節</h3>
+  <ul>
+    <li>危險度換算：<b>星階</b> <code>1+floor((層-1)/5)</code>（46 層起 10）；<b>九淵</b> <code>2+floor((層-1)/6)</code>。<b>危險度 5</b>（星階 21 層／九淵 19 層）就會出 <b>根源結晶 98</b>、無色鱗 95、無光晶 95；<b>危險度 6 以上</b>因為那個 grade 區間沒有素材，直接進 fallback。</li>
+    <li><b>期望值（換算成要爬幾層）</b>：每層 3 扇門、每扇約 4.7% 是詛咒門 → 約 <b>13%／層</b> 會遇到一扇。危險度 5 的主池 32 種 → 根源結晶 <b>約 0.8%／層（≈120 層／顆）</b>；危險度 6 以上的 fallback 163 種 → 心臟 <b>約 0.16%／層（≈600 層／顆）</b>。<b>換成現實時間</b>：星階在冷卻模式<b>沒有戰鬥冷卻</b>——<code>delvedoor</code> 是直接扣體力（沒走 <code>spend()</code>）、也不在 <code>CD_ACT_SEC</code>、既不是切磋場也不是異變，所以<b>開門與戰鬥都不會開始冷卻</b>；一層只受點擊速度限制（約 10–20 秒）→<b>心臟 ≈600 層 ≈ 2–3 小時、根源結晶 ≈120 層 ≈ 25–40 分鐘</b>。決鬥的 41 天＝現實 164 小時且是被動等待，<b>主動刷星階快得多</b>（兩者可並行）。</li>
+    <li><b>效率差很多</b>：<b>危險度 5（星階 21–25 層）</b>的池子只有 <b>32 種</b>（含根源結晶、無色鱗、無光晶、天頂光塵、月之石、千引石…）→ 根源結晶<b>每門約 6.3%</b>；<b>危險度 6 以上</b>變成 fallback <b>163 種</b>（連<b>遠古精靈獸之心</b>、古代遺物碎片、極大賢者之石都在內）→ 心臟約<b>每門 1.2%</b>、根源結晶掉到 1.2%。<b>想刷根源結晶要卡 21–25 層，不要一路往上衝。</b></li>
+    <li>成本：單機＝開一扇門 8 體力＋25% 最大 HP；<b>多人＝沒有體力，只付 25% 最大 HP</b>。</li>
+    <li><b>「未知的門」沒辦法看穿</b>：<code>rollDoors</code> 擲門時就決定 <code>known: Math.random() < 0.7</code>（70% 顯示名稱＋提示、30% 只顯示「看不出門後有什麼」），<b>程式裡沒有任何技能／道具能把它變成已知</b>。但開未知門的成本跟其他門一樣（單機 8 體力、多人免費且<b>無冷卻</b>），所以<b>直接開</b>就是唯一辦法；<b>嚴格說只是「UI 遮罩」</b>：多人版每個動作都會把<b>整份存檔</b>回傳、前端直接套進 <code>S</code>（<code>onlineApply</code>），所以門的種類其實還留在 <code>S.delve.doors[i].type</code> 裡——想確認可以 F12 → Network 看 <code>game/act</code> 的回應，或 Console 打 <code>S.delve.doors</code>（不保證伺服器以後不改）。只能靠<b>排除法</b>縮小：守護者層只有一扇（一定顯示）、每層至少一扇戰鬥門、休息門不會重複、祈禱壇與旅行商人每層最多各一扇（多的會變成戰鬥門）。</li>
+    <li><span class="dim">各門的風險：陷阱＝AGI 判定 55（失敗 HP −15%、大失敗 −30%，大成功拆機關拿金幣）；事件＝石碑（INT，讀懂給經驗）／泉水（LUCK，成功 +40% HP、失敗 −10%）／祭壇與骨堆（LUCK，成功等於開寶箱、失敗 −10% HP）。</span></li>
+    <li><b>寶箱不會出心臟</b>：寶箱的池子是 <code>grade 15+危險度×14−40 ～ 15+危險度×14</code>，而且<b>主池與 fallback 都排除古代／神代</b>；唯一的古代例外是<b>深層寶箱 6% 直接給「古代遺物碎片」</b>——那是<b>寫死的額外獎勵</b>（<code>if (deep && Math.random() < 0.06) got.relicshard++</code>，<code>deep</code>＝星階 <b>25 層</b>以上／舊九淵 15 層以上），<b>不是隨機池</b>，所以不會因為樓層更深而變多，也不會把心臟一起帶進來。</li>
+  </ul>
+  <h3>復原的魔導核</h3>
+  <ul>
+    <li><b>復原的魔導核怎麼拿</b>：<b>維爾瑪的工坊加工（好感 15）＝魔導零件 ×2＋中等魔石 ×1＋500 金</b>。魔導零件：失控傀儡兵／拾荒傀儡／鎚擊傀儡 <b>40%</b>、魔導造物 25%（北大陸傀儡系）；中等魔石：<b>龍骨隘口採集 77%</b>、盧恩石林 50%、魔王城遺跡 27%，熔岩巨人／星之胚必掉。平均打 5 隻傀儡＋採 1~2 次就有 1 個核，算好拿。</li>
+  </ul>
+  <h3>鍛造大師路線與總成本</h3>
+  <ul>
+    <li><b>鍛造大師路線</b>：矮人（開局可選）→ <b>山嶺矮人</b> 950 exp／<b>DEF ≥ 70</b> → <b>鍛造大師</b> 2,200 exp／<b>採集熟練度 Lv6＋持有 3 件以上裝備</b>（採集 Lv6 需累計 105 次採集：Lv4＝50、Lv5＝75）。<b>自己打或委託打鐵舖都是 ×1.7</b>（只有眷屬代打沒有），而且在<b>晶坑（nd_crystal，專長「杖・魔導書」）</b>打還吃得到品質下限 +10（<b>不是黑曜城</b>，黑曜城的專長是鐮刀／匕首）。</li>
+    <li><b>成本</b>：金幣強化 +5 很便宜，<b>質變只要 +5 就滿足條件</b>（<code>gearLv ≥ 5</code>）——先 +5＋質變＝<b>×2.275</b>（約 319–346 INT／把；兩把 638–692）；要 ×3.25 才得熔鑄到 +10（每把 +5→+10 共 20k+40k+60k+80k+100k＝<b>30 萬經驗</b>），兩把加質變約 <b>80 萬經驗</b>，是長期目標。</li>
+  </ul>
+  <h2 id="names">3.7 會出 INT 的名字<span>規則與查詢器在<a class="l" href="forging.html#names">鍛造與盧恩・名字加成</a></span></h2>
   <div class="box">
     <b>依 <code>nameRng</code> 複刻算出的「會出 INT」名字</b>（古代遺物 rank 6；<b>未在遊戲內逐一驗證</b>，用碎片先試一把最保險）：
     <table>
@@ -211,26 +232,6 @@
     </table>
     <span class="dim">同一個名字在不同部位會給不同結果（例：<b>日曆</b> 在頭是 INT 26、在腳也是 26；<b>米粉</b> 在頭 25、在腳 25；<b>包子</b> 在飾品 24）。命中率就是 1/8，所以清單只是「已知會中的」。<br>
     ⚠️ 這是我複刻 <code>nameRng</code> 算出來的，<b>沒有在遊戲內逐一打過</b>——最保險還是先拿<b>古代遺物碎片</b>打一把同部位同名確認。</span>
-  </div>
-
-  <h2>3.7 名字加成查詢器<span>輸入名字＋部位，直接算給你（同公式複刻）</span></h2>
-  <div class="box">
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-      <label>名字 <input id="nc-name" type="text" value="烈夢" maxlength="12" style="width:9em;padding:5px 8px;background:#0b0f16;border:1px solid var(--line);border-radius:6px;color:var(--fg)"></label>
-      <label>部位 <select id="nc-slot" style="padding:5px 8px;background:#0b0f16;border:1px solid var(--line);border-radius:6px;color:var(--fg)">
-        <option value="weapon">單手武器</option><option value="weapon2">雙手武器</option><option value="shield">盾</option>
-        <option value="head">頭</option><option value="body">身體</option><option value="hands">手</option>
-        <option value="feet">腳</option><option value="accessory">飾品</option>
-      </select></label>
-      <label>稀有度 <select id="nc-rank" style="padding:5px 8px;background:#0b0f16;border:1px solid var(--line);border-radius:6px;color:var(--fg)">
-        <option value="2">稀有（rank2）</option><option value="3">史詩（3）</option><option value="4">傳說（4）</option>
-        <option value="6" selected>古代遺物（6）</option><option value="7">神代遺物（7）</option>
-      </select></label>
-    </div>
-    <p id="nc-out" style="margin:10px 0 0;color:var(--hp);font-weight:700">—</p>
-    <table id="nc-all" style="margin-top:10px"></table>
-    <p class="dim" style="margin-top:8px">同一個名字在不同部位會給不同結果；名字決定種子，所以<b>同名字＋同部位＋同稀有度永遠一樣</b>。<br>
-    遊戲裡<b>不會顯示</b>名字加成是哪一項（它被併進裝備的 <code>bonus</code> 裡），但存檔有記：<code>S.custom[裝備id].extras</code> 就是那一項。</p>
   </div>
 
   <h2>4. 流程<span>照這個順序做，一步都不浪費</span></h2>
@@ -284,13 +285,7 @@
     </tbody>
   </table>
 
-  <h2>7. ATK／SPD 裝、名字清單與打鐵舖工作台<span>已獨立成一頁</span></h2>
-  <div class="hl">
-    公式（<code>pow</code>）、強度排行、成品實算（ATK／SPD／EVA）、8 部位 × 840 個名字的 ATK／SPD 清單、
-    打鐵舖工作台與同步（「為什麼只有一行」）→ 全部在
-    <a href="forge-gear.html" style="color:var(--exp)">ATK／SPD 裝：鍛造完整攻略</a>。<br>
-    這一頁只留 INT（<code>mag</code>）相關：材料、八部位實算、流程、成本、坑、名字加成查詢器。
-  </div>
+  <p class="dim">要打 ATK／SPD 裝 → <a class="l" href="forge-gear.html">ATK／SPD 裝：鍛造完整攻略</a>。</p>
   <div class="foot">
     資料來源：遊戲 v1.91 — <code>forgeBase</code> 6179‑6186、<code>forgeScoreRange</code> 6192‑6196、<code>forgeRangeFor</code> 6210‑6218、
     <code>forgeFromMats</code> 6234‑6266、<code>MAT_TRAITS</code> 4831、<code>NAME_BONUS</code> 4749、<code>RARITY</code> 4757、
@@ -299,47 +294,5 @@
     實算組合：主＝遠古精靈獸之心（mag 40／g98／古代遺物）、輔＝復原的魔導核（34／g82）、觸媒＝無光晶（55／g95）、品質 100、名字加成為 INT。
   </div>
 </main>
-<script>
-/* 名字加成查詢器：複刻 site2.html 的 nameRng / NAME_BONUS / forgeFromMats 取名那一段 */
-(function () {
-  function nameRng(name) {
-    let t = 2166136261;
-    for (const c of name) { t ^= c.charCodeAt(0); t = Math.imul(t, 16777619) >>> 0; }
-    return () => {
-      t = (t + 0x6D2B79F5) >>> 0;
-      let r = Math.imul(t ^ t >>> 15, 1 | t);
-      r ^= r + Math.imul(r ^ r >>> 7, 61 | r);
-      return ((r ^ r >>> 14) >>> 0) / 4294967296;
-    };
-  }
-  const NB = [{ k: 'atk', v: 4 }, { k: 'def', v: 4 }, { k: 'hp', v: 30 }, { k: 'spd', v: 4 }, { k: 'int', v: 5 }, { k: 'eva', v: 3 }, { k: 'cri', v: 0.02 }, { k: 'sp', v: 8 }];
-  const NAME = { atk: 'ATK', def: 'DEF', hp: 'HP', spd: 'SPD', int: 'INT', eva: '閃避', cri: '爆擊率', sp: 'SP 上限' };
-  function roll(name, slot, rank) {
-    if (!name) return null;
-    const rng = nameRng(name + '|' + slot);
-    const p = NB[Math.floor(rng() * NB.length)];
-    const rv = p.v * (1 + rank * 0.5) * (0.7 + rng() * 0.6);
-    const v = p.k === 'cri' ? Math.round(rv * 100) / 100 : Math.max(1, Math.round(rv));
-    return { k: p.k, v };
-  }
-  const SLOTS = [['weapon', '單手武器'], ['weapon2', '雙手武器'], ['shield', '盾'], ['head', '頭'], ['body', '身體'], ['hands', '手'], ['feet', '腳'], ['accessory', '飾品']];
-  const nam = document.getElementById('nc-name'), sl = document.getElementById('nc-slot'), rk = document.getElementById('nc-rank');
-  const out = document.getElementById('nc-out'), tbl = document.getElementById('nc-all');
-  if (!nam) return;
-  function fmt(r) { return r ? NAME[r.k] + ' +' + (r.k === 'cri' ? (r.v * 100).toFixed(1) + '%' : r.v) : '—'; }
-  function draw() {
-    const name = nam.value.trim(), slot = sl.value, rank = +rk.value;
-    const r = roll(name, slot, rank);
-    out.textContent = name ? ('「' + name + '」在 ' + (SLOTS.find(s => s[0] === slot)[1]) + '（rank ' + rank + '）→ ' + fmt(r)) : '輸入名字';
-    tbl.innerHTML = '<tr><th>部位</th><th>加成</th></tr>' + SLOTS.map(function (pair) {
-      const x = roll(name, pair[0], rank);
-      return '<tr><td class="k"' + (pair[0] === slot ? ' style="color:var(--exp)"' : '') + '>' + pair[1] + '</td><td' +
-        (x && x.k === 'int' ? ' style="color:#7fbf7f;font-weight:700"' : '') + '>' + fmt(x) + '</td></tr>';
-    }).join('');
-  }
-  [nam, sl, rk].forEach(function (x) { x.addEventListener('input', draw); x.addEventListener('change', draw); });
-  draw();
-})();
-</script>
 </body>
 </html>

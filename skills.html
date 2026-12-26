@@ -98,7 +98,7 @@
   var D = window.SKILLDATA || [];
   var NID = {}; (window.NPCDATA || []).forEach(function (x) { if (!NID[x.n]) NID[x.n] = x.id; });
   var app = document.getElementById('app');
-  D.forEach(function (x) { var t = TAXONOMY.skill(x); x.g1 = t.g; x.g2 = t.s; });   // 分類一律由 taxonomy.js 決定
+  D.forEach(function (x) { var t = TAXONOMY.skill(x); x.g1 = t.g; x.g2 = t.s; x.pas = TAXONOMY.passive(x); });   // 分類一律由 taxonomy.js 決定
   var CATS = ['全部'].concat(TAXONOMY.GROUPS.skill);
   var state = { cat: '全部', sub: '', q: '', type: 'all', sort: 'cost' };
   var bar = document.getElementById('bar');

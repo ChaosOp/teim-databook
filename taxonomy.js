@@ -8,13 +8,29 @@
   // ---------- 技能：由上往下，第一個符合的就是答案 ----------
   var SKILL_GROUPS = ['戰技', '魔法', '被動', '流派招式', '融合技', '眷屬・精神', '眼睛', '大罪・美德', '種族・體質', '盧恩', '稱號'];
   var RACE_SUB = { '人化': '人化', '天翼': '翅膀', '魔王': '魔王', '種族': '種族技', '龍之碎片': '龍之碎片', '特性覺醒': '特性覺醒' };
+  // 魔法依屬性分小類；沒列到的（無屬性）留在「通用」
+  var MAGIC_ELEMENT = {
+    '火': ['fire', 'storm', 'hellfire', 'detonation'],
+    '冰・水': ['ice', 'freeze', 'zero', 'blizzard', 'torrent'],
+    '雷': ['bolt', 'chainbolt', 'thunder', 'punisher'],
+    '風・土': ['sandstorm', 'galeforce'],
+    '聖魔法': ['holy', 'judgment'],
+    '暗': ['voidspell', 'darkball', 'darkmist', 'souldrain', 'darkimplode', 'abyssgate'],
+    '空間': ['spacefold', 'spacerend', 'dimblade'],
+    '治療': ['heal', 'massheal']
+  };
+  // 不是技能樹、也不是 NPC 教的被動，依來源補小類
+  var SKILL_SUB = { n_usurper: '聖獸', n_heirbless: '聖獸', n_kinslayer: '聖獸', sh_roar: '聖獸', n_cook: '生活', t_insight: '戰鬥' };
+  // 遊戲把少數「要施放、會耗 SP」的技能也標成被動，以說明裡有沒有 SP 消耗為準
+  function passive(x) { return !!x.pas && !/耗 \d+ SP/.test(x.d || ''); }
+  function elementOf(id) { for (var k in MAGIC_ELEMENT) if (has(MAGIC_ELEMENT[k], id)) return k; return ''; }
   var STYLE_BY_MOVE = null;
   function styleOf(id, schools) {
     if (!STYLE_BY_MOVE) { STYLE_BY_MOVE = {}; ((schools || root.SCHOOLDATA || {}).styles || []).forEach(function (st) { st.moves.forEach(function (m) { if (!STYLE_BY_MOVE[m.id]) STYLE_BY_MOVE[m.id] = st.n; }); }); }
     return STYLE_BY_MOVE[id];
   }
   function skill(x, schools) {
-    var c = x.c, s = x.sub || '', st;
+    var c = x.c, s = SKILL_SUB[x.id] || x.sub || '', st;
     if (x.npc && has(['', '特殊', '風', '仙術', '其他', '通用'], s)) s = 'NPC 傳授';   // 沒有專門流派、由 NPC 教的，統一歸這一小類
     if (s === '稱號') return { g: '稱號', s: '稱號' };
     if (s === '大罪' || s === '美德') return { g: '大罪・美德', s: s };
@@ -27,7 +43,8 @@
     if (c === '眷屬' || c === '精神') return { g: '眷屬・精神', s: s || c };
     if (c === '經驗') return { g: '被動', s: '經驗' };
     if (!has(['戰技', '魔法', '被動'], c)) return { g: NONE, s: c };
-    if (x.pas || c === '被動') return { g: '被動', s: s || (c === '魔法' ? '魔力' : '其他') };
+    if (passive(x) || c === '被動') return { g: '被動', s: s || (c === '魔法' ? '魔力' : '其他') };
+    if (c === '魔法' && !s) s = elementOf(x.id);
     return { g: c, s: s || '通用' };
   }
 
@@ -35,11 +52,12 @@
   var MAT_GROUPS = ['礦石・金屬', '木材', '皮革・皮毛', '布料', '骨牙', '甲殼', '魔石', '藥草', '食材', '靈性素材', '鍊金・進化', '難題寶物', '異界碎片', '信物・紀念'];
   var MAT_RAW = { '礦石': '礦石・金屬', '金屬': '礦石・金屬', '木材': '木材', '皮革': '皮革・皮毛', '皮毛': '皮革・皮毛', '布料': '布料', '絲布': '布料', '骨牙': '骨牙', '甲殼': '甲殼', '魔石': '魔石', '藥草': '藥草', '食材': '食材' };
   var MAT_SPECIAL = [
+    ['礦石・金屬', /^vermilion$/],
     ['異界碎片', /^(frag_|memshard$|driftcrystal$)/],
     ['難題寶物', /^(dragonjewel|fireratrobe|swallowcowry|stonebowl|houraibranch)$/],
     ['鍊金・進化', /^(philostone|greatstone|rebirthseed|elderblood|yeouiju|undeadgear|ajaruby|rewindglass|namelesswater|coordsig|silverbox|relicshard|corepart|elderheart)$/],
     ['信物・紀念', /^(knightbadge|demonbadge|bloodletter|onisake|sj_blindfold)$/],
-    ['靈性素材', /^(soulshard|ectoplasm|worldleaf|monsterblood|lakepearl|tengufeather|phantomwisp|sakurapetal|sakuraorb|barriershard|higanpetal|dreamshard|cloudfluff|gravewax|fallenfeather|thunderplume|vermilion)$/]
+    ['靈性素材', /^(soulshard|ectoplasm|worldleaf|monsterblood|lakepearl|tengufeather|phantomwisp|sakurapetal|sakuraorb|barriershard|higanpetal|dreamshard|cloudfluff|gravewax|fallenfeather|thunderplume)$/]
   ];
   function material(x) { return { g: MAT_RAW[x.c] || (x.c === '特殊' ? first(MAT_SPECIAL, x.id) : NONE), s: x.c }; }
 
@@ -50,9 +68,9 @@
     ['懸賞', /^nb_/],
     ['地城・塔・九淵', /^(st_|jy_|jyb|ug_|mimic$|ws_boss$)/],
     ['試煉・切磋', /^(master_|cc_|exam|wm_|.*_duel$|.*_spar$|.*_play$|.*gate$|dummy$|shadowself$|cryptguard$|lakeelder$|uq_remnant$|wl_(woodman|pusher|gatekeeper|emeisister|beggarkid|trialmech|trialcorpse)$)/],
-    ['追兵・攻城', /^(hunter\d|siege_|purge_|hf_(pursuer|paladin)|townguard$|caravanguard$|royalknight$|knightcaptain$|courtmage$|vaultgolem$)/],
+    ['追兵・攻城', /^(hunter\d|siege_|purge_|hf_(pursuer|paladin)|townguard$|caravanguard$|royalknight$|knightcaptain$|courtmage$)/],
     ['地點首領', /^(wl_(white|black|butcher|swordmad|shanjun|hanba|taotie|huapi|evil_jiao)|jadeguard|oldlord|elderdragon|shuten|alhe|elderbeast|elderheir|dh_lindworm|sd_leviathan)$/],
-    ['事件戰', /^(inc_|shade_|saigyou$|outershade$|fugitive$|poacher|vampcount$|gashadokuro$|hyakki$|wl_taoist$)/],
+    ['事件戰', /^(inc_|shade_|saigyou$|outershade$|fugitive$|poacher|vampcount$|gashadokuro$|hyakki$|wl_taoist$|vaultgolem$)/],
     ['眷屬限定', /^(doll_|tr_|al_zombie$|saiba_|sd_levi_f$|bobo$|mumi$|bigslime$|giantrat$|hornedking$|twinhound$|cerberus$|flamewolf$|kingslime$|deathknight$|highfairy$|venomkin$|gaiagolem$|tidelord$|nightmare$|biggob$|goblinking$|koboldchief$|fairyqueen$|ratking$|skyrabbit$|spiderqueen$|seadragon$|crabking$|tenko$)/]
   ];
   function monster(x) { return { g: x.sp && x.sp.length ? '野外' : first(MON_RULES, x.id), s: '' }; }
@@ -87,10 +105,10 @@
   function title(x) { var g = first(TITLE_RULES, x.id); return { g: g !== NONE ? g : (TITLE_RAW[x.g] || NONE), s: x.g }; }
 
   // ---------- 物品：遊戲沒有分類，由 itemdata.js 的 c 決定，只能用這幾類 ----------
-  var ITEM_GROUPS = ['回復', '體力', '增益', '探索', '特產', '特殊', '素材'];
+  var ITEM_GROUPS = ['回復', '體力', '增益', '探索', '特產', '特殊'];
   function item(x) { return { g: has(ITEM_GROUPS, x.c) ? x.c : NONE, s: '' }; }
 
-  var T = { NONE: NONE, skill: skill, material: material, monster: monster, school: school, title: title, item: item,
+  var T = { NONE: NONE, skill: skill, passive: passive, material: material, monster: monster, school: school, title: title, item: item,
     GROUPS: { skill: SKILL_GROUPS, material: MAT_GROUPS, monster: MON_GROUPS, school: SCHOOL_GROUPS, title: TITLE_GROUPS, item: ITEM_GROUPS } };
   root.TAXONOMY = T; if (typeof module !== 'undefined') module.exports = T;
 })(typeof window !== 'undefined' ? window : globalThis);

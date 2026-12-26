@@ -69,9 +69,9 @@
 (function () {
   var D = window.ITEMDATA || [];
   var app = document.getElementById('app');
-  var order = ['回復', '體力', '增益', '探索', '特產', '特殊', '素材'];
+  var order = ['回復', '體力', '增益', '探索', '特產', '特殊'];
   var cats = ['全部'].concat(order.filter(function (c) { return D.some(function (x) { return x.c === c; }); }));
-  var CATC = { '回復': '#7fbf7f', '體力': '#6fa8dc', '增益': '#f0c75e', '探索': '#c9a4ff', '特產': '#c08a55', '特殊': '#e06a5a', '素材': '#8b93a5' };
+  var CATC = { '回復': '#7fbf7f', '體力': '#6fa8dc', '增益': '#f0c75e', '探索': '#c9a4ff', '特產': '#c08a55', '特殊': '#e06a5a' };
   var state = { cat: '全部', q: '' };
   var bar = document.getElementById('bar');
   cats.forEach(function (c) {

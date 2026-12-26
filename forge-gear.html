@@ -152,50 +152,16 @@
   史詩 +7~13／傳說 +8~16／獨特 +10~18／<b>古代遺物 +11~21</b>。<br>
   名字加成會被後面的強化與質變放大：<b>+21 → +10 的 53 → 質變後 69</b>。名字最多 12 字，做完不能改。
 </div>
-<h2>5. 打鐵舖的「工作台」<span>只有冷卻模式才有排單</span></h2>
-<p class="dim">單機版是當場打好、<b>沒有排單</b>；冷卻模式（<code>S.cdMode</code>）才會把成品先寄在鐵匠那裡（<code>smithHold</code> 27104、取件 <code>smithTake</code> 27129）。</p>
-<table>
-  <thead><tr><th>你在打鐵舖看到什麼</th><th>代表什麼</th></tr></thead>
-  <tbody>
-    <tr><td><b>整塊「鐵匠的工作台」不出現</b></td><td>① 單機模式 ② 這個城鎮<b>沒有打鐵舖</b> ③ <code>S.smithQ</code> 是空的（全取完了）<br><span class="dim">條件：<code>if (!q &amp;&amp; !others.length) return ''</code>（29385）</span></td></tr>
-    <tr><td>「爐火正旺…還要 <b>X 分</b>」／<b>取件</b></td><td>你腳下這間店有你的一件。<b>同一間店一次只能放一件</b>，再委託會被擋「你上一件還在我這裡呢」（27117）。</td></tr>
-    <tr><td>「還放在別的打鐵舖：<b>某鎮的「YY」</b>」</td><td>別的城鎮還有沒取的單。<b>只有這一行</b>＝你站在「第三個」有打鐵舖的城鎮，本鎮沒有你的單。</td></tr>
-  </tbody>
-</table>
+<h2>5. 敲之前要知道的事</h2>
 <div class="box">
-  <b>排單時間</b>（<code>SMITH_Q</code> 27098）：穩定火候 <b>20 分</b>／猛火 30 分／淬火 40 分／付錢指定 20 分／配方打造 20 分。
-  礦山鎮的手續費 <b>−20%</b>（<code>SMITH_DISCOUNT</code>）。
-</div>
-<div class="hl">
-  <b>看不到別鎮的排單？</b>這是同步時機，不是 bug。客戶端的隊伍輪詢（<code>ptLoad</code> 39498‑39513）只在
-  <b>HP 或所在地變了</b>時才重抓整份存檔，所以<b>別的分頁／別台裝置</b>排的單不會自己長出來。<br>
-  解法：<b>按 F5</b>，或做任何一個動作（走一步、狩獵）→ <code>onlineApply</code> 會換成整份伺服器存檔。<br>
-  想確認：Console 打 <code>Object.keys(S.smithQ)</code>，正常要列出你排過的每個城鎮。
-</div>
-<p class="dim">有打鐵舖的城鎮共 16 個：托爾村、王都艾斯特拉、<b>礦山鎮格倫德</b>（−20%）、<b>晶石鎮</b>、哥布林部落、
-港都中樞、灰石城、黑松城、千鳥京、潮門港、風驛城、劍冠堡、晶坑、黑曜城、河冠城、臨江城。
-判定方式是 <code>TOWN_FACILITIES[region].list</code> 含 <code>'smith'</code>。</p>
-
-<h2>6. 成長倍率與「敲之前要知道的事」<span><code>UPGRADE</code> 4741、<code>EXPFORGE</code> 13772</span></h2>
-<table>
-  <thead><tr><th>階段</th><th>花費</th><th>效果</th></tr></thead>
-  <tbody>
-    <tr><td>強化 0 → +5</td><td>金幣：每級 <code>價格 × (0.3 + 0.2 × lv)</code></td><td>正面加成每級 <b>+15%</b>（+5 = ×1.75）</td></tr>
-    <tr><td>熔鑄 +5 → +10</td><td>經驗 <b>20k／40k／60k／80k／100k</b>（共 30 萬）</td><td>再 +75%（+10 合計 <b>×2.5</b>）</td></tr>
-    <tr><td>質變</td><td>經驗 <b>100,000</b></td><td>正面加成 <b>×1.3</b>；條件＝稀有度 rank ≥ 獨特、<code>gearLv ≥ 5</code></td></tr>
-  </tbody>
-</table>
-<div class="box">
-  <b>敲的注意事項</b>：① <b>城鎮</b>：品質 <code>+5</code> 只有<b>礦山鎮</b>與<b>晶石鎮</b>；專長（品質下限 +10）＝斧在礦山鎮／晶石鎮／劍冠堡，
-  錘在礦山鎮，劍在王都／臨江城／河冠城，弓弩在黑松城／風驛城，杖在<b>晶坑</b>。<br>
-  ② <b>火候</b>：穩火（集中中間）／猛火（上下拉開 15）／<b>淬火</b>（手續費 ×3、鎖上半段 → 上面的組合基本 99‑100）。<br>
-  ③ <b>天氣／月相</b>：暴風雨 → 40% 帶「雷霆」（atk+4、spd+4）；滿月 → 神聖；新月 → 劇毒。<br>
-  ④ <b>鍛造大師 ×1.7</b>（<code>DWARF_CRAFT</code>）只在<b>該角色是矮人系</b>時生效，成品會記 <code>dwarfMade: 1.7</code>；
-  <b>付錢委託打鐵舖也會套</b>（<code>dwarfStamp</code> 在底層 forge）。眷屬代打是 <code>1+(m−1)/2</code>（最高 1.35），自己打會掉城鎮專長的 +10。<br>
-  ⑤ 吃到 ×1.7 的話，上面第 3 節的 q100 數值<b>再 ×1.7</b>（單手 117→199、雙手 184→313、飾品 SPD 33→56）。
+  ① <b>去哪敲</b>：ATK 武器挑專長城鎮（品質下限 +10），飾品與防具去<b>礦山鎮／晶石鎮</b>（品質 +5）→ <a class="l" href="forging.html#where">專長城鎮表</a>。<br>
+  ② <b>火候</b>：上面的組合用<b>淬火</b>基本 99‑100 分。<br>
+  ③ <b>天氣</b>：暴風雨有 40% 機率帶「雷霆」（ATK+4、SPD+4），ATK／SPD 裝挑這時候敲。<br>
+  ④ 吃到<b>鍛造大師 ×1.7</b> 的話，第 3 節的 q100 數值<b>再 ×1.7</b>（單手 117→199、雙手 184→313、飾品 SPD 33→56）。<br>
+  強化／熔鑄／質變的花費與倍率 → <a class="l" href="forging.html#craft">強化・熔鑄・質變</a>；排單與取件 → <a class="l" href="forging.html#workbench">打鐵舖的工作台</a>。
 </div>
 
-<h2>7. 「幻想風靡」：腳要怎麼穿<span>v1.91（BUILD 311e91cdcf52）公式改過，舊結論作廢</span></h2>
+<h2>6. 「幻想風靡」：腳要怎麼穿<span>v1.91（BUILD 311e91cdcf52）公式改過，舊結論作廢</span></h2>
 <p class="dim"><code>aya_fubi</code>（「幻想風靡」，3,500 exp／好感 35、28 SP、單體）以前是 <code>ATK × (1.2 + SPD/300)</code>，ATK 和 SPD 互乘，後期單發會破百萬；
 現在改成 <code>FUBI = { power: 2, spd: 0.5 }</code>，<b>兩邊只相加</b>：</p>
 <div class="hl">
