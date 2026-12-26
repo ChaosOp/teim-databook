@@ -105,6 +105,7 @@
 <h2 class="cat" id="all">全素材一覽<span>174 項・採集機率為該區權重占比，≈為每次採集（3 pick）期望值</span></h2>
 <script src="matdata.js"></script>
 <script src="mondata.js"></script>
+<script src="taxonomy.js"></script>
 <div id="app"></div>
 <h2 class="cat">商店直接買得到<span>不用採集，金幣解決</span></h2>
 <table>
@@ -245,7 +246,8 @@
   var D = window.MATDATA || [];
   var MID = {}; (window.MONDATA || []).forEach(function (x) { if (!MID[x.n]) MID[x.n] = x.id; });
   var app = document.getElementById('app');
-  var cats = ['全部'].concat(Object.keys(D.reduce(function (o, x) { o[x.c] = 1; return o; }, {})));
+  D.forEach(function (x) { x.k = TAXONOMY.material(x).g; });   // 分類一律由 taxonomy.js 決定；x.c 是遊戲原始材質（鍛造會用到）
+  var cats = ['全部'].concat(TAXONOMY.GROUPS.material);
   var RAR = { common: '普通', uncommon: '罕見', rare: '稀有', epic: '史詩', legend: '傳說', ancient: '遠古', divine: '神話' };
   var CATC = { '藥草': '#4f8a5a', '礦石': '#5f6b7d', '木材': '#8a6a3a', '骨牙': '#9a9a8a', '甲殼': '#7a5a3a', '布料': '#6a5a8a', '絲布': '#8a5a7a', '皮革': '#8a5a4a', '魔石': '#4a6fa5', '金屬': '#7a7a8a', '食材': '#8a7a3a', '特殊': '#7a5aa8' };
   var state = { cat: '全部', q: '', sort: 'grade' };
@@ -254,7 +256,7 @@
   cats.forEach(function (c) {
     var b = document.createElement('button');
     b.className = 'chip' + (c === '全部' ? ' on' : '');
-    b.textContent = c + (c === '全部' ? '（' + D.length + '）' : '（' + D.filter(function (x) { return x.c === c; }).length + '）');
+    b.textContent = c + (c === '全部' ? '（' + D.length + '）' : '（' + D.filter(function (x) { return x.k === c; }).length + '）');
     b.onclick = function () { state.cat = c; syncChips(); draw(); };
     bar.appendChild(b);
   });
@@ -299,9 +301,9 @@
   }
   function draw() {
     var rows = D.filter(function (m) {
-      if (state.cat !== '全部' && m.c !== state.cat) return false;
+      if (state.cat !== '全部' && m.k !== state.cat) return false;
       if (!state.q) return true;
-      var hay = (m.n + m.c + (m.d || '') + ' ' + (m.x || '') + ' ' + m.ga.map(function (g) { return g.a; }).join(' ') + ' ' +
+      var hay = (m.n + m.k + m.c + (m.d || '') + ' ' + (m.x || '') + ' ' + m.ga.map(function (g) { return g.a; }).join(' ') + ' ' +
         m.dr.map(function (d) { return d.n; }).join(' ') + ' ' + m.ui.join(' ') + ' ' + m.fr.join(' ')).toLowerCase();
       return hay.indexOf(state.q) >= 0;
     });
@@ -311,9 +313,9 @@
     else rows.sort(function (a, b) { return (b.g || 0) - (a.g || 0); });
     var html = '<table class="full"><thead><tr><th>素材</th><th>品級</th><th title="打造時：魔導→INT、強度→ATK／DEF／HP">打造值<br><span style="font-weight:400;font-size:11px">魔導／強度</span></th><th>採集（機率／每次≈）</th><th>擊殺掉落</th><th>其他取得（兌換／委託／懸賞／基地）</th><th>配方／用途</th></tr></thead><tbody>';
     rows.forEach(function (m) {
-      var cc = CATC[m.c] || '#666';
+      var cc = CATC[m.c] || '#666', kind = m.c === '特殊' ? m.k : m.c;
       html += '<tr id="mat-' + esc(m.id) + '">' +
-        '<td><b>' + esc(m.n) + '</b><i class="cat" style="border-color:' + cc + ';color:' + cc + '">' + esc(m.c) + '</i>' +
+        '<td><b>' + esc(m.n) + '</b><i class="cat" style="border-color:' + cc + ';color:' + cc + '">' + esc(kind) + '</i>' +
         (m.p ? '<span class="pr">' + m.p + ' 金</span>' : '') + '</td>' +
         '<td class="n">' + (m.g || '-') + '<br><span class="rar r-' + (m.r || 'common') + '">' + (RAR[m.r] || '') + '</span></td>' +
         '<td class="n">' + (m.mg == null ? '-' : '<b>' + m.mg + '</b>') + '<br><span class="dim">' + (m.pw || 0) + '</span></td>' +

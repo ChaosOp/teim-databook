@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>稱號圖鑑｜The Experience is Mine v1.91</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1200px;margin:0 auto}
+  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl input{flex:1 1 260px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px}
+  h2.sec{font-size:17px;margin:32px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  h3{font-size:14px;color:var(--evo);margin:18px 0 6px}
+  .lead{color:var(--muted);font-size:13px;margin:6px 0 10px}
+  .lead b{color:var(--exp)}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.k{white-space:nowrap;font-weight:700}
+  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
+  .good{color:var(--hp)} .bad{color:var(--b)} .dim{color:var(--muted)}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp)}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:10px 0}
+  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+  .card b.h{display:block;color:var(--exp);font-size:14.5px;margin-bottom:4px}
+  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+h2.sec[id]{scroll-margin-top:120px}
+  .note,.box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .note b,.box b{color:var(--exp)}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .ok{color:var(--hp)}
+  .toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+  .toc a,.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);text-decoration:none;cursor:pointer}
+  .toc a:hover,.chip.on{border-color:var(--exp);color:var(--exp)}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0;flex-basis:100%}
+  :root{--link:#8ab0d8}
+</style>
+</head>
+<body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
+<header>
+  <h1>稱號圖鑑
+    <small>THE EXPERIENCE IS MINE · v1.91</small>
+  </h1>
+  <p class="sub">全部 <b id="total"></b> 個稱號。滿足條件就自動獲得、掛在技能樹的「被動」裡，不花經驗；<b>不換種族、效果疊加</b>（處決紀錄之間不疊加）。「（隱藏條件）」表示遊戲內只顯示 <code>？？？</code>，要從效果描述反推。</p>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋稱號／條件／效果（例如 全能力、INT、屠龍）" autocomplete="off">
+  <span class="count" id="cnt"></span>
+</div>
+<div class="bar" id="bar"></div>
+<table id="titleTable"><thead><tr><th style="width:9em">分類</th><th style="width:12em">稱號</th><th style="width:18em">取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
+<div class="foot">
+  資料來源：<code>specialdata.js</code>（<code>NODES</code> 中 <code>sub: 稱號</code> 的項目），分類規則見 <code>taxonomy.js</code> 的 <code>title()</code>。
+</div>
+<script src="specialdata.js"></script>
+<script src="taxonomy.js"></script>
+<script>
+(function () {
+  var T = window.SPECIALDATA.titles.map(function (x) { x.k = TAXONOMY.title(x).g; return x; }), G = TAXONOMY.GROUPS.title;
+  var state = { g: '', q: '' }, bar = document.getElementById('bar'), q = document.getElementById('q');
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  document.getElementById('total').textContent = T.length;
+  [''].concat(G).forEach(function (g) {
+    var b = document.createElement('button'); b.className = 'chip'; b.dataset.g = g;
+    b.textContent = (g || '全部') + '（' + (g ? T.filter(function (x) { return x.k === g; }).length : T.length) + '）';
+    b.onclick = function () { state.g = g; draw(); }; bar.appendChild(b);
+  });
+  function draw() {
+    Array.prototype.forEach.call(bar.children, function (b) { b.classList.toggle('on', b.dataset.g === state.g); });
+    var rows = T.filter(function (x) { return (!state.g || x.k === state.g) && (!state.q || (x.n + x.h + x.d + x.k + x.g).toLowerCase().indexOf(state.q) >= 0); });
+    rows.sort(function (a, b) { return G.indexOf(a.k) - G.indexOf(b.k); });
+    document.querySelector('#titleTable tbody').innerHTML = rows.map(function (x) {
+      return '<tr id="ti-' + esc(x.id) + '"><td><span class="dim">' + esc(x.k) + '</span></td><td class="k">' + esc(x.n) + '</td><td>' + esc(x.h || '—') + '</td><td class="good">' + esc(x.d || '') + '</td></tr>';
+    }).join('');
+    document.getElementById('cnt').textContent = rows.length + ' / ' + T.length + ' 個';
+  }
+  q.addEventListener('input', function () { state.q = q.value.trim().toLowerCase(); draw(); });
+  var pre = new URLSearchParams(location.search).get('q'); if (pre) { q.value = pre; state.q = pre.trim().toLowerCase(); }
+  draw();
+})();
+</script>
+</main>
+</body>
+</html>

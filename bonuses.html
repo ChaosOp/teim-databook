@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>加成總表：特質・特性覺醒・真名・熟練度・盧恩｜The Experience is Mine v1.91</title>
+<title>特質與加成：特質・特性覺醒・真名・熟練度｜The Experience is Mine v1.91</title>
 <style>
   :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--link:#8ab0d8}
   *{box-sizing:border-box}
@@ -44,10 +44,10 @@
 <nav id="site-nav"></nav>
 <script src="nav.js"></script>
 <header>
-  <h1>加成總表
+  <h1>特質與加成
     <small>THE EXPERIENCE IS MINE · v1.91</small>
   </h1>
-  <p class="sub" id="subline">把散在各系統的「永久加成」集中成一頁：<b>開局特質 13</b>、<b>特性覺醒 7</b>、<b>真名（意義 7・命名者 6）</b>、<b>熟練度 7 種（Lv1–10 門檻）</b>、<b>盧恩刻印 8</b>。</p>
+  <p class="sub" id="subline">把散在各系統的「永久加成」集中成一頁：<b>開局特質 13</b>、<b>特性覺醒 7</b>、<b>真名（意義 7・命名者 6）</b>、<b>熟練度 7 種（Lv1–10 門檻）</b>。</p>
 </header>
 <main>
 <div class="ctl">
@@ -57,95 +57,6 @@
   </div>
 </div>
 <div id="app"></div>
-<h2>七、聖地的聖獸：完整流程</h2>
-  <p class="dim" style="margin:4px 0 10px">聖地高原（從<b>星星之地</b>步行過去）共有 5 個地方：聖地入口 D6 → 靈獸之森 D6 → 霧之谷 D7 → 精靈湖 D7 → <b>聖域</b>（遠古精靈獸所在）。<b>在聖地裡每打贏一場戰鬥，殺戮值就 +該場死亡敵數</b>——這是整條線的分岔點。</p>
-
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 0：殺戮值的兩條線</h3>
-  <table>
-    <thead><tr><th>殺戮值</th><th>會發生什麼</th></tr></thead>
-    <tbody>
-      <tr><td>1 ~ 39</td><td>正常。遠古精靈獸是<b>可對話的 NPC</b>（聖域）</td></tr>
-      <tr><td><b>40</b></td><td>牠開始警告你（湖的方向傳來吼叫）</td></tr>
-      <tr><td><b>60</b></td><td>牠<b>變成 BOSS</b>（state=boss）→ 和平路線結束，只能打</td></tr>
-      <tr><td>降回方法</td><td>在聖域「<b>獻上月光草祈禱</b>」<b>−5／次</b>；完成牠的委託 <b>−20／次</b></td></tr>
-    </tbody>
-  </table>
-
-    <p class="dim" style="margin:8px 0 0">📌 <b>殺戮值是一條「單行道」</b>：只在上表 calm 狀態累積；第一次打贏牠（state=banished）時 <b>kills 直接歸 0</b>，之後 state 只會是 banished／dead，<b>程式裡沒有任何地方把它設回 calm</b>。所以殺王之後獻月光草只會得到「聖域很平靜」，後面所有分支都跟殺戮值無關。<br></p>
-<h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 1A：和平派（唯一能拿「聖地的祝福」的路線）</h3>
-  <ol style="margin:4px 0 4px 20px;font-size:13.5px;line-height:1.75">
-    <li>進聖地後<b>少打怪</b>，直接走到<b>聖域</b>見遠古精靈獸（NPC）</li>
-    <li>把好感拉到 <b>35（熟識）</b>：送禮、解委託（<b>月光草 ×5</b>、<b>世界樹葉 ×1</b>）；種族是精靈王有 +30 開場加成</li>
-    <li>花 <b>1,000 點</b> 學被動「<b>聖地的祝福</b>」（HP ×1.10、SPD ×1.05）</li>
-    <li>順便可請牠替你取<b>真名</b>（好感 35）→ 真名效果 <b>HP +12%、SPD +8%</b></li>
-    <li>要保持和平：每次擊殺後回聖域獻月光草（−5／次）或解委託（−20／次）</li>
-  </ol>
-  <p class="dim" style="margin:2px 0 0">✅ <b>1A 和 1B 不互斥，正確順序是先 1A 再 1B</b>：被動（1,000 點）與真名（12,000 經驗）一旦拿到就是永久的，牠之後消失也不影響。只要把「好感 35 能換的東西」全部換完（被動、真名、兩個委託獎勵），再開殺就好。<br>
-  ⚠️ 唯一會絕版的情況是「<b>還沒學</b>就先把牠打成 BOSS／殺掉」——那時 NPC 消失，聖地的祝福與這個真名就真的拿不到了。</p>
-
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 1B：弒王派</h3>
-  <ol style="margin:4px 0 4px 20px;font-size:13.5px;line-height:1.75">
-    <li>把殺戮值打到 <b>60</b> → 牠變 BOSS</li>
-    <li>推進到聖域挑戰，<b>第一次打贏</b> → state=<b>banished</b>：被丟回星星之地、殺戮值歸 0、<b>特殊通緝</b>（每次移動到聖地地區先被 <b>7 隻高等聖獸</b>突襲；聖地內<b>不能休息</b>）</li>
-    <li><b>再挑戰一次</b>（王強化 <b>×1.6</b>）並打贏 → state=<b>dead</b><br>
-      → 被動「<b>弒聖獸者</b>」（ATK ×1.12、HP ×1.08）＋素材（極大賢者的角 1・湖之珍珠 3・極大魔石 3・世界樹葉 2・神聖之角 3）＋8,000 經驗</li>
-    <li>之後是<b>永久通緝</b>；NPC 再也不會出現</li>
-  </ol>
-
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">階段 2：殺王之後的「聖獸繼位」（依天數）</h3>
-  <table>
-    <thead><tr><th>天數</th><th>階段</th><th>你能做的事</th><th>結果</th></tr></thead>
-    <tbody>
-      <tr><td><b>0~6 天</b></td><td>湖底的光</td><td><b>奪取權能</b>（精靈湖，打 2 隻湖之精靈＋3 隻高等聖獸）</td><td>被動「<b>篡奪的聖權</b>」<b>全能力 ×1.06（含 INT）</b>＋技能「聖獸的咆哮」（全體 ATK×0.9＋INT×0.9、30 SP）＋6,000 經驗。通緝不解除，<b>聖地永遠沒有王</b></td></tr>
-      <tr><td><b>7~20 天</b></td><td>湖之幼獸</td><td><b>贖罪 ①</b> 月光草 ×10　<b>②</b> 趕走盜獵者（3 盜獵者＋頭目）<br><b>③</b> 守住湖畔（2 魔騎士＋2 小惡魔）</td><td>每完成一段記 1／4（第 ④ 段要等「年輕」）</td></tr>
-      <tr><td><b>21~40 天</b></td><td>年輕的精靈獸</td><td><b>贖罪 ④ 前代的心</b>：把極大賢者的角 ×1（或湖之珍珠 3＋神聖之角 3）還給湖</td><td>四段完成 → 稱號「<b>被原諒的人</b>」＋<b>解除通緝</b>（聖地可以正常移動、可休息）</td></tr>
-      <tr><td><b>41 天＋</b></td><td>遠古精靈獸（第二代）</td><td><b>已贖罪</b> → <b>切磋</b>（每天一次）<br><b>沒贖罪</b> → <b>生死決鬥</b></td><td>切磋首勝：被動「<b>聖獸的認可</b>」（HP ×1.10、DEF ×1.08、SPD ×1.05）＋湖之珍珠 2＋世界樹葉 1＋3,000 經驗（之後每天 800 經驗）<br>決鬥勝：被動「<b>斷絕的血脈</b>」（ATK ×1.06、<b>INT ×1.06</b>）＋素材（極大賢者的角 1・湖之珍珠 2・神聖之角 3・極大魔石 2）＋10,000 經驗，並<b>重置下一輪</b>（湖底再亮，回到 0~6 天）</td></tr>
-    </tbody>
-  </table>
-  <p class="dim"><b>注意：</b>「奪取權能」之後 stage 會固定成 usurped，<b>再也無法贖罪／切磋／決鬥</b>——所以它是「結束這條線」的選擇。<br>
-  「決鬥殺第二代」會重置繼位，所以可以<b>先殺第二代拿「斷絕的血脈」，再在 0~6 天內奪取權能拿「篡奪的聖權」</b>，兩個都拿到（INT 合計 ×1.06×1.06 ≈ <b>×1.124</b>）。</p>
-
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">全部加成總表</h3>
-  <table>
-    <thead><tr><th>加成</th><th>效果</th><th>點數</th><th>怎麼拿</th></tr></thead>
-    <tbody>
-      <tr><td><b>聖地的祝福</b></td><td>HP ×1.10、SPD ×1.05</td><td class="num">1,000</td><td>遠古精靈獸 NPC 好感 35（<b>只在 calm</b>）</td></tr>
-      <tr><td>弒聖獸者</td><td>ATK ×1.12、HP ×1.08</td><td class="num">0</td><td>第二次挑戰打死牠（王 ×1.6）</td></tr>
-      <tr><td>篡奪的聖權</td><td class="ok">全能力 ×1.06（含 INT）</td><td class="num">0</td><td>殺王／<b>決鬥勝利</b>後 0~6 天奪取權能（越早越好，超過 7 天變幼獸就沒了）</td></tr>
-      <tr><td>聖獸的咆哮（技能）</td><td>全體 ATK×0.9＋INT×0.9、30 SP</td><td class="num">0</td><td>同上</td></tr>
-      <tr><td>被原諒的人（稱號）</td><td>無加成（解除通緝）</td><td>—</td><td>四段贖罪（幼獸 ①~③、年輕 ④；<b>決鬥會把進度歸 0</b>）</td></tr>
-      <tr><td>聖獸的認可</td><td>HP ×1.10、DEF ×1.08、SPD ×1.05</td><td class="num">0</td><td>贖罪後、成年切磋首勝</td></tr>
-      <tr><td>斷絕的血脈</td><td class="ok">ATK ×1.06、<b>INT ×1.06</b></td><td class="num">0</td><td>未贖罪、成年決鬥殺第二代（<b>被動只給第一次</b>）</td></tr>
-      <tr><td><b>遠古精靈獸之心</b>（素材）</td><td>古代遺物素材（mag 40／品級 98）</td><td class="num">—</td><td>殺王 1 顆；<b>之後每殺一代都給 1 顆</b>（決鬥勝 → 重置 41 天 → 再殺）＝<b>可無限刷</b>，約 41 天／顆</td></tr>
-      <tr><td>真名（遠古精靈獸）</td><td>HP +12%、SPD +8%</td><td class="num">12,000 經驗</td><td>好感 35 請牠取名</td></tr>
-    </tbody>
-  </table>
-  <div class="box" style="font-size:13.5px">
-    <b>怎麼選（v1.91 修正：決鬥與篡奪可以都拿）</b><br>
-    <b>先搞懂殺戮值</b>：它<b>只在「平靜（calm）」狀態累積</b>——60 變 BOSS，<b>第一次打贏就歸 0</b>，而且 state 再也不會回到 calm（唯一的路是 calm → boss → banished → dead）。所以<b>殺王之後殺戮值永久是 0</b>，贖罪／切磋／決鬥／奪取權能<b>全都跟殺戮值無關</b>，只看「天數 ＋ redeemed ＋ usurped」。<br>
-    <b>共同前置（對誰都一樣做）</b>：好感 35 → 學「聖地的祝福」（1,000 點）→ 請牠取真名（HP+12%、SPD+8%）→ 解完兩個委託。<b>拿到就是永久，之後再殺牠也不會收回。</b><br><br>
-    <b>路線 A：決鬥 → 篡奪（INT 最大化，兩者可以都拿）</b><br>
-    殺王 → <b>不贖罪</b>等 41 天 → 成年<b>決鬥</b>殺第二代（<b>斷絕的血脈</b> ATK/INT ×1.06）→ 決鬥勝利會把牠<b>重置</b>（deadDay=當天、atone=0、gen+1，湖底重新變回 0~6 天）→ <b>這 6 天內奪取權能</b>（<b>篡奪的聖權</b> 全能力 ×1.06）＝ <b>INT ×1.06 ×1.06 ≈ ×1.124</b>。<br>
-    <span class="dim">代價：通緝永久不解除（進聖地每次移動先被 7 隻聖獸突襲、聖地內不能休息）；拿不到「聖獸的認可」。</span><br><br>
-    <b>路線 B：決鬥 → 贖罪 → 切磋（生存／機動）</b><br>
-    同樣先決鬥拿<b>斷絕的血脈</b> → <b>再養一輪</b>補贖罪（7~20 幼獸做 ①~③、21~40 年輕做 ④）→ 稱號「<b>被原諒的人</b>」＋<b>解除通緝</b> → 41 天後成年<b>切磋</b>首勝（<b>聖獸的認可</b> HP ×1.10、DEF ×1.08、SPD ×1.05）。<br>
-    <span class="dim">拿不到「篡奪的聖權」（少全能力 ×1.06），但聖地可以正常進出、能休息。</span><br><br>
-    <b>唯一真的互斥：篡奪 ↔（贖罪／切磋）</b><br>
-    ・做了篡奪 → stage 永遠是 usurped，牠不再長大 → 贖罪／切磋全沒了。<br>
-    ・做了贖罪 → <b>redeemed=true</b>，成年時只剩「切磋」、沒有「決鬥」→ 再也殺不掉牠 → 拿不到 spark（0~6 天）→ 篡奪也做不了。<br>
-    ・但「<b>斷絕的血脈</b>」<b>兩條都能先拿</b>（它只需要決鬥，而決鬥只要求「還沒贖罪」）——所以 A、B 的差別只在最後一步：<b>篡奪</b> vs <b>被原諒＋聖獸的認可</b>。<br>
-    ・<b>決鬥的素材獎勵不是一次性的</b>：每殺一代都給「遠古精靈獸之心 ×1＋湖之珍珠 ×2＋神聖之角 ×3＋極大魔石 ×2＋10,000 經驗」，只有<b>被動</b>（斷絕的血脈）限首殺。殺完 <code>deadDay</code> 重設 → 41 天後又能再殺一代，所以古代遺物素材可以慢慢刷。<br>
-    ・<b>贖罪 ④「前代的心」</b>可以用心臟，或<b>湖之珍珠 ×3＋神聖之角 ×3</b> 代替——想留素材做裝備就走替代路線。
-  </div>
-
-  <h3 style="font-size:15px;color:var(--exp);margin:14px 0 6px">另外兩個也叫「祝福」的（別搞混）</h3>
-  <table>
-    <thead><tr><th>來源</th><th>效果</th><th>持續</th><th>成本</th></tr></thead>
-    <tbody>
-      <tr><td>索拉利斯・大聖堂主教</td><td>全能力 <b>+5%</b></td><td>接下來幾場戰鬥</td><td>金幣，<b>一天一次</b></td></tr>
-      <tr><td>北大陸・祈禱壇（守護者地區事件）</td><td>戰神 ATK+12%／守護 DEF+15% HP+8%／疾風 SPD+12%／<b>賢者 INT+12%</b></td><td><b>這一趟限定</b>（離開或倒下就消失）</td><td>免費、隨機出現</td></tr>
-    </tbody>
-  </table>
 
 <div class="foot">
   資料來源：The Experience is Mine <b>v1.91</b> — <code>TRAIT</code>／<code>TRAIT_FLIP</code>／<code>TRAIT_AWAKEN</code>／<code>TRUENAME</code>／<code>TRUE_MEANINGS</code>／<code>HIGH_BEINGS</code>／
@@ -232,22 +143,15 @@
   });
   html += '</div>';
 
-  /* 5. 盧恩 */
-  html += '<h2 class="sec">五、盧恩刻印（' + (B.runes || []).length + '）<span>刻在裝備上；神代遺物刻不上去</span></h2>';
-  html += '<table><thead><tr><th>盧恩</th><th>效果</th></tr></thead><tbody>';
-  (B.runes || []).forEach(function (r) {
-    html += '<tr><td><b>' + esc(r.n) + '</b><br><span class="dim">' + esc(r.id) + '</span></td><td class="good">' + esc(r.desc) + '</td></tr>';
-  });
-  html += '</tbody></table>';
-
   /* 6. 其他加成來源索引 */
-  html += '<h2 class="sec">六、其他加成在哪一頁<span>避免重複，這裡只做索引</span></h2>';
+  html += '<h2 class="sec">五、其他加成在哪一頁<span>避免重複，這裡只做索引</span></h2>';
   html += '<table><thead><tr><th>來源</th><th>內容</th><th>頁面</th></tr></thead><tbody>' +
-    '<tr><td>流派面板</td><td>37 個流派的能力加成＋普攻機制（武器需求）</td><td><a class="l" href="schools.html">流派圖鑑</a></td></tr>' +
-    '<tr><td>稱號（104）</td><td>全能力／INT／ATK 等永久加成、處決系不疊加</td><td><a class="l" href="special.html">特殊系統</a></td></tr>' +
-    '<tr><td>大罪／美德</td><td>權能效果、魔人／聖人昇華（×1.2 能力、權能 ×1.5）</td><td><a class="l" href="special.html">特殊系統</a></td></tr>' +
-    '<tr><td>眼睛（7）</td><td>魔眼、預知眼、時間魔眼、破壞之眼、追獵魔眼…</td><td><a class="l" href="special.html">特殊系統</a></td></tr>' +
-    '<tr><td>質變化</td><td>魔導人把吸收的礦石再現（攻擊／防禦各一格）</td><td><a class="l" href="mechanics.html#transmute">機制</a></td></tr>' +
+    '<tr><td>流派面板</td><td>47 個流派的能力加成＋普攻機制（武器需求）</td><td><a class="l" href="schools.html">流派圖鑑</a></td></tr>' +
+    '<tr><td>稱號（104）</td><td>全能力／INT／ATK 等永久加成、處決系不疊加</td><td><a class="l" href="titles.html">稱號圖鑑</a></td></tr>' +
+    '<tr><td>大罪／美德</td><td>權能效果、魔人／聖人昇華（×1.2 能力、權能 ×1.5）</td><td><a class="l" href="ascension.html">覺醒與突破</a></td></tr>' +
+    '<tr><td>眼睛（7）</td><td>魔眼、預知眼、時間魔眼、破壞之眼、追獵魔眼…</td><td><a class="l" href="ascension.html">覺醒與突破</a></td></tr>' +
+    '<tr><td>質變化</td><td>魔導人把吸收的礦石再現（攻擊／防禦各一格）</td><td><a class="l" href="ascension.html#transmute">覺醒與突破</a></td></tr>' +
+    '<tr><td>盧恩刻印（' + (B.runes || []).length + '）</td><td>每層的倍率加成、綁定盧恩組合</td><td><a class="l" href="forging.html#runes">鍛造與盧恩</a></td></tr>' +
     '<tr><td>裝備加成</td><td>商店／打鐵／神代／事象兵器的數值與強化 +5</td><td><a class="l" href="equipment.html">全裝備圖鑑</a></td></tr>' +
     '<tr><td>種族特性</td><td>142 個種族的 fx（魔法花費、成長倍率、吸血…）</td><td><a class="l" href="races.html">種族進化</a></td></tr>' +
     '</tbody></table>';

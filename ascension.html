@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>覺醒與突破：大罪・美德・魔眼・真覺醒・境界｜The Experience is Mine v1.91</title>
+<style>
+  :root{--bg:#0d1016;--line:#28303f;--fg:#e6e3da;--muted:#8b93a5;--exp:#f0c75e;--hp:#7fbf7f;--b:#e06a5a;--evo:#c9a4ff;--coin:#c08a55}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);line-height:1.65;font-size:15px;
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+  header{padding:26px 20px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141926,#0d1016)}
+  h1{margin:0 0 4px;font-size:23px;letter-spacing:.04em}
+  h1 small{display:block;font-size:12px;letter-spacing:.3em;color:var(--muted);font-weight:400;margin-top:4px}
+  .sub{color:var(--muted);font-size:13px;max-width:1060px;margin:6px 0 0}
+  nav{display:flex;gap:14px;font-size:13px;margin-top:10px;flex-wrap:wrap}
+  nav a{color:var(--exp);text-decoration:none;border-bottom:1px dotted var(--exp)}
+  main{padding:0 20px 70px;max-width:1200px;margin:0 auto}
+  .ctl{position:sticky;top:50px;z-index:9;padding:10px 0;background:rgba(13,16,22,.95);
+    backdrop-filter:blur(6px);border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ctl input{flex:1 1 260px;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:#0b0f16;color:var(--fg);font-size:14px;outline:none}
+  .ctl input:focus{border-color:var(--exp)}
+  .count{color:var(--muted);font-size:12px}
+  h2.sec{font-size:17px;margin:32px 0 8px;color:var(--exp);border-bottom:1px solid var(--line);padding-bottom:6px}
+  h2.sec span{color:var(--muted);font-size:12px;font-weight:400;margin-left:8px}
+  h3{font-size:14px;color:var(--evo);margin:18px 0 6px}
+  .lead{color:var(--muted);font-size:13px;margin:6px 0 10px}
+  .lead b{color:var(--exp)}
+  table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#10151e;color:var(--exp);white-space:nowrap}
+  tr:nth-child(even) td{background:#0f141d}
+  td.k{white-space:nowrap;font-weight:700}
+  td.n{white-space:nowrap;color:var(--hp);font-variant-numeric:tabular-nums}
+  .good{color:var(--hp)} .bad{color:var(--b)} .dim{color:var(--muted)}
+  a.l{color:#8ab0d8;text-decoration:none;border-bottom:1px dotted #3d4c5f}
+  a.l:hover{color:var(--exp)}
+  .warn{background:#1a1410;border:1px solid #4a3a1e;border-radius:10px;padding:12px 14px;margin:14px 0;font-size:13.5px}
+  .warn b{color:var(--exp)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px;margin:10px 0}
+  .card{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13px}
+  .card b.h{display:block;color:var(--exp);font-size:14.5px;margin-bottom:4px}
+  .foot{margin-top:34px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+  code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
+h2.sec[id]{scroll-margin-top:120px}
+  .note,.box{background:#161b26;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .note b,.box b{color:var(--exp)}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .ok{color:var(--hp)}
+  .toc{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+  .toc a,.chip{font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:#10151e;color:var(--muted);text-decoration:none;cursor:pointer}
+  .toc a:hover,.chip.on{border-color:var(--exp);color:var(--exp)}
+  .bar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 0 0;flex-basis:100%}
+  :root{--link:#8ab0d8}
+</style>
+</head>
+<body>
+<nav id="site-nav"></nav>
+<script src="nav.js"></script>
+<header>
+  <h1>覺醒與突破
+    <small>THE EXPERIENCE IS MINE · v1.91</small>
+  </h1>
+  <p class="sub">「疊在種族上面」的成長系統：大罪或美德選一個、眼睛左右各一格、真覺醒與境界、龍之碎片、式神、質變化。<b>種族本身</b>看 <a class="l" href="races.html">種族進化</a>，<b>稱號</b>看 <a class="l" href="titles.html">稱號</a>，<b>特質／真名／熟練度</b>看 <a class="l" href="bonuses.html">特質與加成</a>。</p>
+  <div class="toc"><a href="#sins">大罪・美德</a><a href="#eyes">魔眼</a><a href="#systems">昇華・真覺醒・境界</a><a href="#dragonshard">狩龍線</a><a href="#shikigami">式神</a><a href="#transmute">質變化</a><a href="#pick">不能回頭的選擇</a></div>
+</header>
+<main>
+<div class="ctl">
+  <input id="q" type="search" placeholder="搜尋條件（例如 暴食、時停、境界、龍之碎片）" autocomplete="off">
+  <span class="count" id="cnt"></span>
+</div>
+<h2 class="sec" id="sins">一、大罪與美德<span>七選一，大罪與美德互斥；只能「昇華」一次</span></h2>
+<div class="lead">
+  <b>流程</b>：用對應行為累積 <b>100 點</b> → 技能樹出現「XX因子」→ 花 <b>3,000 exp</b> 學會＝<b>覺醒</b>（同時獲得主動技）→
+  繼續同樣行為把「權能熟練」累積到 <b>250</b> → 出現 <b>魔人／聖人</b>（<b>6,000 exp</b>，基礎能力 ×1.2、權能 ×1.5、原種族特性全部保留）。
+  <br><b>大罪 7 選 1、美德 7 選 1</b>，而且兩邊互斥——一輩子只能選一邊一個。
+</div>
+<h3>七大罪（覺醒方式 → 權能 → 代價）</h3>
+<table id="sinTable"><thead><tr><th>大罪</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>代價</th><th>主動技</th></tr></thead><tbody></tbody></table>
+<h3>七美德（與對應大罪互為鏡像）</h3>
+<table id="vtTable"><thead><tr><th>美德</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>限制</th><th>主動技</th></tr></thead><tbody></tbody></table>
+
+<h2 class="sec" id="eyes">二、魔眼與眼睛<span>左眼／右眼各一格，只有裝上去才生效</span></h2>
+<div class="lead">
+  全遊戲共 <b>7 種</b>可裝的眼睛。其中 <b>魔眼（魔王）</b>只有魔王種族能學、<b>境界眼</b>要開局特徵「天才」＋戰鬥熟練度極高，一般人實際可用的是預知眼、時間魔眼、追獵魔眼、破壞之眼、直死之魔眼。
+</div>
+<table id="eyeTable"><thead><tr><th>眼睛</th><th>花費 exp</th><th>取得條件</th><th>效果</th></tr></thead><tbody></tbody></table>
+<div class="lead">
+  <b>兩格要怎麼配？看你的流派。</b> 魔法 build 的答案是「必中」——命中率 <code>1 + hit/100 − eva/(eva+100)</code>，
+  對手 eva 340 就是 <b>77% 閃避</b>，而 hit 每點只 +1%、裝備幾乎不給 hit。
+  眼位（魔眼）的選擇、四種必中手段的比較與推薦配法 →
+  <a href="build-magic.html" style="color:var(--exp)">魔法 build §五之二「眼位（魔眼）怎麼配」</a>。<br>
+  <span class="dim">近戰／物理流派：直死之魔眼＋境界眼；防禦向：預知眼（每回合 −4% 最大 SP）。</span>
+</div>
+<div class="warn">
+  <b>追獵魔眼的取得細節（v1.56，原始碼 21182‑21240 實測）</b><br>
+  ① <b>最後一擊必須是你本人</b>（<code>hit.caster === P</code>）：眷屬、召喚物的收頭不算；<b>中毒／燃燒／流血的收頭也不算</b>（DoT 結算只帶 <code>source:'DOT'</code>、沒有 caster）；<b>「支配」把目標搬出戰鬥也不算</b>（它是文字技能，直接 <code>hp=0／isAlive=false</code>，沒有傷害事件）。<br>
+  ② <b>判定時點＝「把目標打到 HP 歸零的那一擊」的瞬間</b>，看的是你<b>當下</b>的血量（<code>P.stats.hp &lt; P.stats.maxHp × 0.2</code>）——不是進場前、也不是戰鬥結束時；之後補血或再被打都不影響。而且你必須還活著（<code>P.isAlive</code>），同歸於盡不算。<br>
+  ③ <b>累計與首領是分開兩段判定</b>：程式在「+1 之前」先檢查，所以<b>剛好第 500 隻若是首領 → 不算觸發</b>；要<b>滿 500 之後</b>再擊倒的首領才算（實務上等於第 501 隻起、且那隻要是首領）。<br>
+  ④ <b>首領用「名字」認定</b>：所有 <code>boss: true</code> 的魔物都算（九淵階層主、黑色魔獸、遠古精靈獸、礦坑之主…），名字前帶「<b>殘響・</b>」的也算。<br>
+  ⑤ 覺醒時會<b>自動放進空的眼位</b>（<code>eyeAutoSlot</code>）；兩眼都滿了就只學到技能、要自己換上才生效。<br>
+  <b>⑥ 帶著 1 HP 進場也算。</b>戰鬥會沿用你身上的 HP（<code>hp: Math.max(1, Math.min(s.hp, st.hp))</code>），<b>不會補滿</b>，所以「1／maxHp」當然小於 20%——只要那一擊是你本人收的、而且你還有呼吸。<br>
+  <span class="dim">實務：① 挑「打得痛但打不死你」的狩獵地，先不要補血、讓 HP 掉到 20% 以下再用一擊收掉；帶回復藥是為了避免真的死掉，不是拿來回滿。② 更穩的做法是<b>壓到 1 HP 再出門</b>：搭配「不屈」（致命傷留 1 HP）或先手／群體技能，一路一擊收掉，戰後也不會自動回血（<code>s.hp</code> 會保留），可以連續刷。</span>
+</div>
+
+<h2 class="sec" id="systems">三、真名以外的突破：昇華・真覺醒・境界<span>真名、昇華、大妖怪、蓬萊之藥、境界</span></h2>
+<div class="grid">
+  <div class="card"><b class="h">真名（全種族的第 3 階門檻）</b>
+    累計<b>花費</b>經驗 150,000 → 取得具名資格 → 花 <b>60,000（自己取名，可選意義）</b>或 <b>50,000（高位存在）</b>。
+    真名本身是全能力 +10%，自己取名再加意義（智＝INT+16%、魔法 −12%；命＝HP+18% SP+15%；均＝全 +6%…）。<br>
+    換名要喝<b>無銘之水</b>（資格保留、命名費重付）。<br>
+    <span class="dim">命名者：自己／無名的觀測者（INT+15%、魔法−10%／需具名資格）／黑名（全能力+4%、經驗+5%／王都公會、熟識 35）／真祖（HP+10% ATK+12%）／鐵之龍（DEF+20% HP+8%）／不死者之王（INT+12% HP+10%）／遠古精靈獸（HP+12% SPD+8%）</span>
+  </div>
+  <div class="card"><b class="h">昇華：魔人／聖人</b>
+    覺醒大罪或美德後，把權能熟練練到 250，花 <b>6,000 exp</b> 昇華。<br>
+    效果：<b>基礎能力 ×1.2、權能效果 ×1.5、原種族特性全部保留</b>，外表不變。<br>
+    <span class="dim">一生只能昇華一次（大罪或美德擇一），之後其他大罪／美德選項全部消失。</span>
+  </div>
+  <div class="card"><b class="h">大妖怪（妖怪系第 4 階）</b>
+    任一妖異（第 3 階）＋<b>有真名</b>＋<b>3 位幻想鄉居民好感「摯友 85」</b> → <b>12,000 exp</b>。<br>
+    效果：全能力 ×1.25、原特性保留、附贈「百鬼夜行」（全體 1.2 倍、30% 恐懼）。
+  </div>
+  <div class="card"><b class="h">真覺醒（稱號，5 種）</b>
+    智慧種 → 勇者／惡人；魔物 → 守護者／災厄。<b>60,000 exp</b>，進化時<b>用掉極大賢者之石 ×1</b>。<br>
+    <span class="dim">條件：稱號（勇者之格聲望 +300／惡人之名 −300／不祥之兆擊殺人類 300）＋真名＋擊殺 10,000＋強敵＋極大賢者之石。</span><br>
+    <b>天災</b>（第 5 種，<b>40,000 exp</b>）：被判定為特定災害生物＋真名＋擊殺 10,000＋擊退騎士團討伐隊 10 次＋極大賢者之石；HP ×1.15、ATK／INT ×1.1、受到的傷害 −10%。
+  </div>
+  <div class="card"><b class="h">蓬萊之藥（不可逆）</b>
+    條件：五個難題全解＋妹紅好感 60＋人在幻想鄉。<br>
+    <span class="dim">五個難題在永遠亭交給輝夜（龍頸之玉／火鼠之裘／燕之子安貝／佛御石之缽／蓬萊的玉枝）；交到第 4 個時她會提到蓬萊，這也是「蓬萊的傳聞」唯一的來源。</span>
+    效果：<b>戰敗不扣經驗、每場第一次倒下以 50% HP 復活</b>；代價：<b>再也不能進化、轉生</b>，閻魔不審判、小町不載你渡河。<br>
+    <span class="dim">想繼續進化就不要喝。</span>
+  </div>
+  <div class="card"><b class="h">境界（武學頂點）</b>
+    ・<b>境界眼</b>：開局特徵「天才」＋戰鬥熟練度 Lv8 → 攻擊必中。<br>
+    ・<b>踏入境界</b>：戰鬥熟練度滿級＋靠打贏師父學會兩流派奧義＋訓練場「閉關突破」→ 每回合第一次行動不能被閃避／反擊，流派技能傷害 +25%、SP −20%，<b>不需要境界眼</b>。<br>
+    ・<b>兩邊都是境界的人</b>（v1.91 新規則）：挨打的人什麼都沒有＝必中、不能反擊、被穿透；只有<b>境界眼</b>＝15% 勉強閃過，其他照吃；只有<b>踏入境界</b>＝看得見但跟不上，照吃；<b>兩個都有（完全體）</b>＝完全照一般戰鬥算。<b>預知眼</b>擋不到境界裡的那一擊（完全體除外）。
+  </div>
+  <div class="card"><b class="h">魔王之翼與魔王技能樹</b>
+    只有<b>魔王</b>（精靈系第 4 階）能解鎖：頭上長角、背後長出魔王之翼，技能樹多一整頁（魔眼、暗黑內爆等）。<br>
+    <span class="dim">精靈王與魔王是同一條線的二選一，選了就不能回頭。</span>
+  </div>
+  <div class="card"><b class="h">特性覺醒（負面天賦）</b>
+    體弱／笨拙／不幸／路痴／晚熟／通緝犯／不善交際，各花<b>賢者之石 ×1 ＋ 20,000 exp</b>在鍊金工房覺醒。<br>
+    <span class="dim">缺點效果保留，另外多一個強力被動（例：病弱天才＝ATK/INT +25%）。</span>
+  </div>
+</div>
+
+<h2 class="sec" id="dragonshard">四、狩龍線：龍之碎片、銀氣鬥法<span>龍族吞碎片、龍族以外的人學銀氣，兩邊互斥</span></h2>
+<div class="lead">
+  <b>龍之碎片（只有龍族）</b>：打倒龍時 <b>3%</b> 吞下那種龍的碎片，每種一片、效果常駐；古龍、古龍的幼體、白龍林德蟲、利維坦<b>必得</b>。七種吃齊 → 第 5 階「<b>完美之龍</b>」。
+</div>
+<table>
+  <thead><tr><th>碎片</th><th>來源</th><th>效果</th></tr></thead>
+  <tbody>
+    <tr><td class="k">亞龍</td><td>亞龍、龍人戰士</td><td class="good">HP +5%</td></tr>
+    <tr><td class="k">飛龍</td><td>飛龍、雙頭飛龍</td><td class="good">SPD +5%</td></tr>
+    <tr><td class="k">炎龍</td><td>炎龍</td><td class="good">ATK +5%</td></tr>
+    <tr><td class="k">古龍</td><td>古龍、古龍的幼體（必得）</td><td class="good">全能力 +3%</td></tr>
+    <tr><td class="k">白龍</td><td>白龍（枯魔林）、白龍林德蟲（必得）</td><td class="good">閃避 +3</td></tr>
+    <tr><td class="k">鐵龍</td><td>鐵之龍好感「信任 60」，以龍族身分去說話</td><td class="good">DEF +5%</td></tr>
+    <tr><td class="k">海龍</td><td>海龍（無光之淵）、利維坦（必得）</td><td class="good">SP +5%</td></tr>
+  </tbody>
+</table>
+<div class="lead">
+  <b>銀氣鬥法（龍族以外）</b>：教練是<b>龍骨冰川「巨大的龍骨」的老狩龍人</b>。<br>
+  ① 打倒 <b>30 隻龍</b> → 入門，可買三招（狩龍閃 3,000／霜銀・連斬 3,600／銀氣纏身 4,200）。<br>
+  ② 到<b>枯魔荒原</b>（枯魔林、吞魔泉盆地）探索，<b>5%</b> 遇到<b>白龍林德蟲</b>（HP 26,000、SPD 330，全遊戲只有一隻）→ 打贏後解鎖奧義「<b>狩龍雙閃</b>」（10,500）。<br>
+  ③ 狩龍雙閃＋流派熟練度 <b>Lv8</b> → 第二奧義「<b>銀之續命</b>」（12,000）：一場一次，致命傷時 HP 回到 35%（<b>主流派才有效</b>）。<br>
+  <b>流派效果</b>：魔法以外的攻擊對龍 ×1.5、25% 凍結（SPD −30%，2 回合），<b>當副流派也有效</b>。主流派要拿近戰武器（不含空手），副流派不限。
+</div>
+
+<h2 class="sec" id="shikigami">五、式神：把眷屬的能力穿在身上<span>v0.78／八雲藍線</span></h2>
+<div class="lead">
+  <b>怎麼拿</b>：八雲藍（東之海岸・隙間，魔物也能談）好感 <b>35</b> → 學 <b>「式神術」4,000 經驗</b>；藍的好感到 <b>60（摯友）</b> 後比率從 <b>15% → 25%</b>。
+  貼式符的眷屬<b>不上場、自動待機</b>，<b>同時只能一隻</b>，派遣中的不能當式神。<br>
+  <b>算式</b>：把該眷屬<b>最終能力</b>（<code>followerStats</code>，含羈絆、具名、融合、裝備…）× 比率，<b>直接加到你的能力上</b>（HP 也是加在上限）。
+</div>
+<h3>為什麼大家都拿「黑色魔獸」當式神</h3>
+<div class="lead">
+  <b>黑色魔獸</b>（境界最深處，深層戰鬥 <b>8%</b> 遇到）是 <code>jyBoss(12, …)</code>：<b>血量直接是第 12 層基底的 10 倍</b>。
+  基底 <code>REALM_STD[12] = 7,400 / 255 / 240 / 195 / 260</code> → 實際數值 <b>HP 74,000／ATK 464／DEF 406／SPD 215／INT 473</b>（exp 4,000、gold 1,800、爆擊 20%）。<br>
+  <b>而且牠可以收</b>：支配的禁收名單只排除 <code>rl_jin／rl_ragna／rl_hakumen／rl_susanoo</code>，<b>rl_beast 不在裡面</b>——支配成功、打贏就變眷屬。
+</div>
+<table>
+  <thead><tr><th>眷屬倍率</th><th>HP</th><th>式神 +HP</th><th>ATK</th><th>+ATK</th><th>DEF</th><th>+DEF</th><th>SPD</th><th>+SPD</th><th>INT</th><th>+INT</th></tr></thead>
+  <tbody>
+    <tr><td class="k">×1</td><td class="n">74,000</td><td class="n good">+18,500</td><td class="n">464</td><td class="n good">+116</td><td class="n">406</td><td class="n good">+102</td><td class="n">215</td><td class="n good">+54</td><td class="n">473</td><td class="n good">+118</td></tr>
+    <tr><td class="k">×1.7</td><td class="n">125,800</td><td class="n good">+31,450</td><td class="n">789</td><td class="n good">+197</td><td class="n">690</td><td class="n good">+173</td><td class="n">366</td><td class="n good">+92</td><td class="n">804</td><td class="n good">+201</td></tr>
+    <tr><td class="k">×2.6</td><td class="n">192,400</td><td class="n good">+48,100</td><td class="n">1,206</td><td class="n good">+302</td><td class="n">1,056</td><td class="n good">+264</td><td class="n">559</td><td class="n good">+140</td><td class="n">1,230</td><td class="n good">+308</td></tr>
+  </tbody>
+</table>
+<div class="warn">
+  <b>倍率怎麼疊</b>（都是加在 <code>mul</code> 上，最後才乘）：羈絆 <b>+0.2</b>、敘事詩 <b>+0.1</b>、<b>具名</b> +0.3、馴獸天賦 <b>+0.1</b>、魂縛／調教／死靈（對應物種）、<b>融合疊加</b>（<code>fuseBonus</code>）、種族 <code>folMul</code>；另外<b>契約</b>會再把你的 ATK/DEF/INT 一部分灌給眷屬、<code>command</code> 給眷屬 ATK ×1.15、眷屬自己穿的裝備也算。<br>
+  <b>所以「×2.6」不是極限</b>：羈絆＋敘事詩＋具名＋馴獸＝1.7，再靠融合往上堆到 2.5～3 很常見——那時式神光 HP 就 <b>+4～6 萬</b>、ATK/DEF/INT 各 <b>+300 上下</b>。
+</div>
+<p class="lead"><b>注意</b>：式神待機＝不參戰，所以牠的<b>主動技能、被動（例如聖獸線的祝福、眷屬舍產出）在待機期間都不做事</b>；要打要採集就先解除。另外血量是加上限，<b>變更式神會用 <code>withHpKept</code> 保住現有 HP 比例</b>，不會因為換人而爆血或暴斃。</p>
+
+
+<h2 class="sec" id="transmute">六、魔導人的「吸收」與「質變化」<span>半人半偶／魔導人專屬</span></h2>
+<p>只有 <b>半人半偶（dollsoul）</b>與 <b>魔導人（magitech）</b>能「吸收」素材；能「質變化」的<b>只有魔導人</b>。</p>
+<table>
+  <tr><th>可吸收的東西</th><th>要幾個</th><th>吸收得到的經驗</th></tr>
+  <tr><td>賢者之石</td><td>1（吸第二顆沒用）</td><td class="n">300</td></tr>
+  <tr><td>銅礦</td><td rowspan="5">質變化要 10 個</td><td class="n">2</td></tr>
+  <tr><td>鐵礦</td><td class="n">3</td></tr>
+  <tr><td>銀礦</td><td class="n">5</td></tr>
+  <tr><td>秘銀礦</td><td class="n">10</td></tr>
+  <tr><td>山銅</td><td class="n">20</td></tr>
+  <tr><td>緋緋色金</td><td>3</td><td class="n">40</td></tr>
+</table>
+<p class="sub" style="font-size:13px">吸收＝素材消失、換經驗值、記錄「這一種吸了幾個」。<b>不算進化條件</b>的只有緋緋色金。</p>
+
+<h3>質變化：右手（攻擊）＋身體（防禦）各一格，<b>和裝備分開算</b></h3>
+<table>
+  <tr><th>素材</th><th>右手（攻擊）</th><th>身體（防禦）</th></tr>
+  <tr><td>銅礦</td><td>ATK +20</td><td>DEF +20</td></tr>
+  <tr><td>鐵礦</td><td>ATK +40</td><td>DEF +45</td></tr>
+  <tr><td>銀礦</td><td>ATK +30、SP +30</td><td>DEF +30、HP +150</td></tr>
+  <tr><td>秘銀礦</td><td>ATK +50、SPD +20</td><td>DEF +45、EVA +6</td></tr>
+  <tr><td>山銅</td><td>ATK +80、爆擊 +4%</td><td>DEF +90</td></tr>
+  <tr><td>賢者之石</td><td>INT +120、SP ×1.1</td><td>DEF +40、HP ×1.12</td></tr>
+</table>
+<div class="box">
+  <b>再現度</b>＝<code>1 ＋ 0.5 × min(吸收數, 50) / 50</code>　→ 吸 50 個封頂 <b>×1.5</b>；<b>賢者之石固定 ×1.5</b>。<br>
+  上面的數值會乘上再現度之後才加到能力上（EVA、爆擊也乘）。
+</div>
+<p class="sub" style="font-size:13px">進化到魔導人要：<b>賢者之石 ×1 ＋ 銅／鐵／銀／秘銀／山銅各 10 個 ＋ SP 400</b>，再花 6,000 exp。</p>
+
+<h2 class="sec" id="pick">七、選了就不能回頭的三件事</h2>
+<div class="warn">
+  1. <b>大罪／美德</b>：選了就鎖死，其他 13 個選項消失（但稱號與其他系統照常）。<br>
+  2. <b>蓬萊之藥</b>：一喝就不能進化／轉生，等於放棄所有後續種族線。<br>
+  3. <b>精靈王 vs 魔王</b>：同一階的二選一，都吃極大賢者之石，選完另一邊永遠消失。
+</div>
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.91</b> — <code>SINS</code>、<code>VIRTUES</code>、<code>SIN_NEED 100 / SIN_MASTER 250 / MAJIN_COST 3000</code>、<code>EYE_IDS</code>、<code>AWAKEN</code>、<code>TRUENAME</code>、境界、<code>DF</code>（龍之碎片）、<code>COACHES.ginki</code>。
+</div>
+<script src="specialdata.js"></script>
+<script>
+(function () {
+  var S = window.SPECIALDATA || { sins: [], virtues: [], eyes: [], titles: [] };
+  var app = document;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function rows(tb, list, fn) {
+    var b = document.querySelector(tb + ' tbody');
+    if (!b) return;
+    b.innerHTML = list.map(function (x) { return fn(x); }).join('');
+  }
+  var SIN_ORDER = ['gluttony', 'greed', 'wrath', 'sloth', 'lust', 'envy', 'pride'];
+  var VT_ORDER = ['humility', 'charity', 'patience', 'diligence', 'temperance', 'generosity', 'chastity'];
+  var sk = function (id, n) { return n ? '<a class="l" href="skills.html#sk-' + id + '">' + esc(n) + '</a>' : ''; };
+  var skillName = { ss_gluttony: '捕食', ss_greed: '奪取', ss_wrath: '狂怒', ss_sloth: '怠惰之域', ss_lust: '魅了', ss_envy: '羨望', ss_pride: '睥睨' };
+  var vtSkill = {"vt_humility_f": "謙遜因子", "vt_humble": "謙讓", "vt_charity_f": "慈愛因子", "vt_mercy": "慈光", "vt_patience_f": "忍耐因子", "vt_endure": "堅忍", "vt_diligence_f": "勤勉因子", "vt_tireless": "不懈", "vt_temperance_f": "節制因子", "vt_restraint": "自律", "vt_generosity_f": "慷慨因子", "vt_give": "施予", "vt_chastity_f": "貞潔因子", "vt_shield": "純潔之盾"};
+  var VSN = { humility: '傲慢', charity: '嫉妒', patience: '憤怒', diligence: '怠惰', temperance: '暴食', generosity: '強欲', chastity: '色慾' };
+
+  rows('#sinTable', SIN_ORDER.map(function (id) { return S.sins.find(function (x) { return x.id === id; }); }).filter(Boolean), function (x) {
+    return '<tr><td class="k">' + esc(x.n) + '</td><td>' + esc(x.how) + '</td><td class="good">' + esc(x.power) + '</td><td class="bad">' + esc(x.cost) + '</td><td>' + sk(x.skill, skillName[x.skill] || x.skill) + '</td></tr>';
+  });
+  rows('#vtTable', VT_ORDER.map(function (id) { return S.virtues.find(function (x) { return x.id === id; }); }).filter(Boolean), function (x) {
+    return '<tr><td class="k">' + esc(x.n) + '<br><span class="dim" style="font-size:11px">對應大罪：' + (VSN[x.id] || '') + '</span></td><td>' + esc(x.how) + '</td><td class="good">' + esc(x.power) + '</td><td class="bad">' + esc(x.cost) + '</td><td>' + sk(x.skill, vtSkill[x.skill] || x.skill) + '</td></tr>';
+  });
+  rows('#eyeTable', S.eyes, function (x) {
+    return '<tr><td class="k"><a class="l" href="skills.html#sk-' + x.id + '">' + esc(x.n) + '</a><br><span class="dim" style="font-size:11px">' + esc(x.id) + '</span></td>' +
+      '<td class="n">' + (x.cost == null ? '—' : x.cost) + '</td>' +
+      '<td>' + esc(x.h || '—') + '</td><td>' + esc(x.d || '') + '</td></tr>';
+  });
+})();
+</script>
+<script>
+(function () {
+  var q = document.getElementById('q'), cnt = document.getElementById('cnt');
+  var nodes = Array.prototype.slice.call(document.querySelectorAll('main tbody tr, main .card, main .note, main .box, main .lead, main .warn, main li'));
+  function apply() {
+    var v = q.value.trim().toLowerCase(), shown = 0;
+    nodes.forEach(function (n) {
+      var hit = !v || n.textContent.toLowerCase().indexOf(v) >= 0;
+      n.style.display = hit ? '' : 'none';
+      if (hit) shown++;
+    });
+    document.querySelectorAll('main table').forEach(function (t) {
+      t.style.display = (!v || t.querySelector('tbody tr:not([style*="none"])')) ? '' : 'none';
+    });
+    cnt.textContent = v ? shown + ' 筆符合' : '';
+  }
+  q.addEventListener('input', apply);
+  var pre = new URLSearchParams(location.search).get('q');
+  if (pre) q.value = pre;
+  apply();
+})();
+</script>
+</main>
+</body>
+</html>

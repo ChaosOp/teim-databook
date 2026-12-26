@@ -49,6 +49,9 @@
   .foot{margin-top:40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
   code{background:#0b0f16;border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#c9c2b0}
   .empty{color:var(--muted);text-align:center;padding:30px 0}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0;font-size:13.5px}
+  .note b{color:var(--exp)}
+  h2.sec[id],h3[id]{scroll-margin-top:120px}
 </style>
 </head>
 <body>
@@ -65,7 +68,7 @@
   <input id="q" type="search" placeholder="搜尋機制（例如 探索 / 疲勞 / 熟練度 / 聲望 / 冷卻）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
-<h2 class="sec">A. 探索與開圖<span>一次探索只會產生一個結果（第一個命中就 return）</span></h2>
+<h2 class="sec" id="explore">A. 探索與開圖<span>一次探索只會產生一個結果（第一個命中就 return）</span></h2>
 <h3>判定順序</h3>
 <table>
   <thead><tr><th>#</th><th>判定</th><th>基礎機率</th><th>說明</th></tr></thead>
@@ -106,13 +109,13 @@
   <thead><tr><th>地區</th><th>機率</th><th>會發生什麼</th></tr></thead>
   <tbody id="findrows"></tbody>
 </table>
-<h2 class="sec">B. 26 個區域的地區階梯<span>「探索到新地圖」就是照這個順序往後推</span></h2>
+<h2 class="sec" id="ladder">B. 26 個區域的地區階梯<span>「探索到新地圖」就是照這個順序往後推</span></h2>
 <p class="muted">同區域推進的規則只有一條：<b>只看「解鎖了但還沒去過的下一格」</b>，25% × findMul。危險度越後面越高，跳區通常要靠「相鄰新區域」那 10%。</p>
 <div class="grid" id="ladder"></div>
 <div class="warn">
   <b>三個例外</b>：① 巢穴類地區（<code>under</code>）走的是「岔路 30%」而不是階梯；② 標了 <code>noChain</code> 的地區不會往後推；③ 九淵／星階要打贏每 5 層的階層主才會開下一層，探索找不到。
 </div>
-<h2 class="sec">C. 行動成本<span>同一件事在兩種模式下成本完全不同</span></h2>
+<h2 class="sec" id="cost">C. 行動成本<span>同一件事在兩種模式下成本完全不同</span></h2>
 <table>
   <thead><tr><th>行動</th><th>體力模式（單機）</th><th>冷卻模式（多人／登入後）</th><th>備註</th></tr></thead>
   <tbody>
@@ -126,7 +129,7 @@
     <tr><td class="k">深淵／星階開一扇門</td><td class="n">8</td><td class="n">60 秒／層</td><td>戰鬥門 45%、寶箱 15%、陷阱 15%、事件 15%、休息 10%</td></tr>
   </tbody>
 </table>
-<h2 class="sec">D. 經驗值來源<span>所有成長都花經驗值，金幣只用在市集</span></h2>
+<h2 class="sec" id="exp">D. 經驗值來源<span>所有成長都花經驗值，金幣只用在市集</span></h2>
 <table>
   <thead><tr><th>來源</th><th>公式</th><th>備註</th></tr></thead>
   <tbody>
@@ -140,22 +143,10 @@
     <tr><td class="k">深淵／星階</td><td>石碑：樓層 × 8 ＋ 20；九淵 50 層通關 1,500</td><td>還有轉生之種、遺物碎片</td></tr>
   </tbody>
 </table>
-<h2 class="sec">E. 熟練度<span>六種，各自有專屬加成</span></h2>
-<h3>升級需要的量（累計）</h3>
-<table>
-  <thead><tr><th>Lv</th><th>戰鬥／魔導／統率</th><th>探索</th><th>採集／修練</th></tr></thead>
-  <tbody>
-    <tr><td class="n">1</td><td class="n">200</td><td class="n">33</td><td class="n">5</td></tr>
-    <tr><td class="n">2</td><td class="n">600</td><td class="n">100</td><td class="n">15</td></tr>
-    <tr><td class="n">3</td><td class="n">1,200</td><td class="n">200</td><td class="n">30</td></tr>
-    <tr><td class="n">4</td><td class="n">2,000</td><td class="n">333</td><td class="n">50</td></tr>
-    <tr><td class="n">5</td><td class="n">3,000</td><td class="n">500</td><td class="n">75</td></tr>
-    <tr><td class="n">6</td><td class="n">4,200</td><td class="n">700</td><td class="n">105</td></tr>
-    <tr><td class="n">10</td><td class="n">11,000</td><td class="n">1,833</td><td class="n">275</td></tr>
-  </tbody>
-</table>
+<h2 class="sec" id="prof">E. 熟練度<span>六種，各自有專屬加成</span></h2>
+<p class="muted">各級門檻與滿級效果 → <a href="bonuses.html" style="color:#8ab0d8">特質與加成・熟練度</a>；這裡只寫怎麼練最快。</p>
 <div class="warn">
-  <b>這張表說明了一件事：</b>戰鬥／魔導／統率的 Lv5 要 3,000 次，幾乎是長期目標；<b>探索 Lv5 只要 500 次、採集／修練 Lv5 只要 75 次</b>。
+  <b>門檻差很多：</b>戰鬥／魔導／統率的 Lv5 要 3,000 次，幾乎是長期目標；<b>探索 Lv5 只要 500 次、採集／修練 Lv5 只要 75 次</b>。
   所以「採集專精（採集 Lv5）」「冥想（修練 Lv5）」「探索直覺（探索 Lv5）」都是前期就能拿到的強力被動。
 </div>
 <div class="warn">
@@ -165,18 +156,6 @@
   採集地區要挑<b>有採集表</b>的：綠原／森林／邊境／王都／古戰場／林間小徑／精靈之泉／礦道／礦坑／深處／神殿／巢穴周邊／腐沼／灰燼荒原／魔王城遺跡／魔導實驗林／星見之丘／魔塔外圍／海邊三區／巢穴洞窟群／聖地四區／北大陸各區／幻想鄉・冥界・天界・月・鬼之國各區。
   沒有採集表的地方只會掉<b>藥草</b>（<code>GATHER[areaId] || [['herb',1]]</code>）。
 </div>
-<h3>各級效果</h3>
-<table>
-  <thead><tr><th>熟練度</th><th>每級效果</th><th>怎麼練</th></tr></thead>
-  <tbody>
-    <tr><td class="k">戰鬥</td><td>戰鬥經驗 +3%、戰技花費 −2%</td><td>每打贏一場 +1</td></tr>
-    <tr><td class="k">魔導</td><td>魔法花費 −2%</td><td>戰鬥中每施放一次魔法 +1</td></tr>
-    <tr><td class="k">統率</td><td>眷屬技能花費 −2%、派遣收穫 +5%</td><td>眷屬參戰獲勝、派遣歸來</td></tr>
-    <tr><td class="k">探索</td><td><b>發現機率 +4%</b>、探索經驗 +10%</td><td>每探索一次 +1</td></tr>
-    <tr><td class="k">採集</td><td><b>多拿素材 +8%</b>、採集經驗 +10%</td><td>每採集一次 +1</td></tr>
-    <tr><td class="k">修練</td><td><b>修練經驗 +12%</b>、能力值強化花費 −1%</td><td>每修練一次 +1</td></tr>
-  </tbody>
-</table>
 <div class="warn">
   <b>「勤勉」的熟練度 +30%</b>：現在直接乘、保留到小數第三位（以前是擲骰進位，看起來像沒加到）；特質「晚熟」−30% 和勤勉 +30% <b>相加</b>，剛好抵銷。
 </div>
@@ -220,7 +199,7 @@
 </table>
 <p class="lead"><b>結論</b>：掛機首選<b>修練</b>（經驗＋熟練度，最穩）或<b>有採集表的地區採集</b>；<b>世界樹外圍不能掛</b>，掛了就是純浪費；想邊掛邊休息就挑<b>城鎮裡</b>（不會被偷襲）。</p>
 
-<h2 class="sec">F. 流派專精與九格武器<span>v1.80：九格亮完＝武器大師</span></h2>
+<h2 class="sec" id="mastery">F. 流派專精與九格武器<span>v1.80：九格亮完＝武器大師</span></h2>
 <div class="lead">
   <b>流派熟練度</b>：當<b>主流派</b>打贏 <b>+3</b>、當<b>副流派</b>用了它的招並打贏 <b>+1</b>；每級 30 點、<b>Lv10（300 點）＝專精</b>。
   專精那一刻會點亮<b>那場實際拿的武器格</b>（系統會記每一場用哪一格，取用得最多的）。所以<b>主流派 100 勝</b>＝一個流派專精。
@@ -244,7 +223,7 @@
   <b>專精只認武器</b>：同一個流派拿不同武器會亮不同格（劍聖流拿劍→劍、拿大劍→大劍；二刀流刀＋匕首只亮用得多的那一格）。要亮某一格，<b>全程拿那個格子的武器打</b>。<br>
   九格全亮＋讀完《漆黑靜默之書》（每場勝利 1% 掉落）→ 可以迎戰書裡的黑影（v1.82 武器大師線）。
 </div>
-<h2 class="sec">G. 聲望<span>妖異分岔、真覺醒、部分進化的門檻</span></h2>
+<h2 class="sec" id="rep">G. 聲望<span>妖異分岔、真覺醒、部分進化的門檻</span></h2>
 <table>
   <thead><tr><th>來源</th><th>數值</th></tr></thead>
   <tbody>
@@ -271,7 +250,19 @@
     <tr><td class="n">+300 / −300</td><td>勇者之格 ／ 惡人之名（真覺醒前置）</td></tr>
   </tbody>
 </table>
-<h2 class="sec">H. 戰鬥規則<span>自動結算，但每一個判定都寫在戰報裡</span></h2>
+<h3 id="human">擊殺人類（惡人線／災害生物／覺的讀心）怎麼刷</h3>
+<div class="note">
+  <b>什麼算「人類」</b>（<code>HUMAN_FOES</code>，4370／8353／8364／8973／15521／15827）：小偷、山賊、山賊頭目、獵人 1–4、海盜、叛逃騎士、城鎮衛兵、商隊護衛、王城近衛、代理騎士團長、野武士、盜獵者（＋頭目）、以及動態產生的傭兵／傭兵團長／浪人／忍者／空賊／綠林大盜／魔教徒／掠奪者／盜墓者、追捕隊、聖騎士。<br>
+  <b>數量門檻</b>：覺的讀心台詞 <b>100</b>｜特定災害生物認定 <b>1,500</b>（還要另一項：花費經驗 ≥30 萬或眷屬 ≥10）｜惡人真覺醒 <b>10,000</b>｜大罪點數也把擊殺數算進去（<code>sin = 擊殺數 + …</code>）。
+  <table>
+    <tr><th>想不想掉聲望</th><th>刷哪裡</th><th>說明</th></tr>
+    <tr><td class="k">不掉（推薦）</td><td><b>王都近郊・小偷</b>（HP100・D1）／<b>王都街道・山賊＋山賊頭目</b>（240／380・D2）</td><td>小偷 +1、山賊 +1、頭目 +3 聲望（<b>加聲望</b>，每日上限 +5）；擊殺數照算</td></tr>
+    <tr><td class="k">不掉</td><td><b>珊瑚礁・海盜</b>（360・D3）／<b>灰石丘陵・叛逃騎士</b>（1,000・D4）／<b>宿場街道・野武士</b>（1,500・D5）</td><td>這幾隻<b>不列入 <code>REP_ON_KILL</code></b> → 聲望不變</td></tr>
+    <tr><td class="k">故意掉</td><td>城鎮衛兵 −2／王城近衛 −3／獵人 −1~−3／商隊護衛 −2／傭兵 −1／浪人・忍者 −1／追捕隊 −2／聖騎士 −3</td><td>走惡人線（聲望 ≤ −300 拿「惡人之名」）時順便刷</td></tr>
+  </table>
+  <b>加速</b>：① 公會<b>通緝令每天 3 張</b>（指定人類敵人）② <b>誘魔香</b>遇敵 ×1.6、<b>引怪鈴</b>每場 +1–2 隻 ③ 魔物種族探索遇敵率 70%（智慧種 50%）④ 被認定為<b>特定災害生物</b>後，阿斯特拉大陸探索 <b>8%</b> 騎士團討伐隊主動上門（也是人類）。
+</div>
+<h2 class="sec" id="battle">H. 戰鬥規則<span>自動結算，但每一個判定都寫在戰報裡</span></h2>
 <table>
   <thead><tr><th>項目</th><th>數值／規則</th></tr></thead>
   <tbody>
@@ -287,7 +278,7 @@
     <tr><td class="k">煙霧彈</td><td>戰敗時自動使用：不扣經驗、不回出生點（200 金）</td></tr>
     <tr><td class="k">切磋／試煉</td><td>輸了不算死亡，也不扣經驗</td></tr>
     <tr><td class="k">連段（蒼翼流派）</td><td>普攻或招式<b>打中</b>後，有機率同一回合接下一招：普攻起手 40%；招式起手 60%→50%→40%→30%，最多 5 段，傷害 100%→90%→80%→70%→60%。同一段連段每招只出一次，沒打中就斷；接奧義的機率第 2 段 0%、第 3 段 35%、第 4 段 60%、第 5 段 100%</td></tr>
-    <tr><td class="k">境界 vs 境界</td><td>兩邊都有境界能力時的判定見 <a href="special.html" style="color:var(--link)">特殊系統・境界</a></td></tr>
+    <tr><td class="k">境界 vs 境界</td><td>兩邊都有境界能力時的判定見 <a href="ascension.html#systems" style="color:#8ab0d8">覺醒與突破・境界</a></td></tr>
   </tbody>
 </table>
 <h3>精神判定（自失／恐怖／魅惑／支配）<span>原始碼 8649‑8731；對玩家角色多一層 D6</span></h3>
@@ -304,7 +295,7 @@
     <tr><td class="k">代價</td><td>支配成功＝對方直接出場（<code>hp=0</code>、<code>dominated</code>），<b>沒有傷害事件</b>→ 不算你的最後一擊（追獵魔眼不觸發）</td></tr>
   </tbody>
 </table>
-<h2 class="sec">I. 時間流速<span>所有「一天」都以這裡為準</span></h2>
+<h2 class="sec" id="time">I. 時間流速<span>所有「一天」都以這裡為準</span></h2>
 <table>
   <thead><tr><th>項目</th><th>規則</th></tr></thead>
   <tbody>
@@ -411,67 +402,6 @@ const LADDER = [
   apply();
 })();
 </script>
-
-
-
-
-
-
-<h2 class="sec">J. 式神：把眷屬的能力穿在身上<span>v0.78／八雲藍線</span></h2>
-<div class="lead">
-  <b>怎麼拿</b>：八雲藍（東之海岸・隙間，魔物也能談）好感 <b>35</b> → 學 <b>「式神術」4,000 經驗</b>；藍的好感到 <b>60（摯友）</b> 後比率從 <b>15% → 25%</b>。
-  貼式符的眷屬<b>不上場、自動待機</b>，<b>同時只能一隻</b>，派遣中的不能當式神。<br>
-  <b>算式</b>：把該眷屬<b>最終能力</b>（<code>followerStats</code>，含羈絆、具名、融合、裝備…）× 比率，<b>直接加到你的能力上</b>（HP 也是加在上限）。
-</div>
-<h3>為什麼大家都拿「黑色魔獸」當式神</h3>
-<div class="lead">
-  <b>黑色魔獸</b>（境界最深處，深層戰鬥 <b>8%</b> 遇到）是 <code>jyBoss(12, …)</code>：<b>血量直接是第 12 層基底的 10 倍</b>。
-  基底 <code>REALM_STD[12] = 7,400 / 255 / 240 / 195 / 260</code> → 實際數值 <b>HP 74,000／ATK 464／DEF 406／SPD 215／INT 473</b>（exp 4,000、gold 1,800、爆擊 20%）。<br>
-  <b>而且牠可以收</b>：支配的禁收名單只排除 <code>rl_jin／rl_ragna／rl_hakumen／rl_susanoo</code>，<b>rl_beast 不在裡面</b>——支配成功、打贏就變眷屬。
-</div>
-<table>
-  <thead><tr><th>眷屬倍率</th><th>HP</th><th>式神 +HP</th><th>ATK</th><th>+ATK</th><th>DEF</th><th>+DEF</th><th>SPD</th><th>+SPD</th><th>INT</th><th>+INT</th></tr></thead>
-  <tbody>
-    <tr><td class="k">×1</td><td class="n">74,000</td><td class="n good">+18,500</td><td class="n">464</td><td class="n good">+116</td><td class="n">406</td><td class="n good">+102</td><td class="n">215</td><td class="n good">+54</td><td class="n">473</td><td class="n good">+118</td></tr>
-    <tr><td class="k">×1.7</td><td class="n">125,800</td><td class="n good">+31,450</td><td class="n">789</td><td class="n good">+197</td><td class="n">690</td><td class="n good">+173</td><td class="n">366</td><td class="n good">+92</td><td class="n">804</td><td class="n good">+201</td></tr>
-    <tr><td class="k">×2.6</td><td class="n">192,400</td><td class="n good">+48,100</td><td class="n">1,206</td><td class="n good">+302</td><td class="n">1,056</td><td class="n good">+264</td><td class="n">559</td><td class="n good">+140</td><td class="n">1,230</td><td class="n good">+308</td></tr>
-  </tbody>
-</table>
-<div class="warn">
-  <b>倍率怎麼疊</b>（都是加在 <code>mul</code> 上，最後才乘）：羈絆 <b>+0.2</b>、敘事詩 <b>+0.1</b>、<b>具名</b> +0.3、馴獸天賦 <b>+0.1</b>、魂縛／調教／死靈（對應物種）、<b>融合疊加</b>（<code>fuseBonus</code>）、種族 <code>folMul</code>；另外<b>契約</b>會再把你的 ATK/DEF/INT 一部分灌給眷屬、<code>command</code> 給眷屬 ATK ×1.15、眷屬自己穿的裝備也算。<br>
-  <b>所以「×2.6」不是極限</b>：羈絆＋敘事詩＋具名＋馴獸＝1.7，再靠融合往上堆到 2.5～3 很常見——那時式神光 HP 就 <b>+4～6 萬</b>、ATK/DEF/INT 各 <b>+300 上下</b>。
-</div>
-<p class="lead"><b>注意</b>：式神待機＝不參戰，所以牠的<b>主動技能、被動（例如聖獸線的祝福、眷屬舍產出）在待機期間都不做事</b>；要打要採集就先解除。另外血量是加上限，<b>變更式神會用 <code>withHpKept</code> 保住現有 HP 比例</b>，不會因為換人而爆血或暴斃。</p>
-
-<h2 class="sec" id="transmute">魔導人的「吸收」與「質變化」<span>半人半偶／魔導人專屬</span></h2>
-<p>只有 <b>半人半偶（dollsoul）</b>與 <b>魔導人（magitech）</b>能「吸收」素材；能「質變化」的<b>只有魔導人</b>。</p>
-<table>
-  <tr><th>可吸收的東西</th><th>要幾個</th><th>吸收得到的經驗</th></tr>
-  <tr><td>賢者之石</td><td>1（吸第二顆沒用）</td><td class="n">300</td></tr>
-  <tr><td>銅礦</td><td rowspan="5">質變化要 10 個</td><td class="n">2</td></tr>
-  <tr><td>鐵礦</td><td class="n">3</td></tr>
-  <tr><td>銀礦</td><td class="n">5</td></tr>
-  <tr><td>秘銀礦</td><td class="n">10</td></tr>
-  <tr><td>山銅</td><td class="n">20</td></tr>
-  <tr><td>緋緋色金</td><td>3</td><td class="n">40</td></tr>
-</table>
-<p class="sub" style="font-size:13px">吸收＝素材消失、換經驗值、記錄「這一種吸了幾個」。<b>不算進化條件</b>的只有緋緋色金。</p>
-
-<h3>質變化：右手（攻擊）＋身體（防禦）各一格，<b>和裝備分開算</b></h3>
-<table>
-  <tr><th>素材</th><th>右手（攻擊）</th><th>身體（防禦）</th></tr>
-  <tr><td>銅礦</td><td>ATK +20</td><td>DEF +20</td></tr>
-  <tr><td>鐵礦</td><td>ATK +40</td><td>DEF +45</td></tr>
-  <tr><td>銀礦</td><td>ATK +30、SP +30</td><td>DEF +30、HP +150</td></tr>
-  <tr><td>秘銀礦</td><td>ATK +50、SPD +20</td><td>DEF +45、EVA +6</td></tr>
-  <tr><td>山銅</td><td>ATK +80、爆擊 +4%</td><td>DEF +90</td></tr>
-  <tr><td>賢者之石</td><td>INT +120、SP ×1.1</td><td>DEF +40、HP ×1.12</td></tr>
-</table>
-<div class="box">
-  <b>再現度</b>＝<code>1 ＋ 0.5 × min(吸收數, 50) / 50</code>　→ 吸 50 個封頂 <b>×1.5</b>；<b>賢者之石固定 ×1.5</b>。<br>
-  上面的數值會乘上再現度之後才加到能力上（EVA、爆擊也乘）。
-</div>
-<p class="sub" style="font-size:13px">進化到魔導人要：<b>賢者之石 ×1 ＋ 銅／鐵／銀／秘銀／山銅各 10 個 ＋ SP 400</b>，再花 6,000 exp。</p>
 
 </main>
 </body>

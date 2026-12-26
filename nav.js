@@ -1,15 +1,20 @@
 // 全站導覽列（分類下拉）：每個頁面只要放 <nav id="site-nav"></nav><script src="nav.js"></script>
 (function () {
   var here = (location.pathname.split('/').pop() || 'index.html') || 'index.html';
-  var GROUPS = [
-    { t: '地圖', items: [['map.html', '地圖與解鎖'], ['map.html#nest', '魔物巢穴（地底 11 洞室）']] },
-    { t: '成長', items: [['races.html', '種族進化'], ['skills.html', '技能一覽'], ['schools.html', '流派圖鑑'], ['bonuses.html', '加成總表']] },
-    { t: '圖鑑', items: [['monsters.html', '怪物'], ['npcs.html', 'NPC'], ['materials.html', '素材'], ['items.html', '物品'], ['equipment.html', '裝備'], ['books.html', '書籍']] },
-    { t: '攻略', items: [['mechanics.html', '遊戲機制'], ['special.html', '特殊系統'], ['build-magic.html', '魔法 build'], ['forge-int.html', 'INT 頂裝鍛造'], ['forge-gear.html', 'ATK／SPD 鍛造'], ['guide-ladder.html', '階梯攻略'], ['updates.html', '更新紀錄']] }
+  // 全站頁面登記表：新頁面一定要加在這裡，首頁也要放進同一類（規範見 TAXONOMY.md）
+  var SITE_CATEGORIES = [
+    { id: 'character', t: '角色', items: [['races.html', '種族進化'], ['skills.html', '技能一覽'], ['schools.html', '流派圖鑑'], ['ascension.html', '覺醒與突破'], ['titles.html', '稱號圖鑑'], ['bonuses.html', '特質與加成']] },
+    { id: 'goods', t: '物品', items: [['materials.html', '素材圖鑑'], ['equipment.html', '裝備圖鑑'], ['items.html', '道具圖鑑'], ['books.html', '書籍與書庫']] },
+    { id: 'world', t: '世界', items: [['map.html', '地圖與解鎖'], ['map.html#nest', '魔物巢穴（地底 11 洞室）'], ['monsters.html', '怪物圖鑑'], ['npcs.html', 'NPC 一覽'], ['events.html', '事件與首領戰']] },
+    { id: 'rules', t: '機制', items: [['mechanics.html', '遊戲機制速查'], ['forging.html', '鍛造與盧恩']] },
+    { id: 'guides', t: '攻略', items: [['build-magic.html', '魔法 build'], ['forge-int.html', 'INT 頂裝鍛造'], ['forge-gear.html', 'ATK／SPD 裝鍛造'], ['guide-ladder.html', '奧義「天之梯」']] },
+    { id: 'site', t: '更新', items: [['updates.html', '更新紀錄']] }
   ];
+  var GROUPS = SITE_CATEGORIES;
   var CSS = ''
     + '#site-nav{position:sticky;top:0;z-index:60;background:rgba(11,14,20,.97);backdrop-filter:blur(10px);'
     + 'border-bottom:1px solid #28303f;font:14px/1.5 "Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif}'
+    + '#site-nav{display:block;margin:0;padding:0}#site-nav a{border-bottom:0}'
     + '#site-nav .nw{max-width:1360px;margin:0 auto;padding:6px 16px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}'
     + '#site-nav .brand{display:inline-flex;align-items:center;gap:8px;color:#f0c75e;text-decoration:none;font-weight:700;'
     + 'white-space:nowrap;font-size:14px;padding:7px 12px;border-radius:9px;margin-right:4px}'
@@ -37,7 +42,8 @@
     + '#site-nav .sp{flex:1 1 auto}'
     + '@media(max-width:760px){#site-nav .nw{gap:2px;padding:6px 10px}#site-nav .brand{font-size:13px;padding:6px 8px}'
     + '#site-nav .gt{padding:7px 11px;font-size:13.5px}#site-nav .gp{position:static;padding-top:4px}'
-    + '#site-nav .gp>.gi{min-width:0;box-shadow:none;margin:2px 0 6px 6px}}';
+    + '#site-nav .gp>.gi{min-width:0;box-shadow:none;margin:2px 0 6px 6px}}'
+    + '@media(max-width:760px){body table{display:block;overflow-x:auto;max-width:100%}}';
 
   var nav = document.getElementById('site-nav');
   if (!nav) return;

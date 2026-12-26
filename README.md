@@ -4,23 +4,31 @@
 
 ## 頁面
 
-| 檔案 | 內容 |
+| 分類 | 頁面 |
 |---|---|
-| `index.html` | 首頁（四張卡片入口） |
-| `races.html` | 全種族進化樹（35 條路線／21 張分支卡／大罪・美德・真覺醒） |
-| `skills.html` | 全技能一覽（645 項） |
-| `materials.html` | 全素材取得表（174 項） |
-| `mechanics.html` | 遊戲機制速查（探索開圖／成本／熟練度／聲望／戰鬥／時間） |
-| `guide-ladder.html` | 攻略：奧義「天之梯」取得方式（聖女好感／花費折扣） |
-| `monsters.html` | 怪物圖鑑（531 種，能力值／技能／掉落率／出沒地區） |
-| `npcs.html` | NPC 一覽（148 位，含傳授技能與委託） |
-| `equipment.html` | 裝備與食譜（商店裝備／打鐵配方／料理） |
-| `special.html` | 特殊系統（大罪・美德・眼睛・稱號・真名） |
-| `map.html` | 全地圖解鎖（8 大陸／87 區域／199 地區／110 地點／11 洞室） |
-| `matdata.js` | 素材資料（`window.MATDATA`） |
-| `mondata.js` | 怪物資料（`window.MONDATA`） |
-| `npcdata.js` | NPC 資料（`window.NPCDATA`） |
-| `skilldata.js` | 技能資料（`window.SKILLDATA`） |
+| **角色** | `races.html` 種族進化、`skills.html` 技能、`schools.html` 流派、`ascension.html` 覺醒與突破、`titles.html` 稱號、`bonuses.html` 特質與加成 |
+| **物品** | `materials.html` 素材、`equipment.html` 裝備、`items.html` 道具、`books.html` 書籍 |
+| **世界** | `map.html` 地圖（含魔物巢穴）、`monsters.html` 怪物、`npcs.html` NPC、`events.html` 事件與首領戰 |
+| **機制** | `mechanics.html` 遊戲機制、`forging.html` 鍛造與盧恩 |
+| **攻略** | `build-magic.html`、`forge-int.html`、`forge-gear.html`、`guide-ladder.html` |
+| **更新** | `updates.html` |
+
+`special.html` 是舊網址，只負責轉到拆開後的新頁面。
+
+## 新增內容之前
+
+內容放哪一頁、條目歸哪一類，照 [TAXONOMY.md](TAXONOMY.md)。改完執行：
+
+```bash
+node tools/check_taxonomy.js --fix
+```
+
+| 檔案 | 用途 |
+|---|---|
+| `nav.js` | 導覽列＋全站頁面登記表 |
+| `taxonomy.js` | 技能、素材、魔物、流派、稱號、道具的分類規則 |
+| `*data.js`、`mondata2.js` | 各圖鑑的資料 |
+| `tools/check_taxonomy.js` | 檢查分類、頁面登記、站內連結、首頁數字 |
 
 ## 本機預覽
 

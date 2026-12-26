@@ -80,6 +80,7 @@
 <div class="ctl">
   <div class="row">
     <input id="q" type="search" placeholder="搜尋名稱／技能／掉落素材／地區（例如 幽香、龍頸之玉、霧之湖）" autocomplete="off">
+    <select id="gsel"><option value="">遭遇方式：全部</option></select>
     <select id="dsel"><option value="">危險度：全部</option></select>
     <select id="rsel"><option value="">區域：全部</option></select>
     <select id="ssel">
@@ -100,6 +101,7 @@
 <b>聲望徽章</b>＝打倒牠的聲望變化（v1.91）：<span style="color:#ff8f7a">扣聲望</span>的是衛兵／騎士／獵人／商隊護衛／傭兵／浪人／忍者／追捕隊／聖騎士，以及<b>聖獸・守護者類</b>（遠古精靈獸 −5、古樹守護者 −3、湖之精靈 −3…）；<span style="color:#7fbf7f">加聲望</span>的只有小偷 +1、山賊 +1、山賊頭目 +3（每遊戲日最多 +5）。
 </div>
 <script src="mondata2.js"></script>
+<script src="taxonomy.js"></script>
 <script>
 (function () {
   var M = window.MONDATA2 || [];
@@ -107,10 +109,18 @@
   var q = document.getElementById('q'), dsel = document.getElementById('dsel'),
       rsel = document.getElementById('rsel'), ssel = document.getElementById('ssel'),
       cnt = document.getElementById('cnt'), chips = document.getElementById('chips');
-  var state = { type: '', d: '', r: '', sort: 'd', q: '' };
+  var state = { type: '', g: '', d: '', r: '', sort: 'd', q: '' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function num(v) { return (v == null) ? '—' : (Math.round(v * 100) / 100); }
+
+  /* 遭遇方式：分類一律由 taxonomy.js 決定 */
+  var gsel = document.getElementById('gsel');
+  M.forEach(function (m) { m.g1 = TAXONOMY.monster(m).g; });
+  TAXONOMY.GROUPS.monster.forEach(function (g) {
+    gsel.insertAdjacentHTML('beforeend', '<option value="' + g + '">' + g + '（' + M.filter(function (m) { return m.g1 === g; }).length + '）</option>');
+  });
+  gsel.addEventListener('change', function () { state.g = gsel.value; render(); });
 
   /* 選單與 chips */
   var ds = {}, rs = {};
@@ -136,6 +146,7 @@
   function card(m) {
     var openAll = /(?:^|[?&])open=1/.test(location.search);
     var badges = '';
+    if (m.g1 !== '野外') badges += '<span class="bg" style="color:#8ab0d8">' + esc(m.g1) + '</span>';
     if (m.danger) badges += '<span class="bg d">D' + m.danger + '</span>';
     if (m.boss) badges += '<span class="bg b">首領</span>';
     if (m.hunter) badges += '<span class="bg h">獵人</span>';
@@ -190,6 +201,7 @@
   /* 篩選與排序 */
   var cache = {};
   function passes(m) {
+    if (state.g && m.g1 !== state.g) return false;
     if (state.type === 'boss' && !m.boss) return false;
     if (state.type === 'hunter' && !m.hunter) return false;
     if (state.type === 'tame' && !(m.tame > 0)) return false;
@@ -200,7 +212,7 @@
     if (state.d && String(m.danger || '') !== state.d) return false;
     if (state.r && !m.sp.some(function (s) { return s.rn === state.r; })) return false;
     if (state.q) {
-      if (!cache[m.id]) cache[m.id] = (m.n + ' ' + m.skn + ' ' + m.skd + ' ' + m.id + ' ' + (m.rep ? '聲望' : '') + ' ' +
+      if (!cache[m.id]) cache[m.id] = (m.n + ' ' + m.g1 + ' ' + m.skn + ' ' + m.skd + ' ' + m.id + ' ' + (m.rep ? '聲望' : '') + ' ' +
         m.drops.map(function (d) { return d.n; }).join(' ') + ' ' +
         m.sp.map(function (s) { return s.n + s.rn; }).join(' ')).toLowerCase();
       if (cache[m.id].indexOf(state.q) < 0) return false;
