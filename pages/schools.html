@@ -79,7 +79,7 @@
         </tbody>
       </table>
       <p class="dim" style="margin:6px 0">試煉<b>眷屬不跟</b>（一人上場），失敗可以重來；撐回合型的試煉只要「你沒倒下」就算過。<br>
-      <b>單機版</b>：花 <b>20 體力</b>。　<b>多人版（冷卻模式）</b>：<b>沒有體力</b>，試煉走的是「決鬥」冷卻＝<b>5 分鐘</b>（畫面按鈕上的「體力 20」是單機的字樣，實際不消耗）。</p>
+      <b>單機版</b>：花 <b>20 體力</b>。　<b>多人版（冷卻模式）</b>：<b>沒有體力</b>，試煉走的是「決鬥」冷卻＝<b>90 秒</b>（畫面按鈕上的「體力 20」是單機的字樣，實際不消耗）。</p>
       <p style="margin:10px 0 4px"><b>單機 vs 多人版的移動成本</b></p>
       <table class="table table-hover">
         <thead><tr><th>動作</th><th>單機版</th><th>多人版（冷卻模式）</th></tr></thead>
@@ -88,7 +88,7 @@
           <tr><td>搭船（港都→東之海岸）</td><td>600 金＋體力 10</td><td><b>1,800 金</b>（服務 ×3）＋<b>冷卻 5 分</b></td></tr>
           <tr><td>搭馬車</td><td>60 金／區</td><td>180 金／區＋<b>冷卻 90 秒</b></td></tr>
           <tr><td>探索／狩獵</td><td>體力 15／10</td><td><b>冷卻 30 秒</b></td></tr>
-          <tr><td>入派試煉、Boss、切磋</td><td>體力 20</td><td><b>冷卻 5 分</b></td></tr>
+          <tr><td>入派試煉、Boss、切磋</td><td>體力 20</td><td><b>冷卻 90 秒</b></td></tr>
           <tr><td>找書／看書</td><td>體力 15／5</td><td>找書 <b>30 秒</b>；<b>看書不花冷卻</b></td></tr>
           <tr><td>休息</td><td>回到隔天，全滿</td><td><b>計時</b>：旅館約 20 分回滿 HP、野外約 30 分；一天＝現實 <b>4 小時</b>（換日不回 HP）</td></tr>
         </tbody>
@@ -182,13 +182,14 @@
         '</div>' +
         '<div class="panel"><i class="dim">流派加成</i>　' + panelHtml(x.panel || {}) + '</div>' +
         (x.mode ? '<div class="mech">普攻機制：' + esc(x.mode) + '</div>' : '') +
-        (x.note ? '<div class="dim">' + esc(x.note) + '</div>' : '');
+        (x.note ? '<div class="dim">' + esc(x.note) + '</div>' : '') +
+        (x.g1 === '蒼翼' ? '<div class="dim">連段、必殺條與處決的規則 → <a class="l" href="mechanics.html#heat">規則機制</a></div>' : '');
       if (moves.length) {
         html += '<table class="table table-hover"><thead><tr><th>招式</th><th>花費</th><th>SP</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>' +
           moves.map(function (m) {
             return '<tr id="sc-' + esc(m.id) + '"><td><b>' + esc(m.n) + '</b><br><span class="dim">' + esc(m.id) + '</span></td>' +
               '<td class="cost">' + (m.cost ? m.cost.toLocaleString('en-US') : '—') + '</td>' +
-              '<td class="cost">' + (m.sp != null ? m.sp : '—') + '</td>' +
+              '<td class="cost">' + (TAXONOMY.heat(m.id) || (m.sp != null ? m.sp : '—')) + '</td>' +
               '<td>' + esc(m.d) + '</td>' +
               '<td class="dim">' + ((m.req && m.req.length) ? esc(m.req.join('、')) : '—') + '</td>' +
               '<td class="dim">' + esc(m.hint || (m.npc ? '向「' + m.npc + '」學習' : '—')) + '</td></tr>';

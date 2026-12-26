@@ -92,6 +92,14 @@
     return { g: NONE, s: x.kind };
   }
 
+  // ---------- 蒼翼流派的招式不花 SP，改用必殺條（白面除外）；不是的回傳 '' ----------
+  var HEAT_SUPER = ['rg_carnage', 'rg_devour', 'jn_touga', 'jn_hyouyoku', 'jn_yukikaze', 'su_kishin', 'su_masou', 'su_ensa', 'hz_jayoku', 'hz_mizuchi', 'hz_orochi',
+    'tr_messenga', 'tr_soutenjin', 'tr_burensen', 'tr_zanrouga', 'tr_renshouga', 'mai_dankuu', 'mai_rikka', 'nl_fenrir', 'nl_rain', 'jb_senju', 'jb_niou', 'jb_sarenjin'];
+  function heat(id) {
+    if (!/^(rg|jn|su|hz|tr|mai|nl|jb)_/.test(id)) return '';
+    return id === 'tr_fuuenjin' ? '必殺條 50 以上' : has(HEAT_SUPER, id) ? '必殺條 50' : '集必殺條';
+  }
+
   // ---------- 稱號：依「為什麼拿到」 ----------
   var TITLE_GROUPS = ['真覺醒', '身分・名聲', '討伐', '異變・奇遇', '組織・信仰', '奧義傳人', '境界', '處決紀錄', '生涯成就', '活動'];
   var TITLE_RAW = { '真覺醒': '真覺醒', '身分・名聲': '身分・名聲', '閻魔審判': '身分・名聲', '爵位': '身分・名聲', '守矢信仰': '組織・信仰', '獵人': '組織・信仰', '學院': '組織・信仰', '書籍': '生涯成就', '奧義傳人': '奧義傳人', '境界武器': '境界', '處決紀錄': '處決紀錄' };
@@ -108,7 +116,7 @@
   var ITEM_GROUPS = ['回復', '體力', '增益', '探索', '特產', '特殊'];
   function item(x) { return { g: has(ITEM_GROUPS, x.c) ? x.c : NONE, s: '' }; }
 
-  var T = { NONE: NONE, skill: skill, passive: passive, material: material, monster: monster, school: school, title: title, item: item,
+  var T = { NONE: NONE, skill: skill, passive: passive, material: material, monster: monster, school: school, title: title, item: item, heat: heat,
     GROUPS: { skill: SKILL_GROUPS, material: MAT_GROUPS, monster: MON_GROUPS, school: SCHOOL_GROUPS, title: TITLE_GROUPS, item: ITEM_GROUPS } };
   root.TAXONOMY = T; if (typeof module !== 'undefined') module.exports = T;
 })(typeof window !== 'undefined' ? window : globalThis);

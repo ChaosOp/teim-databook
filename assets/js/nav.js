@@ -10,7 +10,7 @@
     { id: 'goods', t: '物品', items: [['materials.html', '素材圖鑑'], ['equipment.html', '裝備圖鑑'], ['items.html', '道具圖鑑'], ['books.html', '書籍與書庫']] },
     { id: 'world', t: '世界', items: [['map.html', '地圖與解鎖'], ['map.html#nest', '魔物巢穴（地底 11 洞室）'], ['monsters.html', '怪物圖鑑'], ['npcs.html', 'NPC 一覽'], ['events.html', '事件與首領戰']] },
     { id: 'rules', t: '機制', items: [['mechanics.html', '遊戲機制速查'], ['forging.html', '鍛造與盧恩']] },
-    { id: 'guides', t: '攻略', items: [['build-magic.html', '魔法 build'], ['forge-int.html', 'INT 頂裝鍛造'], ['forge-gear.html', 'ATK／SPD 裝鍛造'], ['guide-ladder.html', '奧義「天之梯」']] },
+    { id: 'guides', t: '攻略', items: [['build-magic.html', '魔法 build'], ['forge-int.html', 'INT 頂裝鍛造'], ['forge-gear.html', 'ATK／SPD 裝鍛造'], ['guide-ladder.html', '奧義「天之梯」'], ['guide-silverbox.html', '銀色匣子']] },
     { id: 'site', t: '更新', items: [['updates.html', '更新紀錄']] }
   ];
   var nav = document.getElementById('site-nav');

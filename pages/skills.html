@@ -45,7 +45,7 @@
 <div id="app"></div>
 <div class="warn">
   <b>三個讀表重點</b><br>
-  1. <b>花費是「學習一次」的經驗值</b>，不是施放成本；施放成本看 SP 欄（SP 每場戰鬥都會回滿）。<br>
+  1. <b>花費是「學習一次」的經驗值</b>，不是施放成本；施放成本看 SP 欄（SP 每場戰鬥都會回滿）。蒼翼流派不花 SP，改用<a class="l" href="mechanics.html#heat">必殺條</a>。<br>
   2. <b>只有裝進技能槽（5 格）的主動技會在戰鬥中使用</b>；被動不限數量，部分可在狀態頁開關。<br>
   3. 花費顯示「自動」的是 0 經驗：來自覺醒、稱號、種族天賦，達成條件就自動獲得。
 </div>
@@ -135,7 +135,7 @@
         '<br><span class="dim" style="font-size:12.5px">' + esc(m.id) + '</span></td>' +
         '<td>' + esc(m.g1) + '<br><span class="dim">' + esc(m.g2) + '</span>' + '</td>' +
         '<td class="n">' + (m.cost == null ? '<span class="dim">自動</span>' : m.cost) + '</td>' +
-        '<td class="sp">' + (m.sp == null ? '<span class="dim">—</span>' : m.sp) + '</td>' +
+        '<td class="sp">' + (TAXONOMY.heat(m.id) || (m.sp == null ? '<span class="dim">—</span>' : m.sp)) + '</td>' +
         '<td>' + power(m) + '</td>' +
         '<td>' + esc(m.d || '') + '</td>' +
         '<td class="how">' + linkHow(m.h || how(m)) + '</td></tr>';

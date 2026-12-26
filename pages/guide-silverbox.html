@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>銀色匣子完整機制：開箱・裂縫・星譜・星座・天球｜The Experience is Mine v1.91</title>
+<link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
+</head>
+<body>
+<nav id="site-nav"></nav>
+<script src="../assets/js/nav.js"></script>
+<header class="page-head">
+  <h1>銀色匣子完整機制</h1>
+  <p class="sub">一個匣子能變成九種神代裝備。這篇從拿到匣子寫到展開天球，數字都來自 v1.91 原始碼（BUILD <code>6d8e4e1500d6</code>）。</p>
+</header>
+<main>
+
+<h2 id="overview">一、整體流程<span>一個匣子就夠，之後全靠打外神殘影</span></h2>
+<table class="table table-hover">
+  <thead><tr><th style="width:10em">階段</th><th>要做什麼</th><th>得到什麼</th></tr></thead>
+  <tbody>
+    <tr><td class="k">1 開箱</td><td>有真名資格、身上有 1 個匣子、至少達到一種型態的門檻</td><td>隨機一種型態</td></tr>
+    <tr><td class="k">2 解放型態</td><td>打贏外神殘影 <b>8 次</b></td><td>每次自選一種，集滿九階</td></tr>
+    <tr><td class="k">3 解放星譜</td><td>再打贏 <b>9 次</b>，每次裝著要強化的那一把</td><td>那一把換成強化招式，加成 ×1.1</td></tr>
+    <tr><td class="k">4 連結星座</td><td>有 3 把星譜就開放</td><td>戰鬥中多用 2 把的招式，交替使用 ×1.25</td></tr>
+    <tr><td class="k">5 展開天球</td><td>九把都有星譜</td><td>每場一次，3 回合爆發</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  全部走完要贏 <b>17 場</b>：體力 680，平均休息約 57 次才等得到這麼多裂縫，殘影經驗合計 67,200。<br>
+  各型態的門檻、加成、招式數值 → <a class="l" href="equipment.html#sec-aelFake">裝備圖鑑：劣質品</a>。
+</div>
+
+<h2 id="get">二、拿到匣子<span>一輩子只用得到 1 個</span></h2>
+<table class="table table-hover">
+  <thead><tr><th>方式</th><th>成本／機率</th><th>評價</th></tr></thead>
+  <tbody>
+    <tr><td class="k">可疑的商人</td><td>靈魂碎片 ×2 → 匣子 ×1（再送 50 金）；好感 15 後，遺物碎片 ×3 也能換</td><td><b>首選</b>。靈魂碎片打小偷、山賊、獵人各 15% 掉落</td></tr>
+    <tr><td class="k">採集：魔王城遺跡</td><td>約 1.35%／格，平均 37 次採集</td><td>慢很多</td></tr>
+    <tr><td class="k">採集：沉沒神殿</td><td>約 1.37%／格，平均 36 次採集</td><td>慢很多</td></tr>
+    <tr><td class="k">採集：水晶礦脈</td><td>約 0.54%／格，平均 92 次採集</td><td>不建議</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  商人會出現在王都街道、林間小徑、山腳礦道、腐沼、灰燼荒原、礦坑深處。<b>王都街道</b>同時有山賊可打，一個地點就能湊齊。<br>
+  開過箱之後，多的匣子沒有用途，只能賣（320 金）。
+</div>
+
+<h2 id="open">三、開箱<span>第一種型態是半隨機的</span></h2>
+<div class="intro">
+  <b>條件</b>：累計花費 150,000 經驗取得<a class="l" href="bonuses.html">真名</a>資格後，素材欄的匣子會發光，按「拿出來看」。<br>
+  <b>抽哪一種</b>：先看你的經驗花在哪一類最多，再從那一類裡、門檻有達到的型態隨機抽。那一類都沒達標，就改從九種裡達標的抽。
+</div>
+<table class="table table-hover">
+  <thead><tr><th style="width:8em">傾向</th><th>算進去的花費</th><th>抽選範圍</th></tr></thead>
+  <tbody>
+    <tr><td class="k">近戰</td><td>戰技、融合技、非魔法流派；強化 ATK、SPD</td><td>Sornael 以外的 8 種</td></tr>
+    <tr><td class="k">魔法</td><td>魔法、精神、天翼、魔王、魔法流派；強化 INT、SP</td><td>Sornael、Morithal</td></tr>
+    <tr><td class="k">其他</td><td>剩下的技能；強化其他能力</td><td>全部 9 種</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  ・門檻看的是<b>含裝備和料理的能力值</b>，不夠就先換裝、吃東西再開。<br>
+  ・全部都沒達標時不會消耗匣子，之後可以再試。<br>
+  ・抽到不想要的不用重來，下一階段可以自己選。
+</div>
+
+<h2 id="rift">四、裂縫<span>怎麼出現、輸了會怎樣</span></h2>
+<table class="table table-hover">
+  <thead><tr><th style="width:8em">項目</th><th>單機版</th><th>多人版</th></tr></thead>
+  <tbody>
+    <tr><td class="k">何時判定</td><td>每次休息後 <b>30%</b></td><td><b>遊戲換日時 30%</b>（現實每 4 小時一次）。<b>按休息不會觸發</b></td></tr>
+    <tr><td class="k">進入成本</td><td>40 體力</td><td>不花體力，打完冷卻 90 秒</td></tr>
+    <tr><td class="k">全部走完</td><td>平均休息 57 次</td><td>平均 57 次換日，約 9.4 天。離線太久一次最多補 6 天的判定</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  ・地點是去過的區域隨機一個，不會在你目前所在的區域（只去過一個區域時例外）。位置會寫在日誌和匣子的說明裡。<br>
+  ・同時只會有一道，<b>打贏前不會消失</b>，也不會再出現新的。<br>
+  ・打輸只是 HP 剩 1，<b>不扣經驗、不送回出生點</b>，裂縫還在，可以再挑戰。<br>
+  ・解放型態時，打贏後要先選完，才會再判定下一道裂縫，別拖著不選。<br>
+  ・選型態那一刻要達到門檻；<b>解放之後切換就不再檢查</b>，可以靠裝備和料理臨時湊數值。
+</div>
+
+<h2 id="shade">五、外神殘影<span>每解放一把星譜就強 15%</span></h2>
+<table class="table table-hover">
+  <thead><tr><th style="width:10em">狀態</th><th>內容</th></tr></thead>
+  <tbody>
+    <tr><td class="k">開場</td><td>必定先放「白色的寂靜」</td></tr>
+    <tr><td class="k">半血以上</td><td>受到的傷害 <b>−30%</b>，施放率 40%</td></tr>
+    <tr><td class="k">掉到半血</td><td>不再減傷，但回 8% HP，ATK／INT ×1.2，施放率 60%</td></tr>
+  </tbody>
+</table>
+<table class="table table-hover">
+  <thead><tr><th style="width:10em">招式</th><th>效果</th></tr></thead>
+  <tbody>
+    <tr><td class="k">白色的寂靜</td><td>全體 INT×0.7；DEF −30%、ATK −15%（3 回合）</td></tr>
+    <tr><td class="k">抹消</td><td>單體 ATK×1.5，<b>無視防禦</b></td></tr>
+    <tr><td class="k">注視</td><td>單體 INT×1.1，50% 凝固 1 回合</td></tr>
+    <tr><td class="k">星的殘骸</td><td>全體 ATK×0.32 ×6</td></tr>
+  </tbody>
+</table>
+<h3>強度變化<span>SPD 240、迴避 18 固定不變</span></h3>
+<table class="table table-hover">
+  <thead><tr><th>已有星譜</th><th>倍率</th><th>HP</th><th>ATK</th><th>DEF</th><th>INT</th><th>經驗</th></tr></thead>
+  <tbody>
+    <tr><td>0 把</td><td>×1.00</td><td>21,000</td><td>520</td><td>380</td><td>560</td><td>3,000</td></tr>
+    <tr><td>1 把</td><td>×1.15</td><td>24,150</td><td>598</td><td>437</td><td>644</td><td>3,450</td></tr>
+    <tr><td>2 把</td><td>×1.30</td><td>27,300</td><td>676</td><td>494</td><td>728</td><td>3,900</td></tr>
+    <tr><td>3 把</td><td>×1.45</td><td>30,450</td><td>754</td><td>551</td><td>812</td><td>4,350</td></tr>
+    <tr><td>4 把</td><td>×1.60</td><td>33,600</td><td>832</td><td>608</td><td>896</td><td>4,800</td></tr>
+    <tr><td>5 把</td><td>×1.75</td><td>36,750</td><td>910</td><td>665</td><td>980</td><td>5,250</td></tr>
+    <tr><td>6 把</td><td>×1.90</td><td>39,900</td><td>988</td><td>722</td><td>1,064</td><td>5,700</td></tr>
+    <tr><td>7 把</td><td>×2.05</td><td>43,050</td><td>1,066</td><td>779</td><td>1,148</td><td>6,150</td></tr>
+    <tr><td>8 把</td><td>×2.20</td><td>46,200</td><td>1,144</td><td>836</td><td>1,232</td><td>6,600</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  ・解放九種型態的 8 場都是 ×1.00，之後才開始變強。<br>
+  ・「白色的寂靜」不降 INT，法術角色的輸出不受影響；「抹消」無視防禦，堆 HP 比堆 DEF 有用。
+</div>
+
+<h2 id="forms">六、九種型態與星譜<span>星譜到底強多少</span></h2>
+<div class="intro">
+  <b>解放星譜</b>：九階都解放後，<b>把匣子裝在身上、切到還沒有星譜的型態</b>，再進裂縫打贏。條件不對會直接擋下，不扣體力。
+</div>
+<table class="table table-hover">
+  <thead><tr><th>型態</th><th>算哪種武器</th><th>原本總倍率</th><th>星譜總倍率</th><th>星譜多了什麼</th></tr></thead>
+  <tbody>
+    <tr><td class="k">Naeleth → Mireth</td><td>刀</td><td>2.8</td><td><b>3.4</b></td><td>兩者都無視防禦；不會被反擊、命中 +30</td></tr>
+    <tr><td class="k">Draevael</td><td>弓</td><td>全體 2.0</td><td>全體 <b>3.85</b></td><td>4 段變 7 段</td></tr>
+    <tr><td class="k">Sornael</td><td>杖</td><td>全體 INT 2.2</td><td>全體 INT <b>3.45</b></td><td>含 3 回合持續傷害 1.05</td></tr>
+    <tr><td class="k">Morithal</td><td>鐮刀</td><td>全體 2.4</td><td>全體 <b>2.7</b></td><td>自己 ATK +15%（3 回合）</td></tr>
+    <tr><td class="k">Venael</td><td>長槍</td><td>3.3</td><td><b>5.5</b></td><td>分 3 下、各自選目標；單挑時全打同一個，<b>單體最高</b></td></tr>
+    <tr><td class="k">Aeltir</td><td>劍（雙手）</td><td>2.4</td><td><b>4.2</b></td><td>最後一下 2.2 無視防禦</td></tr>
+    <tr><td class="k">Rhenael</td><td>大劍</td><td>全體 1.25</td><td>全體 <b>2.7</b></td><td>含下回合引爆 0.9；最耗 SP（56）</td></tr>
+    <tr><td class="k">Teyrhim</td><td>飛刀</td><td>1.6</td><td><b>3.9</b></td><td>對手 SPD −45%、DEF −20%（3 回合），提升最多</td></tr>
+    <tr><td class="k">Orunkhar</td><td>不是武器</td><td>—</td><td>—</td><td>磁層與脈衝，見下面</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  總倍率＝各段相加，沒寫 INT 的都吃 ATK。「算哪種武器」決定拿著它能不能用那個流派的招式。<br>
+  <b>Mireth</b> 可以隨時切回 Naeleth（招式和加成也退回原本的），星譜仍算解放。
+</div>
+<h3>鎧甲 Orunkhar</h3>
+<div class="intro">
+  ・可以切成<b>整套</b>（佔頭、身體、手部、腳）或<b>只有手甲 Aeldun</b>（只佔手部）。兩種都<b>不佔武器格</b>，可以繼續拿自己的武器。<br>
+  ・「大氣層」護盾（最大 HP 8%）只有整套才有。空手武術 +20% 兩種都有，但不能再拿拳套。<br>
+  ・星譜的<b>脈衝</b>：每 3 回合對敵方全體 ATK×0.6 − DEF×0.3，兩種都有。<br>
+  ・星譜的<b>磁層</b>：受到的 ATK 系傷害 −15%（不只近戰，弓箭也算；INT 傷害不減），穿整套或把它連進星座時才有。
+</div>
+
+<h2 id="link">七、連結星座<span>3 把星譜後開放，最多連 2 把</span></h2>
+<div class="intro">
+  ・匣子要<b>裝在身上</b>。連結的對象要有星譜，而且不能是現在的型態。<br>
+  ・連結的招式直接加入戰鬥，<b>不佔技能槽</b>，每把施放率再 +5%（上限 75%），SP 照付。<br>
+  ・<b>交替 ×1.25</b>：這次的匣子招式和上一次的不同，威力 ×1.25。中間夾普攻或別的技能沒關係，重複同一招就沒有。<br>
+  ・連 Orunkhar 會得到磁層和脈衝，但它<b>沒有招式</b>，不加施放率，也不能用來交替。<br>
+  ・連結的招式用的是你現在的能力值：ATK 角色別連 Sornael，INT 角色連其他武器也沒什麼傷害。
+</div>
+
+<h2 id="sphere">八、展開天球<span>九把都有星譜，一場一次</span></h2>
+<div class="intro">
+  <b>時機</b>：自動展開。第 4 回合開始時，或更早的回合開始時 HP 已在一半以下。<br>
+  <b>效果</b>（3 回合）：命中 +1000（等於必中）、匣子招式 ×1.2、施放率變 85%，<b>八把武器的招式全部加入</b>（鎧甲沒有招式）。<br>
+  <b>一定要先設好星座</b>：交替 ×1.25 只有設了星座才算，和天球相乘是 <b>×1.5</b>。沒設星座就只有 ×1.2。<br>
+  <b>INT 角色要考慮</b>：天球加入的招式裡只有 Sornael 吃 INT，其他 7 招都吃 ATK，而且不能關掉。集滿九把之後，反而可能常出弱招；想避開就留一把星譜不解放。
+</div>
+
+<h2 id="upgrade">九、強化<span>練一次，九種型態共用</span></h2>
+<div class="intro">
+  強化等級和質變是記在<b>匣子</b>上的，<b>切換型態不會消失</b>。只要練一件，九種型態都吃得到。
+</div>
+<table class="table table-hover">
+  <thead><tr><th style="width:10em">階段</th><th>花費</th><th>加成</th></tr></thead>
+  <tbody>
+    <tr><td class="k">+1～+5</td><td>共 2,800 金（底價只有 800，非常便宜；多人版 ×3，另受各城鎮與種族折扣影響）</td><td>×1.75</td></tr>
+    <tr><td class="k">+6～+10</td><td>熔鑄共 300,000 經驗</td><td>×2.5</td></tr>
+    <tr><td class="k">質變</td><td>100,000 經驗（+5 起就能做）</td><td>再 ×1.3，合計 <b>×3.25</b></td></tr>
+    <tr><td class="k">星譜</td><td>每把各自解放</td><td>再 ×1.1</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  例：Sornael 的 INT 160 → +10 與質變後 520 → 有星譜是 <b>572</b>。強化只影響加成，不影響招式倍率。算式 → <a class="l" href="forging.html#craft">裝備工藝</a>。<br>
+  <b>不能做的事</b>：刻盧恩、賣掉、上架商會、放公會倉庫；招式也不能被六分儀讀取。
+</div>
+
+<h2 id="plan">十、建議順序<span>照著做就好</span></h2>
+<ol>
+  <li><b>開箱前</b>先用裝備和料理把主要型態的門檻湊到，減少抽到不想要的機會。</li>
+  <li><b>先強化到 +5</b>。只要 2,800 金，而且九種型態共用。</li>
+  <li><b>第一個自選</b>拿主力型態，再補其他的；門檻最難的留到裝備變好時選。</li>
+  <li><b>前 3 把星譜</b>給主力和兩把要連的，星座最早成形。之後打其他星譜時，這些招式也能幫忙。</li>
+  <li><b>剩下的星譜</b>從最不順手的開始。打的時候必須裝著那一把，趁殘影還弱先處理，順手的留到最後。</li>
+  <li><b>九把完成後</b>檢查星座有沒有設好，天球才吃得到 ×1.5。</li>
+</ol>
+<table class="table table-hover">
+  <thead><tr><th style="width:13em">玩法</th><th>手上型態</th><th>星座</th><th>理由</th></tr></thead>
+  <tbody>
+    <tr><td class="k">ATK 單體</td><td>Venael</td><td>Aeltir＋Teyrhim</td><td>三把單體倍率最高的，Teyrhim 還會降防</td></tr>
+    <tr><td class="k">ATK 清場</td><td>Draevael</td><td>Morithal＋Rhenael</td><td>三把都是全體；Morithal 補 ATK +15%</td></tr>
+    <tr><td class="k">INT</td><td>Sornael</td><td>只連 Orunkhar</td><td>只有 Sornael 吃 INT，連別的武器會浪費出手；Orunkhar 補減傷，又不會多出弱招</td></tr>
+    <tr><td class="k">想用自己的武器</td><td>Orunkhar（整套或手甲）</td><td>兩把同能力的武器</td><td>武器格不受影響，照樣用兩種匣子招式</td></tr>
+  </tbody>
+</table>
+<div class="intro">以上搭配是依倍率推算的，沒有實戰數據。<b>蒼翼流派</b>要注意：匣子招式的 SP 會從<a class="l" href="mechanics.html#heat">必殺條</a>扣。</div>
+
+<h2 id="real">十一、真品<span>現在拿不到</span></h2>
+<div class="intro">
+  程式裡有「真品」匣子，但只有管理後台能給。它一開始就有全部星譜、招式威力是劣質品星譜的 1.25 倍，星座沒有數量上限。看到有人的 Sornael 沒寫「劣質品」就是這個。數值 → <a class="l" href="equipment.html#sec-aelTrue">裝備圖鑑：真品</a>。
+</div>
+
+<div class="foot">
+  資料來源：The Experience is Mine <b>v1.91</b> — <code>openSilverBox</code>／<code>aelLean</code>、<code>riftSpawn</code>／<code>enterRift</code>、<code>MONSTERS.outershade</code>／<code>OG</code>、<code>AEL_FAKE</code>／<code>AEL_CHART</code>／<code>AEL_STAR</code>、<code>gearLv</code>／<code>perfectGear</code>、<code>cdSyncDay</code>（多人版換日）。
+</div>
+</main>
+</body>
+</html>

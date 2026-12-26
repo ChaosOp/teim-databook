@@ -22,12 +22,42 @@
 </header>
 <main>
 
+<h2>2026/12/26 第二次更新<span>版號仍是 v1.91，BUILD <code>311e91cdcf52</code> → <code>6d8e4e1500d6</code>，原始碼 +9 KB</span></h2>
+<div class="card">30 處改動，全部跟<b>蒼翼流派</b>有關：SP 換成必殺條，連段改看技能槽順序，處決條件重做，多一件飾品。魔物、素材來源、種族、地圖都沒有變。</div>
+
+<h3>新內容</h3>
+<div class="card"><span class="tag new">新</span><b>必殺條</b>（白面除外的 8 個蒼翼流派）<br>
+戰鬥中 SP 變成固定 0～100 的必殺條，入場 50。普攻和必殺技不花、打中就集氣；奧義花 50、傷害 ×1.3（照美「蛇縛封焉塵」例外）；不再疲勞和喘息。→ <a class="l" href="mechanics.html#heat">完整規則</a></div>
+<div class="card"><span class="tag new">新</span><b>飾品「魔導書・抄本」</b><br>
+拼好任一件事象兵器後，請晶燈鎮的諾瓦抄寫（記憶碎片 ×3＋10,000 金）。可以自選入場必殺條和加成頁。→ <a class="l" href="equipment.html#sec-bb">裝備圖鑑</a></div>
+
+<h3>平衡與規則</h3>
+<table class="table table-hover">
+  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <tbody>
+    <tr><td><b>處決</b>（白面不變）</td><td>血量低於 15%（頭目 7.5%）</td><td>低於 <b>35%（頭目 15%）</b>，但要<b>必殺條全滿</b>，而且只對場上最大 HP 最高的敵人；放完歸零</td></tr>
+    <tr><td><b>連段接哪一招</b></td><td>能接的招式隨機挑</td><td><b>照技能槽的順序</b>接（白面也適用）</td></tr>
+    <tr><td><b>連段接奧義</b></td><td>第 3／4／5 段 35%／60%／100%</td><td>第 3 段起放得出來就接；必殺條全滿時第 2 段就可以</td></tr>
+    <tr><td><b>照美・原力吞噬</b></td><td>普攻回 SP</td><td>普攻補必殺條 +8（能力超載 +16），再加偷來的 SP</td></tr>
+  </tbody>
+</table>
+<div class="card"><b>對配裝的影響</b>：玩這 8 個流派時，加最大 SP 和回 SP 的裝備、被動在戰鬥中不再有用，可以換成攻擊或速度；技能槽要照想接的順序排；別派的招式會吃掉必殺條，盡量別混裝。</div>
+
+<h3>介面</h3>
+<div class="card"><span class="tag ui">介面</span>技能槽畫面把這些招式的 SP 改標成「集必殺條／必殺條 50」，並列出每招可以接哪幾招。</div>
+
+<h3>資料站</h3>
+<div class="card"><span class="tag new">新</span><b>新文章：銀色匣子完整機制</b><br>
+從拿匣子、開箱、刷裂縫寫到星譜、星座、天球與強化，附外神殘影各階段數值和建議順序。→ <a class="l" href="guide-silverbox.html">銀色匣子</a></div>
+<div class="card"><span class="tag bal">更正</span><b>多人版的兩個舊數字</b><br>
+裂縫是<b>遊戲換日</b>時判定，不是休息時。試煉、Boss、切磋的冷卻是 <b>90 秒</b>，不是 5 分鐘。</div>
+
 <h2>2026/12/26 資料站校對<span>遊戲沒有更新（BUILD 仍是 <code>311e91cdcf52</code>），這次是拿原始碼回頭核對資料站</span></h2>
 <div class="card">線上版和上次的快照完全相同。技能、魔物、素材、流派、稱號的基本資料逐筆比對過，<b>沒有過期的</b>；要補和要改的是下面這些。</div>
 
 <h3>補上的內容</h3>
 <div class="card"><span class="tag new">補</span><b>銀色匣子：九階、星譜、星座、天球</b><br>
-v1.91 新增的雙劍 Aeltir、大劍 Rhenael、環刃 Teyrhim，以及九階全開後的強化系統之前都沒收錄。→ <a class="l" href="events.html#silverbox">解放流程</a>、<a class="l" href="equipment.html#sec-aelFake">各型態門檻與招式倍率</a></div>
+v1.91 新增的雙劍 Aeltir、大劍 Rhenael、環刃 Teyrhim，以及九階全開後的強化系統之前都沒收錄。→ <a class="l" href="guide-silverbox.html">解放流程</a>、<a class="l" href="equipment.html#sec-aelFake">各型態門檻與招式倍率</a></div>
 <div class="card"><span class="tag new">補</span><b>裝備附帶的招式</b><br>
 匣子九階，以及樓觀劍・偽、白樓劍・偽、銀製飛刀・偽、神槍岡格尼爾・偽都標出招式倍率；四把偽品的取得方式原本是空白，也補齊了。→ <a class="l" href="equipment.html#sec-uniq">獨特飾品與武器</a></div>
 <div class="card"><span class="tag new">補</span><b>六件漏收的裝備</b><br>
@@ -50,7 +80,7 @@ v1.91 新增的雙劍 Aeltir、大劍 Rhenael、環刃 Teyrhim，以及九階全
 </table>
 
 <h2>2026/12/26 比對<span>版號仍是 v1.91，BUILD <code>dfbd62e4256d</code> → <code>311e91cdcf52</code>，原始碼 +183 KB</span></h2>
-<div class="card">版號沒變，但內容是大更新：和上一次抓的原始碼相比有 129 處改動、約 1,600 行新增。<b>這一節是最新的</b>，下面 A～D 是更早的 v1.91 紀錄。</div>
+<div class="card">版號沒變，但內容是大更新：和上一次抓的原始碼相比有 129 處改動、約 1,600 行新增。下面 A～D 是更早的 v1.91 紀錄。</div>
 
 <h3>新內容</h3>
 <div class="card"><span class="tag new">新</span><b>狩龍人 → 銀氣鬥神（人類隱藏線）</b><br>
@@ -142,6 +172,7 @@ v1.91 新增的雙劍 Aeltir、大劍 Rhenael、環刃 Teyrhim，以及九階全
 </div>
 
 <div class="foot">
+  12/26 第二次比對：遊戲本體 4,593,385 bytes（BUILD 6d8e4e1500d6）對上 4,584,042 bytes（BUILD 311e91cdcf52）。<br>
   12/26 比對：遊戲本體 4,584,042 bytes（BUILD 311e91cdcf52）對上一份快照 4,401,444 bytes（BUILD dfbd62e4256d）。<br>
   更早的紀錄：遊戲本體 v1.91（下載 3,606,717 bytes）與 v1.90（3,583,495 bytes）逐條比對；
   以原始碼內 33 段標了 <code>v1.91</code> 的註解為依據（掉落紀錄 394217、時停 1333102、奧義 1656000、武器大師副流派 1709656、支配 D6 586388、留言板 3597397、逆流沙漏 14052/14053 段）。
