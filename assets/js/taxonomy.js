@@ -78,11 +78,11 @@
   // ---------- 流派：依「體系」（在哪個勢力學），遊戲的 kind（武術／法術…）保留當第二個篩選 ----------
   var SCHOOL_GROUPS = ['王國・西大陸', '北大陸', '秋津', '武林', '幻想鄉', '蒼翼', '咒術高專', '獨立'];
   var SCHOOL_IDS = {
-    '王國・西大陸': ['kingdom', 'shield', 'kisou', 'choukyu', 'saikou'],
+    '王國・西大陸': ['kingdom', 'shield', 'kisou', 'choukyu', 'saikou', 'kage'],
     '北大陸': ['kensei', 'dankou', 'kyofu', 'tatefu', 'hakuga', 'ginki'],
     '秋津': ['akitsu', 'yukine', 'onmyou'],
     '武林': ['shaolin', 'wudang', 'huashan', 'emei', 'beggar', 'tang', 'maoshan', 'tao', 'yangjia'],
-    '幻想鄉': ['konpaku', 'izayoi', 'qigong', 'scarlet', 'hakurou', 'shichiyou', 'yakumo'],
+    '幻想鄉': ['konpaku', 'izayoi', 'qigong', 'scarlet', 'hakurou', 'shichiyou', 'yakumo', 'cirno', 'suika', 'kokoro'],
     '蒼翼': ['ragna', 'jin', 'susanoo', 'hakumen', 'hazama', 'terumi', 'mai', 'noel', 'jubei', 'es', 'nine', 'celica'],
     '獨立': ['nitou', 'wmaster']
   };
@@ -97,7 +97,7 @@
     'tr_messenga', 'tr_soutenjin', 'tr_burensen', 'tr_zanrouga', 'tr_renshouga', 'mai_dankuu', 'mai_rikka', 'nl_fenrir', 'nl_rain', 'jb_senju', 'jb_niou', 'jb_sarenjin',
     'es_palomides', 'es_galahad', 'es_percival', 'nin_flame', 'nin_nova', 'nin_azurite', 'cl_armure', 'cl_sabre', 'cl_casque'];
   function heat(id) {
-    if (!/^(rg|jn|su|hz|tr|mai|nl|jb|es|nin|cl)_/.test(id)) return '';
+    if (!/^(rg|jn|su|hz|tr|mai|nl|jb|es|nin|cl)_/.test(id) || /^cl_(sword|thorn)$/.test(id)) return '';   // cl_sword、cl_thorn 是克萊兒教的，不是雪莉佳
     return id === 'tr_fuuenjin' ? '必殺條 50 以上' : has(HEAT_SUPER, id) ? '必殺條 50' : '集必殺條';
   }
 
@@ -109,7 +109,7 @@
     ['境界', /^t2_(armament|letgo|beast|abyss|drifter|observer)$/],
     ['討伐', /^(n_dragonslayer|n_beastslayer|n_jiuyuan|n_levi|n_alhe|n_oniyaraii|n_hunterofdead|n_thronebreaker|t2_jy5|t2_mimic|t2_silence)$/],
     ['異變・奇遇', /^(n_tewiluck|n_hyakki|n_muen|n_yuuka|n_recorded|n_koishi|n_hourai)$/],
-    ['生涯成就', /^t2_(combo|about|siegecastle|broke|nemesis|sleep|siegefort|fortlord|astral)$/]
+    ['生涯成就', /^t2_(kg_.*|combo|about|siegecastle|broke|nemesis|sleep|siegefort|fortlord|astral)$/]
   ];
   function title(x) { var g = first(TITLE_RULES, x.id); return { g: g !== NONE ? g : (TITLE_RAW[x.g] || NONE), s: x.g }; }
 

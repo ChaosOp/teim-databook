@@ -37,6 +37,7 @@
     <tr><td><a class="l" href="#innate">天生招式</a></td><td>成為眷屬時就會，每種魔物最多一招；進化後再加上新魔物的那一招</td><td>免費</td></tr>
     <tr><td><a class="l" href="#unique">專屬招式</a></td><td>首領和有名字的魔物才有，收服就會</td><td>免費</td></tr>
     <tr><td><a class="l" href="#teach">主人教的主動技能</a></td><td>你自己先學會，再到眷屬卡片的「教技能」</td><td>你的經驗值，跟你自己學同價；人類眷屬 -20%</td></tr>
+    <tr><td><a class="l" href="#echo">殘響的流派招式</a></td><td>12 種殘響限定，能學自己那一派的招式和奧義；你要先學會</td><td>跟你自己學同價</td></tr>
     <tr><td><a class="l" href="#passive">主人教的被動</a></td><td>同上，只有 7 種</td><td>同上</td></tr>
   </tbody>
 </table>
@@ -83,7 +84,7 @@
 <p class="intro">牠們另外有自己的種族名稱，種族技能和特性照「種族」那一欄。</p>
 <div id="tUnique"></div>
 
-<h2 id="masters">師傅加入<span>五位幻想鄉師傅可以當眷屬</span></h2>
+<h2 id="masters">師傅加入<span id="nMasters"></span></h2>
 <div class="box">
   <b class="h">怎麼讓師傅跟你走</b>
   <ul>
@@ -96,13 +97,25 @@
 </div>
 <div id="tMasters"></div>
 
+<h2 id="echo">殘響的流派招式<span>只有這 12 種殘響能學，包含奧義</span></h2>
+<div class="box">
+  <ul>
+    <li><b>只能學自己那一派</b>，而且你要先學會那一招。花費跟你自己學一樣。</li>
+    <li><b>眷屬要拿對應的武器</b>，否則學了也不會放。牠收服時就會的那一招和專屬招式不用武器。</li>
+    <li><b>單元</b>現在可以給白面、素盞鳴尊的殘響穿。</li>
+    <li><b>改成花 SP</b>：原本不到 5 SP 的招式算 8 SP，奧義 28 SP。眷屬的基本 SP 很少，要先強化 SP。</li>
+    <li>沒有必殺條、超載和處決。<b>融合不會把這些招式傳給別的眷屬。</b></li>
+  </ul>
+</div>
+<div id="tEcho"></div>
+
 <h2 id="teach">主人能教的主動技能<span id="nTeach"></span></h2>
 <div class="box">
   <b class="h">教之前先看</b>
   <ul>
     <li>效果欄是<b>眷屬放出來的實際效果</b>。有些招式的附加效果只對主人有效，差別寫在最後一欄。</li>
-    <li><b>無下限、赤鱗躍動</b>由眷屬放，會維持整場戰鬥。<b>回馬槍、鵺柳、波魯士、雄黃強化</b>由眷屬放沒有任何效果，不要教。</li>
-    <li>蒼翼流派的招式由眷屬放是<b>花 SP</b>，不用必殺條或勾玉。<b>ES、奈茵、雪莉佳的招式 0 SP</b>，最適合 SP 少的眷屬：高文（ATK×1.9）、蒼碧重壓（INT×1.9）、瑪度・佛蘭（ATK×1.85）；白面的招式也只要 1～3 SP。連段、黑閃這類流派效果，眷屬都沒有。</li>
+    <li><b>回馬槍</b>由眷屬放沒有任何效果，不要教。</li>
+    <li><b>BUILD cb73a2a32aae 起，蒼翼和咒術高專的流派招式不能再教給一般眷屬。</b>以前教過的會退還經驗值。蒼翼那幾派只剩<a class="l" href="#echo">殘響</a>能學自己的。</li>
     <li><b>不能教</b>：戰技奧義、融合技、大罪與美德的招式、種族技能、魔王招式、幻想鄉流派與武林門派的專屬招式、NPC 傳授的戰技。NPC 傳授的魔法可以教。</li>
   </ul>
 </div>
@@ -167,6 +180,15 @@
     return '<tr><td class="k">' + esc(m.n) + '</td>' + m.st.map(function (v) { return '<td class="n">' + v.toLocaleString() + '</td>'; }).join('') + '</tr>';
   })) + '</details>';
 
+  $('nMasters').textContent = F.masters.length + ' 位師傅可以當眷屬';
+  $('tEcho').innerHTML = F.echo.map(function (e) {
+    return '<details class="ec"><summary><b>' + esc(e.n) + '</b>　' + e.list.length + ' 招｜要裝備' + esc(e.gear) + '</summary>' +
+      (e.skip.length ? '<p class="intro">不能學：' + esc(e.skip.join('、')) + '</p>' : '') +
+      table(['技能', 'SP', '花費', '效果'], e.list.map(function (l) {
+        return '<tr data-k="' + esc(e.n) + '"><td class="sk"><a class="l" href="skills.html#sk-' + l.id + '"><b>' + esc(P[l.id].n) + '</b></a>' + (l.id === e.innate ? '<br><span class="dim">收服就會</span>' : l.ult ? '<br><span class="dim">奧義</span>' : '') + '</td>' + sp(l.sp) + '<td class="n">' + l.cost.toLocaleString() + '</td><td>' + esc(l.t) + '</td></tr>';
+      })) + '</details>';
+  }).join('');
+
   var group = '全部';
   F.teach.forEach(function (t) { var c = TAXONOMY.skill(P[t.id], window.SCHOOLDATA); t.g = c.g; t.s = c.s; t.n = P[t.id].n; });
   var gs = ['全部'].concat(TAXONOMY.GROUPS.skill.filter(function (g) { return F.teach.some(function (t) { return t.g === g; }); }));
@@ -203,7 +225,7 @@
     return out;
   }, []));
 
-  var all = {}; Object.keys(F.skills).forEach(function (k) { all[k] = 1; }); F.teach.concat(F.passives).forEach(function (t) { all[t.id] = 1; });
+  var all = {}; Object.keys(F.skills).forEach(function (k) { all[k] = 1; }); F.teach.concat(F.passives, F.echo.reduce(function (a, e) { return a.concat(e.list); }, [])).forEach(function (t) { all[t.id] = 1; });
   $('total').textContent = Object.keys(all).length; $('build').textContent = F.build;
 
   var boxes = ['tFamily', 'tInnate', 'tUnique', 'tMasters', 'tTeach', 'tPassive', 'tSpecies'];
@@ -216,6 +238,10 @@
         r.classList.toggle('hide', !ok); if (ok) shown++;
       });
       $(id).querySelector('table').classList.toggle('hide', !shown); n += shown;
+    });
+    [].forEach.call(document.querySelectorAll('#tEcho details'), function (d) {
+      var c = 0; [].forEach.call(d.querySelectorAll('tbody tr'), function (r) { var ok = !v || (r.dataset.k + r.textContent).toLowerCase().indexOf(v) >= 0; r.classList.toggle('hide', !ok); if (ok) c++; });
+      d.classList.toggle('hide', !c); d.open = !!v && c > 0; n += v ? c : 0;
     });
     $('spBox').open = !!v; $('cnt').textContent = v ? n + ' 筆符合' : '';
   }

@@ -23,7 +23,7 @@
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>NPC 一覽</h1>
-  <p class="sub">148 位 NPC：稱號、所在地、可傳授的技能（點擊跳到技能頁）、委託內容與素材獎勵（點擊跳到素材頁）。標「高位存在」的可替你取真名。<br>
+  <p class="sub">158 位 NPC：稱號、所在地、可傳授的技能（點擊跳到技能頁）、委託內容與素材獎勵（點擊跳到素材頁）。標「高位存在」的可替你取真名。<br>
   <b>會旅行的 NPC</b>（帕可、歐恩、薩爾克、可疑的商人、拉普拉斯、無名的觀測者…）沒有固定位置，要在地區探索時隨機遇到：每次探索 <b>14%</b> 觸發遭遇，其中 <b>40%</b> 是 NPC（若該區域當天的事件都用掉了就必定是 NPC）；他們的委託也要下次在野外遇到才能回報。誰<b>隔幾天才出現</b>、有什麼<b>隱藏反應</b> → <a class="l" href="#cycle">頁尾</a>。</p>
 </header>
 <main>
@@ -37,6 +37,9 @@
 <table class="table table-hover">
   <thead><tr><th>NPC／對象</th><th>出現條件</th><th>專屬反應／獎勵</th></tr></thead>
   <tbody>
+    <tr><td class="k">純狐</td><td><b>打贏她一次</b>之後才肯說話</td><td>打法和位置 → <a class="l" href="events.html#junko">純狐</a></td></tr>
+    <tr><td class="k">封獸鵺</td><td>聖白蓮好感 <b>15</b> 之後，出現在命蓮寺</td><td>—</td></tr>
+    <tr><td class="k">琪露諾</td><td>去過<b>霧之湖</b>，湖邊的冰屋才會出現</td><td>—</td></tr>
     <tr><td class="k">古明地戀<br><span class="dim">地靈殿</span></td><td><b>每 3 天在一天</b>：<code>s.day % 3 === 0</code>（第 3、6、9…天）；不在時<b>完全看不到</b>（<code>hideIf</code>）</td><td>交談好感 <b>60</b> → 稱號「<b>無意識的朋友</b>」（<b>閃避 +15</b>）；魔物身份也談得下去</td></tr>
     <tr><td class="k">古明地覺</td><td>交談時 <b>50%</b> 換成「讀心」台詞</td><td>依你的狀態挑一句：蓬萊之藥／特定災害生物／閻魔判黑・白／真名／友好擊殺 ≥100／眷屬 ≥5／<b>累計花費經驗 ≥100,000（「你把自己的時間全部換成了力量」）</b>／輝夜五難題全解／記錄者好感 ≥35</td></tr>
     <tr><td class="k">八雲藍<br><span class="dim">東之海岸・境界的縫隙</span></td><td>—（紫在同一個地點）</td><td>好感 <b>35</b> → 傳授「<b>式神術</b>」（4,000 經驗）；<b>60</b> → 「式神『十二神將之宴』」<br>式神轉移倍率：好感 <b>&lt;60 → 15%</b>／<b>≥60 → 25%</b></td></tr>
