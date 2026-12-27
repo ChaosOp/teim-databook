@@ -8,7 +8,7 @@
 |---|---|
 | **角色** | `races.html` 種族進化、`skills.html` 技能、`schools.html` 流派、`ascension.html` 覺醒與突破、`titles.html` 稱號、`bonuses.html` 特質與加成 |
 | **物品** | `materials.html` 素材、`equipment.html` 裝備、`items.html` 道具、`books.html` 書籍 |
-| **世界** | `map.html` 地圖（含魔物巢穴）、`monsters.html` 怪物、`npcs.html` NPC、`events.html` 事件與首領戰 |
+| **世界** | `map.html` 地圖（含魔物巢穴）、`monsters.html` 怪物、`follower-skills.html` 眷屬技能、`npcs.html` NPC、`events.html` 事件與首領戰 |
 | **機制** | `mechanics.html` 遊戲機制、`forging.html` 鍛造與盧恩 |
 | **攻略** | `build-magic.html`、`forge-int.html`、`forge-gear.html`、`guide-ladder.html` |
 | **更新** | `updates.html` |
