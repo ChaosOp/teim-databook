@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>更新紀錄 v1.91（12/27 比對）— 改了什麼｜The Experience is Mine</title>
+<title>更新紀錄 v1.91（12/28 比對）— 改了什麼｜The Experience is Mine</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
@@ -22,12 +22,24 @@
 </header>
 <main>
 
+<h2>2026/12/28 更新<span>版號仍是 v1.91，BUILD <code>dffef0f17e52</code> → <code>630756385dc5</code></span></h2>
+<div class="card">只修正眷屬融合，沒有新內容。</div>
+
+<h3>修正與介面</h3>
+<table class="table table-hover">
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <tbody>
+    <tr><td><b>融合後的技能槽</b></td><td>只留主體裝著的招式；素材的招式學會了，但不會裝上</td><td>主體的先裝，<b>空格補上素材裝著的</b>，最多 5 格。之前融合過的要自己裝 → <a class="l" href="follower-skills.html#fusion">融合規則</a></td></tr>
+    <tr><td><b>融合選單</b></td><td>選得到師傅，但按下融合沒有反應</td><td>不再列出師傅（師傅本來就不能融合）</td></tr>
+  </tbody>
+</table>
+
 <h2>2026/12/27 更新（五）<span>版號仍是 v1.91，BUILD <code>0396aaf5eb1d</code> → <code>dffef0f17e52</code>，原始碼 +3 KB</span></h2>
 <div class="card">小改版，以操作方便為主。沒有新的流派、技能、裝備、素材或魔物。</div>
 
 <h3>平衡與規則</h3>
 <table class="table table-hover">
-  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
   <tbody>
     <tr><td><b>蒼翼處決的「頭目」</b></td><td>首領和許多特殊敵人都算，血量要低於 15%</td><td>只有真正的首領才算。星階守衛、攻城戰守軍、吸血鬼伯爵、斷冠騎士等改成<b>低於 35% 就能處決</b> → <a class="l" href="mechanics.html#heat">完整名單</a></td></tr>
   </tbody>
@@ -48,7 +60,7 @@
 
 <h3>平衡與規則</h3>
 <table class="table table-hover">
-  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
   <tbody>
     <tr><td><b>融合：沒有配方時</b></td><td>留下比較強的種族</td><td>維持<b>主體</b>的種族</td></tr>
     <tr><td><b>融合：場數</b></td><td>取比較高的那隻</td><td>照主體</td></tr>
@@ -83,7 +95,7 @@
 
 <h3>平衡與規則</h3>
 <table class="table table-hover">
-  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
   <tbody>
     <tr><td><b>追獵魔眼</b>的取得</td><td>HP 低於 20% 時擊倒 500 隻，再擊倒一隻首領；只算本人的攻擊</td><td>只要 <b>200 隻</b>；追擊、中毒、流血、處決收頭也算 → <a class="l" href="ascension.html#eyes">取得細節</a></td></tr>
     <tr><td><b>多段招式的閃避</b></td><td>每一段各自判定</td><td><b>打中一段後，後面的段數必中</b></td></tr>
@@ -111,7 +123,7 @@
 
 <h3>平衡與規則</h3>
 <table class="table table-hover">
-  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
   <tbody>
     <tr><td><b>高專的基本招</b></td><td>單體 1.1～1.7 倍</td><td>單體 <b>1.5～2.2 倍</b>，多段招也一起提高</td></tr>
     <tr><td><b>虛式・茈</b>（無下限）</td><td>INT×3.2</td><td>INT×<b>4.2</b>，無視 30% DEF</td></tr>
@@ -151,7 +163,7 @@
 
 <h3>平衡與規則</h3>
 <table class="table table-hover">
-  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
   <tbody>
     <tr><td><b>處決</b>（白面不變）</td><td>血量低於 15%（頭目 7.5%）</td><td>低於 <b>35%（頭目 15%）</b>，但要<b>必殺條全滿</b>，而且只對場上最大 HP 最高的敵人；放完歸零</td></tr>
     <tr><td><b>連段接哪一招</b></td><td>能接的招式隨機挑</td><td><b>照技能槽的順序</b>接（白面也適用）</td></tr>
@@ -185,7 +197,7 @@ v1.91 新增的雙劍 Aeltir、大劍 Rhenael、環刃 Teyrhim，以及九階全
 
 <h3>更正</h3>
 <table class="table table-hover">
-  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>正確</th></tr></thead>
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>正確</th></tr></thead>
   <tbody>
     <tr><td><b>Sornael 的招式</b>（魔法 build）</td><td>全體 INT×3.2</td><td>全體 <b>INT×2.2</b>；3.2 是拿不到的真品。解放星譜後 INT×2.4，另附持續傷害</td></tr>
     <tr><td><b>外神殘影的減傷</b></td><td>半血以上 35%</td><td><b>30%</b>；掉到半血時還會回 8% HP</td></tr>
