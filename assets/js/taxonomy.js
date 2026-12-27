@@ -71,7 +71,7 @@
     ['追兵・攻城', /^(hunter\d|siege_|purge_|hf_(pursuer|paladin)|townguard$|caravanguard$|royalknight$|knightcaptain$|courtmage$)/],
     ['地點首領', /^(wl_(white|black|butcher|swordmad|shanjun|hanba|taotie|huapi|evil_jiao)|jadeguard|oldlord|elderdragon|shuten|alhe|elderbeast|elderheir|dh_lindworm|sd_leviathan)$/],
     ['事件戰', /^(inc_|shade_|saigyou$|outershade$|fugitive$|poacher|vampcount$|gashadokuro$|hyakki$|wl_taoist$|vaultgolem$)/],
-    ['眷屬限定', /^(doll_|tr_|al_zombie$|saiba_|sd_levi_f$|bobo$|mumi$|bigslime$|giantrat$|hornedking$|twinhound$|cerberus$|flamewolf$|kingslime$|deathknight$|highfairy$|venomkin$|gaiagolem$|tidelord$|nightmare$|biggob$|goblinking$|koboldchief$|fairyqueen$|ratking$|skyrabbit$|spiderqueen$|seadragon$|crabking$|tenko$)/]
+    ['眷屬限定', /^(doll_|fw_|tr_|al_zombie$|saiba_|sd_levi_f$|bobo$|mumi$|bigslime$|giantrat$|hornedking$|twinhound$|cerberus$|flamewolf$|kingslime$|deathknight$|highfairy$|venomkin$|gaiagolem$|tidelord$|nightmare$|biggob$|goblinking$|koboldchief$|fairyqueen$|ratking$|skyrabbit$|spiderqueen$|seadragon$|crabking$|tenko$)/]
   ];
   function monster(x) { return { g: x.sp && x.sp.length ? '野外' : first(MON_RULES, x.id), s: '' }; }
 
@@ -83,7 +83,7 @@
     '秋津': ['akitsu', 'yukine', 'onmyou'],
     '武林': ['shaolin', 'wudang', 'huashan', 'emei', 'beggar', 'tang', 'maoshan', 'tao', 'yangjia'],
     '幻想鄉': ['konpaku', 'izayoi', 'qigong', 'scarlet', 'hakurou', 'shichiyou', 'yakumo'],
-    '蒼翼': ['ragna', 'jin', 'susanoo', 'hakumen', 'hazama', 'terumi', 'mai', 'noel', 'jubei'],
+    '蒼翼': ['ragna', 'jin', 'susanoo', 'hakumen', 'hazama', 'terumi', 'mai', 'noel', 'jubei', 'es', 'nine', 'celica'],
     '獨立': ['nitou', 'wmaster']
   };
   function school(x) {
@@ -94,9 +94,10 @@
 
   // ---------- 蒼翼流派的招式不花 SP，改用必殺條（白面除外）；不是的回傳 '' ----------
   var HEAT_SUPER = ['rg_carnage', 'rg_devour', 'jn_touga', 'jn_hyouyoku', 'jn_yukikaze', 'su_kishin', 'su_masou', 'su_ensa', 'hz_jayoku', 'hz_mizuchi', 'hz_orochi',
-    'tr_messenga', 'tr_soutenjin', 'tr_burensen', 'tr_zanrouga', 'tr_renshouga', 'mai_dankuu', 'mai_rikka', 'nl_fenrir', 'nl_rain', 'jb_senju', 'jb_niou', 'jb_sarenjin'];
+    'tr_messenga', 'tr_soutenjin', 'tr_burensen', 'tr_zanrouga', 'tr_renshouga', 'mai_dankuu', 'mai_rikka', 'nl_fenrir', 'nl_rain', 'jb_senju', 'jb_niou', 'jb_sarenjin',
+    'es_palomides', 'es_galahad', 'es_percival', 'nin_flame', 'nin_nova', 'nin_azurite', 'cl_armure', 'cl_sabre', 'cl_casque'];
   function heat(id) {
-    if (!/^(rg|jn|su|hz|tr|mai|nl|jb)_/.test(id)) return '';
+    if (!/^(rg|jn|su|hz|tr|mai|nl|jb|es|nin|cl)_/.test(id)) return '';
     return id === 'tr_fuuenjin' ? '必殺條 50 以上' : has(HEAT_SUPER, id) ? '必殺條 50' : '集必殺條';
   }
 

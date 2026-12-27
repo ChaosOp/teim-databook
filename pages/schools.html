@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>流派圖鑑（47 派・251 招）｜The Experience is Mine v1.91</title>
+<title>流派圖鑑（50 派・277 招）｜The Experience is Mine v1.91</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
@@ -35,7 +35,7 @@
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>流派圖鑑</h1>
-  <p class="sub" id="subline">只列遊戲裡真正的流派：<b>47 派・251 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
+  <p class="sub" id="subline">只列遊戲裡真正的流派：<b>50 派・277 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
 </header>
 <div class="wrap">
   <aside class="side">
@@ -103,7 +103,7 @@
     </div>
     <div id="app"></div>
     <div class="foot">
-      資料來源：The Experience is Mine <b>v1.91</b> — <code>STYLES</code>（47 派，含 <code>panel</code> 加成與 <code>mode</code> 普攻機制）、
+      資料來源：The Experience is Mine <b>v1.91</b> — <code>STYLES</code>（50 派，含 <code>panel</code> 加成與 <code>mode</code> 普攻機制）、
       <code>STYLE_OF</code>（每一招屬於哪一派）、<code>NPC_TEACHER</code>、<code>SK_CFG</code>（SP 消耗）。花費為遊戲實際值（已含 ×1.5 平衡倍率）。
     </div>
   </main>
@@ -159,6 +159,16 @@
     return '<button data-id="' + esc(x.id) + '">' + esc(x.n) + ' <em>' + x.moves.length + '</em></button>';
   }).join('');
 
+  /* 奈茵：照手上的元素放出的法術 */
+  function nineHtml() {
+    var EL = ['水', '風', '火'];
+    return '<details' + (state.id === 'nine' ? ' open' : '') + '><summary>元素法術（' + D.nineSpells.length + ' 種，不用學，不佔技能槽）</summary><table class="table table-hover"><thead><tr><th>元素</th><th>法術</th><th>效果</th></tr></thead><tbody>' +
+      D.nineSpells.map(function (s) {
+        var el = s.k.split('').map(function (c, i) { return new Array(+c + 1).join(EL[i]); }).join('') || '沒有元素';
+        return '<tr><td>' + el + '</td><td><b>' + esc(s.n) + '</b></td><td>' + esc(s.t) + '</td></tr>';
+      }).join('') + '</tbody></table></details>';
+  }
+
   function draw() {
     var q = state.q, shown = 0, html = '';
     S.forEach(function (x) {
@@ -184,6 +194,7 @@
         (x.mode ? '<div class="mech">普攻機制：' + esc(x.mode) + '</div>' : '') +
         (x.note ? '<div class="dim">' + esc(x.note) + '</div>' : '') +
         (x.g1 === '蒼翼' ? '<div class="dim">連段、必殺條與處決的規則 → <a class="l" href="mechanics.html#heat">規則機制</a></div>' : '');
+      if (x.id === 'nine') html += nineHtml();
       if (moves.length) {
         html += '<table class="table table-hover"><thead><tr><th>招式</th><th>花費</th><th>SP</th><th>效果</th><th>前置</th><th>取得條件</th></tr></thead><tbody>' +
           moves.map(function (m) {
