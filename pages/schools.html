@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>流派圖鑑（47 派・238 招）｜The Experience is Mine v1.91</title>
+<title>流派圖鑑（47 派・251 招）｜The Experience is Mine v1.91</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
@@ -35,7 +35,7 @@
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>流派圖鑑</h1>
-  <p class="sub" id="subline">只列遊戲裡真正的流派：<b>47 派・238 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
+  <p class="sub" id="subline">只列遊戲裡真正的流派：<b>47 派・251 招</b>。每一派都寫出<b>武器需求</b>、<b>流派面板加成</b>（裝成主流派就生效）、<b>普攻機制</b>，再列招式。</p>
 </header>
 <div class="wrap">
   <aside class="side">
@@ -167,7 +167,7 @@
       if (state.id && x.id !== state.id) return;
       var moves = x.moves.filter(function (m) {
         if (!q) return true;
-        return (m.n + m.id + m.d + (m.npc || '') + (m.req || []).join('')).toLowerCase().indexOf(q) >= 0;
+        return (x.n + x.g1 + m.n + m.id + m.d + (m.npc || '') + (m.req || []).join('')).toLowerCase().indexOf(q) >= 0;
       });
       if (!moves.length && q) return;
       shown += moves.length;

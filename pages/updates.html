@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>更新紀錄 v1.91（12/26 比對）— 改了什麼｜The Experience is Mine</title>
+<title>更新紀錄 v1.91（12/27 比對）— 改了什麼｜The Experience is Mine</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
@@ -21,6 +21,44 @@
   <p class="sub">從遊戲本體（<code>the-experience-is-mine.pages.dev</code>）的原始碼逐條對出來的。v1.91 剛上線時只改規則與介面；<b>之後沿用同一個版號陸續加了大量新內容</b>，最新一次比對在最上面。</p>
 </header>
 <main>
+
+<h2>2026/12/27 更新<span>版號仍是 v1.91，BUILD <code>6d8e4e1500d6</code> → <code>c7e9604bd80d</code>，原始碼 +23 KB</span></h2>
+<div class="card">94 處改動，主角是<b>咒術高專</b>：六個流派全面加強，多 13 招和一個通用被動。另外，玩家對戰和組隊時，流派與裝備的戰鬥效果會生效了。魔物、素材、裝備、種族、地圖、稱號都沒有變。</div>
+
+<h3>新內容</h3>
+<div class="card"><span class="tag new">新</span><b>咒術高專多 13 招</b><br>
+熟練度 Lv3 開放 10 招（全體、連擊、補血等）；Lv8 開放 3 個第二奧義：無量空處、翅王、領域「誅伏賜死」。→ <a class="l" href="events.html#jjschool">規則與入門</a>、<a class="l" href="schools.html?q=咒術高專">招式數值</a></div>
+<div class="card"><span class="tag new">新</span><b>通用被動「簡易領域」</b><br>
+每回合第一次被招式打中時傷害 −30%，<b>用任何流派都有效</b>。任一咒術流派練到 Lv3 就能學，6,000 經驗值。</div>
+<div class="card"><span class="tag new">新</span><b>公會倉庫可以擴建</b>（多人版）<br>
+成員一起出金幣，每次多放 25 種，從 100 種最多到 300 種；八次依序要 2／4／7／11／16／22／30／40 萬，合計 132 萬。出的錢拿不回來。</div>
+
+<h3>平衡與規則</h3>
+<table class="table table-hover">
+  <thead><tr><th style="width:14em">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <tbody>
+    <tr><td><b>高專的基本招</b></td><td>單體 1.1～1.7 倍</td><td>單體 <b>1.5～2.2 倍</b>，多段招也一起提高</td></tr>
+    <tr><td><b>虛式・茈</b>（無下限）</td><td>INT×3.2</td><td>INT×<b>4.2</b>，無視 30% DEF</td></tr>
+    <tr><td><b>幻獸琥珀</b></td><td>2.4 倍</td><td><b>3.6 倍</b>，之後普攻必定疊電荷</td></tr>
+    <tr><td><b>超新星／全力連打／最終判決</b></td><td>0.85 ×4／0.6 ×5／1.1 ×3</td><td><b>1.05 ×4／0.8 ×5／1.4 ×3</b></td></tr>
+    <tr><td><b>坐殺搏徒</b></td><td>2.0 倍，每放一次轉一次</td><td><b>2.6 倍</b>，展開後每回合自動轉；大獎期間 ATK +15%</td></tr>
+    <tr><td><b>黑閃</b></td><td>只有虎杖，每一下 10%</td><td>虎杖 <b>15%</b>，每次再 +3%（最高 30%），但只剩普攻和近身招式；其他五派 3%</td></tr>
+    <tr><td><b>無下限／赤鱗躍動</b></td><td>減傷 35%／ATK、SPD +15%</td><td>減傷 <b>40%</b>／<b>+20%</b>；固定算 3 回合，還在時不重複放</td></tr>
+    <tr><td><b>狩龍雙閃</b>（銀氣鬥法）</td><td>1.6 倍 ×2</td><td><b>2.1 倍 ×2</b>，無視 40% DEF</td></tr>
+    <tr><td><b>玩家對戰、組隊</b></td><td>雙方和隊友的流派、裝備戰鬥效果沒有掛上</td><td><b>各自生效</b>；天氣、藥水次數等只在打怪時算</td></tr>
+    <tr><td><b>處決</b>（對戰、攻城）</td><td>—</td><td>雙方主流派都是蒼翼才會出，「撐住致命一擊」擋不住</td></tr>
+    <tr><td><b>蒼翼流派出招</b></td><td>可能連續用同一招</td><td>剛用過的招不連著出；架勢還在時不重複放</td></tr>
+    <tr><td><b>流派專精的武器格</b></td><td>一律看主手武器</td><td>有指定武器的流派只算對應的格子，以前記錯的自動改正 → <a class="l" href="mechanics.html#mastery">九格表</a></td></tr>
+  </tbody>
+</table>
+<div class="card"><b>改名</b>：「誅伏賜死」（招式）→「沒收」、「解」→「御廚子「解」」、「坐殺搏徒奧義「領域展開」」→「領域展開「坐殺搏徒」」。</div>
+
+<h3>修正與介面</h3>
+<div class="card"><span class="tag ui">修正</span>「魔力運轉」「極限魔力運轉」關掉後還是會觸發；學院委託的「交差」按鈕被新宿的領獎攔走。</div>
+<div class="card"><span class="tag ui">介面</span>戰報裡同一招連續出兩次時，會分成兩列。</div>
+
+<h3>資料站</h3>
+<div class="card"><span class="tag bal">更正</span><b>妖夢的專精格</b>：樓觀劍算「刀」、白樓劍算「匕首」，不會點亮「劍」。</div>
 
 <h2>2026/12/26 第二次更新<span>版號仍是 v1.91，BUILD <code>311e91cdcf52</code> → <code>6d8e4e1500d6</code>，原始碼 +9 KB</span></h2>
 <div class="card">30 處改動，全部跟<b>蒼翼流派</b>有關：SP 換成必殺條，連段改看技能槽順序，處決條件重做，多一件飾品。魔物、素材來源、種族、地圖都沒有變。</div>
@@ -96,7 +134,7 @@ v1.91 新增的雙劍 Aeltir、大劍 Rhenael、環刃 Teyrhim，以及九階全
 <div class="card"><span class="tag new">新</span><b>活動「新宿」（多人版，到 2027/1/3 23:59）</b><br>
 全服共用血量打宿儺，用活動專用流派和固定面板；18 個稱號。→ <a class="l" href="events.html#shinjuku">規則與獎勵</a></div>
 <div class="card"><span class="tag new">預載</span><b>咒術高專（秋津國，6 個流派、24 招）</b><br>
-程式已經在裡面，但<b>現在還看不到</b>：多人版等官方開啟，單機版在新宿活動結束後自動出現。</div>
+程式已經在裡面，當時還看不到。12/27 確認多人版已開放 → <a class="l" href="events.html#jjschool">現況</a></div>
 
 <h3>平衡與規則</h3>
 <table class="table table-hover">
