@@ -13,11 +13,11 @@
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>事件與首領戰</h1>
-  <p class="sub">要<b>跑好幾步</b>或<b>有特殊機制</b>的內容都在這裡：輝夜的五個難題、蓬萊之鄉、妖刀與滅國、聖獸繼位、利維坦、銀色匣子、限時活動。單純的魔物數值看 <a class="l" href="monsters.html">怪物圖鑑</a>，地點怎麼解鎖看 <a class="l" href="map.html">地圖</a>。</p>
+  <p class="sub">要<b>跑好幾步</b>或<b>有特殊機制</b>的內容都在這裡：輝夜的五個難題、蓬萊之鄉、妖刀與滅國、聖獸繼位、利維坦、銀色匣子、限時活動、九淵的境界。單純的魔物數值看 <a class="l" href="monsters.html">怪物圖鑑</a>，地點怎麼解鎖看 <a class="l" href="map.html">地圖</a>。</p>
 </header>
 <main>
 <div class="ctl">
-  <input class="form-control" id="q" data-filter type="search" placeholder="搜尋事件（例如 佛御石之缽、煉丹、滅國、贖罪、利維坦、星譜）" autocomplete="off">
+  <input class="form-control" id="q" data-filter type="search" placeholder="搜尋事件（例如 佛御石之缽、煉丹、滅國、贖罪、利維坦、星譜、境界）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
 <h2 class="sec" id="kaguya">一、輝夜的五個難題<span>v0.74：把傳說的寶物帶回永遠亭（5/5）</span></h2>
@@ -336,8 +336,66 @@
   <b>不用調伏、另外花經驗學的</b>：不知井底（3,600，要有鵺、蝦蟇）、玉犬「渾」（4,200，Lv2，被動）、顎吐（7,000，要有鵺、大蛇、圓鹿、虎葬）、領域「嵌合暗翳庭」（7,000，調伏 5 隻）。<br>
   叫出來的式神倒下後，要隔 3 回合才能再叫；魔虛羅一場只能叫一次。主流派是十種影法術時，式神傷害 +15%。
 </div>
+<h2 class="sec" id="realm">八、九淵的境界：在亂流裡漂流<span>第 8 淵的窯；和武學的「踏入境界」是兩回事</span></h2>
+<div class="intro">
+  <b>怎麼進去</b>：在第 4 淵無盡書庫狩獵，每場勝利 <b>2%</b> 拿到《座標術式》，學會做法。到煉金工房用<b>靈質 ×4、高等魔石 ×2、隕星鐵 ×2、3,000 金</b>做出「座標術式」，再到第 8 淵的窯。它不會消耗，做一個就夠。<br>
+  <b>怎麼出來</b>：用「觀測」湊齊 <b>3 片</b>出口座標。放手或體力撐不下去，HP 會剩一半，之後 10 場戰鬥 ATK、DEF、SPD、INT −10%；打輸照一般戰敗處理。<br>
+  <b>侵蝕度</b>：0～39 淺層、40～79 中層、80 以上深層，最高 200。越高魔物越強：侵蝕 100 時能力 2 倍，200 時 3 倍。
+</div>
+<h3>四種行動</h3>
+<table class="table table-hover">
+  <thead><tr><th>行動</th><th>體力</th><th>侵蝕</th><th>會發生什麼</th></tr></thead>
+  <tbody>
+    <tr><td class="k"><b>順流</b></td><td>6</td><td>+6</td><td>戰鬥 50%、漂流物 35%、沒事 15%。<b>事象兵器的碎片只有這裡撈得到</b></td></tr>
+    <tr><td class="k"><b>逆流</b></td><td>14</td><td>不變</td><td><b>戰鬥 75%</b>、漂流物 25%（沒有碎片）</td></tr>
+    <tr><td class="k"><b>搜索</b></td><td>6</td><td>+4</td><td>撿一種素材，25% 多一瓶藥水。不遇敵，沒有碎片</td></tr>
+    <tr><td class="k"><b>觀測</b></td><td>6</td><td>+4</td><td>50% 找到一片出口座標，並看出下一次順流會遇到什麼</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  <b>漂流物</b>：一定有漂流晶；中層以下可能有記憶碎片（順流 70%、逆流 25%）。順流另外有機會撈到一片碎片，中層約 30%、深層約 60%，還缺的種類超過 5 種時更高。碎片拼得出什麼 → <a class="l" href="equipment.html#sec-bb">事象兵器</a>。<br>
+  <b>黑色魔獸</b>：深層的一般戰鬥 8% 遇到 → <a class="l" href="ascension.html#systems">打法與收服</a>。
+</div>
+<h3>搜索撿得到什麼</h3>
+<table class="table table-hover">
+  <thead><tr><th>稀有度（數量）</th><th>淺層</th><th>中層</th><th>深層</th></tr></thead>
+  <tbody>
+    <tr><td class="k">普通、優良（1～3 個）</td><td>70%</td><td>45%</td><td>25%</td></tr>
+    <tr><td class="k">稀有（1～2 個）</td><td>24%</td><td>35%</td><td>35%</td></tr>
+    <tr><td class="k">史詩（1 個）</td><td>5.5%</td><td>17%</td><td>32%</td></tr>
+    <tr><td class="k">傳說（1 個）</td><td>0.5%</td><td>2.8%</td><td><b>7.5%</b></td></tr>
+    <tr><td class="k">遠古（1 個）</td><td>—</td><td>0.2%</td><td>0.5%</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  同一稀有度裡每種機率一樣。<b>傳說 12 種</b>：世界樹枝、世界樹葉、轉生之種、湖之珍珠、奧利哈鋼、緋緋色金、櫻花寶珠、古龍鱗、月之石、千引石的碎片、無光晶、天頂光塵。<b>遠古 3 種</b>：古代遺物碎片、賢者之石、極大賢者之石。<br>
+  <b>撿不到</b>：利維坦的鱗、根源結晶、遠古精靈獸之心、無色鱗、虎骨、蛟鱗、礦坑之主的核心、銀色匣子。<br>
+  <span class="dim">指定要一種傳說素材時，深層每次約 0.6%，適合順便撿，不適合專程刷。</span>
+</div>
+<h3>持有者的殘響</h3>
+<div class="intro">
+  中層以下的戰鬥，<b>裝備著</b>對應的事象兵器時，25% 換成它的持有者（放在背包不算；同時裝好幾件就隨機一位）。打贏拿到 1 片紀錄，每人 5 片。<b>12 份全部拼齊</b>得到稱號「蒼之觀測者」，全能力 +5%；其中兩位要聲望 -300 以下才遇得到。
+</div>
+<table class="table table-hover">
+  <thead><tr><th>裝備</th><th>遇到誰</th></tr></thead>
+  <tbody>
+    <tr><td class="k">雪女</td><td>琴恩</td></tr>
+    <tr><td class="k">荒正、蒼之魔導書</td><td>拉格納</td></tr>
+    <tr><td class="k">素盞鳴尊單元</td><td>聲望 300 以上且拼齊琴恩的紀錄：<b>白面</b><br>聲望 -300 以下：<b>素盞鳴尊</b></td></tr>
+    <tr><td class="k">蛇雙·永生蛇</td><td>聲望 -300 以下：<b>照美</b><br>其他時候：<b>哈札馬</b></td></tr>
+    <tr><td class="k">朱彈‧滅封</td><td>麻衣</td></tr>
+    <tr><td class="k">魔銃・貝爾維克</td><td>諾艾爾</td></tr>
+    <tr><td class="k">夢刀・六三四</td><td>獸兵衛</td></tr>
+    <tr><td class="k">叢雲</td><td>ES</td></tr>
+    <tr><td class="k">未完成的紅之魔導書</td><td>奈茵</td></tr>
+    <tr><td class="k">米諾娃</td><td>雪莉佳</td></tr>
+  </tbody>
+</table>
+<div class="intro">
+  <b>刷紀錄選哪個</b>：逆流每次約 <b>19%</b> 遇到，侵蝕不會上升，敵人不會越打越強；順流每次約 12.5%，但只花 6 體力，比較省體力，侵蝕會一直升。想穩定刷就停在侵蝕 40 出頭一直逆流。
+</div>
 <div class="foot">
-  資料來源：The Experience is Mine <b>v1.91</b> — 永遠亭與五個難題（<code>NANDAI</code>）、蓬萊與煉丹（<code>PILLS</code>、<code>JADE</code>）、獨特武器、異界的妖刀、啵啵怪、滅國、聖獸繼位（<code>sacredSt</code>）、<code>SD</code>（深海）、<code>SJ</code>（新宿）、<code>COACHES</code>（咒術高專）。
+  資料來源：The Experience is Mine <b>v1.91</b> — 永遠亭與五個難題（<code>NANDAI</code>）、蓬萊與煉丹（<code>PILLS</code>、<code>JADE</code>）、獨特武器、異界的妖刀、啵啵怪、滅國、聖獸繼位（<code>sacredSt</code>）、<code>SD</code>（深海）、<code>SJ</code>（新宿）、<code>COACHES</code>（咒術高專）、<code>REALM</code>（境界）。
 </div>
 </main>
 </body>
