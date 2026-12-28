@@ -20,16 +20,53 @@
   <input class="form-control" id="q" data-filter type="search" placeholder="搜尋條件（例如 暴食、時停、境界、龍之碎片）" autocomplete="off">
   <span class="count" id="cnt"></span>
 </div>
-<h2 class="sec" id="sins">一、大罪與美德<span>七選一，大罪與美德互斥；只能「昇華」一次</span></h2>
+<h2 class="sec" id="sins">一、大罪與美德<span>七選一，大罪與美德互斥</span></h2>
 <div class="intro">
   <b>流程</b>：用對應行為累積 <b>100 點</b> → 技能樹出現「XX因子」→ 花 <b>3,000 exp</b> 學會＝<b>覺醒</b>（同時獲得主動技）→
   繼續同樣行為把「權能熟練」累積到 <b>250</b> → 出現 <b>魔人／聖人</b>（<b>6,000 exp</b>，基礎能力 ×1.2、權能 ×1.5、原種族特性全部保留）。
-  <br><b>大罪 7 選 1、美德 7 選 1</b>，而且兩邊互斥——一輩子只能選一邊一個。
+  <br><b>大罪 7 選 1、美德 7 選 1</b>，而且兩邊互斥——同時只能有一邊的一個。想換 → <a class="l" href="#gospel">福音書與聖典</a>。
+  <br>魔人、聖人再往上是 <a class="l" href="#archbishop"><b>大罪司教、樞機主教</b></a>。
 </div>
 <h3>七大罪（覺醒方式 → 權能 → 代價）</h3>
 <table class="table table-hover" id="sinTable"><thead><tr><th>大罪</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>代價</th><th>主動技</th></tr></thead><tbody></tbody></table>
 <h3>七美德（與對應大罪互為鏡像）</h3>
 <table class="table table-hover" id="vtTable"><thead><tr><th>美德</th><th>怎麼累積（覺醒條件）</th><th>權能（被動）</th><th>限制</th><th>主動技</th></tr></thead><tbody></tbody></table>
+
+<h3 id="archbishop">大罪司教與樞機主教<span>魔人、聖人的下一階，種族不變</span></h3>
+<div class="intro">
+  <b>條件</b>：已經是魔人（或聖人）、有真名、打倒 <b>10 隻首領</b>、一本<b>福音書</b>（大罪）或<b>聖典</b>（美德，會用掉），<b>12,000 exp</b>。只能成為同一種罪或德的。<br>
+  魔人、聖人的能力全部保留，再多下表的權能和一個主動技。傷害看 ATK、INT 較高的。繭期不能進化。<br>
+  <b>種族也要能進化。</b><a class="l" href="races.html#bobo">啵啵怪</a>沒有進化清單，要先用別的種族拿到，再轉生回去。
+</div>
+<div style="overflow-x:auto"><table class="table table-hover">
+  <thead><tr><th>大罪司教</th><th>多出來的權能</th><th>主動技</th></tr></thead>
+  <tbody>
+    <tr><td class="k"><b>暴食</b></td><td>用「蝕」吃掉對方的招式；每吃一招，ATK、INT +15%（一場最多 3 招）</td><td><b>蝕</b>：單體 2 倍，吃掉對方一招，自己拿來用，對方這場不能再用（首領 3 回合、玩家 2 回合）。一場最多 3 招，沒有招可以吃時 2.6 倍，耗 28 SP</td></tr>
+    <tr><td class="k"><b>強欲</b></td><td>獅子之心期間傷害 +50%；帶越多眷屬，獅子之心撐得越久</td><td><b>獅子之心</b>：2 回合內不會受到任何傷害，在場的眷屬每隻多 1 回合，最多 4 回合（跟玩家打最多 2 回合）。眷屬倒光就解除；沒有眷屬保管心臟時，結束會失去 5% 最大 HP。結束後要等 4 回合，耗 30 SP</td></tr>
+    <tr><td class="k"><b>憤怒</b></td><td>受到的攻擊傷害，有 50% 也會打在敵方全體身上，無視 DEF（對玩家減半）</td><td><b>感情共有</b>：3 回合內，分給敵方全體的傷害提高到 100%（對玩家減半），耗 24 SP</td></tr>
+    <tr><td class="k"><b>怠惰</b></td><td>每回合 3 隻看不見的手追打敵人，各 0.4 倍，不能閃避；各有 10% 機率抓住對方，讓他停一次行動（首領和玩家機率減半）</td><td><b>不可視之手</b>：單體 0.35 倍 ×8，不能閃避，耗 26 SP</td></tr>
+    <tr><td class="k"><b>色慾</b></td><td>每回合回復 2.5% 最大 HP，並解除一個不良狀態</td><td><b>變異變貌</b>：單體 1.2 倍，對方 ATK、INT、DEF -30%（3 回合，首領和玩家 -15%），耗 24 SP</td></tr>
+    <tr><td class="k"><b>嫉妒</b></td><td>影子每回合打敵方全體 0.4 倍，對手越強越痛，最高 0.9 倍</td><td><b>魔女之影</b>：單體 2 倍，對手比自己強時 2.5 倍，耗 28 SP</td></tr>
+    <tr><td class="k"><b>傲慢</b></td><td>被打中一次，對方就多一分罪；滿 5 自動斷罪：2 倍、無視 40% DEF，對方整場 ATK、DEF -10%（首領和玩家 -5%），最多 3 次；沒有智慧的魔物傷害減半、不降能力</td><td><b>審判</b>：單體 1.5 倍，對方每有一分罪 +0.5 倍，放完歸零。優先打罪最重的人，耗 26 SP</td></tr>
+  </tbody>
+</table></div>
+<div style="overflow-x:auto"><table class="table table-hover">
+  <thead><tr><th>樞機主教</th><th>多出來的權能</th><th>主動技</th></tr></thead>
+  <tbody>
+    <tr><td class="k"><b>謙遜</b></td><td>每回合讓 2 名眷屬多行動一次，這次的傷害 ×2；沒有眷屬在場時，自己 DEF +20%</td><td><b>讓路</b>：在場的眷屬立刻全部各行動一次，這次的傷害 ×2。沒有眷屬在場時放不出來，耗 28 SP</td></tr>
+    <tr><td class="k"><b>慈愛</b></td><td>自己或眷屬第一個倒下的人，會以 40% HP 站起來，那一回合不會再倒下（一場一次）</td><td><b>大慈光</b>：我方全體回復 0.7 倍（看 ATK 和 INT 哪個高），補滿後多的變成護盾，最多 15% 最大 HP。之後要等 4 回合，耗 30 SP</td></tr>
+    <tr><td class="k"><b>忍耐</b></td><td>把受到的傷害存起來，最多存到 100% 最大 HP</td><td><b>還報</b>：把存下來的傷害一次打在單體身上，無視 40% DEF（對玩家 7 折）。存到 20% 最大 HP 才能放，耗 26 SP</td></tr>
+    <tr><td class="k"><b>勤勉</b></td><td>每次出手，ATK、INT、DEF +2%，最多 +30%，整場有效</td><td><b>千錘百鍊</b>：單體 0.5 倍，打 3 下；出手越多次打越多下，最多 6 下，耗 26 SP</td></tr>
+    <tr><td class="k"><b>節制</b></td><td>受到的傷害 -20%；同一回合內，超過 10% 最大 HP 的部分再 -50%</td><td><b>斷食</b>：單體 2 倍，清掉對方的增益，對方 3 回合不能回復 HP，耗 24 SP</td></tr>
+    <tr><td class="k"><b>慷慨</b></td><td>每回合給我方 HP 最低的一人護盾，2% 最大 HP；我方全體回復 3% SP</td><td><b>傾囊</b>：把 SP 用到只剩 50%，用掉越多越痛，單體 1.5～4 倍。SP 剩 70% 以上才能放</td></tr>
+    <tr><td class="k"><b>貞潔</b></td><td>自己和眷屬不會被暈眩、魅惑、支配</td><td><b>不可侵</b>：2 回合內我方受到的傷害 -50%，打過來的人有 20% 機率停一次行動（首領和玩家機率減半），耗 28 SP</td></tr>
+  </tbody>
+</table></div>
+<h3 id="gospel">換一種大罪或美德：福音書與聖典</h3>
+<div class="intro">
+  <b>福音書</b>（王都下水道黑市）撕掉一頁，取消大罪；<b>聖典</b>（聖都索拉利斯的大聖堂，或城外石階的聖女）還回一頁，取消美德。各 <b>30,000 金</b>，用一次少一本。<br>
+  <b>會退還</b>因子、昇華和大罪司教／樞機主教花掉的經驗值。<b>權能熟練歸零</b>，但各種因子的累積都留著，可以馬上重新選一個。
+</div>
 
 <h2 class="sec" id="eyes">二、魔眼與眼睛<span>左眼／右眼各一格，只有裝上去才生效</span></h2>
 <div class="intro">
@@ -60,7 +97,7 @@
   <div class="card"><b class="h">昇華：魔人／聖人</b>
     覺醒大罪或美德後，把權能熟練練到 250，花 <b>6,000 exp</b> 昇華。<br>
     效果：<b>基礎能力 ×1.2、權能效果 ×1.5、原種族特性全部保留</b>，外表不變。<br>
-    <span class="dim">一生只能昇華一次（大罪或美德擇一），之後其他大罪／美德選項全部消失。</span>
+    <span class="dim">大罪或美德擇一，昇華後其他選項會消失。想換要用<a class="l" href="#gospel">福音書或聖典</a>；再往上 → <a class="l" href="#archbishop">大罪司教、樞機主教</a>。</span>
   </div>
   <div class="card"><b class="h">大妖怪（妖怪系第 4 階）</b>
     任一妖異（第 3 階）＋<b>有真名</b>＋<b>3 位幻想鄉居民好感「摯友 85」</b> → <b>12,000 exp</b>。<br>

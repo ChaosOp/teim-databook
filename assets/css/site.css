@@ -14,7 +14,7 @@
   --bs-code-color:#d9cfb4; --bs-body-font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
   --bs-body-line-height:1.7; --bs-focus-ring-color:rgba(239,194,90,.3);
 }
-html{scroll-behavior:auto;scroll-padding-top:calc(var(--nav-h) + var(--ctl-h) + 16px)}
+:root{scroll-behavior:auto;scroll-padding-top:calc(var(--nav-h) + var(--ctl-h) + 16px)}
 body{min-height:100vh;overflow-wrap:break-word}
 a{text-decoration-color:rgba(147,185,230,.4);text-underline-offset:3px}
 b,strong{font-weight:700}

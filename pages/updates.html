@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>更新紀錄 v1.91（12/28 比對）— 改了什麼｜The Experience is Mine</title>
+<title>更新紀錄 v1.91（12/29 比對）— 改了什麼｜The Experience is Mine</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
@@ -22,7 +22,44 @@
 </header>
 <main>
 
-<h2 id="88204860">2026/12/28 更新（六）<span>版號仍是 v1.91，BUILD <code>070e0cad18f5</code> → <code>8820486081af</code>，原始碼約 +57 KB</span></h2>
+<h2 id="bf4ebee3">2026/12/29 更新<span>版號仍是 v1.91，BUILD <code>8820486081af</code> → <code>bf4ebee3972f</code> → <code>b246776ac3e1</code>，原始碼約 +1,200 行</span></h2>
+<div class="card">大更新：<b>轉生不再扣強化</b>，加上七陰本人、兩個咒術流派、大罪司教與樞機主教、遺志體，還有轉生限定的「虛」。</div>
+
+<h3>新內容</h3>
+<div class="card"><span class="tag new">新</span> <b>七陰本人</b>：闇影入門後在學院出現。好感 65 切磋學奧義，85 可以同行；各有一件飾品。→ <a class="l" href="events.html#sevenshades">在哪裡找</a>、<a class="l" href="skills.html?q=闇影奧義">七招奧義</a></div>
+<div class="card"><span class="tag new">新</span> <b>歐蘿拉與 IMITATE ATOMIC</b>：同行的克萊兒快倒下時換她上場。看過一次後能學單體 5 倍、無視 40% DEF 的招式，要付目前 HP 的 30%。→ <a class="l" href="events.html#aurora">條件與效果</a></div>
+<div class="card"><span class="tag new">新</span> <b>十種影法術、御廚子</b>：咒術高專的第七、第八個流派，教練是伏黑惠和宿儺。→ <a class="l" href="schools.html?q=咒術高專">流派</a>、<a class="l" href="events.html#tenshadows">式神怎麼調伏</a></div>
+<div class="card"><span class="tag new">新</span> <b>大罪司教、樞機主教</b>：魔人、聖人的下一階，各七種，12,000 經驗。福音書和聖典也能取消已經覺醒的大罪、美德。→ <a class="l" href="ascension.html#archbishop">條件與能力</a></div>
+<div class="card"><span class="tag new">新</span> <b>機鎧種的特色與遺志體</b>：同一個敵人打越久越強，多一個主動技「典開」；第 5 階「遺志體」15,000 經驗。→ <a class="l" href="races.html?q=遺志體">種族</a></div>
+<div class="card"><span class="tag new">新</span> <b>虛與破面</b>：累計戰敗 30 次才能轉生，從這個版本開始計算。一路到瓦史托德，或中途破面，再從六種歸刃選一種。→ <a class="l" href="races.html#hollow">虛與破面</a></div>
+<div class="card"><span class="tag new">新</span> <b>破繭之露</b>：轉生的繭期馬上結束。→ <a class="l" href="items.html?q=破繭之露">道具</a></div>
+
+<h3>平衡與規則</h3>
+<table class="table table-hover">
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <tbody>
+    <tr><td><b>轉生</b></td><td>能力強化只留 70%</td><td><b>全部保留</b>，只剩繭期能力 ×0.7；轉生成栽培人也一樣 → <a class="l" href="races.html#rebirth">轉生</a></td></tr>
+    <tr><td><b>坐殺搏徒的大獎</b></td><td>每回合回 8% HP</td><td>每回合回 <b>30%</b> HP</td></tr>
+    <tr><td><b>七陰連攜</b></td><td>每場最多 3 次</td><td>她本人在場時 <b>5 次</b></td></tr>
+    <tr><td><b>真祖倒下時站起來</b></td><td>有「極限魔力運轉」時可能輪不到；站起來後同一回合還會再倒下</td><td>先於極限魔力運轉觸發，那一回合不會再倒下</td></tr>
+    <tr><td><b>王都陷落後的下水道</b></td><td>老鼠、夜梟離開，地下委託照舊</td><td>兩人留下，委託換成四件新的，不能再潛入王城 → <a class="l" href="events.html#fallsewer">新委託</a></td></tr>
+  </tbody>
+</table>
+
+<h3>修正與介面</h3>
+<table class="table table-hover">
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <tbody>
+    <tr><td><b>破面的歸刃選單</b></td><td>成長頁看不到，沒辦法選</td><td>移到成長頁的種族卡片下面（<code>b246776ac3e1</code> 修正）</td></tr>
+    <tr><td><b>純潔之盾</b></td><td>玩家對戰、組隊時可能找錯主人</td><td>固定由眷屬自己的主人擋下</td></tr>
+    <tr><td><b>克萊兒的魔法陣</b></td><td>文字寫在右手</td><td>改成左手</td></tr>
+  </tbody>
+</table>
+
+<h3>資料站補充</h3>
+<div class="card">魔法 build 的<a class="l" href="build-magic.html#bobo">種族輸出比較</a>改用後期的完整角色重測，啵啵怪比魔導人多約 25%（原本寫 21%）；<a class="l" href="build-magic.html#primred">久戰比較</a>加上真理之人和萬象史萊姆。這次的機鎧種新特色還沒算進去。</div>
+
+<h2 id="b88204860">2026/12/28 更新（六）<span>版號仍是 v1.91，BUILD <code>070e0cad18f5</code> → <code>8820486081af</code>，原始碼約 +57 KB</span></h2>
 <div class="card">種族大更新：七個新種族、九個種族主動技，第 3 階以上的很多種族都多了自己的特色。</div>
 
 <h3>新內容</h3>
@@ -53,7 +90,7 @@
   </tbody>
 </table>
 
-<h2 id="070e0cad">2026/12/28 更新（五）<span>版號仍是 v1.91，BUILD <code>4b790b4b838d</code> → <code>070e0cad18f5</code></span></h2>
+<h2 id="b070e0cad">2026/12/28 更新（五）<span>版號仍是 v1.91，BUILD <code>4b790b4b838d</code> → <code>070e0cad18f5</code></span></h2>
 <div class="card">只修正銀色匣子的 <b>Mireth</b>（Naeleth 解放星譜後的刀），沒有新內容，也沒有數值調整。</div>
 
 <h3>修正與介面</h3>
@@ -66,7 +103,7 @@
 </table>
 <div class="card">Mireth 的倍率與切換方式 → <a class="l" href="guide-silverbox.html#forms">銀色匣子</a>。</div>
 
-<h2 id="4b790b4b">2026/12/28 更新（四）<span>版號仍是 v1.91，BUILD <code>cb73a2a32aae</code> → <code>cfed01fc05f2</code> → <code>4b790b4b838d</code></span></h2>
+<h2 id="b4b790b4b">2026/12/28 更新（四）<span>版號仍是 v1.91，BUILD <code>cb73a2a32aae</code> → <code>cfed01fc05f2</code> → <code>4b790b4b838d</code></span></h2>
 <div class="card">兩次小更新合在一起寫，沒有新的技能、裝備或魔物。</div>
 
 <h3>平衡與規則</h3>

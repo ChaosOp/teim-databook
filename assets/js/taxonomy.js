@@ -55,7 +55,7 @@
     ['礦石・金屬', /^vermilion$/],
     ['異界碎片', /^(frag_|memshard$|driftcrystal$)/],
     ['難題寶物', /^(dragonjewel|fireratrobe|swallowcowry|stonebowl|houraibranch)$/],
-    ['鍊金・進化', /^(philostone|greatstone|rebirthseed|elderblood|yeouiju|undeadgear|ajaruby|rewindglass|namelesswater|coordsig|silverbox|relicshard|corepart|elderheart)$/],
+    ['鍊金・進化', /^(philostone|greatstone|rebirthseed|elderblood|yeouiju|undeadgear|ajaruby|rewindglass|namelesswater|coordsig|silverbox|moltdew|gospel|scripture|relicshard|corepart|elderheart)$/],
     ['信物・紀念', /^(knightbadge|demonbadge|bloodletter|onisake|sj_blindfold)$/],
     ['靈性素材', /^(soulshard|ectoplasm|worldleaf|monsterblood|lakepearl|tengufeather|phantomwisp|sakurapetal|sakuraorb|barriershard|higanpetal|dreamshard|cloudfluff|gravewax|fallenfeather|thunderplume)$/]
   ];
@@ -67,7 +67,7 @@
     ['境界', /^rl_/],
     ['懸賞', /^nb_/],
     ['地城・塔・九淵', /^(st_|jy_|jyb|ug_|mimic$|ws_boss$)/],
-    ['試煉・切磋', /^(master_|cc_|exam|wm_|.*_duel$|.*_spar$|.*_play$|.*gate$|dummy$|shadowself$|cryptguard$|lakeelder$|uq_remnant$|wl_(woodman|pusher|gatekeeper|emeisister|beggarkid|trialmech|trialcorpse)$)/],
+    ['試煉・切磋', /^(master_|cc_|ts_|exam|wm_|.*_duel$|.*_spar$|.*_play$|.*gate$|dummy$|shadowself$|cryptguard$|lakeelder$|uq_remnant$|wl_(woodman|pusher|gatekeeper|emeisister|beggarkid|trialmech|trialcorpse)$)/],
     ['追兵・攻城', /^(hunter\d|siege_|purge_|hf_(pursuer|paladin)|townguard$|caravanguard$|royalknight$|knightcaptain$|courtmage$)/],
     ['地點首領', /^(wl_(white|black|butcher|swordmad|shanjun|hanba|taotie|huapi|evil_jiao)|jadeguard|oldlord|elderdragon|shuten|alhe|elderbeast|elderheir|dh_lindworm|sd_leviathan)$/],
     ['事件戰', /^(inc_|shade_|saigyou$|outershade$|fugitive$|poacher|vampcount$|gashadokuro$|hyakki$|wl_taoist$|vaultgolem$)/],
@@ -97,7 +97,7 @@
     'tr_messenga', 'tr_soutenjin', 'tr_burensen', 'tr_zanrouga', 'tr_renshouga', 'mai_dankuu', 'mai_rikka', 'nl_fenrir', 'nl_rain', 'jb_senju', 'jb_niou', 'jb_sarenjin',
     'es_palomides', 'es_galahad', 'es_percival', 'nin_flame', 'nin_nova', 'nin_azurite', 'cl_armure', 'cl_sabre', 'cl_casque'];
   function heat(id) {
-    if (!/^(rg|jn|su|hz|tr|mai|nl|jb|es|nin|cl)_/.test(id) || /^cl_(sword|thorn)$/.test(id)) return '';   // cl_sword、cl_thorn 是克萊兒教的，不是雪莉佳
+    if (!/^(rg|jn|su|hz|tr|mai|nl|jb|es|nin|cl)_/.test(id) || /^cl_(sword|thorn|imitate)$/.test(id)) return '';   // cl_sword、cl_thorn、cl_imitate 是克萊兒教的，不是雪莉佳
     return id === 'tr_fuuenjin' ? '必殺條 50 以上' : has(HEAT_SUPER, id) ? '必殺條 50' : '集必殺條';
   }
 
