@@ -124,6 +124,19 @@
   3. <b>六分儀</b>：武器格 INT +42，真正用途是彈倉（解析敵人招式成子彈）。修理 3,000 金＋遺物碎片 ×3；改造 3,000×(上限−9) exp＋碎片 ×2。
 </div>
 
+<h2 class="sec" id="twohand">雙手武器和另一隻手<span>2026/12/30 起</span></h2>
+<div class="note">
+  雙手武器可以放任一隻手，另一隻手能拿盾、單手武器，或第二把雙手武器。<b>兩手都有東西時，雙手武器的正面加成只算 65%</b>，負面加成照算。只拿一把雙手武器時不打折。<br>
+  鍛造的雙手武器基礎是單手的 1.6 倍，乘 0.65 後是 1.04 倍；素材特性給的固定 HP、SP 沒有乘 1.6，所以會變少。
+  <table class="table table-hover t">
+    <tr><th>同樣素材，強化前（無色鱗｜古龍鱗｜古代遺物碎片）</th><th>ATK</th><th>INT</th><th>HP</th></tr>
+    <tr><td class="k">兩把單手</td><td>234</td><td>154</td><td>120</td></tr>
+    <tr><td class="k">兩把雙手</td><td>239</td><td>155</td><td>78</td></tr>
+    <tr><td class="k">只拿一把雙手</td><td>184</td><td>119</td><td>60</td></tr>
+  </table>
+  <b>結論</b>：兩種雙持差不多，已經有兩把單手的不用換。受惠的是<b>單手做不出來的雙手武器</b>，現在可以搭盾或第二把。
+</div>
+
 <h2 class="sec" id="staff">五、杖 vs 魔導書<span>同樣吃 INT，差在槽位與取得</span></h2>
 <div class="note">
   <b>戰鬥上完全一樣</b>：手上任一件是「杖」或「魔導書」→ 普攻從吃 ATK 改成<b>吃 INT</b>，威力 <b>×0.8</b>（<code>AI.staffPower = 0.8</code>，25505）。所以兩者對魔法流是同一個分類（熟練度九格也都算「<b>遠程</b>」那一格）。<br>
@@ -133,7 +146,7 @@
     <tr><td class="k">商店貨取向</td><td><code>staff1</code>(int16)／<code>staff2</code>(atk6/int36，雙手)，偏 INT＋一點 ATK</td><td><code>tome1</code>(int10/sp10)／<code>tome2</code>(int24/sp24)，偏 <b>INT＋SP</b></td></tr>
     <tr><td class="k">流派</td><td colspan="2">「魔導士」系列兩者皆可（<code>w_mana: ['杖','魔導書']</code>）；差別只在你想不想要雙手</td></tr>
     <tr><td class="k">鍛造品質</td><td colspan="2">兩者都在晶坑（nd_crystal）的專長清單裡 → 品質下限 +10</td></tr>
-    <tr><td class="k">結論</td><td colspan="2">純 INT：<b>單手杖 ×2 雙持</b>最肥（雙手杖單件 ×1.6，但佔兩手、總和輸）；想要 SP 才考慮魔導書</td></tr>
+    <tr><td class="k">結論</td><td colspan="2">純 INT：<b>單手杖 ×2 雙持</b>最肥，兩把雙手杖的 INT 差不多、HP 和 SP 較少 → <a class="l" href="#twohand">比較</a>；想要 SP 才考慮魔導書</td></tr>
   </table>
 </div>
 

@@ -84,7 +84,7 @@
     '武林': ['shaolin', 'wudang', 'huashan', 'emei', 'beggar', 'tang', 'maoshan', 'tao', 'yangjia'],
     '幻想鄉': ['konpaku', 'izayoi', 'qigong', 'scarlet', 'hakurou', 'shichiyou', 'yakumo', 'cirno', 'suika', 'kokoro'],
     '蒼翼': ['ragna', 'jin', 'susanoo', 'hakumen', 'hazama', 'terumi', 'mai', 'noel', 'jubei', 'es', 'nine', 'celica'],
-    '獨立': ['nitou', 'wmaster']
+    '獨立': ['nitou', 'wmaster', 'spider', 'muga']
   };
   function school(x) {
     if (/^jj_/.test(x.id)) return { g: '咒術高專', s: x.kind };
@@ -105,7 +105,7 @@
   var TITLE_GROUPS = ['真覺醒', '身分・名聲', '討伐', '異變・奇遇', '組織・信仰', '奧義傳人', '境界', '處決紀錄', '生涯成就', '活動'];
   var TITLE_RAW = { '真覺醒': '真覺醒', '身分・名聲': '身分・名聲', '閻魔審判': '身分・名聲', '爵位': '身分・名聲', '守矢信仰': '組織・信仰', '獵人': '組織・信仰', '學院': '組織・信仰', '書籍': '生涯成就', '奧義傳人': '奧義傳人', '境界武器': '境界', '處決紀錄': '處決紀錄' };
   var TITLE_RULES = [
-    ['活動', /^t2_sj_/],
+    ['活動', /^t2_(sj_|spider)/],
     ['境界', /^t2_(armament|letgo|beast|abyss|drifter|observer)$/],
     ['討伐', /^(n_dragonslayer|n_beastslayer|n_jiuyuan|n_levi|n_alhe|n_oniyaraii|n_hunterofdead|n_thronebreaker|t2_jy5|t2_mimic|t2_silence)$/],
     ['異變・奇遇', /^(n_tewiluck|n_hyakki|n_muen|n_yuuka|n_recorded|n_koishi|n_hourai)$/],
