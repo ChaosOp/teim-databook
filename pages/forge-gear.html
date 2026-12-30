@@ -21,8 +21,9 @@
 
 <div class="hl">
   <b>四句話結論</b><br>
-  ① ATK 只看素材的 <b><code>pow</code></b>：<b>主材 ×1.6 ＋ 輔材 ×0.6</b>；雙手武器再 <b>×1.6</b>、手部只剩 <b>×0.2</b>。<br>
+  ① ATK 只看素材的 <b><code>pow</code></b>：<b>主材 ×1.6 ＋ 輔材 ×0.6</b>；雙手武器再 <b>×1.6</b>、手部是 <b>×0.2</b> 再加新的部位 ATK。<br>
   ② 最好的 pow 是 <b>無色鱗 40</b>（阿爾赫 7 天 1 次、2‑3 個）→ <b>無色鱗｜古龍鱗｜古代遺物碎片</b> 是通用解。<br>
+  <b>新</b>：<b>2026/12/30 起飾品和防具也能打出 ATK</b>：主材的強度不輸魔導時才有 → <a class="l" href="#armoratk">各部位數值</a>。<br>
   ③ SPD 只在 <b>飾品 <code>(主+輔)×0.3</code></b> 與 <b>腳 <code>(主+輔)×0.15</code></b>；閃避只看輔材 <code>pow×0.3</code>。<br>
   ④ <b>觸媒只決定稀有度與特性</b>——想質變（×1.3）就<b>固定放古代遺物碎片</b>，別放毒腺。
 </div>
@@ -32,7 +33,7 @@
   <tbody>
     <tr><td>單手武器 <code>weapon</code></td><td><code>ATK = 主pow × 1.6 ＋ 輔pow × 0.6</code></td><td>INT 另外算 <code>(主mag+輔mag)×0.8 + 觸媒mag×0.6</code></td></tr>
     <tr><td><b>雙手武器</b> <code>weapon2</code></td><td>上式 <b>× 1.6</b></td><td>可以搭盾或第二把，但兩手都有東西時加成只算 65% → <a class="l" href="forging.html#twohand">比較</a></td></tr>
-    <tr><td>手部 <code>hands</code></td><td><code>ATK = (主×1.6 + 輔×0.6) × 0.2</code></td><td>本體是 DEF／HP（防具公式 ×0.3），ATK 只有武器的 1/5</td></tr>
+    <tr><td>手部 <code>hands</code></td><td><code>ATK = (主×1.6 + 輔×0.6) × 0.2 ＋ (主pow＋輔pow) × 0.25</code></td><td>本體是 DEF／HP（防具公式 ×0.3）；後半段要主材的強度 ≥ 魔導</td></tr>
     <tr><td><b>飾品</b> <code>accessory</code></td><td><code>SPD = (主pow ＋ 輔pow) × 0.3</code><br><code>EVA = 輔pow × 0.3</code></td><td><b>SPD／EVA 的主要來源</b>；INT = <code>(主+輔mag)×0.6 + 觸媒×0.6</code></td></tr>
     <tr><td>腳 <code>feet</code></td><td><code>SPD = (主pow ＋ 輔pow) × 0.15</code></td><td>順便帶 DEF／HP／INT（防具 ×0.3）</td></tr>
     <tr><td>頭／身體／盾</td><td><code>DEF = 主×1.4 ＋ 輔×0.6</code>、<code>HP = (主+輔)×4</code></td><td>換算倍率：頭 0.35／身體 1／盾 0.6</td></tr>
@@ -40,14 +41,23 @@
 </table>
 <div class="box">品質分數 = <code>素材平均品級 ×0.8 ＋ 觸媒品級 ×0.2 ＋ 隨機(−15~+15) ＋ 城鎮加成</code>；
   分數決定成品落在 <code>×0.7 ~ ×1.3</code> 的哪裡（分數 100 = ×1.3 = 至高傑作）。城鎮加成：<b>礦山鎮 +5、晶石鎮 +5</b>。</div>
+<h3 id="armoratk">飾品和防具的 ATK<span>2026/12/30 起，配方打造不算</span></h3>
 <div class="box">
-  <b>「飾品沒有 ATK」是正常的</b>：<code>forgeBase</code> 的飾品只回傳 <code>spd／eva／int</code>（金幣委託更少，只有 <code>spd／eva</code>＋傑作的 <code>cri</code>），
-  <b>公式裡根本沒有 atk</b>。要讓飾品帶 ATK 只有三條路：<br>
-  ① <b>名字加成</b>（跟部位無關，獨立一項）：飾品取名「<b>鯊魚</b>」「<b>銀襪</b>」＝ <b>atk +21</b>（古代遺物，+10 後 53、質變後 69）；<br>
-  ② <b>素材特性</b>：火焰 <b>+6</b>／雷霆 <b>+4</b>／劇毒 <b>+3</b>（平加、會被強化與質變放大）；<br>
-  ③ <b>特定固定飾品</b>：遊戲機（cri +8%、<b>atk +20</b>）、赤旱珠（int 22、<b>atk 10</b>）、事象兵器「蛇雙・永生蛇」（<b>atk 45</b>、spd 20、int 15、cri 6%）。<br>
-  <span class="dim">所以想要「ATK 飾品」＝用名字或古龍鱗（火焰）去做，配方本身不會給你 ATK。</span>
+  <b>條件</b>：主材的強度（pow）≥ 魔導（mag）。符合就多出 <code>ATK = (主pow ＋ 輔pow) × 部位倍率</code>，不看觸媒。<br>
+  <b>最賺的是飾品</b>：一件接近一把單手武器。想堆 INT 的人用魔導較高的主材，不會有這項，數值也沒有變。<br>
+  已經打好的裝備不會補上，要重打。盾沒有這項。
 </div>
+<table class="table table-hover">
+  <thead><tr><th>部位</th><th>倍率</th><th class="n">q100</th><th class="n">+10</th><th class="n">質變</th><th>其他加成（無色鱗｜古龍鱗｜古代遺物碎片）</th></tr></thead>
+  <tbody>
+    <tr><td><b>飾品</b></td><td><code>×1</code></td><td class="n">ATK <b>105</b></td><td class="n">262</td><td class="n"><b>341</b></td><td>SPD 30、EVA 14、INT 66、HP 60、SP 10</td></tr>
+    <tr><td>身體</td><td><code>×0.7</code></td><td class="n">ATK <b>75</b></td><td class="n">188</td><td class="n"><b>244</b></td><td>DEF 101、HP 455、INT 43、SP 10</td></tr>
+    <tr><td>手部</td><td><code>×0.25</code></td><td class="n">ATK <b>53</b></td><td class="n">133</td><td class="n"><b>173</b></td><td>DEF 30、HP 179、INT 18；含原本的手部 ATK</td></tr>
+    <tr><td>頭</td><td><code>×0.21</code></td><td class="n">ATK <b>27</b></td><td class="n">67</td><td class="n"><b>87</b></td><td>DEF 35、HP 198、INT 20、SP 10</td></tr>
+    <tr><td>腳</td><td><code>×0.18</code></td><td class="n">ATK <b>24</b></td><td class="n">60</td><td class="n"><b>78</b></td><td>SPD 15、DEF 30、HP 179、INT 18</td></tr>
+  </tbody>
+</table>
+<div class="box">有利維坦的鱗的話，飾品用「利維坦的鱗 ×2＋古代遺物碎片」是 ATK 109、INT 97。固定飾品也有帶 ATK 的：遊戲機（ATK +20、CRI +8%）、赤旱珠（ATK +10、INT +22）、蛇雙・永生蛇（ATK +45）。</div>
 
 <h2>2. 強度（pow）排行與產地<span>主材要 main、輔材要 sub、觸媒要 cat</span></h2>
 <table class="table table-hover">
@@ -74,7 +84,7 @@
     <tr><td>單手武器</td><td>無色鱗｜古龍鱗｜毒腺（<span class="dim">不能質變</span>）</td><td class="n">ATK <b>120</b></td><td class="n">300</td><td class="n">✗</td><td>INT 47、HP 60、CRI +3%</td></tr>
     <tr><td><b>雙手武器</b></td><td>無色鱗｜古龍鱗｜古代遺物碎片</td><td class="n">ATK <b>184</b></td><td class="n">460</td><td class="n"><b>598</b></td><td>INT 119、HP 60、SP 10</td></tr>
     <tr><td>雙手武器</td><td>無色鱗｜無色鱗｜火焰系（<span class="dim">不能質變</span>）</td><td class="n">ATK <b>189</b></td><td class="n">473</td><td class="n">✗</td><td>INT 87‑115</td></tr>
-    <tr><td>手部</td><td>無色鱗｜古龍鱗｜古代遺物碎片</td><td class="n">ATK <b>28</b></td><td class="n">70</td><td class="n"><b>91</b></td><td>DEF 30、HP 179、INT 18</td></tr>
+    <tr><td>手部</td><td>無色鱗｜古龍鱗｜古代遺物碎片</td><td class="n">ATK <b>53</b></td><td class="n">133</td><td class="n"><b>173</b></td><td>DEF 30、HP 179、INT 18</td></tr>
     <tr><td><b>飾品（SPD）</b></td><td>遠古精靈獸之心｜無色鱗｜月之羽衣布</td><td class="n">SPD <b>33</b>／EVA 20</td><td class="n">83</td><td class="n"><b>108</b></td><td>INT 76、HP 90</td></tr>
     <tr><td>飾品（SPD）</td><td>河童合金｜無色鱗｜古代遺物碎片</td><td class="n">SPD <b>33</b>／EVA 20</td><td class="n">83</td><td class="n"><b>108</b></td><td>INT 63、HP 60、SP 10</td></tr>
     <tr><td>飾品（SPD）</td><td>無色鱗｜無色鱗｜月之羽衣布（<span class="dim">不能質變</span>）</td><td class="n">SPD <b>37</b>／EVA 20</td><td class="n">93</td><td class="n">✗</td><td>INT 63、HP 30；品質 94‑100</td></tr>
@@ -92,7 +102,7 @@
   <tbody>
     <tr><td>單手武器</td><td>ATK <b>114</b>、INT 81、HP 60、SP 10</td><td class="n">285</td><td class="n">371</td><td class="no">−10（117→381 那組贏：火焰 +6）</td></tr>
     <tr><td>雙手武器</td><td>ATK <b>183</b>、INT 125、HP 60、SP 10</td><td class="n">458</td><td class="n">595</td><td class="no">−3（184→598）</td></tr>
-    <tr><td>手部</td><td>ATK <b>23</b>、DEF 31、HP 185、INT 19</td><td class="n">58</td><td class="n">75</td><td class="no">−16（28→91；特性是平加，差距被放大）</td></tr>
+    <tr><td>手部</td><td>ATK <b>49</b>、DEF 31、HP 185、INT 19</td><td class="n">122</td><td class="n">159</td><td class="no">−14（53→173；火焰特性是平加）</td></tr>
     <tr><td><b>飾品</b></td><td>SPD <b>31</b>／EVA <b>16</b>、INT 69、HP 60</td><td class="n">78</td><td class="n">101</td><td class="ok">+3／+2 EVA（火焰不加 SPD，這組贏）</td></tr>
     <tr><td><b>腳</b></td><td>SPD <b>16</b>、DEF 31、HP 185、INT 19</td><td class="n">40</td><td class="n">52</td><td class="ok">+3（15→49）</td></tr>
   </tbody>
@@ -100,7 +110,7 @@
 <div class="box">
   <b>為什麼 ATK 輸、SPD 贏？</b><br>
   ① <b>輔材只吃 0.6</b>：第二顆無色鱗比古龍鱗多 4 點 pow，只換到 <code>4 × 0.6 = 2.4</code> 基礎值（q100 再 ×1.3 ≈ <b>+3</b>）。<br>
-  ② 但古龍鱗帶「<b>火焰</b>」＝ <b>atk +6</b>，而<b>特性加成是平加的、不乘部位係數</b> → ATK 部位古龍鱗淨贏 3；手部因為基礎值只有 1/5，這 6 點相對差距被放大成 5 點。<br>
+  ② 但古龍鱗帶「<b>火焰</b>」＝ <b>atk +6</b>，而<b>特性加成是平加的、不乘部位係數</b> → ATK 部位古龍鱗淨贏 3；手部的基礎值小，這 6 點的差距特別明顯。<br>
   ③ SPD 部位「火焰」完全沒用（不加 spd），而飾品的 EVA 只看<b>輔材 pow</b>（40 vs 36 → 12 vs 10.8）→ 所以飾品／腳反而是<b>無色鱗×2 贏</b>。<br>
   <b>結論</b>：<b>打 ATK 用「無色鱗＋古龍鱗」，打 SPD 用「無色鱗＋無色鱗」</b>（兩者觸媒都放古代遺物碎片）。<br>
   <span class="dim">想看最高 SPD：無色鱗×2＋月之羽衣布 = SPD 37（+10 是 93）——但稀有度只到<b>傳說</b>（rank 4）→ <b>不能質變</b>，長線還是 101 的質變版贏。</span>
