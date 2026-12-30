@@ -30,6 +30,8 @@ tools/          檢查工具
 
 用同步工具時，`merge.js` 的 repo 參數傳 `data` 資料夾，`check_pages.py` 傳 `pages` 資料夾。
 
+`data/` 裡由同步工具寫的檔案是**一筆一行**。`merge.js` 會寫回單行，跑完執行一次 `node tools/check_taxonomy.js --fix` 就會重新排好。
+
 ## 新增內容之前
 
 內容放哪一頁、條目歸哪一類，照 [TAXONOMY.md](TAXONOMY.md)。改完執行：
@@ -45,7 +47,7 @@ node tools/check_taxonomy.js --fix
 | `assets/bootstrap/` | Bootstrap 5.3.9 原檔，不要改 |
 | `assets/js/taxonomy.js` | 技能、素材、魔物、流派、稱號、道具的分類規則 |
 | `data/*.js` | 各圖鑑的資料 |
-| `tools/check_taxonomy.js` | 檢查分類、頁面登記、站內連結、首頁數字 |
+| `tools/check_taxonomy.js` | 檢查分類、頁面登記、站內連結、首頁數字，並把資料檔排成一筆一行 |
 
 ## 本機預覽
 

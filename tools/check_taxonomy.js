@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 用法：node tools/check_taxonomy.js [--fix]
-// 檢查：1 每筆條目都分得出類 2 頁面都登記在 nav.js 和首頁的同一類 3 站內連結與錨點存在 4 data-count 數字正確（--fix 自動改）
+// 檢查：1 每筆條目都分得出類 2 頁面都登記在 nav.js 和首頁的同一類 3 站內連結與錨點存在 4 data-count 數字正確 5 資料檔一筆一行（4、5 用 --fix 自動改）
 const fs = require('fs'), path = require('path');
 const R = path.resolve(__dirname, '..'), fix = process.argv.includes('--fix');
 const rd = f => fs.readFileSync(path.join(R, f), 'utf8');
@@ -44,4 +44,13 @@ for (const t of [...FD.teach, ...FD.passives]) if (!W.SKILLDATA.some(x => x.id =
 for (const k of FD.families.flatMap(f => f.kinds)) { const m = W.MONDATA2.find(x => x.id === k); if (!m) say(`眷屬技能：mondata2.js 沒有 ${k}`); else if (m.sk && !FD.skills[m.sk]) say(`眷屬技能：${k} 的天生招式 ${m.sk} 沒有說明`); }
 const N = { fskills: new Set(fid).size, skills: W.SKILLDATA.length, monsters: W.MONDATA2.length, materials: W.MATDATA.length, items: W.ITEMDATA.length, styles: W.SCHOOLDATA.styles.length, moves: W.SCHOOLDATA.stats.moves, titles: W.SPECIALDATA.titles.length, npcs: W.NPCDATA.length, regions: W.MAPDATA.stats.regions, lands: W.MAPDATA.stats.lands, areas: W.MAPDATA.stats.areas, sites: W.MAPDATA.stats.sites, gear, books, routes: (rd('pages/races.html').match(/\{ t:'/g) || []).length };
 for (const f of files) { let s = rd(f), ch = false; s = s.replace(/(data-count="(\w+)">)([\d,]+)</g, (a, p, k, n) => { if (N[k] == null) { say(`${f}：未知的 data-count ${k}`); return a; } if (+n.replace(',', '') === N[k]) return a; if (fix) { ch = true; return `${p}${N[k]}<`; } say(`${f}：${k} 寫 ${n}，實際 ${N[k]}`); return a; }); if (ch) { fs.writeFileSync(path.join(R, f), s); console.log('已修正', f); } }
+// 5. 資料檔排版：同步工具匯出的檔案（window.名稱=JSON;）一筆一行，git 才看得出改了哪一筆；手寫的檔案不動
+const J = JSON.stringify, rows = v => {   // 裡面有物件或陣列的容器才拆行，每筆佔一行
+  if (!v || typeof v !== 'object' || !Object.values(v).some(x => x && typeof x === 'object')) return J(v);
+  return Array.isArray(v) ? `[\n${v.map(x => J(x)).join(',\n')}\n]` : `{\n${Object.entries(v).map(([k, x]) => J(k) + ':' + J(x)).join(',\n')}\n}`; };
+for (const f of fs.readdirSync(path.join(R, 'data')).filter(f => f.endsWith('.js'))) {
+  const s = rd('data/' + f).replace(/\r\n/g, '\n'), m = s.match(/^((?:\/\/[^\n]*\n)*)window\.(\w+)\s*=\s*([\s\S]*?);?\s*$/); let v; if (!m) continue; try { v = JSON.parse(m[3]); } catch (e) { continue; }
+  const want = `${m[1]}window.${m[2]}=${Array.isArray(v) ? rows(v) : `{\n${Object.entries(v).map(([k, x]) => J(k) + ':' + rows(x)).join(',\n')}\n}`};\n`;
+  if (s === want) continue; if (fix) { fs.writeFileSync(path.join(R, 'data', f), want); console.log('已排版', 'data/' + f); } else say(`data/${f}：不是一筆一行，執行 --fix`);
+}
 console.log(bad.length ? '\n✗ ' + bad.length + ' 個問題\n' + bad.join('\n') : '\n✓ 全部通過'); process.exit(bad.length ? 1 : 0);
