@@ -5,7 +5,7 @@
   var base = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
   (function () {
     var p = location.pathname.slice(base.length), h = location.hash.slice(1);
-    if (/^(pages\/)?forge-int(\.html)?$/.test(p))   // INT 鍛造已併進裝備鍛造配方
+    if (/^(pages\/)?forge-int(\.html)?$/.test(p))   // INT 鍛造已併進全屬性鍛造配方
       return location.replace(base + 'pages/forge-gear.html#' + (/^(formula|mats|weekly|curse|smith|steps)$/.test(h) ? h : 'int'));
     var m = p.match(/^([\w-]+?)(?:\.html)?$/);
     if (!m) return location.replace(base);

@@ -16,7 +16,7 @@
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
   <h1>鍛造與盧恩</h1>
-  <p class="sub">裝備<b>怎麼做、怎麼變強</b>的規則與算式。查單件裝備的數值看 <a class="l" href="equipment.html">裝備圖鑑</a>；每種屬性要放什麼素材看 <a class="l" href="forge-gear.html">裝備鍛造配方</a>。</p>
+  <p class="sub">裝備<b>怎麼做、怎麼變強</b>的規則與算式。查單件裝備的數值看 <a class="l" href="equipment.html">裝備圖鑑</a>；每種屬性要放什麼素材看 <a class="l" href="forge-gear.html">全屬性鍛造配方</a>。</p>
 </header>
 <main>
 <div class="ctl">
@@ -57,7 +57,7 @@
   <b>哪些情況吃得到</b>：<b>自己在打鐵舖／鍛造台打</b>、以及<b>付錢委託打鐵舖</b>（<code>smithQueueWrap</code> 包在最外層，最後還是走同一個 <code>forge</code> → <code>dwarfStamp</code> 會蓋上去；多人只是多 20–40 分鐘排隊）。<br>
   <span style="color:var(--b)"><b>眷屬代打沒有加成（0 加成）</b></span>：程式寫的是 <code>fDwarfMul(f) = 1+(m−1)/2</code>，但 <code>m</code> 取自「眷屬的 <code>kind</code> 是不是矮人系種族」或「魔物名含『矮人』」——<b>魔物表 507 隻裡沒有任何矮人</b>（<code>mondata2.js</code> 實查 0 筆），所以 <code>fDwarfMul</code> 永遠回 <b>1.0</b>。也就是說「讓眷屬在鍛造台代打」＝<b>完全拿不到矮人手藝</b>（不是 1.35）。<br>
   眷屬代打的另一個代價：<b>城鎮專長的品質 +10 不生效</b>（<code>_selfForge</code>），但手工費 0、品質 +鍛造台Lv×2。<br>
-  <b>想直接照著打</b>（八種屬性的配方、每個部位的成品數值、名字清單、素材相性）→ <a href="forge-gear.html">裝備鍛造配方</a>。<br>
+  <b>想直接照著打</b>（八種屬性的配方、每個部位的成品數值、名字清單、素材相性）→ <a href="forge-gear.html">全屬性鍛造配方</a>。<br>
   <b>多人（冷卻模式）三條路的等待方式不同</b>：<br>
   ・<b>自己敲</b>（打鐵舖借爐／基地鍛造台）＝<b>沒有排隊</b>，但會 <code>cdSet</code> 一道「<b>打鐵</b>」行動冷卻：矮人系 ×0.75 → <b>15／22.5／30 分</b>（普通／猛火／淬火），非矮人 20／30／40 分；<b>冷卻期間所有行動都被鎖</b>（<code>cdBusy</code>），不能連敲。<br>
   ・<b>委託打鐵舖</b>＝<b>排隊 20–40 分</b>（<code>smithQ</code>，同一城鎮一次一件），<b>不鎖你</b>，可以去做別的事再回來取件。<br>
@@ -114,7 +114,7 @@
 <div class="box">
   <b>結論</b>：同部位同強化等級下，<b>鍛造 ≫ 商店</b>（可選素材、特性、品質、名字）。<b>「鍛造不能質變」是錯的</b>——只要三格素材裡有<b>古代遺物</b>級，成品就吃得到質變；用古代素材的單手 INT 武器，+10＋質變可以到 <b>455–494 INT</b>，<b>兩手各一把＝910–988</b>，比 Sornael 的 400（未質變）／520（質變）還高。<br>
   分工：<b>單手武器用古代素材鍛造</b>（可以兩把疊 INT）、<b>雙手／飾品用遺物</b>（Sornael、雪女、荒正…）；<b>頭／身體／手部／腳</b>用鍛造把 INT 或 ATK 補進來（這些部位商店與遺物幾乎不給攻擊或魔力）。<br>
-  素材怎麼選、去哪刷 → <a class="l" href="forge-gear.html#mats">裝備鍛造配方・素材</a>。
+  素材怎麼選、去哪刷 → <a class="l" href="forge-gear.html#mats">全屬性鍛造配方・素材</a>。
 </div>
 <div class="note">
   <b>三件「不能用一般裝備邏輯看」的遺物</b><br>
