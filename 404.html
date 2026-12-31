@@ -1,10 +1,13 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
 <title>404 — 找不到頁面</title>
 <script>
-  // 內容頁搬進 pages/ 之後，舊網址（/repo/xxx.html）在這裡轉過去，?q= 和錨點保留；其餘回首頁
+  // 內容頁搬進 pages/ 之後，舊網址（/repo/xxx.html）在這裡轉過去，?q= 和錨點保留；併入別頁的舊頁也在這裡轉；其餘回首頁
   var base = /\.github\.io$/.test(location.hostname) ? '/' + location.pathname.split('/')[1] + '/' : '/';
   (function () {
-    var m = location.pathname.slice(base.length).match(/^([\w-]+?)(?:\.html)?$/), h = location.hash.slice(1);
+    var p = location.pathname.slice(base.length), h = location.hash.slice(1);
+    if (/^(pages\/)?forge-int(\.html)?$/.test(p))   // INT 鍛造已併進裝備鍛造配方
+      return location.replace(base + 'pages/forge-gear.html#' + (/^(formula|mats|weekly|curse|smith|steps)$/.test(h) ? h : 'int'));
+    var m = p.match(/^([\w-]+?)(?:\.html)?$/);
     if (!m) return location.replace(base);
     var f = m[1] !== 'special' ? m[1] : h === 'deepsea' || h === 'shinjuku' ? 'events' : 'ascension';   // 「特殊系統」舊頁已拆開
     location.replace(base + 'pages/' + f + '.html' + location.search + location.hash);

@@ -3,182 +3,311 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ATK／SPD 裝與通用鍛造規則｜The Experience is Mine v1.91</title>
+<title>裝備鍛造配方：八種屬性怎麼打｜The Experience is Mine v1.91</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
+<style>
+  .rc td:first-child{min-width:17rem}
+  .src td:last-child{min-width:16rem}
+  .rc small{display:block;color:var(--muted)}
+  .rc td.top{color:var(--hp);font-weight:700}
+  .mats a{text-decoration:none}
+  .mats a:hover{text-decoration:underline}
+  .ctl label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.9rem;white-space:nowrap}
+</style>
 <script src="../assets/bootstrap/bootstrap.bundle.min.js" defer></script>
 </head>
 <body>
 <nav id="site-nav"></nav>
 <script src="../assets/js/nav.js"></script>
 <header class="page-head">
-  <h1>ATK／SPD 裝：鍛造完整攻略</h1>
-  <p class="sub">同一套 <code>forgeBase</code> 公式、換一個素材欄位（<code>pow</code> 強度）就能打 ATK／SPD 裝。
-  這一頁也放<b>通用規則</b>（打鐵舖工作台、強化／熔鑄／質變、城鎮與火候）。想要 INT 版（杖、魔導書、八部位頂裝）→
-  <a href="forge-int.html">INT 頂裝鍛造攻略</a>。</p>
+  <h1>裝備鍛造配方</h1>
+  <p class="sub">想堆哪種屬性，就看那一節：放什麼素材、每個部位打出多少、取什麼名字。品質、強化、質變的規則看 <a class="l" href="forging.html">鍛造與盧恩</a>。</p>
 </header>
 <main>
+<div class="ctl">
+  <label>誰打 <select class="form-select" id="f-craft"><option value="1">一般打鐵舖</option><option value="1.25">矮人 ×1.25</option><option value="1.4">山嶺矮人 ×1.4</option><option value="1.5">古代矮人 ×1.5</option><option value="1.7" selected>鍛造大師 ×1.7</option></select></label>
+  <label>強化 <select class="form-select" id="f-lv"><option value="0">剛打好</option><option value="5">+5</option><option value="10">+10</option><option value="p" selected>+10 質變</option></select></label>
+  <span class="count">下面所有配方表一起換算</span>
+</div>
 
+<h2 id="summary">先看這裡</h2>
 <div class="hl">
-  <b>四句話結論</b><br>
-  ① ATK 只看素材的 <b><code>pow</code></b>：<b>主材 ×1.6 ＋ 輔材 ×0.6</b>；雙手武器再 <b>×1.6</b>、手部是 <b>×0.2</b> 再加新的部位 ATK。<br>
-  ② 最好的 pow 是 <b>無色鱗 40</b>（阿爾赫 7 天 1 次、2‑3 個）→ <b>無色鱗｜古龍鱗｜古代遺物碎片</b> 是通用解。<br>
-  <b>新</b>：<b>2026/12/30 起飾品和防具也能打出 ATK</b>：主材的強度不輸魔導時才有 → <a class="l" href="#armoratk">各部位數值</a>。<br>
-  ③ SPD 只在 <b>飾品 <code>(主+輔)×0.3</code></b> 與 <b>腳 <code>(主+輔)×0.15</code></b>；閃避只看輔材 <code>pow×0.3</code>。<br>
-  ④ <b>觸媒只決定稀有度與特性</b>——想質變（×1.3）就<b>固定放古代遺物碎片</b>，別放毒腺。
+  <ul>
+    <li><b>一套配方打八件就好。</b>逐件找最佳素材，最多也只多 4%。</li>
+    <li><b>一定要放一個古代遺物素材</b>（古代遺物碎片或遠古精靈獸之心，主材或觸媒都可以）。成品稀有度看三件裡最高的，有古代遺物才能質變 ×1.3，名字加成也最高。</li>
+    <li><b>找鍛造大師打</b>，數值 ×1.7，打造時差距最大的就是這項。</li>
+    <li><b>名字會決定一項額外加成</b>，照每一節的名字清單取就不會抽錯。</li>
+  </ul>
 </div>
-<h2>1. 部位公式<span><code>forgeBase</code> 6179‑6186、<code>FORGE_FROM</code> 5056</span></h2>
-<table class="table table-hover">
-  <thead><tr><th>部位</th><th>公式</th><th>說明</th></tr></thead>
-  <tbody>
-    <tr><td>單手武器 <code>weapon</code></td><td><code>ATK = 主pow × 1.6 ＋ 輔pow × 0.6</code></td><td>INT 另外算 <code>(主mag+輔mag)×0.8 + 觸媒mag×0.6</code></td></tr>
-    <tr><td><b>雙手武器</b> <code>weapon2</code></td><td>上式 <b>× 1.6</b></td><td>可以搭盾或第二把，但兩手都有東西時加成只算 65% → <a class="l" href="forging.html#twohand">比較</a></td></tr>
-    <tr><td>手部 <code>hands</code></td><td><code>ATK = (主×1.6 + 輔×0.6) × 0.2 ＋ (主pow＋輔pow) × 0.25</code></td><td>本體是 DEF／HP（防具公式 ×0.3）；後半段要主材的強度 ≥ 魔導</td></tr>
-    <tr><td><b>飾品</b> <code>accessory</code></td><td><code>SPD = (主pow ＋ 輔pow) × 0.3</code><br><code>EVA = 輔pow × 0.3</code></td><td><b>SPD／EVA 的主要來源</b>；INT = <code>(主+輔mag)×0.6 + 觸媒×0.6</code></td></tr>
-    <tr><td>腳 <code>feet</code></td><td><code>SPD = (主pow ＋ 輔pow) × 0.15</code></td><td>順便帶 DEF／HP／INT（防具 ×0.3）</td></tr>
-    <tr><td>頭／身體／盾</td><td><code>DEF = 主×1.4 ＋ 輔×0.6</code>、<code>HP = (主+輔)×4</code></td><td>換算倍率：頭 0.35／身體 1／盾 0.6</td></tr>
-  </tbody>
-</table>
-<div class="box">品質分數 = <code>素材平均品級 ×0.8 ＋ 觸媒品級 ×0.2 ＋ 隨機(−15~+15) ＋ 城鎮加成</code>；
-  分數決定成品落在 <code>×0.7 ~ ×1.3</code> 的哪裡（分數 100 = ×1.3 = 至高傑作）。城鎮加成：<b>礦山鎮 +5、晶石鎮 +5</b>。</div>
-<h3 id="armoratk">飾品和防具的 ATK<span>2026/12/30 起，配方打造不算</span></h3>
-<div class="box">
-  <b>條件</b>：主材的強度（pow）≥ 魔導（mag）。符合就多出 <code>ATK = (主pow ＋ 輔pow) × 部位倍率</code>，不看觸媒。<br>
-  <b>最賺的是飾品</b>：一件接近一把單手武器。想堆 INT 的人用魔導較高的主材，不會有這項，數值也沒有變。<br>
-  已經打好的裝備不會補上，要重打。盾沒有這項。
-</div>
-<table class="table table-hover">
-  <thead><tr><th>部位</th><th>倍率</th><th class="n">q100</th><th class="n">+10</th><th class="n">質變</th><th>其他加成（無色鱗｜古龍鱗｜古代遺物碎片）</th></tr></thead>
-  <tbody>
-    <tr><td><b>飾品</b></td><td><code>×1</code></td><td class="n">ATK <b>105</b></td><td class="n">262</td><td class="n"><b>341</b></td><td>SPD 30、EVA 14、INT 66、HP 60、SP 10</td></tr>
-    <tr><td>身體</td><td><code>×0.7</code></td><td class="n">ATK <b>75</b></td><td class="n">188</td><td class="n"><b>244</b></td><td>DEF 101、HP 455、INT 43、SP 10</td></tr>
-    <tr><td>手部</td><td><code>×0.25</code></td><td class="n">ATK <b>53</b></td><td class="n">133</td><td class="n"><b>173</b></td><td>DEF 30、HP 179、INT 18；含原本的手部 ATK</td></tr>
-    <tr><td>頭</td><td><code>×0.21</code></td><td class="n">ATK <b>27</b></td><td class="n">67</td><td class="n"><b>87</b></td><td>DEF 35、HP 198、INT 20、SP 10</td></tr>
-    <tr><td>腳</td><td><code>×0.18</code></td><td class="n">ATK <b>24</b></td><td class="n">60</td><td class="n"><b>78</b></td><td>SPD 15、DEF 30、HP 179、INT 18</td></tr>
-  </tbody>
-</table>
-<div class="box">有利維坦的鱗的話，飾品用「利維坦的鱗 ×2＋古代遺物碎片」是 ATK 109、INT 97。固定飾品也有帶 ATK 的：遊戲機（ATK +20、CRI +8%）、赤旱珠（ATK +10、INT +22）、蛇雙・永生蛇（ATK +45）。</div>
-
-<h2>2. 強度（pow）排行與產地<span>主材要 main、輔材要 sub、觸媒要 cat</span></h2>
-<table class="table table-hover">
-  <thead><tr><th>素材</th><th class="n">pow</th><th class="n">品級</th><th>稀有度</th><th>角色</th><th>特性</th><th>取得</th></tr></thead>
-  <tbody>
-    <tr><td><b>無色鱗</b> <code>colorscale</code></td><td class="n"><b>40</b></td><td class="n">95</td><td>傳說</td><td>main／sub</td><td>—</td><td><b>阿爾赫</b>（每 7 天 1 次，2‑3 個）／玩家市場</td></tr>
-    <tr><td>古龍鱗 <code>elderscale</code></td><td class="n">36</td><td class="n">98</td><td>傳說</td><td>main／sub</td><td>堅韌＋火焰</td><td>古龍 100%、龍人戰士 4%、炎龍 6%；沉龍巢窟採集</td></tr>
-    <tr><td>緋緋色金 <code>hihiirokane</code></td><td class="n">36</td><td class="n">95</td><td>傳說</td><td>main</td><td>鋒利＋堅韌</td><td>鴉天狗 1%；雪峰採集 0.2</td></tr>
-    <tr><td>奧利哈鋼 <code>orichalcum</code></td><td class="n">34</td><td class="n">94</td><td>傳說</td><td>main</td><td>堅韌＋神聖</td><td>飛龍 2%；水晶礦脈 0.15</td></tr>
-    <tr><td>鬼角 <code>onihorn</code></td><td class="n">34</td><td class="n">90</td><td>史詩</td><td>main／sub</td><td>堅韌＋火焰</td><td>大江山的鬼 25%、酒吞童子 300%、百鬼夜行 200%</td></tr>
-    <tr><td>玉鋼 <code>tamahagane</code></td><td class="n">32</td><td class="n">84</td><td>史詩</td><td>main</td><td>鋒利</td><td>千鳥京一帶</td></tr>
-    <tr><td>要石的碎片／餓者的巨骨</td><td class="n">30</td><td class="n">88</td><td>史詩</td><td>main／sub</td><td>堅韌</td><td>各地狩獵</td></tr>
-    <tr><td>河童合金 <code>kappaalloy</code></td><td class="n">30</td><td class="n">86</td><td>史詩</td><td>main</td><td>堅韌＋<b>輕盈</b></td><td>鍊金產物（<code>p_alloy</code>）</td></tr>
-    <tr><td><b>遠古精靈獸之心</b> <code>elderheart</code></td><td class="n">30</td><td class="n">98</td><td><b>古代遺物</b></td><td>main／cat</td><td>神聖＋堅韌</td><td>遠古精靈獸／決鬥／深層詛咒門</td></tr>
-    <tr><td>月之羽衣布 <code>lunarcloth</code></td><td class="n">10</td><td class="n">88</td><td>史詩</td><td>sub／<b>cat</b></td><td><b>輕盈</b>＋神聖</td><td>月之都採集 1／月兔兵 20%／月之使者 30%</td></tr>
-    <tr><td><b>古代遺物碎片</b> <code>relicshard</code></td><td class="n">20</td><td class="n">96</td><td><b>古代遺物</b></td><td>main／<b>cat</b></td><td>魔導＋堅韌</td><td>崩落遺物谷 2／格、沉睡者 100%、遺物碎片怪 50%</td></tr>
-  </tbody>
-</table>
-<h2>3. 成品實算<span>品質 100；<code>+10</code> 是每級 +15%×10；<code>質變</code> 再 ×1.3</span></h2>
-<table class="table table-hover">
-  <thead><tr><th>部位</th><th>主｜輔｜觸媒</th><th class="n">q100</th><th class="n">+10</th><th class="n">質變</th><th>其他加成</th></tr></thead>
-  <tbody>
-    <tr><td>單手武器</td><td>無色鱗｜古龍鱗｜古代遺物碎片</td><td class="n">ATK <b>117</b></td><td class="n">293</td><td class="n"><b>381</b></td><td>INT 77、HP 60、SP 10</td></tr>
-    <tr><td>單手武器</td><td>無色鱗｜古龍鱗｜毒腺（<span class="dim">不能質變</span>）</td><td class="n">ATK <b>120</b></td><td class="n">300</td><td class="n">✗</td><td>INT 47、HP 60、CRI +3%</td></tr>
-    <tr><td><b>雙手武器</b></td><td>無色鱗｜古龍鱗｜古代遺物碎片</td><td class="n">ATK <b>184</b></td><td class="n">460</td><td class="n"><b>598</b></td><td>INT 119、HP 60、SP 10</td></tr>
-    <tr><td>雙手武器</td><td>無色鱗｜無色鱗｜火焰系（<span class="dim">不能質變</span>）</td><td class="n">ATK <b>189</b></td><td class="n">473</td><td class="n">✗</td><td>INT 87‑115</td></tr>
-    <tr><td>手部</td><td>無色鱗｜古龍鱗｜古代遺物碎片</td><td class="n">ATK <b>53</b></td><td class="n">133</td><td class="n"><b>173</b></td><td>DEF 30、HP 179、INT 18</td></tr>
-    <tr><td><b>飾品（SPD）</b></td><td>遠古精靈獸之心｜無色鱗｜月之羽衣布</td><td class="n">SPD <b>33</b>／EVA 20</td><td class="n">83</td><td class="n"><b>108</b></td><td>INT 76、HP 90</td></tr>
-    <tr><td>飾品（SPD）</td><td>河童合金｜無色鱗｜古代遺物碎片</td><td class="n">SPD <b>33</b>／EVA 20</td><td class="n">83</td><td class="n"><b>108</b></td><td>INT 63、HP 60、SP 10</td></tr>
-    <tr><td>飾品（SPD）</td><td>無色鱗｜無色鱗｜月之羽衣布（<span class="dim">不能質變</span>）</td><td class="n">SPD <b>37</b>／EVA 20</td><td class="n">93</td><td class="n">✗</td><td>INT 63、HP 30；品質 94‑100</td></tr>
-    <tr><td>腳</td><td>遠古精靈獸之心｜無色鱗｜月之羽衣布</td><td class="n">SPD <b>20</b></td><td class="n">50</td><td class="n"><b>65</b></td><td>DEF 26、HP 199、INT 17、EVA 4</td></tr>
-    <tr><td>飾品（EVA）</td><td>祕銀礦｜無色鱗｜古代遺物碎片</td><td class="n">EVA <b>20</b>／SPD 29</td><td class="n">50</td><td class="n"><b>65</b></td><td>INT 58、HP 60、SP 10</td></tr>
-  </tbody>
-</table>
-<div class="hl">
-  <b>觸媒一定要放古代遺物碎片。</b> 用 <code>毒腺</code>／<code>彼岸花</code>（劇毒：atk+3、cri+3%）q100 會多 3 點 ATK，但稀有度停在<b>傳說（rank 4）→ 永遠不能質變</b>：
-  <b>381 > 300</b>、<b>108 > 93</b>，長線反而輸。
-</div>
-<h3>替代組合：無色鱗＋無色鱗＋古代遺物碎片<span>只吃兩種素材，不用古龍鱗／心臟</span></h3>
-<table class="table table-hover">
-  <thead><tr><th>部位</th><th>產出（q100）</th><th class="n">+10</th><th class="n">質變</th><th>和「無色鱗＋古龍鱗」比</th></tr></thead>
-  <tbody>
-    <tr><td>單手武器</td><td>ATK <b>114</b>、INT 81、HP 60、SP 10</td><td class="n">285</td><td class="n">371</td><td class="no">−10（117→381 那組贏：火焰 +6）</td></tr>
-    <tr><td>雙手武器</td><td>ATK <b>183</b>、INT 125、HP 60、SP 10</td><td class="n">458</td><td class="n">595</td><td class="no">−3（184→598）</td></tr>
-    <tr><td>手部</td><td>ATK <b>49</b>、DEF 31、HP 185、INT 19</td><td class="n">122</td><td class="n">159</td><td class="no">−14（53→173；火焰特性是平加）</td></tr>
-    <tr><td><b>飾品</b></td><td>SPD <b>31</b>／EVA <b>16</b>、INT 69、HP 60</td><td class="n">78</td><td class="n">101</td><td class="ok">+3／+2 EVA（火焰不加 SPD，這組贏）</td></tr>
-    <tr><td><b>腳</b></td><td>SPD <b>16</b>、DEF 31、HP 185、INT 19</td><td class="n">40</td><td class="n">52</td><td class="ok">+3（15→49）</td></tr>
-  </tbody>
-</table>
-<div class="box">
-  <b>為什麼 ATK 輸、SPD 贏？</b><br>
-  ① <b>輔材只吃 0.6</b>：第二顆無色鱗比古龍鱗多 4 點 pow，只換到 <code>4 × 0.6 = 2.4</code> 基礎值（q100 再 ×1.3 ≈ <b>+3</b>）。<br>
-  ② 但古龍鱗帶「<b>火焰</b>」＝ <b>atk +6</b>，而<b>特性加成是平加的、不乘部位係數</b> → ATK 部位古龍鱗淨贏 3；手部的基礎值小，這 6 點的差距特別明顯。<br>
-  ③ SPD 部位「火焰」完全沒用（不加 spd），而飾品的 EVA 只看<b>輔材 pow</b>（40 vs 36 → 12 vs 10.8）→ 所以飾品／腳反而是<b>無色鱗×2 贏</b>。<br>
-  <b>結論</b>：<b>打 ATK 用「無色鱗＋古龍鱗」，打 SPD 用「無色鱗＋無色鱗」</b>（兩者觸媒都放古代遺物碎片）。<br>
-  <span class="dim">想看最高 SPD：無色鱗×2＋月之羽衣布 = SPD 37（+10 是 93）——但稀有度只到<b>傳說</b>（rank 4）→ <b>不能質變</b>，長線還是 101 的質變版贏。</span>
+<div data-index></div>
+<div class="note">
+  <b>怎麼看配方表</b><br>
+  <span class="tag best">最高</span>不管多難拿，數值最高。<span class="tag">好取得</span>素材都能一直刷。<span class="tag">入門</span>危險度 4 以下就拿得到，沒有古代遺物，<b>不能質變</b>。<span class="tag">替代</span>缺素材時換這套。<br>
+  數值用礦山鎮、淬火的平均品質計算，已經加上該屬性最好的名字。「八件」是單手武器 ×2、飾品 ×2、頭、身體、手、腳各一件。
 </div>
 
-<h2>4. 名字加成：ATK／SPD 要挑什麼名字<span>古代遺物（rank 6）＝ 這一項固定 +11～+21</span></h2>
-<p class="dim">名字加成是 <code>nameRng(名字 + '|' + 部位)</code> 算的：<b>同一個名字＋同一個部位＋同一個稀有度 → 永遠同一個數值</b>，八種加成等機率。
-<b>換部位就換一個結果</b>（「雨衣」在飾品是 INT、拿去打腳可能是 ATK）。下表是 840 個生活用品名掃出來的實算值。</p>
+<h2 id="atk">ATK 攻擊<span>輸出｜看素材的「強度」</span></h2>
+<p>武器和飾品最值得打。飾品、身體、頭、手、腳要主材的強度不低於魔導才有 ATK，下面的配方都符合。</p>
+<div data-recipes="atk"></div>
+<ul>
+  <li>輔材用古龍鱗比再放一片利維坦的鱗好：它的「火焰」直接加 6 點 ATK，不看部位倍率。只有飾品和雙手武器例外，那兩件放兩片利維坦的鱗會多 1～2%。</li>
+  <li>觸媒不影響 ATK，放古代遺物碎片是為了能質變。毒腺剛打好時多 3 點，但不能質變，最後反而輸。</li>
+  <li>只靠「幻想風靡」輸出的話，腳怎麼選看<a class="l" href="#fubi">這裡</a>。</li>
+</ul>
+<details class="box"><summary><b>會出 ATK 的名字</b></summary><div data-names="atk"></div></details>
+
+<h2 id="int">INT 魔力<span>輸出｜看素材的「魔導」</span></h2>
+<p>武器和飾品最高。法杖打<b>兩把單手</b>，比一把雙手高得多（<a class="l" href="forging.html#twohand">兩隻手怎麼搭</a>）。</p>
+<div data-recipes="int"></div>
+<ul>
+  <li>根源結晶、無光晶、遠古精靈獸之心<b>不能三個一起放</b>：輔材是必填，而這三樣都不能當輔材。</li>
+  <li>天頂光塵和無光晶效果完全相同，哪個有就用哪個。</li>
+  <li>根源結晶搭無光晶沒有古代遺物，不能質變，比量產配方還低。</li>
+  <li>主流派用七曜時，一隻手要拿魔導書・抄本，只要打一把杖。整套配置看<a class="l" href="build-magic.html">魔法 build</a>。</li>
+</ul>
+<details class="box"><summary><b>會出 INT 的名字</b></summary><div data-names="int"></div></details>
+
+<h2 id="cri">CRI 會心<span>輸出｜看素材的特性「鋒利」</span></h2>
+<p>CRI 只來自特性和名字，<b>每個部位都一樣多</b>，所以打在其他屬性最低的手、腳、頭最划算。</p>
+<div data-recipes="cri"></div>
+<ul>
+  <li>鍛造大師打的一件，+10 質變後就有約 83%，<b>兩件就超過 100%</b>。</li>
+  <li>超過 100% 的部分每 5% 只換 1% 爆傷，夠了就不要再打，把名字留給 ATK 或 INT。</li>
+  <li>特性最多 3 個，照主、輔、觸媒的順序算。鋒利要放在主材或輔材，才不會被擠掉。</li>
+</ul>
+<details class="box"><summary><b>會出 CRI 的名字</b></summary><div data-names="cri"></div></details>
+
+<h2 id="hp">HP 生命<span>生存｜看素材的「強度」和特性「堅韌、神聖」</span></h2>
+<p>身體最高。武器和飾品只有特性和名字給的 HP，但強化後也不少。</p>
+<div data-recipes="hp"></div>
+<ul>
+  <li>「堅韌」加 60、「神聖」加 30，所以一套裡最好兩個都有。</li>
+  <li>古龍鱗 ×2 的 HP 只少一點，DEF 和 ATK 卻高很多，想要均衡就用它。</li>
+</ul>
+<details class="box"><summary><b>會出 HP 的名字</b></summary><div data-names="hp"></div></details>
+
+<h2 id="def">DEF 防禦<span>生存｜看素材的「強度」</span></h2>
+<p>只有防具和盾有 DEF，身體一件抵過頭、手、腳加起來。武器和飾品只有名字會給。</p>
+<div data-recipes="def"></div>
+<ul>
+  <li>主材的比重是輔材的兩倍多，最好的那塊一定放主材。</li>
+  <li>主武器是單手時，另一隻手可以拿盾：DEF 約是身體的 0.6 倍。</li>
+</ul>
+<details class="box"><summary><b>會出 DEF 的名字</b></summary><div data-names="def"></div></details>
+
+<h2 id="eva">EVA 閃避<span>生存｜看<b>輔材</b>的「強度」和特性「輕盈」</span></h2>
+<p>只有飾品有 EVA，其他部位靠特性和名字。</p>
+<div data-recipes="eva"></div>
+<ul>
+  <li>只看輔材的強度，主材只要帶「輕盈」就好，秘銀礦、半魚人鱗、河童合金的 EVA 都一樣。選河童合金是因為 SPD 高。</li>
+  <li>閃避的效果會遞減：100 點約 50%，300 點約 75%，再扣掉對方的命中（1 點 1%）。對方帶必中時完全沒用。</li>
+</ul>
+<details class="box"><summary><b>會出 EVA 的名字</b></summary><div data-names="eva"></div></details>
+
+<h2 id="spd">SPD 速度<span>節奏與續航｜看素材的「強度」和特性「輕盈」</span></h2>
+<p>飾品最高，其次是腳。其他部位只有特性和名字。</p>
+<div data-recipes="spd"></div>
+<ul>
+  <li>暴風雨天打造有 40% 機率多一個「雷霆」（ATK +4、SPD +4），想堆 SPD 可以挑這時候。</li>
+  <li>兩片利維坦的鱗搭月之羽衣布，剛打好時更高，但沒有古代遺物，不能質變。</li>
+</ul>
+<details class="box"><summary><b>會出 SPD 的名字</b></summary><div data-names="spd"></div></details>
+
+<h2 id="sp">SP 魔力量<span>節奏與續航｜看素材的特性「魔導」</span></h2>
+<p>SP 只來自特性和名字，<b>每個部位都一樣多</b>。直接用 INT 的配方，再取一個會出 SP 的名字。</p>
+<div data-recipes="sp"></div>
+<ul>
+  <li>缺 SP 時先刻盧恩 Ansuz，每層 SP 上限 +10%，而且會相乘 → <a class="l" href="forging.html#runes">盧恩</a>。</li>
+</ul>
+<details class="box"><summary><b>會出 SP 的名字</b></summary><div data-names="sp"></div></details>
+
+<h2 id="mix">混搭配方<span>一次顧到兩種以上</span></h2>
+<p>這張表不算名字，直接比八件的每一項合計。名字再依照你缺的屬性去取。</p>
+<div data-mix></div>
+
+<h2 id="affinity">素材相性<span>特定組合會多一個戰鬥效果</span></h2>
+<p>三格剛好放對，成品就會多一個效果，遊戲裡不會告訴你組合。每個部位都能觸發，數值照一般規則算。低階素材居多，適合前期，或專門打一件來拿效果。</p>
 <table class="table table-hover">
-  <thead><tr><th>部位</th><th>ATK 名字</th><th>SPD 名字</th></tr></thead>
+  <thead><tr><th>相性</th><th>主材</th><th>輔材</th><th>觸媒</th><th>效果</th></tr></thead>
   <tbody>
-    <tr><td><b>單手武器</b></td><td><b>+21：</b>斗篷、大枕頭<br><b>+20：</b>暖爐、襪子、烤盤、布丁、訂書機、小刀、新盒、藍刀、花抱枕、格紋毯</td><td><b>+21：</b>皮帶、新傘、藍盒、金梳、白剪<br><b>+20：</b>咖哩飯、調色盤、藍尺、白枕頭、條紋桌、透明被、透明針線</td></tr>
-    <tr><td><b>雙手武器</b></td><td><b>+21：</b>蛋包飯、新剪、綠箱<br><b>+20：</b>拉麵、金袋、黑籃、黑鐘、條紋筆、透明巾、繽紛盤、厚扇、軟襪</td><td><b>+21：</b>咖啡杯、手電筒、胸針、小籃、黑剪<br><b>+20：</b>白鏡、花傘、花筆、格紋籃、格紋帽、破帽、破尺</td></tr>
-    <tr><td><b>手部</b></td><td><b>+21：</b>鯨魚、炒飯、蕎麥麵、新傘、藍巾、透明針線、繽紛袋、軟鐘<br><b>+20：</b>螃蟹、滑板、手電筒、大杯、新簾、綠枕頭、金鐘、白襪、透明枕頭、破簾</td><td><b>+21：</b>小鐘、新枕<br><b>+20：</b>地毯、菜刀、湯勺、茶壺、圖釘、口琴、大鞋、紅巾、綠傘、綠簾、金枕、花杯墊、條紋盤</td></tr>
-    <tr><td><b>飾品</b></td><td><b>+21：</b>鯊魚、銀襪<br><b>+20：</b>豬排飯、三味線、舊梳、金箱、黑鏡、黑巾、格紋巾、透明盤、繽紛簾、厚毯</td><td><b>+21：</b>金盤、透明杯墊、軟筆<br><b>+20：</b>螃蟹、木魚、披風、新袋、藍盒、藍襪、綠籃、綠箱、銀刀、黑杯墊、白傘、白壺、白鏡</td></tr>
-    <tr><td><b>腳</b></td><td><b>+21：</b>泡芙、溜冰鞋、小扇、新鐘、銀箱、厚刀<br><b>+20：</b>訂書針、螺絲起子、銀枕、白巾、繽紛枕頭、厚壺、厚剪、薄鏡、薄襪</td><td><b>+21：</b>大扇<br><b>+20：</b>湯匙、壽司、味噌湯、新燈、新籃、舊椅、藍針線、藍枕頭、綠箱、金鞋、銀籃、黑袋、白袋、白剪</td></tr>
-    <tr><td><b>頭</b></td><td><b>+21：</b>大毯<br><b>+20：</b>書包、皮帶、小燈、大杯、白壺</td><td><b>+21：</b>鐵靴、舊袋、金梳、銀尺、格紋襪、格紋被、透明剪<br><b>+20：</b>領帶、剪貼簿、舊籃、舊杯墊、紅帽、金燈、白枕、白剪、透明桌</td></tr>
-    <tr><td><b>身體</b></td><td><b>+21：</b>尺、新被、紅枕、軟針線<br><b>+20：</b>吸塵器、迴紋針、花瓶、口琴、小被、小簾、大簾、綠壺、黑鏡、格紋杯</td><td><b>+21：</b>帽子、小壺、新剪、格紋刀<br><b>+20：</b>無尾熊、小針線、紅傘、紅壺、藍傘、藍襪、黑燈、白抱枕、格紋傘、透明帽</td></tr>
-    <tr><td><b>盾</b></td><td><b>+21：</b>電子鍋、筆記本、黑針線、破壺<br><b>+20：</b>飯碗、烤地瓜、糰子、指南針、大鏡、新筆、舊被、綠被、金壺、銀巾、白傘</td><td><b>+21：</b>窗簾、滑板、新巾、綠襪、金帽<br><b>+20：</b>燒賣、小襪、新燈、綠鞋、格紋鏡、厚箱、厚桌、薄袋</td></tr>
+    <tr><td class="k">生長</td><td>山銅</td><td>世界樹枝</td><td>不限</td><td>每回合回復 3% HP</td></tr>
+    <tr><td class="k">狼嚎</td><td>鐵礦／精鋼</td><td>狼牙／狼皮／魔狼皮</td><td>不限</td><td>第 1 回合造成的傷害 +20%</td></tr>
+    <tr><td class="k">鎮魂</td><td>銀礦／墓銀</td><td>骷髏骨／燭骨</td><td>靈魂碎片</td><td>對不死系的傷害 +25%</td></tr>
+    <tr><td class="k">蛇毒</td><td>銅礦／鐵礦</td><td>蛇皮／狗頭人牙</td><td>毒腺</td><td>攻擊時 25% 讓對手中毒（3 回合，每回合 20 點）</td></tr>
+    <tr><td class="k">冰封</td><td>玄鐵</td><td>寒江石</td><td>霜之心／風晶</td><td>攻擊時 25% 讓對手速度 -20%（2 回合）</td></tr>
+    <tr><td class="k">雷鳴</td><td>隕星鐵</td><td>雷鳥翎</td><td>不限</td><td>攻擊無視對方 18% 的防禦</td></tr>
+    <tr><td class="k">天羽</td><td>秘銀礦</td><td>獅鷲羽／天狼毛皮／白羽</td><td>不限</td><td>第 1 回合閃避 +18</td></tr>
+    <tr><td class="k">鬼哭</td><td>妖鐵／妖鋼</td><td>鬼角</td><td>鬼的酒</td><td>第 1 回合造成的傷害 +28%</td></tr>
+    <tr><td class="k">櫻吹雪</td><td>櫻花鐵</td><td>不限</td><td>櫻花瓣／櫻花寶珠</td><td>第 1 回合速度 +28%</td></tr>
+    <tr><td class="k">龍鱗</td><td>不限</td><td>古龍鱗／蛟鱗</td><td>魔物之血</td><td>每場戰鬥第一次受到的傷害 -30%</td></tr>
+    <tr><td class="k">月華</td><td>月之石／銀礦</td><td>月之羽衣布</td><td>月光草</td><td>每回合回復 4% SP</td></tr>
+    <tr><td class="k">招財</td><td>銅礦</td><td>稻草</td><td>低等魔石</td><td>打贏時金幣 +15%</td></tr>
+    <tr><td class="k">噬魂</td><td>魔王的核碎片／王座黑鐵</td><td>不限</td><td>靈魂碎片／幽靈的殘光</td><td>擊倒敵人時回復 15% SP</td></tr>
+    <tr><td class="k">結界</td><td>千引石的碎片／要石的碎片</td><td>不限</td><td>結界碎片</td><td>戰鬥開始時得到最大 HP 10% 的護盾</td></tr>
+    <tr><td class="k">反骨</td><td>餓者的巨骨</td><td>虎骨／獅牙</td><td>不限</td><td>受到攻擊時，反彈 10% 的傷害</td></tr>
+    <tr><td class="k">魔導迴路</td><td>魔晶礦</td><td>魔導零件</td><td>高等魔石／極大魔石</td><td>魔法傷害 +12%</td></tr>
+    <tr><td class="k">驅邪</td><td>桃木</td><td>竹</td><td>朱砂／丹砂</td><td>對魔族的傷害 +20%</td></tr>
+    <tr><td class="k">屠巨</td><td>魔像核心</td><td>羊角／蟹殼</td><td>不限</td><td>對巨大的敵人的傷害 +25%</td></tr>
   </tbody>
 </table>
-<div class="box">
-  <b>數值怎麼來</b>：<code>rv = 基礎值 × (1 + rank × 0.5) × (0.7 + rng() × 0.6)</code>，atk／spd 的基礎值都是 <b>4</b> →
-  史詩 +7~13／傳說 +8~16／獨特 +10~18／<b>古代遺物 +11~21</b>。<br>
-  名字加成會被後面的強化與質變放大：<b>+21 → +10 的 53 → 質變後 69</b>。名字最多 12 字，做完不能改。
-</div>
-<h2>5. 敲之前要知道的事</h2>
-<div class="box">
-  ① <b>去哪敲</b>：ATK 武器挑專長城鎮（品質下限 +10），飾品與防具去<b>礦山鎮／晶石鎮</b>（品質 +5）→ <a class="l" href="forging.html#where">專長城鎮表</a>。<br>
-  ② <b>火候</b>：上面的組合用<b>淬火</b>基本 99‑100 分。<br>
-  ③ <b>天氣</b>：暴風雨有 40% 機率帶「雷霆」（ATK+4、SPD+4），ATK／SPD 裝挑這時候敲。<br>
-  ④ 吃到<b>鍛造大師 ×1.7</b> 的話，第 3 節的 q100 數值<b>再 ×1.7</b>（單手 117→199、雙手 184→313、飾品 SPD 33→56）。<br>
-  強化／熔鑄／質變的花費與倍率 → <a class="l" href="forging.html#craft">強化・熔鑄・質變</a>；排單與取件 → <a class="l" href="forging.html#workbench">打鐵舖的工作台</a>。
-</div>
+<p class="dim">「／」是其中一個就算；「不限」是放什麼都可以，沒寫觸媒的不放也行。</p>
 
-<h2>6. 「幻想風靡」：腳要怎麼穿<span>v1.91（BUILD 311e91cdcf52）公式改過，舊結論作廢</span></h2>
-<p class="dim"><code>aya_fubi</code>（「幻想風靡」，3,500 exp／好感 35、28 SP、單體）以前是 <code>ATK × (1.2 + SPD/300)</code>，ATK 和 SPD 互乘，後期單發會破百萬；
-現在改成 <code>FUBI = { power: 2, spd: 0.5 }</code>，<b>兩邊只相加</b>：</p>
-<div class="hl">
-  <b>傷害 = (ATK ＋ SPD × 0.5) × 2 × 300/(敵DEF＋300)</b><br>
-  → <b>1 點 ATK 永遠等於 2 點 SPD</b>，沒有交叉點。例：ATK 2000／SPD 1200，倍率從 5.2 倍降到相當於 <b>2.6 倍</b>（傷害剩一半）。
-</div>
-<p class="dim">同樣四種腳的做法，用新公式重算（只算這一招的傷害增幅）：</p>
+<h2 id="mats">素材排行<span>自己配的時候看這裡</span></h2>
+<p>能放哪一格是固定的。完整產地和用途看 <a class="l" href="materials.html">素材圖鑑</a>，點素材名也會跳過去。</p>
+<div data-mats></div>
+
+<h3 id="weekly">每週首領</h3>
+<ul>
+  <li><b>利維坦</b>（無光海溝）：每次給鱗 2～3、海溝鱗 3、極大魔石 2 → <a class="l" href="events.html#deepsea">打法</a>。</li>
+  <li><b>阿爾赫</b>（封印核心的裂谷）：每次給根源結晶 1、無色鱗 2～3、極大魔石 2。要先請維爾瑪（好感 60）修好遺物核心：核心零件 3、古代遺物碎片 5、3,000 金，只要一次。</li>
+  <li>建議先用「好取得」的配方打滿八件，再從兩把武器和兩件飾品開始換成「最高」。</li>
+</ul>
+<h3 id="curse">刷星階的「詛咒之門」</h3>
+<p>付最大 HP 的 25%，換 2 個隨機素材。每扇門有 4.7% 是詛咒之門，一層三扇，約 13% 的樓層會遇到。</p>
 <table class="table table-hover">
-  <thead><tr><th>腳的做法</th><th>成品（+10・質變後）</th><th>ATK 1200／SPD 900</th><th>ATK 2000／SPD 1200</th><th>ATK 3000／SPD 1500</th></tr></thead>
+  <thead><tr><th>樓層</th><th>素材池</th><th>每扇詛咒之門</th></tr></thead>
   <tbody>
-    <tr><td><b>名字挑 ATK（泡芙／溜冰鞋／小扇／新鐘／銀箱／厚刀，+21）</b><br><span class="dim">心臟｜無色鱗｜月之羽衣布</span></td><td>ATK <b>69</b>＋SPD 65</td><td class="n ok"><b>+6.2%</b></td><td class="n ok"><b>+3.9%</b></td><td class="n ok"><b>+2.7%</b></td></tr>
-    <tr><td>名字「大扇」（SPD+21）</td><td>SPD 134</td><td class="n">+4.1%</td><td class="n">+2.6%</td><td class="n">+1.8%</td></tr>
-    <tr><td>SPD 名 +20（湯匙／壽司／味噌湯／新燈…）</td><td>SPD 130</td><td class="n">+3.9%</td><td class="n">+2.5%</td><td class="n">+1.7%</td></tr>
-    <tr><td>用古龍鱗換火焰（<span class="dim">心臟｜古龍鱗｜月布</span>）</td><td>ATK 19＋SPD 49</td><td class="n">+2.6%</td><td class="n">+1.7%</td><td class="n">+1.2%</td></tr>
-    <tr><td>純公式 SPD（不挑名字）</td><td>SPD 65</td><td class="n">+2.0%</td><td class="n">+1.3%</td><td class="n">+0.9%</td></tr>
+    <tr><td><b>21～25 層</b></td><td>27 種，有根源結晶、利維坦的鱗、天頂光塵、無光晶、世界樹枝</td><td class="ok">各 7.3%</td></tr>
+    <tr><td>26 層以上</td><td>149 種，多了遠古精靈獸之心</td><td>各 1.3%</td></tr>
   </tbody>
 </table>
-<div class="box">
-  <b>結論</b>：<br>
-  ① 為了這一招選腳，現在<b>一律挑 ATK 名字</b>，不用再比 ATK 和 SPD 誰高。<br>
-  ② 但差距縮到 2% 左右，SPD 還有<b>先手、連擊、閃避</b>的價值——如果你不是只靠這一招，SPD 名（大扇）仍然是合理選擇。<br>
-  ③ 已經照舊公式做好 SPD 腳的人不必急著重打。
-</div>
+<p>要根源結晶、鱗或光塵就停在 21～25 層，平均約 100 層拿到一個指定素材。心臟平均要 560 層左右，走聖獸線比較實際。20 層以上開詛咒之門，另有 25% 給 1 片古代遺物碎片。</p>
 
-<div class="foot">
-  資料來源：遊戲 v1.91 — <code>forgeBase</code> 6179‑6186、<code>FORGE_FROM</code> 5056、<code>forgeScoreRange</code> 6192‑6196、
-  <code>forgeRangeFor</code> 6210‑6218、<code>forgeFromMats</code> 6234‑6266、<code>MAT_TRAITS</code> 4831、<code>NAME_BONUS</code> 4749、
-  <code>nameRng</code> 6146、<code>SMITH_SPECIAL</code> 6203、<code>MAT_FORGE</code> 4889（<code>townBonus</code>：礦山鎮 5、晶石鎮 5）、
-  <code>SMITH_Q</code> 27098、<code>smithHold</code>／<code>smithTake</code> 27104‑27132、<code>smithQueueCard</code> 29381、
-  <code>DWARF_CRAFT</code>／<code>dwarfStamp</code> 25404‑25418、<code>UPGRADE</code>／<code>EXPFORGE</code> 4741／13772。<br>
-  名字清單是用 840 個生活用品名掃 <code>nameRng(名字＋'|'＋部位)</code> 得到的，<b>已用存檔實測的 7 件裝備（＋遊戲內函式 10 筆）交叉驗證</b>。
+
+<h2 id="formula">數值怎麼算</h2>
+<table class="table table-hover">
+  <thead><tr><th>部位</th><th>ATK</th><th>INT</th><th>DEF</th><th>HP</th><th>SPD</th><th>EVA</th></tr></thead>
+  <tbody>
+    <tr><td class="k">單手武器</td><td>主×1.6＋輔×0.6</td><td>(主＋輔)×0.8＋觸媒×0.6</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td class="k">雙手武器</td><td>單手 ×1.6</td><td>單手 ×1.6</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td class="k">飾品</td><td>(主＋輔)×1 ※</td><td>(主＋輔)×0.6＋觸媒×0.6</td><td>—</td><td>—</td><td>(主＋輔)×0.3</td><td>輔×0.3</td></tr>
+    <tr><td class="k">身體</td><td>(主＋輔)×0.7 ※</td><td>(主＋輔)×0.4＋觸媒×0.3</td><td>主×1.4＋輔×0.6</td><td>(主＋輔)×4</td><td>—</td><td>—</td></tr>
+    <tr><td class="k">盾</td><td>—</td><td>身體 ×0.6</td><td>身體 ×0.6</td><td>身體 ×0.6</td><td>—</td><td>—</td></tr>
+    <tr><td class="k">頭</td><td>(主＋輔)×0.21 ※</td><td>身體 ×0.35</td><td>身體 ×0.35</td><td>身體 ×0.35</td><td>—</td><td>—</td></tr>
+    <tr><td class="k">手</td><td>(主×1.6＋輔×0.6)×0.2，再加 (主＋輔)×0.25 ※</td><td>身體 ×0.3</td><td>身體 ×0.3</td><td>身體 ×0.3</td><td>—</td><td>—</td></tr>
+    <tr><td class="k">腳</td><td>(主＋輔)×0.18 ※</td><td>身體 ×0.3</td><td>身體 ×0.3</td><td>身體 ×0.3</td><td>(主＋輔)×0.15</td><td>—</td></tr>
+  </tbody>
+</table>
+<p>INT 用素材的「魔導」，其他都用「強度」。CRI 和 SP 沒有基礎值，只來自特性和名字。</p>
+<div class="box" id="armoratk">
+  <b>※ 飾品和防具的 ATK（2026/12/30 起）</b>：主材的強度不低於魔導時才有。已經打好的裝備不會補上，要重打；配方打造不算；盾沒有這項。
 </div>
+<p>之後依序：<b>品質</b>（0 分 ×0.7，100 分 ×1.3）→ 加<b>特性</b> → 加<b>名字</b> → <b>矮人倍率</b> → <b>強化</b>（每級 +15%，+10 是 ×2.5）→ <b>質變</b> ×1.3。</p>
+<table class="table table-hover">
+  <thead><tr><th>特性</th><th>加成（品質 100）</th><th>常用素材</th></tr></thead>
+  <tbody>
+    <tr><td class="k">鋒利</td><td>CRI +5%</td><td>緋緋色金、玉鋼、隕星鐵、魔族之角、狼牙</td></tr>
+    <tr><td class="k">輕盈</td><td>SPD +6、EVA +4</td><td>河童合金、月之羽衣布、秘銀礦、靈竹、獅鷲羽</td></tr>
+    <tr><td class="k">堅韌</td><td>HP +60</td><td>古代遺物碎片、遠古精靈獸之心、古龍鱗、鬼角、山銅</td></tr>
+    <tr><td class="k">魔導</td><td>INT +8、SP +10</td><td>古代遺物碎片、根源結晶、世界樹枝、復原的魔導核</td></tr>
+    <tr><td class="k">神聖</td><td>INT +4、HP +30</td><td>遠古精靈獸之心、世界樹枝、千引石的碎片、月之石</td></tr>
+    <tr><td class="k">火焰</td><td>ATK +6</td><td>古龍鱗、鬼角、丹砂、火焰草</td></tr>
+    <tr><td class="k">劇毒</td><td>ATK +3、CRI +3%</td><td>毒腺、彼岸花</td></tr>
+    <tr><td class="k">雷霆</td><td>ATK +4、SPD +4</td><td>沒有素材，暴風雨天打造 40%</td></tr>
+  </tbody>
+</table>
+
+<h2 id="steps">流程與花費</h2>
+<ol>
+  <li><b>選地點</b>：武器去<a class="l" href="forging.html#where">專長城鎮</a>（品質下限 +10，例如杖在晶坑），飾品和防具去礦山鎮或晶石鎮（品質 +5）。</li>
+  <li><b>火候選淬火</b>：手工費 ×3，品質落在區間上半。</li>
+  <li><b>取名字</b>：照每一節的清單，部位要對。想用自己的名字，先查<a class="l" href="forging.html#names">名字查詢器</a>。</li>
+  <li><b>金幣強化到 +5</b>，再用經驗質變、熔鑄到 +10。順序不影響結果，先質變比較划算：10 萬經驗 ×1.3，熔鑄 +5 到 +10 是 30 萬經驗 ×1.43。</li>
+  <li><b>刻兩層盧恩</b>：INT 刻 Ansuz、ATK 刻 Uruz、SPD 刻 Raidho → <a class="l" href="forging.html#runes">盧恩</a>。</li>
+</ol>
+<h3 id="smith">鍛造大師怎麼來</h3>
+<ul>
+  <li>矮人 → 山嶺矮人（DEF 70、1,900 經驗）→ 鍛造大師（真名、採集熟練度 Lv6、持有 3 件以上裝備、5,500 經驗）。</li>
+  <li><b>倍率在打造時就寫進裝備</b>，之後轉生成別的種族，數值不變。所以可以先當鍛造大師打完八件，再轉生成想要的種族。</li>
+  <li>古代遺物裝備不能上市集，但可以放公會倉庫，同公會有鍛造大師就能代打。眷屬代打沒有加成。</li>
+</ul>
+<h3 id="cost">花費（INT 量產配方）</h3>
+<table class="table table-hover">
+  <thead><tr><th>項目</th><th>每件</th><th>8 件</th></tr></thead>
+  <tbody>
+    <tr><td>手工費（淬火）</td><td class="n">180 金</td><td class="n">1,440 金</td></tr>
+    <tr><td>金幣強化 +5</td><td class="n">約 17,500 金</td><td class="n">約 140,000 金</td></tr>
+    <tr><td>盧恩 ×2</td><td class="n">2,100 金、魔晶礦 4、隕星鐵 1</td><td class="n">16,800 金、魔晶礦 32、隕星鐵 8</td></tr>
+    <tr><td>質變</td><td class="n">10 萬經驗</td><td class="n">80 萬經驗</td></tr>
+    <tr><td>熔鑄 +5 到 +10</td><td class="n">30 萬經驗</td><td class="n">240 萬經驗</td></tr>
+    <tr><td><b>合計</b></td><td class="n"><b>約 2 萬金、40 萬經驗</b></td><td class="n"><b>約 16 萬金、320 萬經驗</b></td></tr>
+  </tbody>
+</table>
+<p><b>多人版的打鐵費用是 3 倍</b>：手工費和金幣強化都要乘 3，每件約 5.5 萬金、八件約 44 萬金；盧恩工錢和經驗不變。</p>
+<p class="dim">上表用古代遺物碎片／世界樹枝／天頂光塵計算是單機版價格。強化費跟著成品價格走：心臟＋魔導核配方每件約 26,000 金，最高配方約 60,500 金。</p>
+<div class="hl"><b>經驗不夠時的順序</b>：盧恩（不用經驗）→ 八件質變 → 熔鑄兩把杖和兩件飾品 → 其餘防具。</div>
+
+
+<h2 id="fubi">特殊用途：「幻想風靡」的腳</h2>
+<p>這招的傷害是 <code>(ATK ＋ SPD × 0.5) × 2</code>，所以 <b>1 點 ATK 永遠等於 2 點 SPD</b>。同樣是腳，換算成 ATK 之後的比較：</p>
+<div data-fubi></div>
+<p>只看這一招，就用 ATK 配方、取會出 ATK 的名字。SPD 還有先手和連擊的價值，不是只靠這一招的話，用 SPD 配方也合理。</p>
+
+<div class="foot">依據遊戲 v1.91 原始碼（BUILD <code>184d84331f34</code>）。窮舉全部 225,216 種合法的素材組合選出配方，再用遊戲本身的打造程式逐件核對。名字從 2,700 多個生活用語裡挑出加成最高的。</div>
 </main>
+<script src="../data/matdata.js"></script>
+<script src="../data/forgedata.js"></script>
+<script>
+(function () {
+  var D = window.FORGEDATA, M = {}; window.MATDATA.forEach(function (m) { M[m.id] = m; });
+  var STAT = { atk: 'ATK', int: 'INT', cri: 'CRI', hp: 'HP', def: 'DEF', eva: 'EVA', spd: 'SPD', sp: 'SP' }, BASE = { atk: 4, def: 4, hp: 30, spd: 4, int: 5, eva: 3, cri: 0.02, sp: 8 };
+  var SLOT = [['weapon', '單手', 2], ['weapon2', '雙手', 0], ['shield', '盾', 0], ['accessory', '飾品', 2], ['body', '身體', 1], ['head', '頭', 1], ['hands', '手', 1], ['feet', '腳', 1]];
+  var TIER = { max: ['最高', 'best'], easy: ['好取得', ''], start: ['入門', ''], alt: ['替代', ''] }, NM = {};
+  D.names.forEach(function (x) { NM[x.s + x.slot] = x.n; });
+  var craft = document.getElementById('f-craft'), lv = document.getElementById('f-lv');
+  function nameVal(k, rank, roll) { var v = BASE[k] * (1 + rank * 0.5) * roll; return k === 'cri' ? v : Math.max(1, Math.round(v)); }
+  // 跟遊戲一樣的順序：打造 → 名字 → 矮人倍率 → 強化 → 質變
+  function val(r, slot, k, named) {
+    var c = k === 'cri', f = function (x, n) { return c ? Math.round(x * n) / n : Math.round(x); }, v = r.b[slot][k] || 0;
+    if (named) v = f(v + nameVal(k, r.rank, NM[k + slot][0][1]), 100);
+    v = f(v * +craft.value, 1000); v = f(v * (1 + 0.15 * (lv.value === 'p' ? 10 : +lv.value)), 100);
+    return lv.value === 'p' && r.rank >= 5 ? f(v * 1.3, 100) : v;
+  }
+  function sum(r, k, named) { return SLOT.reduce(function (a, s) { return a + (s[2] ? s[2] * val(r, s[0], k, named) : 0); }, 0); }
+  function show(k, v) { return !v ? '—' : k === 'cri' ? Math.round(v * 100) + '%' : v.toLocaleString(); }
+  function mat(id) { return id ? '<a class="r-' + M[id].r + '" href="materials.html#mat-' + id + '">' + M[id].n + '</a>' : '不放'; }
+  function mats(r) { return '<span class="mats">' + r.mats.map(mat).join('／') + '</span>'; }
+  function table(head, rows, cls) { return '<table class="table table-hover ' + (cls || '') + '"><thead><tr>' + head.map(function (h, i) { return '<th' + (i ? ' class="num"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.join('') + '</tbody></table>'; }
+  function draw() {
+    document.querySelectorAll('[data-recipes]').forEach(function (el) {
+      var k = el.getAttribute('data-recipes'), L = D.recipes.filter(function (r) { return r.s === k; });
+      el.innerHTML = table(['主材／輔材／觸媒', '八件'].concat(SLOT.map(function (s) { return s[1]; })), L.map(function (r) {
+        var t = TIER[r.t];
+        return '<tr><td><span class="tag ' + t[1] + '">' + t[0] + '</span>' + mats(r) + '<small>品質 ' + r.q.join('～') + (r.d ? '｜' + r.d : '') + '</small></td>' +
+          '<td class="num' + (r.t === 'max' ? ' top' : '') + '"><b>' + show(k, sum(r, k, true)) + '</b></td>' +
+          SLOT.map(function (s) { return '<td class="num">' + show(k, val(r, s[0], k, true)) + '</td>'; }).join('') + '</tr>'; }), 'rc');
+    });
+    var ks = Object.keys(STAT), seen = {};
+    var L = D.recipes.filter(function (r) { return r.s === 'mix'; }).concat(D.recipes.filter(function (r) { return r.t === 'easy'; })).filter(function (r) { var id = r.mats.join(); return seen[id] ? false : (seen[id] = 1); });
+    document.querySelector('[data-mix]').innerHTML = table(['主材／輔材／觸媒'].concat(ks.map(function (k) { return STAT[k]; })), L.map(function (r) {
+      return '<tr><td><span class="tag' + (r.s === 'mix' ? ' best' : '') + '">' + (r.s === 'mix' ? r.t : '好取得 ' + D.recipes.filter(function (x) { return x.t === 'easy' && x.mats.join() === r.mats.join(); }).map(function (x) { return STAT[x.s]; }).join('、')) + '</span>' + mats(r) + (r.s === 'mix' && r.d ? '<small>' + r.d + '</small>' : '') + '</td>' +
+        ks.map(function (k) { return '<td class="num">' + show(k, sum(r, k)) + '</td>'; }).join('') + '</tr>'; }), 'rc');
+    document.querySelector('[data-index]').innerHTML = '<table class="table table-hover"><thead><tr><th>想堆</th><th>最高</th><th>好取得</th><th>入門</th></tr></thead><tbody>' + ks.map(function (k) {
+      return '<tr><td class="k"><a class="l" href="#' + k + '">' + STAT[k] + '</a></td>' + ['max', 'easy', 'start'].map(function (t) { var r = D.recipes.filter(function (x) { return x.s === k && x.t === t; })[0]; return '<td>' + mats(r) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+  function fubi() {
+    var rows = [['atk', 'max', 'atk'], ['atk', 'easy', 'atk'], ['spd', 'max', 'atk'], ['spd', 'easy', 'atk'], ['spd', 'max', 'spd'], ['spd', 'easy', 'spd']].map(function (x) {
+      var r = D.recipes.filter(function (y) { return y.s === x[0] && y.t === x[1]; })[0], a = val(r, 'feet', 'atk', x[2] === 'atk'), s = val(r, 'feet', 'spd', x[2] === 'spd'); return [r, STAT[x[2]], a, s, a + s / 2]; }).sort(function (a, b) { return b[4] - a[4]; });
+    document.querySelector('[data-fubi]').innerHTML = table(['主材／輔材／觸媒', '名字', 'ATK', 'SPD', '等於 ATK'], rows.map(function (x) { return '<tr><td>' + mats(x[0]) + '</td><td class="num">' + x[1] + '</td><td class="num">' + show('atk', x[2]) + '</td><td class="num">' + show('spd', x[3]) + '</td><td class="num"><b>' + Math.round(x[4]) + '</b></td></tr>'; }), 'rc');
+  }
+  document.querySelectorAll('[data-names]').forEach(function (el) {
+    var k = el.getAttribute('data-names');
+    el.innerHTML = '<p class="dim">括號是古代遺物成品剛打好、還沒乘矮人倍率的加成。同一個名字換部位就會變成別的屬性。</p><table class="table table-hover"><thead><tr><th>部位</th><th>名字</th></tr></thead><tbody>' + SLOT.map(function (s) {
+      return '<tr><td class="k">' + s[1] + '</td><td>' + NM[k + s[0]].map(function (n) { var v = nameVal(k, 6, n[1]); return n[0] + '(' + (k === 'cri' ? Math.round(v * 100) + '%' : v) + ')'; }).join('、') + '</td></tr>'; }).join('') + '</tbody></table>';
+  });
+  // 素材排行：直接讀素材資料（世界樹外圍的採集已關閉，不列）
+  ROLES();
+  function ROLES() {
+    var R = D.roles, rn = { main: '主', sub: '輔', cat: '觸媒' }, TR = { sharp: '鋒利', light: '輕盈', tough: '堅韌', arcane: '魔導', holy: '神聖', fire: '火焰', venom: '劇毒' };
+    function best(m) { var g = (m.ga || []).filter(function (x) { return x.a !== '世界樹外圍'; }).sort(function (a, b) { return b.p - a.p; })[0], d = (m.dr || []).slice().sort(function (a, b) { return b.p - a.p; })[0], o = []; if (g) o.push('採集：' + g.a + ' ' + g.p + '%'); if (d) o.push('掉落：' + d.n + ' ' + (d.p < 100 ? d.p + '%' : d.p === 100 ? '必掉' : '必掉 ×' + d.p / 100)); return o.length ? o.join('；') : (m.x || '').replace(/^① /, '').split(/｜|（手續費/)[0]; }
+    function tb(k, title) { return '<h3>' + title + '</h3><table class="table table-hover src"><thead><tr><th>素材</th><th class="num">' + (k === 'pw' ? '強度' : '魔導') + '</th><th class="num">品級</th><th>可放</th><th>特性</th><th>主要來源</th></tr></thead><tbody>' +
+      Object.keys(R).map(function (id) { return M[id]; }).sort(function (a, b) { return b[k] - a[k] || b.g - a.g; }).slice(0, 14).map(function (m) { return '<tr><td>' + mat(m.id) + '</td><td class="num"><b>' + m[k] + '</b></td><td class="num">' + m.g + '</td><td>' + R[m.id].map(function (x) { return rn[x]; }).join('、') + '</td><td>' + (m.tr.map(function (x) { return TR[x]; }).join('、') || '—') + '</td><td>' + best(m) + '</td></tr>'; }).join('') + '</tbody></table>'; }
+    document.querySelector('[data-mats]').innerHTML = tb('pw', '強度前 14 名：ATK、DEF、HP、SPD、EVA') + tb('mg', '魔導前 14 名：INT');
+  }
+  craft.addEventListener('change', all); lv.addEventListener('change', all); all();
+  function all() { draw(); fubi(); }
+})();
+</script>
 </body>
 </html>
