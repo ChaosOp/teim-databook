@@ -40,7 +40,7 @@
 <header class="page-head">
   <h1>全種族進化樹</h1>
   <p class="sub">從遊戲原始碼整理：所有種族、階級、進化條件與費用。<b>費用已含 v1.85 平衡倍率</b>（第2階×2、第3階×2.5、第4階×2、第5階×1.5、第6階×1.5）。
-  <b>第 3 階一律需要「真名」</b>（只有基力安例外），表中不重複標示；第 4 階以上另外要求真名的會直接寫在條件裡。🔒 = 隱藏進化，達成發現條件後才會出現在成長頁。</p>
+  <b>第 3 階一律需要「真名」</b>（只有基力安例外），表中不重複標示；第 4 階以上另外要求真名的會直接寫在條件裡。🔒 = 隱藏進化，達成發現條件後才會出現在成長頁；其他路線一開始就看得到。</p>
 </header>
 <main>
 <div class="ctl">
@@ -59,8 +59,8 @@
   <b>⚠️ 第 3 階的進化，遊戲另外要求「真名」</b><br>
   v1.91 平衡表的 <code>tier3NeedsName: true</code> 會把每個第 3 階種族的條件包成
   <code>!!s.trueName &amp;&amp; 原本的條件</code>；進化卡上的文字也會變成「<b>有真名、</b>採集熟練度 Lv6、持有 3 件以上裝備…」。<br>
-  <b>沒有真名的時候，那張卡根本不會出現</b>（不是變灰），面板只會顯示「還有 N 條進化路線尚未出現」——
-  所以「條件都達成了卻沒跳分支」通常是缺真名，不是 bug。<br>
+  <b>缺什麼看進化卡就知道</b>：成長頁會列出每項條件和目前進度，例如「有真名（還沒）、INT 達到 100（48）」。
+  卡片看得到但不能按，就是還有條件沒達成。<br>
   <b>取得真名</b>：累計花費經驗值 <b>150,000</b> → 拿到「具名資格」（會跳演出）→
   自己取（<b>60,000 經驗值</b>）或請高位存在命名（<b>50,000 經驗值</b>＋好感門檻）。
 </div>
@@ -531,8 +531,8 @@ FAM.push({ name:'虛', note:'轉生限定・魔物，越打越強，HP 低時解
 <h2 class="fam">五個容易踩的雷<span>看樹之前先讀這個</span></h2>
 <div class="warn">
   <b>1. 第 3 階以上一律需要「真名」</b>：門檻是「累計花費經驗 150,000」，之後自己取名 60,000 或找高位存在 50,000。<br>
-  <b>2. 聲望是妖怪系的分岔鍵</b>：+10 以上只看到神系、−10 以下只看到妖系，卡在中間只剩「不分」三種。<br>
-  <b>3. 隱藏進化要先被「發現」</b>：達成條件時日誌會跳「你察覺到了新的可能性」，否則成長頁根本不會出現那張卡。<br>
+  <b>2. 聲望是妖怪系的分岔鍵</b>：+10 以上才能進化成神系、−10 以下才能進化成妖系，卡在中間只剩「不分」三種能選。所有路線的卡片都看得到，但聲望不對就不能按。<br>
+  <b>3. 隱藏進化要先被「發現」</b>：達成條件時日誌會跳「你察覺到了新的可能性」，否則成長頁不會出現那張卡，只會給一句提示（例如「吃了很多東西」）。<br>
   <b>4. 魔物／智慧魔物不能自由進城</b>：要學「通用語」（人形）或「通用語＋人形化」（非人形）。<br>
   <b>5. 費用會隨階級放大</b>：第 2 階 ×2、第 3 階 ×2.5、第 4 階 ×2，所以 2,200 的第 3 階進化實際要 5,500。
 </div>
@@ -630,7 +630,7 @@ FAM.push({ name:'虛', note:'轉生限定・魔物，越打越強，HP 低時解
 <tr><td><b>妖異・九尾狐</b><br><span class="dim">kitsune</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、聲望 -10 以下、INT 達到 100</td><td>九尾（妖）：魔法花費 -30%，INT ×1.2</td><td style="text-align:right">5,750</td></tr>
 <tr><td><b>妖異・鴉天狗</b><br><span class="dim">tengu</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、聲望 -10 以下、SPD 達到 170</td><td>疾風（妖）：SPD ×1.2，魔法花費 -15%</td><td style="text-align:right">5,750</td></tr>
 <tr><td><b>妖異・半人半靈</b><br><span class="dim">hanrei</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、戰鬥熟練度 Lv6</td><td>半靈：ATK ×1.1，SPD ×1.1，戰技花費 -15%</td><td style="text-align:right">5,750</td></tr>
-<tr><td><b>妖異・亡靈</b><br><span class="dim">bourei</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、擊敗 50 隻怨靈</td><td>冥界之身：不會中毒，戰勝後回復 15% HP，魔法花費 -20%</td><td style="text-align:right">5,750</td></tr>
+<tr><td><b>妖異・亡靈</b><br><span class="dim">bourei</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、擊敗 50 隻怨靈（三種怨靈都算：古戰場、亡者迴廊、霧沼；三途川的河岸、無緣塚、地底的通道；無名墳場）</td><td>冥界之身：不會中毒，戰勝後回復 15% HP，魔法花費 -20%</td><td style="text-align:right">5,750</td></tr>
 <tr><td><b>妖異・付喪神</b><br><span class="dim">tsukumo</span></td><td>第 3 階<br><span class="dim">智慧魔物</span></td><td>有真名、持有 4 件以上裝備</td><td>器物之魂：裝備的能力加成 +40%</td><td style="text-align:right">5,750</td></tr>
 <tr><td><b>蟲之女王</b><br><span class="dim">insectqueen</span></td><td>第 4 階<br><span class="dim">魔物</span></td><td>—</td><td>蟲之女王：眷屬上限 +7，眷屬全能力 +25%，戰勝後回復 10% HP</td><td style="text-align:right">—</td></tr>
 <tr><td><b>勇者</b><br><span class="dim">hero</span></td><td>第 5 階<br><span class="dim">智慧種</span></td><td>勇者之格、真名、擊殺魔物 10000 隻、持有極大賢者之石、擊敗強大的敵人（抵達九淵第 5 淵或登上星階第 30 層）</td><td>真覺醒・勇者（稱號，不換種族）：全能力 ×1.1，聖屬性魔法花費 -30%，戰勝後回復 8% HP；HP +250、ATK +25、DEF +15、SPD +30、INT +25</td><td style="text-align:right">60,000</td></tr>
