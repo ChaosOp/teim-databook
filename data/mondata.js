@@ -580,5 +580,6 @@ window.MONDATA=[
 {"id":"ts_tiger","n":"虎葬","boss":false,"drop":[]},
 {"id":"ts_maho","n":"魔虛羅","boss":false,"drop":[]},
 {"id":"master_kurumi","n":"狂三（認真）","boss":false,"drop":[]},
-{"id":"fw_kurumi","n":"狂三","boss":false,"drop":[]}
+{"id":"fw_kurumi","n":"狂三","boss":false,"drop":[]},
+{"id":"seph_self","n":"深淵裡的自己","boss":false,"drop":[]}
 ];

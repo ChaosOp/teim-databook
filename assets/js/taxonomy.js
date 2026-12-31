@@ -67,7 +67,7 @@
     ['境界', /^rl_/],
     ['懸賞', /^nb_/],
     ['地城・塔・九淵', /^(st_|jy_|jyb|ug_|mimic$|ws_boss$)/],
-    ['試煉・切磋', /^(master_|cc_|ts_|exam|wm_|.*_duel$|.*_spar$|.*_play$|.*gate$|dummy$|shadowself$|cryptguard$|lakeelder$|uq_remnant$|wl_(woodman|pusher|gatekeeper|emeisister|beggarkid|trialmech|trialcorpse)$)/],
+    ['試煉・切磋', /^(master_|cc_|ts_|exam|wm_|.*_duel$|.*_spar$|.*_play$|.*gate$|dummy$|shadowself$|seph_self$|cryptguard$|lakeelder$|uq_remnant$|wl_(woodman|pusher|gatekeeper|emeisister|beggarkid|trialmech|trialcorpse)$)/],
     ['追兵・攻城', /^(hunter\d|siege_|purge_|hf_(pursuer|paladin)|townguard$|caravanguard$|royalknight$|knightcaptain$|courtmage$)/],
     ['地點首領', /^(wl_(white|black|butcher|swordmad|shanjun|hanba|taotie|huapi|evil_jiao)|jadeguard|oldlord|elderdragon|shuten|alhe|elderbeast|elderheir|dh_lindworm|sd_leviathan)$/],
     ['事件戰', /^(inc_|shade_|saigyou$|outershade$|fugitive$|poacher|vampcount$|gashadokuro$|hyakki$|wl_taoist$|vaultgolem$)/],
