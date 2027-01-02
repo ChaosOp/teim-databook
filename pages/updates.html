@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>更新紀錄 v1.91（12/31 比對）— 改了什麼｜The Experience is Mine</title>
+<title>更新紀錄 v1.91（2027/1/2 比對）— 改了什麼｜The Experience is Mine</title>
 <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
@@ -21,6 +21,22 @@
   <p class="sub">從遊戲本體（<code>the-experience-is-mine.pages.dev</code>）的原始碼逐條對出來的。v1.91 剛上線時只改規則與介面；<b>之後沿用同一個版號陸續加了大量新內容</b>，最新一次比對在最上面。</p>
 </header>
 <main>
+
+<h2 id="b651db993">2027/1/2 更新<span>版號仍是 v1.91，BUILD <code>0e8c565e53aa</code> → <code>651db9936a91</code></span></h2>
+<div class="card">小更新：<b>新年禮包</b>、自失不能再連續鎖住玩家、高血量魔物變得比較好支配。</div>
+
+<h3>新內容</h3>
+<div class="card"><span class="tag new">新</span> <b>2027 新年禮包</b>：兌換碼領稱號、紅豆年糕湯、轉生之種 ×2、破繭之露 ×2 等，<b>1/7 23:59 截止</b>。→ <a class="l" href="events.html#newyear">兌換碼與內容</a></div>
+
+<h3>平衡與規則</h3>
+<table class="table table-hover">
+  <thead><tr><th style="width:24%">項目</th><th>原本</th><th>現在</th></tr></thead>
+  <tbody>
+    <tr><td><b>自失打玩家</b></td><td>可以每回合一直中</td><td>中過一次，到第 4 回合起才能再中；對手都在保護期時，不會白放這招。實測兩人互放自失，被控的一方每回合少掉的行動從 0.55 次降到 0.21 次 → <a class="l" href="mechanics.html#control">控場的上限</a></td></tr>
+    <tr><td><b>魔物的精神力</b></td><td>跟 HP、INT 成正比，沒有上限</td><td>超過一定量之後增加得很慢。592 種裡有 336 種變低，沒有變高的 → <a class="l" href="build-magic.html#dominate">支配</a></td></tr>
+  </tbody>
+</table>
+<div class="card">精神力降最多的例子：純狐 2,621 → 526、古龍 986 → 353、龍骸看守者 345 → 184、海龍 239 → 155。自失、恐怖、魅惑、支配都更容易成功；反過來，<b>高血量的魔物眷屬</b>自己放這些招也會變難。利維坦的精神力是固定值 90，沒有變。</div>
 
 <h2 id="b0e8c565e">2026/12/31 更新（三）<span>版號仍是 v1.91，BUILD <code>06e39f786fe9</code> → <code>0e8c565e53aa</code></span></h2>
 <div class="card">小更新，<b>進化路線不再藏起來</b>：成長頁一開始就看得到能走的路線，還會寫每項條件的進度。除了怨靈的計數，條件和費用都沒變。</div>
